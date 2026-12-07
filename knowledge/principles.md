@@ -6,10 +6,6 @@ These principles apply to the people and agents maintaining this repository. A r
 
 The [hard rules in AGENTS.md](../AGENTS.md#hard-rules) govern current work. Before editing, state the target, intended change, and verification. Resolve uncertainties with the user when different answers would change the work. Verify the assigned checkout and branch, keep temporary plans out of delivery, and report the result and any remaining checks concisely.
 
-## Proposed
-
-The seven principles below are candidates for adoption. Move a principle into the accepted section when the user adopts it.
-
 ### Explicit source and target
 
 A template edit, snapshot, and upgrade can involve the same project in different roles. Name the source being read and the destination being changed. Pin a Git revision where available. If a snapshot includes uncommitted edits, identify that working copy as the source.
