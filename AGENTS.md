@@ -6,7 +6,7 @@ This repository develops reusable knowledge-base templates for Foundry VTT syste
 
 - Before editing any file, propose a concise plan naming the target, intended changes, and verification. Ask the user about any uncertainty that could change the scope, content, or destination. Wait for their answer before editing when a question is open.
 - Apply the [accepted principles](knowledge/principles.md) when planning, implementing, and reviewing.
-- Make changes in the isolated checkout assigned to the task. Reuse an app-managed checkout already assigned to the task and keep its existing path. Verify the checkout root and branch before editing. Leave other tasks’ worktrees alone.
+- Create new task worktrees under `.worktree/<task-name>/` in this repository’s main checkout. If the task already has an assigned worktree, reuse it at its existing path. Verify the checkout root and branch before editing. Leave other tasks’ worktrees alone.
 - Keep `PLAN.md` out of the delivered tree.
 - Keep reports concise. State what changed, what you verified, and anything that needs a decision or check.
 
