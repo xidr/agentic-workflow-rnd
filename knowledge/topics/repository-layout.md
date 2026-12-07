@@ -1,12 +1,12 @@
 # Repository layout
 
-The repository has two audiences. A maintainer starts at the [root agent instructions](../../AGENTS.md) and the [maintainer knowledge index](../INDEX.md). A receiving project starts at the [agent instructions supplied by the template](../../templates/AGENTS.md) and its [starter knowledge index](../../templates/knowledge%20base/INDEX.md).
+The repository has two audiences. A maintainer starts at the [root agent instructions](../../AGENTS.md) and the [maintainer knowledge index](../INDEX.md). A receiving project starts at the [agent instructions supplied by the template](../../templates/foundry/generalized/AGENTS.md) and its [starter knowledge index](../../templates/foundry/generalized/knowledge%20base/INDEX.md).
 
 | If the change should affect… | Edit here |
 |---|---|
 | How maintainers run a task or use their Codex roles | Root `AGENTS.md` or `.codex/` |
 | What maintainers know about templates, snapshots, and upgrades | `knowledge/` |
-| Files installed into a receiving project | `templates/`, including its own `.codex/` and `knowledge base/` |
+| Files installed into a receiving project | `templates/foundry/generalized/`, including its own `.codex/` and `knowledge base/` |
 | One existing project’s knowledge or local decisions | That project’s assigned checkout |
 
 A snapshot captures a named source at a point in time. Record the scope and destination paths when rendering it. During an upgrade, compare those paths and note contents with the target’s existing structure. [Snapshot template](../templates/knowledge-base-snapshot.md) · [Upgrade procedure](../how-to/upgrade-a-project-knowledge-base.md)

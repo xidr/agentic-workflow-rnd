@@ -22,7 +22,7 @@ Codex is the only agent tool used here. The main session acts as planner. It est
 | `knowledge/principles.md` | Standing rules and their acceptance status. |
 | `knowledge/topics/` | How this repository works and where to find concrete knowledge bases on the server. |
 | `knowledge/templates/` | Starting points for records produced while working in this repository. |
-| `templates/` | Files supplied to receiving projects, including their agent instructions, roles, and starter knowledge base. |
+| `templates/foundry/generalized/` | Files supplied to receiving projects, including their agent instructions, roles, and starter knowledge base. |
 
 ## Procedures
 
