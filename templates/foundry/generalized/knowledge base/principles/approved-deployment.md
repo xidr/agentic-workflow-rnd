@@ -1,18 +1,14 @@
 ---
-title: Isolated work and approved deployment
-created: 2026-12-03
-updated: 2026-12-03
+title: "Isolated work and approved deployment"
+updated: 2026-12-07
 tags: [principles, git, deploy]
-status: active
-source: shared agent instructions and merge procedure
+status: draft
 ---
 
 # Isolated work and approved deployment
 
-Prepare every change, including documentation, in its own worktree on a `task/<slug>` branch cut from `master`. The usual location is `.worktrees/<slug>`. For Codex, a linked checkout assigned to the task by the app or planner counts as the task worktree at its assigned path.
+Prepare changes in the assigned task worktree. Record the base branch, task branch and tested revision. Use the project's delivery settings in [the agent entry point](../../AGENTS.md#what-this-is) to identify the destination.
 
-Foundry serves the live checkout. Make changes in the task worktree and update live `master` only by a fast-forward the user explicitly approves. The user controls the Foundry service and pushes to GitHub. Agents never push or open pull requests.
+Obtain the user's approval before merging or updating the installed package. If Foundry serves a checkout directly, merging there deploys the change immediately. If it serves a build artifact, identify the build and its source revision separately. The user controls the service and pushes changes.
 
-Report the task branch and tested revision at handoff. After an approved deployment, verify the live revision and record any pending live checks. Follow the merge procedure for pack changes and other live preconditions.
-
-[Agent instructions](../../AGENTS.md#hard-rules) · [Merge procedure](../how-to/merge-a-task-branch.md) · [Live deployment procedures](../how-to/deploy-to-live.md)
+[Merge a task branch](../how-to/merge-a-task-branch.md) · [Deploy to live](../how-to/deploy-to-live.md)

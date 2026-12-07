@@ -14,7 +14,7 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 
 | What do you need? | Where to start |
 |---|---|
-| Find the rules that apply to a change | [Project principles](principles/_overview.md) |
+| Find the rules that apply to a change | [Project principles and adoption status](principles/_overview.md) |
 | Find a component owner, a caller, or a diagram | [Architecture task index](architecture/_overview.md#task-index) |
 | Check a feature plan against the architecture | [Planner’s architecture checkpoint](how-to/architecture/run-the-architect.md#planning-checkpoint) |
 | Design, document, or review architecture, or answer a planner’s question | [Work as an architect](how-to/architecture/work-as-an-architect.md) |

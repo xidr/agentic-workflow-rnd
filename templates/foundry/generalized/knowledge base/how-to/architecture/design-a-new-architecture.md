@@ -10,7 +10,7 @@ status: draft
 
 ## When to use
 
-Use this procedure when the user needs a target design for a Foundry system, module, subsystem, or workflow. For a new capability inside an existing system, reuse the current system map and design only the boundaries and interactions the capability changes. [Architecture levels and folder map](work-as-an-architect.md)
+Use this procedure when the user needs a target design for a Foundry system, module, subsystem, or workflow. For a new capability inside an existing package, reuse the current package map and design only the boundaries and interactions the capability changes. [Architecture levels and folder map](work-as-an-architect.md)
 
 ## Steps
 
@@ -20,7 +20,7 @@ Use this procedure when the user needs a target design for a Foundry system, mod
 
 3. **Place the responsibility.** At Level 1, show where the capability fits and which subsystems exchange information. At Level 2, name the owner of each shared responsibility. Label each handoff with the request, data, result, or authority being transferred.
 
-4. **Walk a real workflow.** At Level 3, follow a representative action from its normal entry point to its result. Include branches that change the outcome or the client allowed to act. Trace a second caller when it relies on the same behavior through a different entry point. For example, a sheet button and a macro may both invoke the same attack.
+4. **Walk a real workflow.** At Level 3, follow a representative action from its normal entry point to its result. Include branches that change the outcome or the client allowed to act. Trace a second caller when it relies on the same behavior through a different entry point. For example, a sheet button and a macro may both update the same document.
 
 5. **Settle the design choices.** Explain the consequences of meaningful alternatives. Identify the choice the user needs to settle and record the approved design in the owning architecture note. Use a dated decision record when the reasoning should survive a future change.
 

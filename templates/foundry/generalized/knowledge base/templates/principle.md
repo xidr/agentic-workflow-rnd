@@ -22,8 +22,7 @@ source: "<Dated decision or user approval>"
 
 ## Sources
 
-- [<Decision or agreement that established the rule>](../decisions/<dated-decision>.md)
-- [<Related procedure or verified example, if useful>](<relative-path>.md)
+Link to the decision or agreement that established the rule. Add a relative link to a related procedure or verified example when available.
 
 <!-- Obtain user approval before adding or changing a note in knowledge base/principles/.
      Once approved, set status to active, record the approval source, and register

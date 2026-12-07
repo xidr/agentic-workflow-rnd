@@ -12,19 +12,19 @@ status: draft
 
 Use a live check when an acceptance criterion depends on a running Foundry world. Examples include which controls a player can use, what another client sees in chat, how a template appears on the canvas, which actor receives an update, and whether a result survives a reload.
 
-Choose the relevant case from the [smoke checklist](../../test/SMOKE.md). Follow the steps below for either manual or automated checks. For browser automation, also use [Playwright MCP for Foundry checks](use-playwright-mcp-for-foundry.md).
+Choose a case from the receiving project's smoke checklist or the feature's acceptance criteria. For browser automation, also use [Playwright MCP for Foundry checks](use-playwright-mcp-for-foundry.md).
 
 ## Steps
 
-1. **Identify the build.** Confirm that the open world is `rt-x-test` and runs `rogue-trader-x`. Run `git rev-parse --short HEAD` in the live system checkout and record the revision. Foundry serves that checkout even when the agent works in a task worktree. If the intended revision is unavailable, record the available revision and leave the check pending. The user operates the Foundry service. [Server overview](../topics/server/_overview.md)
+1. **Identify the build.** Read the test world and deployment details from [the project settings](../../../AGENTS.md#what-this-is). Match the installed package ID and version to its manifest and record the deployed revision or build identifier. For a system, confirm the world runs that system. For a module, confirm the host system is supported and the module is enabled in that world. If the intended build is unavailable, record the available build and mark the check pending.
 
-2. **Prepare the case.** Identify the action, the expected result, and the starting state needed to tell whether it worked. Use a disposable scene or actor when the action changes game state. Record relevant starting values such as Fate, wounds, ammunition, ownership, or an enabled module.
+2. **Prepare the case.** Identify the action, the expected result, and the starting state needed to tell whether it worked. Use a disposable scene, document or other fixture when the action changes game state. Record relevant starting values such as a setting, a document field or the user's permissions.
 
-3. **Join with the required roles.** Use an approved account for each role the case needs. For a cross-client check, use independent sessions and confirm the scene and permissions in each. If the action depends on active-GM automation, confirm that the active GM is connected and has loaded the tested build. [Deployment and client reloads](deploy-to-live.md)
+3. **Join with the required roles.** Use an approved account for each role the case needs. For a cross-client check, use independent sessions and confirm the scene and permissions in each. If the action depends on active-GM automation, confirm that the active GM is connected and has loaded the tested build. [Deployment and client reloads](../deploy-to-live.md)
 
-4. **Exercise the normal entry point.** Perform the action through the sheet, chat card, macro, or canvas control named in the case. Observe what the initiating client sees and what each affected client sees. For a state change, read the resulting value from the affected actor, item, or card. Watch the browser console throughout the check. During a manual run, open it with F12. Record any red error as a failure.
+4. **Exercise the normal entry point.** Perform the action through the sheet, chat card, macro, or canvas control named in the case. Observe what the initiating client sees and what each affected client sees. For a state change, read the resulting value from the affected document, setting or control. Watch the browser console throughout the check. During a manual run, open it with F12. Record any red error as a failure.
 
-5. **Check persistence when required.** If the acceptance criterion includes a browser reload, player rejoin, or return to a scene, perform each required transition separately. Confirm the intended scene and inspect the same actor, card, or canvas result after each transition.
+5. **Check persistence when required.** If the acceptance criterion includes a browser reload, player rejoin, or return to a scene, perform each required transition separately. Confirm the intended scene and inspect the same fixture or visible result after each transition.
 
 ## Check it worked
 
@@ -33,8 +33,6 @@ Record the tested revision, world, and fixture once in the relevant feature or b
 | Role and action | Expected | Observed | Result |
 |---|---|---|---|
 | <role and action> | <visible behavior or state change> | <what appeared, value before and after, or last step reached> | Pass / Fail / Pending — <reason> |
-
-For example, on revision `cd21390`, a player saved a 13-damage hit at penetration 7. After the module was disabled and both clients reloaded, the GM applied that saved hit and the target went from 12 to 22 wounds. [Recorded launcher check](../features/rt-launcher-penetration.md#implementation)
 
 ## If it goes wrong
 

@@ -1,17 +1,16 @@
 ---
 title: Reuse existing owners
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 tags: [principles, architecture]
-status: active
-source: architecture checkpoint and feature workflow contracts agreed on 2026-12-02
+status: draft
 ---
 
 # Reuse existing owners
 
-Use the existing owner when its contract fits. Trace the normal entry points and share the rule or prepared fact when callers must agree. Keep caller-specific policy with the workflow that owns it. The launcher preview and attack builder both ask `preparedLauncher` for the effective profile. The attack workflow still validates the live loaded round before spending it. [Architecture checkpoint](../decisions/2026-12-02-architecture-checkpoint.md), [launcher penetration pilot](../architecture/component-boundaries.md#launcher-penetration-pilot)
+Use the existing owner when its contract fits. Trace the normal entry points and share the rule or prepared fact when callers must agree. Keep caller-specific policy with the workflow that owns it. [Component boundaries](../architecture/component-boundaries.md)
 
-Compare write families before extracting shared operations. Compare the requester, authority, original subjects, audience, retry key, persisted receipts and recovery. Share write machinery once a second family shows the same semantics. [Feature workflow contracts](../decisions/2026-12-02-feature-workflow-contracts.md), [state and authority](../architecture/state-and-authority.md#authority-and-retries)
+Compare write families before extracting shared operations. Compare the requester, authority, original subjects, audience, retry key, persisted receipts and recovery. Share write machinery once a second family shows the same semantics. [State and authority](../architecture/state-and-authority.md)
 
 ## Check
 

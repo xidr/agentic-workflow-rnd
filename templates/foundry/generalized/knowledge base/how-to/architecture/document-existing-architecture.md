@@ -20,7 +20,7 @@ Use this procedure when a codebase, subsystem, or workflow exists and its archit
 
 3. **Trace one representative workflow.** Follow a real action from its entry point to its observable outcome. Record the symbols called, decisions made, values passed, and documents read or written. Where authority changes hands, identify the requesting client, the acting client, and the document that receives the write.
 
-4. **Check other callers before generalizing.** Look for callers of the same helper, hook, stored field, or public action. Record where paths converge and where they intentionally differ. For example, tracing a sheet attack establishes the sheet path. Follow the macro separately before claiming both use the same owner.
+4. **Check other callers before generalizing.** Look for callers of the same helper, hook, stored field, or public action. Record where paths converge and where they intentionally differ. For example, tracing a sheet action establishes the sheet path. Follow the macro separately before claiming both use the same owner.
 
 5. **Write at the appropriate level.** Put subsystem responsibilities and handoffs in Level 2. Put the sequence for an individual action in Level 3. Keep shared ownership, authority, and compatibility explanations in their root subject notes and link to them from workflows. Register the pages in the overview and update the workflow inventory as coverage grows.
 

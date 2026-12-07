@@ -1,10 +1,9 @@
 ---
 title: Refactor pilots and caller verification
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 tags: [principles, architecture, testing]
-status: active
-source: approved task-level refactor roadmap and Phase 2.2b caller verification
+status: draft
 ---
 
 # Refactor pilots and caller verification
@@ -18,4 +17,4 @@ Record the pilot and caller-verification decisions independently.
 
 Reuse pilot evidence for matching workflow contracts. Run a separate pilot for each materially different workflow. For each decision, give the tested revision and link the evidence. Distinguish automated results from observations in Foundry, including which roles performed the live checks.
 
-[V2 build verification](../architecture/refactor-plan.md#stage-4-build-and-verify-v2) · [Historical Phase 2.2b caller map](../features/rt-attack-caller-parity.md#caller-and-return-map)
+[Architecture delivery plan](../architecture/refactor-plan.md)

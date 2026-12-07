@@ -13,22 +13,21 @@ source: who asked for it and where (chat, table session, playtest)
 
 ## Request
 
-- **Where:** sheet / tab, e.g. E1 sheet, NPC → Проверки → Умения
+- **Where:** affected entry point, such as a sheet, canvas control, setting or compendium
 - **Who:** GM, players, or both
-- **Ruleset:** both, or Homebrew only
+- **Scope:** applicable package versions, settings or integrations, if relevant
 - **What:** the request in the requester's words
-- **Why:** what was missing or annoying; rule reference (book, page) if any
+- **Why:** what was missing or annoying; source or requirement if any
 - **Must not:** limits the requester set, if any
 
 ## Decided
 
-What was agreed with the GM before building, one line per choice, e.g.
-- Bin only on advanced and specialised skills (GM, 2026-10-24).
+Record each agreed choice, who made it and when.
 
 ## Behaviour
 
 What it does now, as built: what the user sees, what happens, edge cases
-(read-only sheet, missing values, active effects, other actor types).
+(for example, missing data or a user with limited permissions).
 
 ## Out of scope
 
@@ -40,4 +39,4 @@ Filled in when built:
 - **Change:** files, commit or PR
 - **Tests:** tests added
 - **Checked in Foundry:** yes / no
-- **Docs:** knowledge notes updated (e.g. [E1 sheet layout](../reference/e1-sheet-layout.md))
+- **Docs:** link to the owning knowledge notes

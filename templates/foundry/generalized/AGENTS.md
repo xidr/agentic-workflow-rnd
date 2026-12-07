@@ -10,13 +10,15 @@ feature planner selects a workflow or requests plan approval.
 
 ## What this is
 
-<Project purpose, runtime, supported versions, and where users encounter it.>
-<Which checkout or artifact runs in production, and how to identify the test environment.>
-<Any important distinction between shipped behavior, legacy behavior, and planned work.>
+During setup, fill in these project facts from the receiving package and its operator. Keep existing project decisions and link them from the relevant section.
+
+- **Package** — Describe its purpose here. Record its ID, version, supported Foundry versions and entry points in the [package map](knowledge%20base/architecture/current-system-map.md) using the package manifest (`system.json` or `module.json`).
+- **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision.
+- **Test environment** — Record the approved test world, host system and test roles. For a module, identify which module to enable in that world. Keep credentials outside the repository.
 
 ## Commands
 
-Run commands from the assigned checkout. Use the project procedures for checks
+Fill the table from the project's scripts and procedures. Mark a check inapplicable when the project has no corresponding tool or artifact. Run commands from the assigned checkout. Use the project procedures for checks
 that depend on a running service, a particular user role, or generated data.
 
 | Task | Command or procedure |
@@ -26,8 +28,8 @@ that depend on a running service, a particular user role, or generated data.
 | Run the full suite | <command> |
 | Lint | <command and applicable paths> |
 | Build or verify generated data | <command or relative link> |
-| Validate in the application | <relative link to smoke or browser guide> |
-| Check knowledge notes and mirrored instructions | [Write notes](knowledge%20base/how-to/write-notes.md) |
+| Validate in the application | [Live Foundry checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md) |
+| Check knowledge notes | [Write notes](knowledge%20base/how-to/write-notes.md) |
 | Verify a commit or delivery | [Commit and test](knowledge%20base/how-to/commit-and-test.md) |
 
 ## Hard rules
@@ -71,12 +73,3 @@ Follow [Write notes](knowledge%20base/how-to/write-notes.md). Update the note th
 the information and register it in the main index or its area overview. Use
 relative Markdown links. Change `verified:` after checking the claim against
 the implementation. Preserve earlier decision reasoning and link its successor.
-
-
-## Shared with other tools
-
-Keep **What this is**, **Commands**, **Hard rules**, and **Knowledge base**
-identical in the enabled entry files that carry them. Keep **What to check**
-identical in the enabled reviewer files. Run the mirror checks after editing
-either set. Tool-specific lifecycle and model settings belong in that tool's
-workflow and role configuration.

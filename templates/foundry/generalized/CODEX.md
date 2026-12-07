@@ -9,7 +9,7 @@ directly. A delegated agent starts with its assigned brief.
 At the start of a new feature chat, ask once unless the user already chose.
 
 > Which workflow should I use for this feature?
-> 1. CLI agents — separate Codex sessions for build and review.
+> 1. CLI agents — separate Codex sessions for build and review, when a project launcher is configured.
 > 2. Visible native agents — builder and reviewer child chats under this planner.
 
 Wait for the choice before creating a worktree or launching agents. Keep it
@@ -64,7 +64,7 @@ Run the applicable worktree setup from `AGENTS.md`.
 Use a fresh builder for each build or fix assignment. Give it the absolute
 checkout path, exact branch, assigned plan steps, and applicable checks.
 
-**CLI mode.** Run the role launcher from the assigned worktree.
+**CLI mode.** Record the receiving project's role launcher and invocation in the Commands section of `AGENTS.md` before selecting this mode. For example, a project that supplies `tools/run-codex-role.sh` could use the following commands in the assigned worktree.
 
     tools/run-codex-role.sh builder-standard 'Implement steps 1 and 2 in PLAN.md.' task/<slug>
     tools/run-codex-role.sh reviewer 'Review steps 1 and 2. Base <sha>, tested commit <sha>. Evidence: <checks and outcomes>.'
@@ -102,27 +102,24 @@ and changes to `PLAN.md`.
 
 **Reviewer.** Review the committed batch read-only, using its base revision,
 covered steps, acceptance checks, applicable principles, and test evidence.
-Use the shared **What to check** checklist in `<reviewer-checklist-path>`.
 Report the failing behavior and file location for each finding. Identify any
 acceptance check whose evidence is still missing.
 
 Present the findings to the user. Record the fixes the user accepts in
-`PLAN.md`, then assign a fresh builder and a fresh reviewer. Apply the project's
-documented review exception for Markdown-only batches.
+`PLAN.md`, then assign a fresh builder and a fresh reviewer. Apply any locally documented review exception for Markdown-only batches.
 
 ## 6. Select checks and keep the evidence
 
-Use `knowledge base/how-to/commit-and-test.md` as the authority for commands.
+Select checks from [Commit and test](knowledge%20base/how-to/commit-and-test.md) and run the project's commands from [the agent entry point](AGENTS.md#commands).
 Apply every matching category in a mixed batch.
 
 - **Implementation, rules, tests, packs, or shared tooling** — run targeted
-  checks per step and the full suite before batch review. Add applicable lint,
+  checks per step and the project's configured full suite before batch review. Add applicable lint,
   generated-data, and regression checks.
-  - If applicable, ask the user if you should run live foundry checks following the instructions in
-    `knowledge base/how-to/run-live-foundry-checks/`.
-- **Markdown** — run the applicable content, link, index, and mirror checks.
+  - If applicable, ask the user about [live Foundry checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md).
+- **Markdown** — run the applicable content, link and index checks.
 - **Codex role settings** — parse the actual TOML profiles, verify model,
-  effort, and effective compaction, and exercise the CLI launcher's forwarding
+  effort, and effective compaction, and exercise any configured CLI launcher's forwarding
   of those settings.
 - **Live-only behavior** — use the authorized test environment. Record the
   deployed revision, role, action, observed outcome, and pending steps.
@@ -138,7 +135,7 @@ inputs changed or whose evidence is missing.
    choices in decisions, and observations in the relevant verification record.
    Register new notes in their owning index. Append the Codex calibration row
    if calibration is enabled.
-2. If u have any suggestions on whether creating new notes or adjusting the existing ones in the folders which require the user's approval - you shall propose those ideas to the user 
+2. Propose additions or edits in approval-required areas to the user.
 3. Move lasting requirements and reasoning out of `PLAN.md`, then remove it
    from the delivery tree. Return the changed paths to the planner.
 4. The planner verifies and commits the finish changes, rebases onto
@@ -147,7 +144,7 @@ inputs changed or whose evidence is missing.
 5. Report what changed, what was verified, the tested revision, and anything
    pending. Request explicit merge approval.
 6. After approval, follow `knowledge base/how-to/merge-a-task-branch.md` for the
-   fast-forward and live checks. Confirm that live points to the verified
-   revision. The user pushes.
+   fast-forward and applicable deployment checks. Confirm the revision at each
+   destination covered by the approval. The user pushes.
 7. Before cleanup, verify that the chat has moved away from the task checkout.
    Release only the worktree and branch that belong to this task.

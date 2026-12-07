@@ -4,7 +4,6 @@ created: 2026-11-24
 updated: 2026-12-07
 tags: [how-to, foundry, playwright, validation]
 status: draft
-source: Adapted from the Dynamic Token Mask browser verification on 2026-11-23
 ---
 
 # Use Playwright MCP for Foundry checks
@@ -27,26 +26,10 @@ Use Playwright MCP to drive a browser for a [live Foundry check](run-live-foundr
 
 ## Check it worked
 
-The following Rogue Trader examples are pending browser checks.
-
-### Fate warning in chat
-
-Use two independent player sessions with Owner permission on the same explorer. Give the explorer at least one Fate point and record the starting total.
-
-1. As the first player, make a failed public skill roll.
-2. As the second player, choose **Roll again with Fate** on that card and inspect the warning.
-3. Reread the explorer's Fate total. Record both the warning shown to the second player and the total after the attempt.
-
-The expected result is a warning that only the roll's author or the GM can change the card, with the Fate total unchanged. [Tests and Fate checklist](../../test/SMOKE.md#after-tests-and-fate)
-
-### Blast on the canvas
-
-Trigger the automatic Blast case as the player with an active GM connected. Inspect a screenshot from each role and record what each sees of the blast circle. Separately, use a snapshot in the player's session to inspect the evasion controls on the chat card. [Combat checklist](../../test/SMOKE.md#combat)
+Use a concrete acceptance criterion from the receiving project. For a permission check, exercise the same control with each relevant role and record what each can see or change. For a visual change, capture the affected surface before and after the action. Record reload and rejoin separately when both are part of the case.
 
 ## If it goes wrong
 
 - **The server is configured but browser actions are missing.** Check which actions the current client exposes. For stdio, confirm that initialization completes and `tools/list` returns the browser actions.
 - **The join control is missing or a reference is stale.** Wait for the page or dialog to finish loading, take a fresh snapshot, and select the control from that snapshot.
 - **A reload reaches the canvas but the intended scene does not return.** Record where navigation stopped and which observations are still pending.
-
-On 2026-11-23, the Dynamic Token Mask module check exercised the configured stdio connection, joined its test world, and captured the browser view. The player rejoined successfully. A separate browser reload reached the canvas and timed out returning to the test scene.

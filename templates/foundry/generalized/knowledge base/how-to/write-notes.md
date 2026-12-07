@@ -1,11 +1,9 @@
 ---
 title: Writing and reading knowledge-base notes
 created: 2026-11-11
-updated: 2026-12-03
-verified: 2026-11-21
+updated: 2026-12-07
 tags: [knowledge-base, process]
-status: active
-source: moved out of AGENTS.md on 2026-11-11 (KB setup v4 upgrade); rewritten for KB setup v11 on 2026-11-18 and migrated to v13 on 2026-11-21
+status: draft
 ---
 
 # Writing and reading knowledge-base notes
@@ -17,9 +15,8 @@ Start from the template for the note type. Register it in the main index or the 
 ```
 knowledge base/
 ├── INDEX.md          # map of the notes (start here)
-├── gotchas.md        # non-obvious traps, under fixed headings
+├── gotchas.md        # create when the first recurring trap is recorded
 ├── architecture/    # dependency map, responsibilities and implementation index
-├── architecture-legacy/ # revision-pinned implementation views and their diagrams
 ├── principles/       # accepted project principles, indexed in _overview.md
 ├── topics/<area>/    # how an area is shaped and why: _overview.md + one note per subject
 ├── how-to/           # procedures someone will repeat
@@ -28,8 +25,8 @@ knowledge base/
 ├── features/         # one record per feature built
 ├── bugs/             # open bug reports: <short-title>.md
 │   └── fixed/        # fixed, wontfix and outdated reports; not indexed, found by search
-├── archive/<area>/   # retired areas (dark-heresy/, workflow/); not kept up to date
-└── templates/        # topic.md, how-to.md, reference.md, feature.md, decision.md, bug.md
+├── archive/<area>/   # retired material for historical lookup
+└── templates/        # starter files for each note type
 ```
 
 There is no `inbox/`: file a note where it belongs. An area that retires moves whole to `archive/<area>/`, created then.
@@ -40,12 +37,12 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 - **Conclusions, not transcripts.** Link to code rather than paraphrasing it; write what a newcomer couldn't learn from five minutes with the code: why it's shaped this way, what depends on it, what is half-finished.
 - **Links** use Markdown with a descriptive label and a path relative to the file containing the link. From `INDEX.md`, use `[Write notes](how-to/write-notes.md)`. From a topic subfolder, use `[Write notes](../../how-to/write-notes.md)`. Keep the `.md` extension and any section fragment.
 - **Size:** topic notes under ~60 lines. When an area outgrows one file it becomes `topics/<area>/` with an `_overview.md` that links the rest. Reference notes may be longer.
-- **Register every note**, alphabetically within its section. Use `INDEX.md` entries of the form `- [Title](path.md): summary. Read when: …`. Register each topic subfolder's notes in its own `_overview.md`, architecture notes in the [architecture overview](../architecture/_overview.md), baseline diagrams and subject notes in the [legacy architecture overview](../architecture-legacy/_overview.md), and principles in the [principles overview](../principles/_overview.md). Keep gotchas alphabetical within their headings.
+- **Register every note**, alphabetically within its section. Use `INDEX.md` entries of the form `- [Title](path.md): summary. Read when: …`. Register each topic subfolder's notes in its own `_overview.md`, architecture notes in the [architecture overview](../architecture/_overview.md), and principles in the [principles overview](../principles/_overview.md). Keep gotchas alphabetical within their headings.
 - **Update, don't duplicate.** Edit the existing note and change `updated`. `verified:` changes only after a real check against the code.
-- **Mounted eligibility example.** Update the ongoing contract and code owners in [Component boundaries](../architecture/component-boundaries.md#mounted-attack-eligibility), revision-specific observations in the [mounted pilot feature record](../features/rt-mounted-eligibility-pilot.md), and caller checks in the [attack caller parity record](../features/rt-attack-caller-parity.md#caller-and-return-map). Read accepted pilot scope in the [mounted eligibility decision](../decisions/2026-12-02-mounted-eligibility-pilot.md#decision). Link to those entries from the [architecture index](../architecture/_overview.md#task-index).
+- **Example.** Record a shared interface in [Component boundaries](../architecture/component-boundaries.md), its rationale in the decision record and a test outcome in the feature record. Link the records so each fact has one owner.
 - **Never delete a note.** Set `status: outdated` and link the replacement, or move a retired area to `archive/<area>/`.
 - **Decisions are replaced by a new record.** Preserve the original reasoning. Change the earlier record’s frontmatter when a later decision replaces it. Fixing a typo or a broken link is fine. Link the successor from the index and describe the scope of any partial replacement.
-- **No secrets** (passwords, keys, tokens, personal IDs) and no rule-book text: Foundry serves these files to anyone who knows the path, and `master` is pushed to GitHub.
+- **No secrets** (passwords, keys, tokens, personal IDs) or content the project lacks permission to distribute. Installed files may be served to clients.
 - **Ask before** large restructures (moving or renaming many files).
 
 ## Decision records
@@ -59,11 +56,11 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 ## When to write what
 
-- **Principle.** Use the [reference template](../templates/reference.md) for a standing project rule the user has accepted. Give it one file with its scope, observable checks and sources. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
-- **Gotcha:** something surprised you, cost over ~15 minutes, or code looks wrong but is intentional → one bullet in [gotchas](../gotchas.md) under the right heading, linking the full story.
+- **Principle.** Use the [principle template](../templates/principle.md) for a standing project rule the user has accepted. Give it one file with its scope, observable checks and sources. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
+- **Gotcha:** something surprised you, cost over ~15 minutes, or code looks wrong but is intentional → one bullet in `gotchas.md` under the right heading, linking the full story.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature:** behaviour added (not a one-line tweak) → `features/` from [the feature template](../templates/feature.md): the request in **Request**, the user's choices in **Decided**, what was built in **Behaviour**, what it deliberately doesn't do in **Out of scope**, then **Implementation** with "Checked in Foundry: yes / no" (passing tests don't show that anyone saw it work) and `status: done`.
-- **Bug:** found → `bugs/` from [the bug template](../templates/bug.md), listed under *Open bugs* in the index. Fixing it starts with a failing test ([commit-and-test](commit-and-test.md)); in the same commit, record what didn't work under **Tried and failed**, complete **Fix** (cause, commit, test added), set `status: fixed`, move the file to `bugs/fixed/`, remove its index entry, and add the lesson to [gotchas](../gotchas.md) if it generalizes.
+- **Bug:** found → `bugs/` from [the bug template](../templates/bug.md), listed under *Open bugs* in the index. Fixing it starts with a failing test ([commit-and-test](commit-and-test.md)); in the same commit, record what didn't work under **Tried and failed**, complete **Fix** (cause, commit, test added), set `status: fixed`, move the file to `bugs/fixed/`, remove its index entry, and add the lesson to `gotchas.md` if it generalizes.
 - **How-to** ([template](../templates/how-to.md)): a procedure someone will repeat, where a command line is not enough (several steps, an order that matters, a way to break something). Link it from the matching line in the entry files' Commands. A procedure you haven't seen work is marked `TODO: unverified`.
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
 - **Topic** ([template](../templates/topic.md)): how an area is shaped and why, what depends on it, what is half-finished.
@@ -78,21 +75,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 ## Check it worked
 
-From the worktree root. Each block prints nothing, except where noted.
-
-```bash
-# The shared sections are identical in the three entry files
-shared() { awk '/^## /{keep = ($0 == "## What this is" || $0 == "## Commands" || $0 == "## Hard rules" || $0 == "## Knowledge base")} keep' "$1"; }
-diff <(shared CLAUDE.md) <(shared GEMINI.md)
-diff <(shared CLAUDE.md) <(shared AGENTS.md)
-
-# The three reviewers share one checklist
-check() { awk '/^## /{keep = ($0 == "## What to check")} keep' "$1"; }
-diff <(check .claude/agents/Reviewer.md) <(check .agents/agents/reviewer.md)
-diff <(check .claude/agents/Reviewer.md) <(check .cursor/agents/reviewer.md)
-```
-
-Run the following check for relative Markdown targets, index coverage, templates and decision structure. It skips the historical [workflow snapshot](../archive/workflow/claude-md-2026-11-11-single-model.md), whose links are examples from when the file lived at the repository root. Fenced examples, inline code and Foundry dice are outside the link check.
+Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, required note templates and decision structure. Fenced examples and inline code are skipped. For a changed section link, also follow it from the installed entry point and confirm it reaches the intended heading.
 
 ```bash
 python3 - <<'CHECK'
@@ -104,9 +87,8 @@ from urllib.parse import unquote, urlsplit
 vault = Path("knowledge base").resolve()
 repo = vault.parent
 notes = set(vault.rglob("*.md"))
-entry_files = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "CODEX.md", "GROK.md")
-snapshot = vault / "archive/workflow/claude-md-2026-11-11-single-model.md"
-templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md", "bug.md"}
+entry_files = ("AGENTS.md", "CODEX.md")
+templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md", "bug.md", "principle.md"}
 decision_headings = ["Context", "Decision", "Alternatives", "Consequences"]
 indexed = set()
 errors = []
@@ -126,7 +108,7 @@ def prose(document, first_line):
         if fence is None:
             yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", "", line)
 
-for src in sorted((notes - {snapshot}) | {repo / name for name in entry_files}):
+for src in sorted(notes | {repo / name for name in entry_files}):
     body = src.read_text()
     location = src.relative_to(repo)
     if body.startswith("---\n"):
@@ -184,8 +166,9 @@ for note in sorted(notes - indexed - {vault / "INDEX.md"}):
     parts = note.relative_to(vault).parts
     if parts[0] not in {"templates", "archive"} and parts[:2] != ("bugs", "fixed"):
         errors.append(f"Missing index entry: {note.relative_to(vault)}")
-if {p.name for p in (vault / "templates").glob("*.md")} != templates:
-    errors.append("Expected the six note templates")
+for name in sorted(templates):
+    if not (vault / "templates" / name).is_file():
+        errors.append(f"Missing note template: {name}")
 if errors:
     raise SystemExit("\n".join(errors))
 CHECK
@@ -194,4 +177,3 @@ CHECK
 ## Related
 
 - [commit-and-test](commit-and-test.md)
-- [2026-11-18-kb-and-workflow-setup](../decisions/2026-11-18-kb-and-workflow-setup.md)

@@ -15,14 +15,14 @@ source: who reported it and where (chat, table session, check)
 
 ## Where
 
-- **Sheet / tool:** e.g. an acolyte's E1 sheet or an NPC; the old sheet; a macro; a compendium
-- **Tab:** e.g. Проверки → Характеристики
-- **Actor / item:** which actor or item it happened on (and in which world)
-- **Version:** branch or commit of the checkout, Foundry version
+- **Entry point:** where the issue appears, such as a setting, sheet, macro or pack
+- **Action:** which control or operation triggers the issue
+- **Environment:** test world, host system and relevant documents or enabled packages
+- **Version:** deployed package version or revision and Foundry version
 
 ## How to reproduce
 
-1. Starting state: what the actor has (items, effects, values).
+1. Starting state: fixture, permissions and relevant values.
 2. What you do, one action per step.
 3. …
 
@@ -40,7 +40,7 @@ What happens instead, with numbers. Whether and how it repeats (every time, once
 
 ## Notes
 
-Anything else: a workaround, when it started, which other actors it does or doesn't affect.
+Anything else: a workaround, when it started, which other fixtures are affected.
 
 ## Tried and failed
 

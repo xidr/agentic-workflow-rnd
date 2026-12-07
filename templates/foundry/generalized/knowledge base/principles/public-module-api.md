@@ -1,18 +1,16 @@
 ---
-title: Public module API
-created: 2026-12-03
-updated: 2026-12-03
+title: "Public package API"
+updated: 2026-12-07
 tags: [principles, architecture, api]
-status: active
-source: public module API decision agreed on 2026-12-02
+status: draft
 ---
 
-# Public module API
+# Public package API
 
-Expose supported module actions and rule extensions through the documented, versioned `game.rogueTrader.api`. A module can use the supported behavior without importing system internals or patching a class. A public action uses its feature's ordinary workflow, permission checks and result contract. Preserve existing arguments, results, errors, readiness and permissions. Make compatible additions discoverable and give incompatible changes a versioned transition. [Public API decision](../decisions/2026-12-02-public-module-api.md), [scripting API](../topics/system/scripting-api.md)
+When the package publishes an API, document how consumers discover it, when it is ready, and which actions or extensions it supports. Name the public entry point and its owner in the [Foundry integration record](../architecture/foundry-integration.md). Route each public action through the feature's ordinary workflow and permission checks.
 
-Add an extension for a concrete module use case. Name its consumer, inputs and result, and define how contributions combine and how failures are handled. Setup publishes API availability, the API owns discovery, versioning and registration, and the feature owns the calculation and any persisted result. [Public API decision](../decisions/2026-12-02-public-module-api.md)
+Preserve documented arguments, results, errors and permissions. Give incompatible changes a versioned transition. For an extension, identify a concrete consumer and define how contributions combine and how failures surface.
 
 ## Check
 
-Verify the documented action through its ordinary and module callers. Exercise a new extension from an installable module through its affected consumers and check its composition and failure cases. [Launcher penetration pilot](../features/rt-launcher-penetration.md)
+Exercise the public entry point from a supported consumer. Compare the result and permissions with the ordinary workflow and check any documented composition or failure case.

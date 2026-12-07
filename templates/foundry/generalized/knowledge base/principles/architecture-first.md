@@ -1,10 +1,9 @@
 ---
 title: Architecture first
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 tags: [principles, architecture, planning]
-status: active
-source: architecture-first agreement on 2026-12-03
+status: draft
 ---
 
 # Architecture first
@@ -13,7 +12,7 @@ Start every runtime implementation with an approved architecture contract that c
 
 Ask the user to run the architect when a contract is missing, when the contract or its ownership must change, or when evidence reveals an unresolved conflict between callers. The architect settles the owner, caller obligations and verification with the user. The planner uses the recorded decision to finish the plan and requests separate approval before implementation. [Architect workflow](../how-to/architecture/run-the-architect.md#planning-checkpoint)
 
-Builders choose local implementation details, including private helpers, within the approved contract. If implementation reveals a contract conflict or gap, pause the affected work and return the evidence to the planner for escalation. [Architecture-first decision](../decisions/2026-12-03-architecture-first.md)
+Builders choose local implementation details, including private helpers, within the approved contract. If implementation reveals a contract conflict or gap, pause the affected work and return the evidence to the planner for escalation.
 
 ## Check
 
