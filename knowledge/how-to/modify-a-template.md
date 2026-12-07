@@ -1,0 +1,11 @@
+# Modify a template
+
+Use this procedure when changing what a receiving project gets from `template/`.
+
+1. **Define the outcome.** State what should change for a fresh installation, an existing installation, or both.
+2. **Find the owning file.** Locate the instruction, note, or role definition inside `template/`. Trace the entry files, indexes, and procedures that refer to it. [Repository layout](../topics/repository-layout.md)
+3. **Edit the template.** Update the owner and affected references. Write paths as they will appear in the receiving project. Use placeholders for values the receiving project supplies.
+4. **Try a fresh installation.** Copy the contents of `template/`, including hidden directories, into an empty temporary directory. Open the installed `AGENTS.md` and follow the changed route. Verify the affected filenames, links, heading anchors, or role configuration.
+5. **Check adoption when applicable.** If a file moved or a default changed, identify the old and new locations or behavior. Use a copy of a populated target to check that its local notes survive the proposed update. [Upgrade procedure](upgrade-a-project-knowledge-base.md)
+
+Report the changed files, the installed behavior checked, and any migration step a receiving project needs.

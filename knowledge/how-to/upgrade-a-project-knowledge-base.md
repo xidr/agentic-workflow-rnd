@@ -1,0 +1,12 @@
+# Upgrade a project knowledge base
+
+Use this procedure to apply a template revision or a Markdown snapshot to an existing project on the server.
+
+1. **Identify the source and target.** Record the template revision or snapshot, the receiving project, its assigned checkout and branch, and the scope the user requested. Confirm the checkout root before editing.
+2. **Read the target.** Start at its agent instructions and knowledge index. Locate its accepted principles, local decisions, and the notes that own the subjects being upgraded.
+3. **Map the changes.** Match notes by purpose. For each affected source item, name its target path and the proposed action. The snapshot describes source material. The user’s request determines which changes to apply.
+4. **Resolve conflicts.** Preserve project facts, accepted decisions, and local procedures. If the proposal replaces a standing rule or removes local material, show the conflict and obtain the user’s decision unless the request already settles it.
+5. **Apply the agreed changes.** Update the target’s owning notes, adapt paths and terminology, and repair affected indexes and inbound links. Keep local folder names where they already serve the same purpose.
+6. **Verify from the target’s entry point.** Follow each affected route from its agent instructions or knowledge index. Inspect the diff for unintended changes and run the target’s applicable documentation checks.
+
+Report the source and target, the changes applied, the local differences preserved, and any pending checks or decisions. Follow the receiving project’s delivery procedure.
