@@ -18,3 +18,5 @@ Start with `module.json`. Describe what users gain when the module is enabled. R
 For a module that ships both, trace the contribution affected by the change. Record which settings, flags or documents it writes and who may change them in [State and authority](../../architecture/state-and-authority.md). If an integration is optional, document what users can still do without it and where the module implements that behavior.
 
 Identify the test world and its host system in the [project settings](../../../AGENTS.md#what-this-is). Use the [module smoke checklist](../../how-to/check-a-foundry-module.md) to exercise the relevant contribution there.
+
+Check [module gotchas](gotchas.md) when changing translated packs, host integrations or item drops.

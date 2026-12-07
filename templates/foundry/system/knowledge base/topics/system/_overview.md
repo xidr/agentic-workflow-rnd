@@ -19,3 +19,5 @@ Start with `system.json`. Identify the game this package implements and the Foun
 | Can modules extend or invoke the system's behavior? | If it publishes an interface, document its entry point, readiness, inputs and supported outcomes in [Foundry integration](../../architecture/foundry-integration.md). |
 
 Use the [system smoke checklist](../../how-to/check-a-foundry-system.md) to turn the first trace into a case someone can repeat in the designated world.
+
+Check [system gotchas](gotchas.md) when changing a data model, migration or sheet.

@@ -65,7 +65,7 @@ decision, procedure, or symptom has never been recorded.
 | `knowledge base/decisions/` | Dated choices, alternatives, and reasoning | No |
 | `knowledge base/features/` | The request, agreed behavior, implementation, and verification | No |
 | `knowledge base/bugs/` | Open reports, with resolved reports under `fixed/` | No |
-| `knowledge base/gotchas.md` | Non-obvious traps that have cost time | No |
+| `knowledge base/gotchas.md` | Foundry traps shared by systems and modules. The package guide links its specific gotchas when installed. | No |
 | `knowledge base/templates/` | Starting points for new notes | **Yes** |
 | `knowledge base/archive/` | Retired material retained for historical lookup | No |
 

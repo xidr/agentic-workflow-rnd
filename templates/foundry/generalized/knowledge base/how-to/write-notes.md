@@ -15,7 +15,7 @@ Start from the template for the note type. Register it in the main index or the 
 ```
 knowledge base/
 ├── INDEX.md          # map of the notes (start here)
-├── gotchas.md        # create when the first recurring trap is recorded
+├── gotchas.md        # Foundry behavior shared by systems and modules
 ├── architecture/    # dependency map, responsibilities and implementation index
 ├── principles/       # accepted project principles, indexed in _overview.md
 ├── topics/<area>/    # how an area is shaped and why: _overview.md + one note per subject
@@ -57,10 +57,10 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 ## When to write what
 
 - **Principle.** Use the [principle template](../templates/principle.md) for a standing project rule the user has accepted. Give it one file with its scope, observable checks and sources. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
-- **Gotcha:** something surprised you, cost over ~15 minutes, or code looks wrong but is intentional → one bullet in `gotchas.md` under the right heading, linking the full story.
+- **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature:** behaviour added (not a one-line tweak) → `features/` from [the feature template](../templates/feature.md): the request in **Request**, the user's choices in **Decided**, what was built in **Behaviour**, what it deliberately doesn't do in **Out of scope**, then **Implementation** with "Checked in Foundry: yes / no" (passing tests don't show that anyone saw it work) and `status: done`.
-- **Bug:** found → `bugs/` from [the bug template](../templates/bug.md), listed under *Open bugs* in the index. Fixing it starts with a failing test ([commit-and-test](commit-and-test.md)); in the same commit, record what didn't work under **Tried and failed**, complete **Fix** (cause, commit, test added), set `status: fixed`, move the file to `bugs/fixed/`, remove its index entry, and add the lesson to `gotchas.md` if it generalizes.
+- **Bug:** found → `bugs/` from [the bug template](../templates/bug.md), listed under *Open bugs* in the index. Fixing it starts with a failing test ([commit-and-test](commit-and-test.md)); in the same commit, record what didn't work under **Tried and failed**, complete **Fix** (cause, commit, test added), set `status: fixed`, move the file to `bugs/fixed/`, remove its index entry, and record any recurring lesson using the gotcha guidance above.
 - **How-to** ([template](../templates/how-to.md)): a procedure someone will repeat, where a command line is not enough (several steps, an order that matters, a way to break something). Link it from the matching line in the entry files' Commands. A procedure you haven't seen work is marked `TODO: unverified`.
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
 - **Topic** ([template](../templates/topic.md)): how an area is shaped and why, what depends on it, what is half-finished.

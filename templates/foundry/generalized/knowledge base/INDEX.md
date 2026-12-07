@@ -15,6 +15,7 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 | What do you need? | Where to start |
 |---|---|
 | Find the rules that apply to a change | [Project principles and adoption status](principles/_overview.md) |
+| Check for a recurring Foundry trap | [Shared Foundry gotchas](gotchas.md) |
 | Find a component owner, a caller, or a diagram | [Architecture task index](architecture/_overview.md#task-index) |
 | Check a feature plan against the architecture | [Planner’s architecture checkpoint](how-to/architecture/run-the-architect.md#planning-checkpoint) |
 | Design, document, or review architecture, or answer a planner’s question | [Work as an architect](how-to/architecture/work-as-an-architect.md) |
@@ -34,8 +35,6 @@ Paths below are relative to this index. When setting up from a snapshot, create 
 | `features/` | What was requested, what was agreed, what shipped, and how it was checked. |
 | `bugs/` | Open reports. Search `bugs/fixed/` for an earlier occurrence of a symptom. |
 | `archive/` | Retired material retained for historical lookup. |
-
-Record recurring traps in `gotchas.md` when the first one is documented.
 
 ## Note templates
 
