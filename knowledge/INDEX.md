@@ -4,7 +4,7 @@ Use this index when maintaining the template repository or working with a receiv
 
 | Task | Start here |
 |---|---|
-| Find the rules that govern the work | [Project principles](principles/_overview.md) |
+| Find the rules that govern the work | [Project principles](principles.md) |
 | Distinguish the repository’s own guidance from the files installed in a receiving project | [Repository layout](topics/repository-layout.md) |
 | Find a concrete system or module knowledge base on this server | [Foundry knowledge bases](topics/references.md) |
 | Change files supplied to receiving projects | [Modify a template](how-to/modify-a-template.md) |

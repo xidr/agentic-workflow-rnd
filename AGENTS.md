@@ -5,7 +5,7 @@ This repository develops reusable knowledge-base templates for Foundry VTT syste
 ## Hard rules
 
 - Before editing any file, propose a concise plan naming the target, intended changes, and verification. Ask the user about any uncertainty that could change the scope, content, or destination. Wait for their answer before editing when a question is open.
-- Apply the [accepted principles](knowledge/principles/_overview.md) when planning, implementing, and reviewing.
+- Apply the [accepted principles](knowledge/principles.md) when planning, implementing, and reviewing.
 - Make changes in the isolated checkout assigned to the task. Reuse an app-managed checkout already assigned to the task and keep its existing path. Verify the checkout root and branch before editing. Leave other tasks’ worktrees alone.
 - Keep `PLAN.md` out of the delivered tree.
 - Keep reports concise. State what changed, what you verified, and anything that needs a decision or check.
@@ -19,10 +19,10 @@ Codex is the only agent tool used here. The main session acts as planner. It est
 | Location | Purpose |
 |---|---|
 | `knowledge/how-to/` | Procedures for maintaining templates and upgrading receiving projects. |
-| `knowledge/principles/` | Standing rules and their acceptance status. |
+| `knowledge/principles.md` | Standing rules and their acceptance status. |
 | `knowledge/topics/` | How this repository works and where to find concrete knowledge bases on the server. |
 | `knowledge/templates/` | Starting points for records produced while working in this repository. |
-| `template/` | Files supplied to receiving projects, including their agent instructions, roles, and starter knowledge base. |
+| `templates/` | Files supplied to receiving projects, including their agent instructions, roles, and starter knowledge base. |
 
 ## Procedures
 
