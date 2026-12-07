@@ -1,0 +1,10 @@
+# Render a knowledge-base snapshot
+
+Use this procedure to capture one concrete knowledge base in a single Markdown file. Use the [snapshot template](../templates/knowledge-base-snapshot.md) for the document layout.
+
+1. **Fix the source and scope.** Record the project, base directory, revision, and whether local edits are included. For an unversioned source, record the capture date. If the snapshot includes root agent instructions as well as a knowledge folder, use their common project root as the base.
+2. **Inventory the input.** List included files by path relative to that base, including applicable hidden files, and list empty directories. Record exclusions explicitly. Write the output outside the captured tree so it cannot include itself.
+3. **Render the document.** Fill in the source, scope, exclusions, and empty-directory sections. Under `## Files`, give each file its own relative-path heading in stable path order. Copy the entire body, including frontmatter, blank lines, relative links, and code blocks. Use a fence of at least three backticks and longer than the longest backtick run in that body.
+4. **Keep file endings recoverable.** A closing Markdown fence needs its own line. If a file lacks a final newline, record “Final newline: no” between its path heading and opening fence. The line break added to separate the closing fence is removed on restore. Preserve original line endings or record their convention if the rendering tool normalizes them.
+5. **Restore and compare.** Check that each recorded path is unique and resolves inside the empty scratch directory. Recreate the listed directories and files there. For each file, extract only the content inside its enclosing fence and apply its recorded ending. Compare the restored path list and file contents with the captured source. Open a note with a relative link and follow it to another restored note.
+6. **Deliver the checked file.** Report the snapshot location, source revision or date, included scope, and any exclusions or verification gaps. For adoption by an existing project, continue with the [upgrade procedure](upgrade-a-project-knowledge-base.md).

@@ -8,5 +8,8 @@ Use this index when maintaining the template repository or working with a receiv
 | Distinguish the repository’s own guidance from the files installed in a receiving project | [Repository layout](topics/repository-layout.md) |
 | Find a concrete system or module knowledge base on this server | [Foundry knowledge bases](topics/references.md) |
 | Change files supplied to receiving projects | [Modify a template](how-to/modify-a-template.md) |
-| Render a concrete knowledge base into one Markdown file | [Knowledge-base snapshot template](templates/knowledge-base-snapshot.md) |
+| Render a concrete knowledge base into one Markdown file | [Render a knowledge-base snapshot](how-to/render-a-knowledge-base-snapshot.md) · [Snapshot template](templates/knowledge-base-snapshot.md) |
 | Apply a template revision or snapshot to another project | [Upgrade a project knowledge base](how-to/upgrade-a-project-knowledge-base.md) |
+| Write, move, or register a maintainer note | [Write knowledge notes](how-to/write-knowledge-notes.md) |
+| Choose checks for a knowledge-base change | [Verify a knowledge-base change](how-to/verify-a-knowledge-base-change.md) |
+| Deliver a verified task branch to main | [Merge a task branch](how-to/merge-a-task-branch.md) |
