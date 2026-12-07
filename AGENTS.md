@@ -22,9 +22,11 @@ Codex is the only agent tool used here. The main session acts as planner. It est
 | `knowledge/principles.md` | Standing rules and their acceptance status. |
 | `knowledge/topics/` | How this repository works and where to find concrete knowledge bases on the server. |
 | `knowledge/templates/` | Starting points for records produced while working in this repository. |
-| `templates/foundry/generalized/` | Files supplied to receiving projects, including their agent instructions, roles, and starter knowledge base. |
+| `templates/foundry/generalized/` | Shared agent instructions, roles and starter knowledge base for all Foundry packages. |
+| `templates/foundry/system/` and `templates/foundry/module/` | Package-specific starting pages and smoke checklists added during assembly. |
 
 ## Procedures
 
+- [Assemble a Foundry template](knowledge/how-to/assemble-a-foundry-template.md)
 - [Modify a template](knowledge/how-to/modify-a-template.md)
 - [Upgrade another project’s knowledge base](knowledge/how-to/upgrade-a-project-knowledge-base.md)

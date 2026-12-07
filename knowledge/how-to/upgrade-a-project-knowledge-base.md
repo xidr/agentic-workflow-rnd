@@ -2,7 +2,7 @@
 
 Use this procedure to apply a template revision or a Markdown snapshot to an existing project on the server.
 
-1. **Identify the source and target.** Record the template revision or snapshot, the receiving project, its assigned checkout and branch, and the scope the user requested. Confirm the checkout root before editing.
+1. **Identify the source and target.** For a Foundry variant, [assemble the shared base and the selected package kind](assemble-a-foundry-template.md) at the same revision. Record the template revision and kind or the snapshot, the receiving project, its assigned checkout and branch, and the scope the user requested. Confirm the checkout root before editing.
 2. **Read the target.** Start at its agent instructions and knowledge index. Locate its accepted principles, local decisions, and the notes that own the subjects being upgraded.
 3. **Map the changes.** Match notes by purpose. For each affected source item, name its target path and the proposed action. The snapshot describes source material. The user’s request determines which changes to apply.
 4. **Resolve conflicts.** Preserve project facts, accepted decisions, and local procedures. If the proposal replaces a standing rule or removes local material, show the conflict and obtain the user’s decision unless the request already settles it.
