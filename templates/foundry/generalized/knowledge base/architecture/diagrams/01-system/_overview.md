@@ -1,7 +1,7 @@
 ---
 title: "Level 1 · Package in its environment"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: draft
 tags: [architecture, template]
 ---
@@ -12,13 +12,17 @@ Where does the system or module fit in its environment? Name the user roles, the
 
 ## Example diagram
 
-Illustrative package preview. Replace the example with a trace or an approved design when populating the target project.
+**Proposed example.** A viewer opens a preview of a selected document. The package uses the Foundry document API and shows either the fields the viewer may see or an unavailable message.
 
 ```mermaid
 flowchart LR
-  User[User] -->|chooses an action| Package[Foundry package]
-  Package -->|requests a document read| Foundry[Foundry document API]
+  Viewer[Viewer] -->|opens a document preview| Package[Foundry package]
+  Package -->|looks up selected document| Foundry[Foundry document API]
+  Foundry -->|document or missing result| Package
+  Package -->|visible fields or unavailable message| Viewer
 ```
+
+[Next: which parts of the package deliver the preview?](../02-subsystems/_overview.md#example-diagram)
 
 ## Register a diagram
 

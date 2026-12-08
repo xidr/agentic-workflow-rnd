@@ -1,7 +1,7 @@
 ---
 title: "Level 2 · Subsystems"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: draft
 tags: [architecture, template]
 ---
@@ -12,14 +12,18 @@ Which owners cooperate to produce the result? Name the caller, each subsystem, a
 
 ## Example diagram
 
-Illustrative package preview. Replace the example with a trace or an approved design when populating the target project.
+**Proposed example.** Inside the package, the Preview control owns display, the Preview service decides what the viewer may see, and the Document reader owns the Foundry lookup.
 
 ```mermaid
 flowchart LR
-  Control[UI control] -->|requests preview| Workflow[Preview workflow]
-  Workflow -->|reads inputs| Reader[Document reader]
-  Workflow -->|sends display data| View[View]
+  Control[Preview control] -->|document ID and viewer| Service[Preview service]
+  Service -->|visible fields or unavailable result| Control
+  Service -->|document ID| Reader[Document reader]
+  Reader -->|document or missing result| Service
+  Reader -->|lookup| Foundry[Foundry document API]
 ```
+
+[Parent: the package in Foundry](../01-system/_overview.md#example-diagram) · [Next: follow one preview request through these owners](../03-workflows/_overview.md#example-diagram)
 
 ## Register a diagram
 

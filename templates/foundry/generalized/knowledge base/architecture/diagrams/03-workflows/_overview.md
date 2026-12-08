@@ -12,18 +12,28 @@ What happens from one real trigger to its observable outcome? Trace the normal e
 
 ## Example diagram
 
-Illustrative package preview. Replace the example with a trace or an approved design when populating the target project.
+**Proposed example.** The viewer opens the preview on their client. The Preview control passes the selected document ID and viewer to the Preview service, then displays its result.
 
 ```mermaid
 sequenceDiagram
-  actor User
-  participant Control
-  participant Preview
-  User->>Control: Open preview
-  Control->>Preview: Request view for selected document
-  Preview-->>Control: Return visible fields
-  Control-->>User: Display preview
+  actor Viewer
+  participant Control as Preview control
+  participant Service as Preview service
+  participant Reader as Document reader
+  Viewer->>Control: Open selected document preview
+  Control->>Service: buildPreview(documentId, viewer)
+  Service->>Reader: Look up selected document
+  Reader-->>Service: Document or missing result
+  alt Document exists and viewer may see it
+    Service-->>Control: Visible fields
+    Control-->>Viewer: Display preview
+  else Document missing or viewer lacks access
+    Service-->>Control: Unavailable
+    Control-->>Viewer: Display unavailable message
+  end
 ```
+
+[Parent: owners of the preview](../02-subsystems/_overview.md#example-diagram) · [Next: how buildPreview selects fields or returns unavailable](../04-component-implementation/_overview.md#example-diagram)
 
 ## Register a diagram
 

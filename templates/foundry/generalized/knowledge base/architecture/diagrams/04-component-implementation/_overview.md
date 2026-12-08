@@ -14,20 +14,22 @@ For shipped behavior, link the source at a named revision and a test or observat
 
 ## Example diagram
 
-**Proposed, illustrative.** In the [package preview workflow](../03-workflows/_overview.md#example-diagram), the control asks for a preview. The example below follows the owner of that call. The names are illustrative.
+**Proposed example.** The Preview service owns `buildPreview(documentId, viewer)`. It calls the Document reader through `documents.get`, checks access, and returns a result to the Preview control. These symbols illustrate the proposed design.
 
 ```mermaid
 flowchart TD
   Call["buildPreview(documentId, viewer)"] --> Lookup["documents.get(documentId)"]
   Lookup --> Found{"Document found?"}
-  Found -->|No| Unavailable["Return unavailable to the control"]
+  Found -->|No| Unavailable["Return unavailable to the Preview control"]
   Found -->|Yes| Allowed{"canView(document, viewer)?"}
   Allowed -->|No| Unavailable
   Allowed -->|Yes| Project["visibleFields(document, viewer)"]
-  Project --> Return["Return those fields to the control"]
+  Project --> Return["Return those fields to the Preview control"]
 ```
 
 Pending checks for this example cover a missing document, a viewer without permission, and an authorized viewer receiving only the permitted fields.
+
+[Parent: the Preview control calls buildPreview](../03-workflows/_overview.md#example-diagram)
 
 ## Register a diagram
 
