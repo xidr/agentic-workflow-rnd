@@ -37,6 +37,7 @@ that depend on a running service, a particular user role, or generated data.
 
 ## Hard rules
 
+- Be concise when answering the user. Lead with the answer or outcome and include only the details the user needs to understand it, verify it, or decide what to do next.
 - Apply the [accepted principles](knowledge%20base/principles/_overview.md) when
   planning, implementing, and reviewing. For runtime changes, start at the
   [architecture implementation index](knowledge%20base/architecture/_overview.md#task-index).
