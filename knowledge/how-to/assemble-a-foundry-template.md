@@ -7,7 +7,6 @@ Choose the destination. Each setup page owns the recipe, installed entry point a
 | A package using the generalized base alone | [Generalized](../../templates/foundry/generalized/SETUP.md) |
 | One Foundry system | [System](../../templates/foundry/system/SETUP.md) |
 | One Foundry module | [Module](../../templates/foundry/module/SETUP.md) |
-| One handbook for the modules on a server | [Shared module handbook](../../templates/foundry/shared-module/SETUP.md) |
 
 ## Prepare a fresh stage
 
@@ -44,4 +43,4 @@ All inputs come from the same commit, including hidden files. Each destination f
 
 ## Adopt the result
 
-Check the installed entry point named on the setup page. For a fresh destination, install the verified stage including hidden files. For an existing destination, compare the stage with its current contents and follow the [upgrade procedure](upgrade-a-project-knowledge-base.md) to preserve local notes, decisions and evidence.
+Check the installed entry point named on the setup page. For a fresh destination, commit the verified stage, including hidden files, in the receiving package repository. For an existing destination, compare the stage with its current contents and follow the [upgrade procedure](upgrade-a-project-knowledge-base.md) to preserve local notes, decisions and evidence.

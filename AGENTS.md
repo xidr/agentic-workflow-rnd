@@ -24,7 +24,6 @@ Codex is the only agent tool used here. The main session acts as planner. It est
 | `knowledge/templates/` | Starting points for records produced while working in this repository. |
 | `templates/foundry/generalized/` | Shared agent instructions, roles and starter knowledge base for all Foundry packages. |
 | `templates/foundry/system/` and `templates/foundry/module/` | Package-specific setup, starting pages and smoke checklists. |
-| `templates/foundry/shared-module/` | Setup and index for the handbook shared by modules on one server. |
 
 ## Procedures
 
