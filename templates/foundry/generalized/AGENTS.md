@@ -1,12 +1,15 @@
 # Agent instructions
 
-Read the workflow for the tool running this session, then read `knowledge base/INDEX.md`.
+Start at the [knowledge index](knowledge%20base/INDEX.md). Codex uses [the Codex workflow](CODEX.md). A delegated builder or reviewer follows its assignment in the supplied checkout.
 
-- Codex uses `CODEX.md`.
+## User-assigned role
 
-Keep only the tools enabled for this project in the list above. A delegated
-builder or reviewer follows its assignment in the supplied checkout. Only the
-feature planner selects a workflow or requests plan approval.
+The user chooses the role for each planner or architect chat. If the assignment is unclear, ask which role the user wants before starting either workflow.
+
+- [Work as a planner](knowledge%20base/how-to/work-as-a-planner.md) when the user asks you to plan a feature.
+- [Work as an architect](knowledge%20base/how-to/architecture/work-as-an-architect.md) when the user assigns architecture design, documentation, review, or a decision.
+
+When a plan needs an architecture decision, the planner gives the user a prompt for a separate architect chat. The user brings the agreed decision back to the original planner chat and asks the planner to continue.
 
 ## What this is
 

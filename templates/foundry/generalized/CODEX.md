@@ -1,12 +1,10 @@
 # Codex workflow
 
-Read `AGENTS.md` and `knowledge base/INDEX.md`. Use this workflow for a feature
-or implementation task. A read-only question or comparison can be answered
-directly. A delegated agent starts with its assigned brief.
+Start with the [user-assigned role](AGENTS.md#user-assigned-role) and the [knowledge index](knowledge%20base/INDEX.md). The workflow below is for a user-assigned feature planner and its delegated builders and reviewers. Architects follow the architect guide linked from `AGENTS.md`. A read-only question or comparison can be answered directly.
 
 ## 1. Choose the execution mode
 
-At the start of a new feature chat, ask once unless the user already chose.
+As the planner, ask once at the start of a new feature unless the user already chose an execution mode.
 
 > Which workflow should I use for this feature?
 > 1. CLI agents — separate Codex sessions for build and review, when a project launcher is configured.

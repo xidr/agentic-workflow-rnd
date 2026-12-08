@@ -1,7 +1,7 @@
 ---
 title: Knowledge base index
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [index]
 status: draft
 ---
@@ -17,6 +17,7 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 | Find the rules that apply to a change | [Project principles and adoption status](principles/_overview.md) |
 | Check for a recurring Foundry trap | [Shared Foundry gotchas](gotchas.md) |
 | Find a component owner, a caller, or a diagram | [Architecture task index](architecture/_overview.md#task-index) |
+| Plan a feature and define its acceptance checks | [Work as a planner](how-to/work-as-a-planner.md) |
 | Check a feature plan against the architecture | [Planner’s architecture checkpoint](how-to/architecture/run-the-architect.md#planning-checkpoint) |
 | Design, document, or review architecture, or answer a planner’s question | [Work as an architect](how-to/architecture/work-as-an-architect.md) |
 | Verify behavior in a running test world | [Run live Foundry checks](how-to/run-live-foundry-checks/run-live-foundry-checks.md) · [Use Playwright MCP](how-to/run-live-foundry-checks/use-playwright-mcp-for-foundry.md) |
