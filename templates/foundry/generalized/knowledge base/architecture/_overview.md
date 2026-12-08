@@ -1,7 +1,7 @@
 ---
 title: "Architecture"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: draft
 tags: [architecture, template]
 ---
@@ -31,7 +31,7 @@ Use this index to find the code that owns a behavior, the callers that depend on
 
 ## Diagrams
 
-Follow the question from a broad view to a specific contract. Add a page to the corresponding folder and link it from the level index and its parent. [Level 1 · System or module](diagrams/01-system/_overview.md) · [Level 2 · Subsystems](diagrams/02-subsystems/_overview.md) · [Level 3 · Workflows](diagrams/03-workflows/_overview.md) · [Level 4 · Contracts](diagrams/04-contracts/_overview.md)
+Follow a workflow to the component that delivers its contract. Level 4 shows how that component’s code produces the observable result. Add a page to the corresponding folder and link it from the level index and its parent. [Level 1 · System or module](diagrams/01-system/_overview.md) · [Level 2 · Subsystems](diagrams/02-subsystems/_overview.md) · [Level 3 · Workflows](diagrams/03-workflows/_overview.md) · [Level 4 · Component implementation](diagrams/04-component-implementation/_overview.md)
 
 ## Procedures
 

@@ -1,7 +1,7 @@
 ---
 title: "Level 3 · Workflows"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: draft
 tags: [architecture, template]
 ---
@@ -32,4 +32,4 @@ Add a short, named Markdown page beside this index. Give the page its reader que
 | Diagram | Parent or entry point | Status, revision, and evidence |
 |---|---|---|
 
-[Subsystems](../02-subsystems/_overview.md) · [Contracts](../04-contracts/_overview.md) · [Architecture index](../../_overview.md)
+[Subsystems](../02-subsystems/_overview.md) · [Component implementation](../04-component-implementation/_overview.md) · [Architecture index](../../_overview.md)
