@@ -48,9 +48,12 @@ recommended builder tier. Ask for explicit approval of the plan and first batch.
 | Difficult | Correctness depends on design, migration, concurrency, or compatibility. |
 
 After approval, inspect the chat's attached checkout and `git worktree list`.
-Reuse the checkout assigned to this feature. If none exists, create an isolated
-worktree from `<base-branch>` on `task/<slug>`. On an assigned detached checkout,
-verify the base revision and create the task branch in place.
+Reuse the assigned worktree where it is. If it is detached, verify the base
+revision and create the task branch in place. If no worktree is assigned,
+run the following from the root of this project's main checkout, substituting
+the task name and base branch:
+
+    git worktree add -b task/<task-name> .worktree/<task-name>/ <base-branch>
 
 Commit `PLAN.md` in the task worktree. Include the mode, checkout, branch, base
 revision, requirements, applicable principles or architecture decision,

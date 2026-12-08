@@ -43,10 +43,10 @@ that depend on a running service, a particular user role, or generated data.
 - Before presenting a finished feature plan, complete the
   [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint).
   Trace the normal entry points, the code that owns the behavior, and affected callers.
-- Make changes in the isolated checkout assigned to the task. Reuse a linked
-  app-managed checkout assigned to this feature and keep its existing path.
-  Verify the checkout root and branch before editing. Leave other tasks'
-  worktrees alone.
+- Reuse the worktree assigned to the task at its existing path, including an
+  IDE-managed worktree. If none is assigned, create `.worktree/<task-name>/`
+  at the root of this project's main checkout. Verify the checkout root and
+  branch before editing. Leave other tasks' worktrees alone.
 - Keep credentials, private browser artifacts, and `PLAN.md` out of the delivered tree.
 - For browser checks, identify the deployed revision and test environment.
   Record the role, action, expected result, observation, and reason for any

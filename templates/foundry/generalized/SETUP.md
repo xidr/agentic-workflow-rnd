@@ -8,4 +8,4 @@ stage_package
 
 Open the staged `AGENTS.md` and follow the link to `knowledge base/INDEX.md`. The shared task index should lead to the Foundry gotchas and note templates. Run the check in the staged `knowledge base/how-to/write-notes.md` from the staging root.
 
-For a new package, install the staged files, including `.codex/`, beside the package manifest. Fill in the project settings in `AGENTS.md`. For an existing package, use the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowledge-base.md).
+For a new package, install the staged files, including `.codex/`, beside the package manifest. Fill in the project settings in `AGENTS.md`. For an existing package, add `/.worktree/` to its root `.gitignore` alongside its existing rules and use the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowledge-base.md).
