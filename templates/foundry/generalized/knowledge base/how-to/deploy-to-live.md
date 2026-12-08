@@ -1,13 +1,13 @@
 ---
 title: "Deploy to live"
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [foundry, deploy]
 status: draft
 ---
 
 # Deploy to live
 
-Use the deployment method, installed location and server base URL recorded in [the project settings](../../AGENTS.md#what-this-is). Identify the package from its manifest. In a standard Foundry data layout the corresponding paths are:
+Use the deployment method, installed location and server base URL recorded in the receiving package’s `AGENTS.md` under **What this is**. Identify the package from its manifest. In a standard Foundry data layout the corresponding paths are:
 
 | Manifest | Installed directory | URL path under the server base URL |
 |---|---|---|

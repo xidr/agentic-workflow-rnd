@@ -1,14 +1,14 @@
 ---
 title: "Check an enabled Foundry module"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [foundry, module, verification]
 status: draft
 ---
 
 # Check an enabled Foundry module
 
-Choose the contribution described in the [module guide](../topics/module/_overview.md). Use [Run live Foundry checks](run-live-foundry-checks/run-live-foundry-checks.md) for session setup, permissions and reporting.
+Choose the contribution described in the receiving module’s own package guide. Use [Run live Foundry checks](run-live-foundry-checks/run-live-foundry-checks.md) for session setup, permissions and reporting.
 
 1. In the designated world, record the host system ID and version. Check the module's host requirements, identify the installed module build and match its ID to `module.json`. Confirm that this world has the module enabled and its required dependencies active.
 2. Exercise the applicable case with the intended user role.

@@ -1,7 +1,7 @@
 ---
 title: Regression evidence
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [principles, testing]
 status: draft
 ---
@@ -14,4 +14,4 @@ Preserve the assertions that expose a failure. Never delete or weaken a test to 
 
 Report the checks run and their outcomes. If a failure remains and you cannot fix its cause, stop, record why in the bug report and tell the user.
 
-[Agent instructions](../../AGENTS.md#hard-rules) · [Checks and commands](../how-to/commit-and-test.md#details)
+Consult the hard rules in the receiving package’s `AGENTS.md`. [Checks and commands](../how-to/commit-and-test.md#details)
