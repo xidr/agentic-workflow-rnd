@@ -12,7 +12,17 @@ This repository develops reusable knowledge-base templates for Foundry VTT syste
 
 ## Codex workflow
 
-Codex is the only agent tool used here. The main session acts as planner. It establishes the scope with the user and identifies the checks that demonstrate completion. When a task uses a builder or reviewer, give them the checkout path, branch, scope, and expected result. The builder implements and verifies the assigned change. The reviewer independently checks it against the request. Role configurations for this repository live in `.codex/`.
+Codex is the only agent tool used here. The main session acts as planner, agrees on scope with the user and identifies the checks that demonstrate completion. Use a separate architect chat for design questions when requested.
+
+For delegated work, supply the absolute checkout, branch, scope, expected result and checks. The builder implements and verifies the assignment. After each committed batch, choose the reviewer tier independently of the builder tier and diff size. Give the reviewer the revision immediately before the batch, the tested commit, the risk to investigate, affected readers or projects and check results. The reviewer independently checks that diff against the request.
+
+| Tier | Choose a builder for | Choose a reviewer when |
+|---|---|---|
+| Routine | A local edit with a clear precedent | A direct check covers a local change. |
+| Standard | Coordinated edits across notes or templates | Several entry points or installed files must agree. |
+| Difficult | Design, migration or compatibility work | A change could break shared workflows, permissions or existing installations. |
+
+From the verified checkout, run `python3 .codex/run-role.py <role> '<brief>'` with Python 3.11 or later and Codex CLI on PATH. Use `architect` for an interactive chat. For a batch, use `builder-standard` or `reviewer-standard`, substituting the selected tier. CLI builders use workspace-write and CLI reviewers run read-only. Native builders and reviewers use the same role names and inherit parent permissions. For enforced read-only native review, start from a read-only parent.
 
 ## Repository layout
 
