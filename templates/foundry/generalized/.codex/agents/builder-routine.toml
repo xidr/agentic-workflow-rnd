@@ -1,7 +1,7 @@
 name = "builder-routine"
 description = "Implement a scoped batch with a local precedent and direct checks."
-model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "low"
 developer_instructions = """
 Use the absolute worktree and task branch in the planner's brief. Before any assignment, run
 git rev-parse --show-toplevel and git branch --show-current in that directory; verify a linked

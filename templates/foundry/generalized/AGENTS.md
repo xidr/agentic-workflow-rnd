@@ -21,12 +21,15 @@ During setup, fill in these project facts from the receiving package and its ope
 
 ## Commands
 
-Fill the table from the project's scripts and procedures. Mark a check inapplicable when the project has no corresponding tool or artifact. Run commands from the assigned checkout. Use the project procedures for checks
+The included CLI launcher requires Python 3.11 or later and Codex CLI on PATH. Fill the remaining rows from the project's scripts and procedures. Mark a check inapplicable when the project has no corresponding tool or artifact. Run commands from the assigned checkout. Use the project procedures for checks
 that depend on a running service, a particular user role, or generated data.
 
 | Task | Command or procedure |
 |---|---|
 | Set up a task checkout | <setup command and documentation-only exception> |
+| Start a separate architect chat | `python3 .codex/run-role.py architect '<architect brief>'` |
+| Launch a CLI builder | `python3 .codex/run-role.py builder-standard '<batch brief>'`. Choose the [builder tier](CODEX.md#3-approve-and-record-the-plan) and supply the absolute checkout, branch, steps and checks. |
+| Launch a CLI reviewer | `python3 .codex/run-role.py reviewer-standard '<review brief>'`. Substitute the [selected review tier](CODEX.md#choose-the-review-tier) and include the checkout, branch, base, tested commit, risk, affected callers and check results. CLI reviewers run read-only. |
 | Run targeted tests | <command> |
 | Run the full suite | <command> |
 | Lint | <command and applicable paths> |

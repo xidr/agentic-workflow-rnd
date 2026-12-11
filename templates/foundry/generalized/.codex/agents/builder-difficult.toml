@@ -1,6 +1,6 @@
 name = "builder-difficult"
 description = "Implement a batch with design, migration, concurrency or compatibility risks."
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 developer_instructions = """
 Use the absolute worktree and task branch in the planner's brief. Before any assignment, run

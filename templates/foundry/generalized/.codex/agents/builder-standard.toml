@@ -1,6 +1,6 @@
 name = "builder-standard"
 description = "Implement a batch spanning components with known contracts."
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Use the absolute worktree and task branch in the planner's brief. Before any assignment, run
