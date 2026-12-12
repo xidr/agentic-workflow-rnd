@@ -10,7 +10,7 @@ This repository develops reusable knowledge-base templates for Foundry VTT syste
 
 ## AI-specific instructions
 
-If you use Codex, follow [CODEX.md](CODEX.md) to the General workflow. Instructions under `templates/` belong to receiving projects.
+Codex is the only agent tool currently used here. Follow [CODEX.md](CODEX.md) to the General workflow. Instructions under `templates/` belong to receiving projects.
 
 ## Hard rules
 
