@@ -10,6 +10,8 @@ Start with the intended result, the checkout or source revision under test, and 
 | Snapshot | Restore the recorded files and empty directories into a fresh scratch directory. Compare the restored inventory and file contents with the named source. | Paths and contents match the stated scope, and a link between two captured notes still works. [Render a snapshot](render-a-knowledge-base-snapshot.md) |
 | Upgrade to an existing project | Inspect the target diff, follow the changed route from its own entry point, and check affected local rules and decisions against the pre-upgrade revision. | The requested change is reachable and every material change to local guidance is accounted for. [Upgrade a project](upgrade-a-project-knowledge-base.md) |
 
+Prefer automation for recurring checks with a clear pass or fail result. Pair each check with any judgment it leaves to a reader. For example, a link checker can confirm that a heading exists. Follow the link yourself to see whether it answers the reader’s question. Record any manual checks still pending.
+
 Report the revision or working copy, the check performed, the result, and any gap. If the branch changes before delivery, repeat checks whose inputs changed. When reusing a result, identify the revision it covered.
 
 ## Check Codex roles

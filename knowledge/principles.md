@@ -1,49 +1,85 @@
 # Project principles
 
-These principles apply to the people and agents maintaining this repository. A receiving project keeps its own rules in its own knowledge base.
+These principles guide people and agents maintaining this repository. Follow the [hard rules in AGENTS.md](../AGENTS.md#hard-rules) throughout the task. Each receiving project governs its own knowledge base.
 
 ## Accepted
 
-The [hard rules in AGENTS.md](../AGENTS.md#hard-rules) govern current work. Before editing, state the target, intended change, and verification. Resolve uncertainties with the user when different answers would change the work. Verify the assigned checkout and branch, keep temporary plans out of delivery, and report the result and any remaining checks concisely.
+### Identify the source, target and revision
 
-### Explicit source and target
+**Rule** — Name the source you are reading, the destination you will change and the scope of the work. Pin the source revision where available. Identify any uncommitted inputs and date an unversioned capture.
 
-A template edit, snapshot, and upgrade can involve the same project in different roles. Name the source being read and the destination being changed. Pin a Git revision where available. If a snapshot includes uncommitted edits, identify that working copy as the source.
+**Rationale** — The same project can supply an example, receive an upgrade or serve as the source of a snapshot. A commit alone cannot identify local edits.
 
-**Check.** From the plan and the diff, a reviewer can identify which project supplied the material, which checkout received the edits, and which version was used.
+**Check** — Use the plan and diff to trace the material from its source version or working copy to the intended destination.
 
-### One owner per subject
+### Give each subject one authoritative home
 
-Give each rule, procedure, or project fact one authoritative home within its knowledge base. An index helps readers find it. Related notes explain how it applies and link back to its owner. The maintainer knowledge base and a receiving project may each own a different rule on the same subject.
+**Rule** — Within each knowledge base, keep each rule, procedure, decision or fact in one place and link to it. Record significant decisions and their reasoning there. When a decision changes, preserve the earlier reasoning and identify its replacement. If distribution requires copies, identify the owner and how to check for drift.
 
-**Check.** Follow the entries that mention a rule. They should lead to one place where changing its wording updates the guidance for all readers of that knowledge base.
+**Rationale** — Readers need to know where to make a correction and why a decision still applies. Separate projects can make different decisions about the same subject.
 
-### Portable templates
+**Check** — Follow references to the owner. For required copies, compare the shared content and account for intentional differences, such as project-specific agent instructions.
 
-Write distributed files for their installed layout. Use paths relative to the installed note or project root as appropriate, and identify values the receiving project supplies, such as its package ID and test-world name. Look up server-specific values in the receiving project when available.
+### Design and verify templates for their installed environment
 
-**Check.** Copy the full template, including hidden directories, into an empty directory. Follow the affected instructions from its installed agent entry point and confirm that every required project-specific value has an identifiable source.
+**Rule** — Use paths relative to the installed note or project root. Declare dependencies and identify where the receiving project supplies values such as its package ID and test world. Use its recorded settings when available.
 
-### Faithful snapshots
+**Rationale** — A path that works in this repository can break after installation. An existing installation can also retain obsolete files after a default changes.
 
-A snapshot captures a stated source and scope at a point in time. Preserve relative paths, complete note bodies, frontmatter, code fences, and empty directory locations. Record exclusions and the source revision or capture date so a reader can tell what the snapshot covers.
+**Check** — [Stage each affected installation](how-to/modify-a-template.md) in a fresh directory, including hidden files. Follow the installed instructions and confirm where to obtain each required value. When paths or defaults change, also test adoption on a copy of a populated project.
 
-**Check.** Restore the snapshot into a scratch directory. Compare the included paths and note contents with the captured source and follow an internal link between restored notes.
+### Make snapshots independently restorable and verify their fidelity
 
-### Local decisions survive upgrades
+**Rule** — Record the source, scope and exclusions. Preserve relative paths, empty directories and complete file contents, including frontmatter, code fences and line endings.
 
-An existing project may already cover a template subject under another filename or have deliberately chosen a different workflow. Match notes by purpose, retain the project’s decisions and their reasoning, and bring any proposed replacement or removal to the user if the request leaves it unresolved.
+**Rationale** — A snapshot can restore successfully even if the capture omitted a file. Detecting omissions requires a comparison with the source.
 
-**Check.** Review the target diff against its previous rules and decisions. For each material change to local guidance, identify the request or decision that authorized it.
+**Check** — During [capture](how-to/render-a-knowledge-base-snapshot.md), restore from the snapshot alone into an empty directory. Compare the restored inventory and contents with the in-scope source and follow an internal link between restored notes.
 
-### Isolated changes and controlled delivery
+### Preserve local decisions unless their replacement is authorized
 
-Prepare and verify a change in the checkout assigned to it. When upgrading another project, identify the revision that project will receive and follow its delivery procedure. Distinguish checks run in the task checkout from observations made after delivery.
+**Rule** — Match notes by purpose. Retain the receiving project’s decisions, reasoning, procedures, examples and evidence. Ask the user about a replacement or removal when the request leaves it unresolved.
 
-**Check.** Verify the checkout and branch before editing, inspect the delivery diff for unintended files including `PLAN.md`, and report which revision each result covers.
+**Rationale** — A matching filename can hide a deliberate local choice. A newer template alone does not authorize replacing it.
+
+**Check** — Compare the [upgrade diff](how-to/upgrade-a-project-knowledge-base.md) with the previous guidance. Trace each material change to the request or decision that authorized it.
+
+### Isolate changes and control delivery
+
+**Rule** — Prepare and verify changes in the assigned checkout. Follow the destination’s delivery procedure and identify the tested revision. Report pre-delivery checks separately from observations at the destination.
+
+**Rationale** — The checkout used for testing and the version readers receive can differ.
+
+**Check** — Verify the checkout root and branch before editing. Inspect the [delivery diff](how-to/merge-a-task-branch.md) for unintended files, including `PLAN.md`. After delivery, compare the revision at the destination with the tested one.
 
 ### Verify from the reader’s entry point
 
-Choose a check that exercises the reader’s actual task. For a maintainer change, start at this repository’s agent instructions or knowledge index. For a template change, use the installed copy. For an upgrade, start at the target project’s entry point and follow its own navigation.
+**Rule** — Exercise the reader’s actual task. For maintainer guidance, start at the [knowledge index](INDEX.md) or agent instructions. For templates, use the staged installation. For upgrades, follow the receiving project’s own navigation.
 
-**Check.** Record the starting file, the question or action tested, the result reached, and any step that still needs verification.
+**Rationale** — A correct answer in a file is of little use if the reader cannot find it or follow the steps.
+
+**Check** — In the [verification report](how-to/verify-a-knowledge-base-change.md), name the starting file, question or action, observed result and any remaining gap.
+
+### Keep knowledge grounded in evidence
+
+**Rule** — Distinguish verified behavior and accepted decisions from assumptions and proposals. Check material claims against the relevant source. Flag uncertainty when evidence is missing, outdated or contradictory.
+
+**Rationale** — Readers can mistake a planned change for a feature they can use today.
+
+**Check** — Trace a changed claim to a decision, source revision or reproducible observation. Confirm that the wording stays within what the evidence establishes.
+
+### Prefer simplicity and avoid unnecessary complexity
+
+**Rule** — Use the simplest structure that meets the need. Before adding a note, role, tool or workflow step, identify the problem it solves and consider extending what exists.
+
+**Rationale** — Each extra place to look or step to perform adds maintenance work and another opportunity for guidance to diverge.
+
+**Check** — Explain what would be missing without the addition. Before retiring a redundant element, check its callers and incoming links.
+
+### Respect trust, permission and disclosure boundaries
+
+**Rule** — Check what you may execute, change and share. Establish trust in code before running it, verify effective permissions and limit distributed material to the intended audience. Keep secrets and unrelated private or machine-specific details out of shared artifacts.
+
+**Rationale** — A [role check](how-to/verify-a-knowledge-base-change.md#check-codex-roles) executes code from the checkout. A snapshot can carry private details beyond the project that needs them.
+
+**Check** — Before running a tool, identify whose code will run and what it can change. Before sharing, inspect the files and contents against the agreed scope and record any snapshot exclusions.
