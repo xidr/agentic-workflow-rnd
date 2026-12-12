@@ -1,0 +1,34 @@
+# General workflow for Codex
+
+## Understand the request
+
+Use the [knowledge index](knowledge/INDEX.md) to find the relevant guidance. Check the source and identify its revision when available.
+
+For a question or investigation, answer with what you found, where you checked and any uncertainty. Stop here unless the user also asked for a change.
+
+## Plan and implement a change
+
+1. **Agree on the outcome.** Follow the [planning and worktree rules](AGENTS.md#hard-rules). Name the destination and the checks that will demonstrate success. If the user requests an [architect consultation](CODEX.md#roles-and-execution), bring the agreed decision back into the plan.
+2. **Prepare the checkout.** Confirm the assigned root, branch, starting revision and local changes. For work in a receiving project, follow its own instructions for changes and commits and preserve its local decisions.
+3. **Implement a verifiable batch.** Keep related changes together. For larger tasks, split the work where each result can be checked independently. Implement the batch or [assign a builder](#delegated-work).
+4. **Verify and commit.** Follow the [verification guide](knowledge/how-to/verify-a-knowledge-base-change.md) from the reader’s entry point. Inspect the diff, commit the verified batch and record the tested commit.
+5. **Review each committed batch.** [Choose a reviewer](#choose-a-tier) independently of the builder tier and diff size. Send the [review assignment](#delegated-work). Resolve findings against the request and evidence. Verify and review any corrective batch before delivery.
+
+## Delegated work
+
+The planner [chooses a tier](#choose-a-tier) and supplies the absolute checkout path, branch, scope, expected result and checks. Use the [Codex execution instructions](CODEX.md#roles-and-execution) for the chosen role.
+
+- **Builder** — Implement and verify the agreed changes in the assigned checkout. Raise unresolved questions with the planner before editing. Return the changed paths, verification results and any remaining gaps.
+- **Reviewer** — The planner also supplies the revision immediately before the batch, the tested commit, the risk to investigate, affected readers or projects and check results. Review that diff read-only against the request and [accepted principles](knowledge/principles.md). Report actionable findings with paths and anything left unchecked.
+
+### Choose a tier
+
+| Tier | Choose a builder for | Choose a reviewer when |
+|---|---|---|
+| Routine | A local edit with a clear precedent | A direct check covers a local change. |
+| Standard | Coordinated edits across notes or templates | Several entry points or installed files must agree. |
+| Difficult | Design, migration or compatibility work | A change could break shared workflows, permissions or existing installations. |
+
+## Deliver and report
+
+Once delivery is authorized, follow [Merge a task branch](knowledge/how-to/merge-a-task-branch.md) for this repository or the receiving project’s delivery procedure for an upgrade. Distinguish the checks on the tested commit from what you confirmed at the destination. If delivery is pending, report the verified branch and commit.

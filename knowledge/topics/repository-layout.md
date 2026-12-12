@@ -4,7 +4,10 @@ The repository has two audiences. A maintainer starts at the [root agent instruc
 
 | If the change should affect… | Edit here |
 |---|---|
-| How maintainers run a task or use their Codex roles | Root `AGENTS.md` or `.codex/` |
+| Repository rules and available workflows for all agents | [AGENTS.md](../../AGENTS.md) |
+| Codex roles, execution modes and session handoffs | [CODEX.md](../../CODEX.md) |
+| How Codex plans, implements, reviews and delivers maintainer work | [CODEX_GENERAL.md](../../CODEX_GENERAL.md) |
+| Codex role settings, agent instructions and launcher | [`.codex/`](../../.codex/) |
 | What maintainers know about templates, snapshots, and upgrades | `knowledge/` |
 | Files shared by all Foundry installations | `templates/foundry/generalized/`, including its own `.codex/` and `knowledge base/` |
 | Guidance specific to a package kind | `templates/foundry/system/` or `templates/foundry/module/`. Install the selected files beside the shared base using [Assemble a Foundry template](../how-to/assemble-a-foundry-template.md). |
