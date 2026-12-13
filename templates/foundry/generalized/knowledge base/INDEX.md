@@ -1,7 +1,7 @@
 ---
 title: Knowledge base index
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-12
 tags: [index]
 status: draft
 ---
@@ -20,6 +20,7 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 | Plan a feature and define its acceptance checks | [Work as a planner](how-to/work-as-a-planner.md) |
 | Check a feature plan against the architecture | [Planner’s architecture checkpoint](how-to/architecture/run-the-architect.md#planning-checkpoint) |
 | Design, document, or review architecture, or answer a planner’s question | [Work as an architect](how-to/architecture/work-as-an-architect.md) |
+| Choose a note, diagram level or workflow record | [Author architecture notes](how-to/architecture/author-architecture-notes.md) |
 | Verify behavior in a running test world | [Run live Foundry checks](how-to/run-live-foundry-checks/run-live-foundry-checks.md) · [Use Playwright MCP](how-to/run-live-foundry-checks/use-playwright-mcp-for-foundry.md) |
 | Check or deliver a change | [Commit and test](how-to/commit-and-test.md) · [Merge a task branch](how-to/merge-a-task-branch.md) · [Deploy to live](how-to/deploy-to-live.md) |
 | Add or maintain a knowledge note | [Write notes](how-to/write-notes.md) |

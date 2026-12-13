@@ -10,7 +10,7 @@ status: draft
 
 ## When to use
 
-Use this procedure when the user needs a target design for a Foundry system, module, subsystem, or workflow. For a new capability inside an existing package, reuse the current package map and design only the boundaries and interactions the capability changes. [Architecture levels and folder map](work-as-an-architect.md)
+Use this procedure when the user needs a target design for a Foundry system, module, subsystem, or workflow. For a new capability inside an existing package, reuse the current package map and design only the boundaries and interactions the capability changes. [Choose a diagram level](author-architecture-notes.md#choose-a-diagram-level)
 
 ## Steps
 
@@ -18,19 +18,19 @@ Use this procedure when the user needs a target design for a Foundry system, mod
 
 2. **Establish the starting point.** Trace any existing behavior the design will reuse or replace. Identify its owner, callers, stored data, and tests. For a capability with no predecessor, identify the existing boundaries it must join.
 
-3. **Place the responsibility.** At Level 1, show where the capability fits and which subsystems exchange information. At Level 2, name the owner of each shared responsibility. Label each handoff with the request, data, result, or authority being transferred.
+3. **Place the responsibility.** Identify external exchanges at the package boundary (Level 1). For cooperating subsystems, name the internal owners and their exchanges (Level 2). Reuse existing views when they already answer the question. Label each handoff with the request, data, result, or authority being transferred.
 
-4. **Walk a real workflow.** At Level 3, follow a representative action from its normal entry point to its result. Include branches that change the outcome or the client allowed to act. Trace a second caller when it relies on the same behavior through a different entry point. For example, a sheet button and a macro may both update the same document.
+4. **Walk a real workflow.** Follow a representative action from its normal entry point to its result. Include branches that change the outcome or the client allowed to act. Trace a second caller when it relies on the same behavior through a different entry point. For example, a sheet button and a macro may both update the same document.
 
-5. **Settle the design choices.** [Challenge consequential proposals independently](review-architecture-design.md#when-to-use) before adoption. Explain the consequences of meaningful alternatives. Identify the choice the user needs to settle and record the approved design in the owning architecture note. Use a dated decision record when the reasoning should survive a future change.
+5. **Settle the design choices.** [Challenge consequential proposals independently](review-architecture-design.md#when-to-use) before adoption. Explain the consequences of meaningful alternatives. Identify the choice the user needs to settle and record the approved design in the owning note when edits are authorized. For a read-only assignment, return the wording and intended location. Use a dated decision record when the reasoning should survive a future change.
 
-6. **Map the design to delivery.** For each workflow, identify what can be reused, adapted, or replaced, and what is missing. Order the build steps by dependency. Name the compatibility obligations and a real caller that can exercise the first implementation. [Architecture delivery plan](../../architecture/refactor-plan.md)
+6. **Map the design to delivery.** For each workflow, identify what can be reused, adapted, or replaced, and what is missing. Order the build steps by dependency. Name the compatibility obligations and a real caller that can exercise the first implementation. For a staged transition use the [architecture delivery plan](../../architecture/refactor-plan.md).
 
-7. **Sketch the component implementation when the workflow is ready to build.** Mark the diagram as proposed and link the approved contract or decision. Show how the owner would turn inputs into results, including the guard or write each caller relies on. Leave private choices open to the builder. Define an observable check for every affected entry point. Once built, trace the actual symbols and record the revision and evidence. For a refactor, record separately what a successful pilot proves and what evidence will close the remaining callers. [Pilot and caller verification](../../principles/refactor-pilot-and-caller-verification.md)
+7. **Prepare the next workflow for implementation.** Record the agreed contract and an observable check for every affected entry point. When the [Level 4 criteria](author-architecture-notes.md#choose-a-diagram-level) apply, label the sketch proposed and link the approved contract. Show the decision or write callers depend on. Leave private choices open to the builder. Once built, verify the implementation, update any sketch and link the revision and evidence. For a refactor, record separately what a successful pilot proves and what evidence will close the remaining callers. [Pilot and caller verification](../../principles/refactor-pilot-and-caller-verification.md)
 
 ## Check it worked
 
-Walk a concrete example through the diagrams. A builder should be able to name the entry point, owner, result, and verification case. If the workflow saves data for later use, the design should answer which value the later caller reads even when the original inputs have changed.
+Walk a concrete example through the contract and any diagrams. A builder should be able to name the entry point, owner, result, and verification case. If the workflow saves data for later use, the design should answer which value the later caller reads even when the original inputs have changed.
 
 ## If it goes wrong
 

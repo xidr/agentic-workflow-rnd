@@ -1,7 +1,7 @@
 ---
 title: Review architecture documentation
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-12
 tags: [procedure, architecture, review, documentation]
 status: draft
 ---
@@ -16,11 +16,11 @@ Use this procedure to assess whether existing architecture notes are accurate, s
 
 1. **Establish what the document claims.** Identify its audience, scope, architecture level, and status. For a baseline, record the source revision it describes. For a target design, identify the approved decision and which behavior is still planned. Record the documentation revision under review.
 
-2. **Test navigation from the reader’s starting point.** Start at the [architecture overview](../../architecture/_overview.md) with a realistic question. Follow the links to the relevant subsystem, workflow, owner, and evidence. Render the diagrams and inspect their labels and arrows. Note where answering the question required knowledge the documentation never supplied.
+2. **Test navigation from the reader’s starting point.** Start at the [architecture overview](../../architecture/_overview.md) with a realistic question. Follow the links to the relevant workflow or subject trace, owner and evidence. Render any diagrams and inspect their labels and arrows. Note where answering the question required knowledge the documentation never supplied.
 
-3. **Verify the substantive claims.** For shipped behavior, trace the named callers at the stated revision. For each Level 4 diagram, follow the named symbols through each material branch. Check that the actual return, write or cleanup matches the guarantee and that the cited evidence exercises it. Check ownership, call direction, state changes, and authority. For planned behavior, compare the notes with the approved contract and check whether they give callers consistent obligations and a verifiable outcome.
+3. **Verify the substantive claims.** For shipped behavior, trace the named callers at the stated revision. For each shipped Level 4 diagram, follow the named symbols or manifest fields through each material branch. Check that the actual return, write or cleanup matches the guarantee and that the cited evidence exercises it. Check ownership, call direction, state changes, and authority. For approved targets, compare the notes with the decision and check for consistent caller obligations and a verifiable outcome. Check that open proposals are labeled. Route questions about their merits to [design review](review-architecture-design.md).
 
-4. **Check the claimed coverage.** Compare the overview, inventory, diagrams, and subject notes. Look for missing entry points, contradictory ownership, intentional differences presented as universal behavior, and planned work presented as shipped. Follow test and live-evidence links far enough to establish what they actually demonstrate.
+4. **Check the claimed coverage.** Compare the overview, [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory), diagrams and subject notes. Check trace coverage, reader navigation and runtime evidence separately. Look for missing entry points, contradictory ownership, intentional differences presented as universal behavior, and planned work presented as shipped. Follow test and live-evidence links far enough to establish what they actually demonstrate.
 
 5. **Classify each finding.** A documentation defect means the reader is misled or cannot find a needed answer. A design concern means the notes accurately describe behavior whose design may need attention. An evidence gap means the available material cannot establish a claim. Report each according to what the evidence supports.
 

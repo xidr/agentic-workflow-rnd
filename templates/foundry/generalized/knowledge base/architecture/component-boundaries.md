@@ -1,7 +1,7 @@
 ---
 title: "Component boundaries"
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-12
 status: draft
 tags: [architecture, template]
 ---
@@ -10,7 +10,9 @@ tags: [architecture, template]
 
 Record a responsibility once, under its owner. Trace callers from their actual entry points and record what they exchange across the boundary. A system might own a rule invoked from both a sheet and a macro. A module might own a canvas overlay while the host system owns the actor data it reads.
 
-| Responsibility | Owner (path and symbol) | Callers and entry points | Inputs, result or side effect | Evidence |
+| Responsibility and status | Owner (path and symbol) | Callers and entry points | Inputs, guarantee and failure behavior | Decision or checks per caller |
 |---|---|---|---|---|
 
-Record intentional differences between callers alongside the relevant row. Link detailed interactions from the [subsystem diagrams](diagrams/02-subsystems/_overview.md) and link each durable shared interface to the [component implementation](diagrams/04-component-implementation/_overview.md).
+Compare how callers use the same result. Record intentional differences and identify the owner of any caller-specific policy. Link the relevant [workflows](diagrams/03-workflows/_overview.md#workflow-inventory), [subsystem handoffs](diagrams/02-subsystems/_overview.md) and any [component detail](../how-to/architecture/author-architecture-notes.md#choose-a-diagram-level) needed to explain a shared guarantee.
+
+[Architecture task index](_overview.md#task-index)

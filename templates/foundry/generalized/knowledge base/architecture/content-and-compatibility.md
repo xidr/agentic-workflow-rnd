@@ -1,7 +1,7 @@
 ---
 title: "Content and compatibility"
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-12
 status: draft
 tags: [architecture, template]
 ---
@@ -16,3 +16,5 @@ Inventory data or interfaces that must keep their meaning across versions. Inclu
 For an older shape, trace how a current reader interprets it. For a module consuming a system API, record the supported API version and observed fallback if one is promised. Link a required transition to the [delivery plan](refactor-plan.md).
 
 [Component implementation](diagrams/04-component-implementation/_overview.md) · [Baseline and evidence](migration-baseline.md)
+
+[Architecture task index](_overview.md#task-index)

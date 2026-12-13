@@ -30,20 +30,9 @@ Start here when acting as the project architect. The architect establishes who o
 4. When edits are authorized, put the result in the owning note. Update the relevant index and link any dated decision explaining the choice. Have an independent reader [review substantial changes](review-architecture-documentation.md) to ownership, evidence or navigation. [Write notes](../write-notes.md)
 5. Return the result with its scope, location, revision, and remaining questions. For a planner handoff, include the decision and the checks the planner should carry into the feature plan.
 
-## What belongs at the architecture root
+## Authoring
 
-Start at the [architecture task index](../../architecture/_overview.md#task-index). It lists each root note and the question it answers. Use the [package map](../../architecture/current-system-map.md) for the package boundary. Keep shared contracts in the subject note for component ownership, Foundry integration, rules, state, or compatibility. Record evidence about shipped behavior in the [implementation baseline](../../architecture/migration-baseline.md) and agreed changes in the [delivery plan](../../architecture/refactor-plan.md).
-
-## Diagram levels and locations
-
-Choose the level that answers the reader’s question. Register the diagram in its level index and link back to the parent view.
-
-| Level | Reader’s question | Folder under `knowledge base/architecture/diagrams/` |
-|---|---|---|
-| 1 · System or module | Where does the package fit among users, Foundry, and other packages? | [01-system/](../../architecture/diagrams/01-system/_overview.md) |
-| 2 · Subsystem | Which component owns the responsibility and where does it hand off work? | [02-subsystems/](../../architecture/diagrams/02-subsystems/_overview.md) |
-| 3 · Workflow | How does one action reach its observable outcome? | [03-workflows/](../../architecture/diagrams/03-workflows/_overview.md) |
-| 4 · Component implementation | Which symbols, decisions and state changes deliver the contract to the caller? | [04-component-implementation/](../../architecture/diagrams/04-component-implementation/_overview.md) |
+[Author architecture notes](author-architecture-notes.md) explains [what each record owns](author-architecture-notes.md#choose-the-owning-note), [when to draw each view](author-architecture-notes.md#choose-a-diagram-level) and [how to record coverage](author-architecture-notes.md#register-the-route). Start with one real reader question.
 
 ## Check it worked
 
