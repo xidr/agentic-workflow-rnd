@@ -10,19 +10,15 @@ Use the [General workflow](CODEX_GENERAL.md) for all maintainer tasks. If you re
 
 | Role | Responsibility | How to run it |
 |---|---|---|
-| Planner | Agree on scope and checks with the user, coordinate work and report the result. | Main session |
-| Architect | Advise on a design question in a separate chat when the user requests it. | Interactive CLI chat |
+| Planner | Resolve design questions with the user, agree on scope and checks, coordinate work and report the result. | Main session |
 | Builder | Implement and verify the assigned batch. | CLI or native agent |
 | Reviewer | Independently check the assigned revision range against the request. | CLI or native agent |
-
-An architect consultation is part of General. Return the recommendation to the planner so the user can decide how to proceed.
 
 ### Codex CLI
 
 Run the [role launcher](.codex/run-role.py) from the verified checkout with Python 3.11 or later and `codex` on `PATH`. For a batch, use `builder-<tier>` or `reviewer-<tier>` with the [selected tier](CODEX_GENERAL.md#choose-a-tier) in lowercase. Replace the example briefs with the actual assignments.
 
 ```bash
-python3 .codex/run-role.py architect 'Design question and relevant constraints'
 python3 .codex/run-role.py builder-standard 'Assignment and checks'
 python3 .codex/run-role.py reviewer-standard 'Review scope, revisions, risks and results'
 ```

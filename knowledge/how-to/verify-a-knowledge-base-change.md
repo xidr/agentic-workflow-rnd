@@ -22,6 +22,8 @@ Run [the role checker](../../tools/check-codex-roles.py) from the repository roo
 python3 tools/check-codex-roles.py
 ```
 
-By default it checks this repository and the generalized template against the same settings. To check a staged installation or a project adopting these defaults, pass its root as an argument. Use trusted checkouts only. The check runs each Python launcher and intercepts the call to Codex, so no agent sessions start.
+By default the checker tests this repository and the generalized Foundry template. Both provide three builder tiers and three reviewer tiers through the CLI and as native agents. Both reject an untiered `reviewer`. This repository rejects `architect`, while Foundry provides it as a seventh CLI role.
+
+Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The check runs each Python launcher and intercepts the call to Codex, so no agent sessions start.
 
 Compare the role table and commands with the checked settings. Follow the agent instructions to the local knowledge index and confirm that the selected review tier covers the risk of the change.

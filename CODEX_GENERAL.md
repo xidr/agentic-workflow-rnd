@@ -8,9 +8,9 @@ For a question or investigation, answer with what you found, where you checked a
 
 ## Plan and implement a change
 
-1. **Agree on the outcome.** Follow the [planning and worktree rules](AGENTS.md#hard-rules). Name the destination and the checks that will demonstrate success. If the user requests an [architect consultation](CODEX.md#roles-and-execution), bring the agreed decision back into the plan.
-2. **Prepare the checkout.** Confirm the assigned root, branch, starting revision and local changes. For work in a receiving project, follow its own instructions for changes and commits and preserve its local decisions.
-3. **Implement a verifiable batch.** Keep related changes together. For larger tasks, split the work where each result can be checked independently. Implement the batch or [assign a builder](#delegated-work).
+1. **Agree on the outcome.** Follow the [planning and worktree rules](AGENTS.md#hard-rules). Name the destination and the checks that will demonstrate success. When design choices arise, discuss the trade-offs directly with the user and include the agreed choice in the plan.
+2. **Prepare the checkout.** Confirm the assigned root, branch, starting revision and local changes. For work in a receiving project, follow its own instructions for changes and commits and preserve its local decisions in its own knowledge base.
+3. **Implement a verifiable batch.** Keep related changes together. [Record significant maintainer decisions](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) alongside the affected instructions. For larger tasks, split the work where each result can be checked independently. Implement the batch or [assign a builder](#delegated-work).
 4. **Verify and commit.** Follow the [verification guide](knowledge/how-to/verify-a-knowledge-base-change.md) from the reader’s entry point. Inspect the diff, commit the verified batch and record the tested commit.
 5. **Review each committed batch.** [Choose a reviewer](#choose-a-tier) independently of the builder tier and diff size. Send the [review assignment](#delegated-work). Resolve findings against the request and evidence. Verify and review any corrective batch before delivery.
 
