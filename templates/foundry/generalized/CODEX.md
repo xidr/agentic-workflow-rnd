@@ -20,7 +20,9 @@ python3 .codex/run-role.py reviewer-standard 'Planner, batch review, checkout, b
 python3 .codex/run-role.py reviewer-difficult 'Architect, design review, checkout, branch, expected HEAD, source revision, proposal, callers and open choices'
 ```
 
-Use `builder-<tier>` or `reviewer-<tier>`. For either coordinator, choose the [builder tier](CODEX_PLANNER.md#approve-the-plan-and-first-batch) by complexity and the [reviewer tier](CODEX_PLANNER.md#review-each-batch) independently by risk. The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
+Use `builder-<tier>` or `reviewer-<tier>`. The planner selects [builder](CODEX_PLANNER.md#approve-the-plan-and-first-batch) and [reviewer](CODEX_PLANNER.md#review-each-batch) tiers for feature assignments. The architect uses the [architecture tiers](CODEX_ARCHITECT.md#choose-architecture-tiers) for documentation, evidence checks and design reviews.
+
+The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
 
 ## Delegation approval
 

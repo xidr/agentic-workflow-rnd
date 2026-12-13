@@ -10,10 +10,30 @@ The architect owns the analysis, recommendations, shared architecture indexes an
 
 ## Delegate architecture work
 
-Check [delegation approval](CODEX.md#delegation-approval) even when a feature plan does not yet exist. Investigate directly or use a read-only reviewer for an evidence check. For consequential proposals, assign a fresh independent design reviewer. For substantial documentation changes, have a fresh reader independently test the changed routes and claims. A reader who helped draft a proposal or note cannot provide its independent review.
+Check [delegation approval](CODEX.md#delegation-approval) even when a feature plan does not yet exist. Investigate directly or use a read-only reviewer for an evidence check. For substantial documentation changes, have a fresh reader independently test the changed routes and claims. A reader who helped draft a proposal or note cannot provide its independent review.
+
+### Choose architecture tiers
+
+Choose the builder by the complexity of documenting the agreed scope. Choose the reviewer independently by the risk to callers if the design or description is wrong.
+
+| Builder tier | CLI role | Use for authorized notes and diagrams |
+|---|---|---|
+| Routine | `builder-routine` | Correct links, update an existing note or label a simple diagram. |
+| Standard | `builder-standard` | Document a component, trace a workflow across callers or draw its sequence. |
+| Difficult | `builder-difficult` | Explain interactions across clients, migration boundaries or how distributed state recovers after a failed write. |
+
+| Reviewer tier | CLI role | What to check |
+|---|---|---|
+| Routine | `reviewer-routine` | Check a local fact against its source, follow references or compare diagram labels with the text. |
+| Standard | `reviewer-standard` | Verify established component boundaries, workflow coverage and implementation traces across callers. |
+| Difficult | `reviewer-difficult` | Challenge a proposed contract or investigate risks to ownership, permissions, compatibility and failure recovery. |
+
+For every proposal that meets the [design review triggers](knowledge%20base/how-to/architecture/review-architecture-design.md#when-to-use), assign a fresh, independent `reviewer-difficult` before recommending adoption. Apply the same requirement when a revision changes those risks. Even a one-line change to who may write a document needs this review.
+
+### Assign and verify work
 
 1. **Choose the review checkout.** Reuse the assigned linked worktree with the project’s adopted CLI profiles. For a planner question before the feature checkout exists, follow [task checkouts](CODEX.md#task-checkouts) to assign a separate linked checkout with those profiles. Use it for review only and return agreed wording through the handoff. Keep the evidence revision separate when tracing older code. Resolve missing profiles, source revisions or local inputs before delegating.
-2. **Send a bounded brief.** Follow [delegated work](CODEX.md#delegated-work). Include the coordinator, assignment, checkout, branch, expected HEAD, source revision, relevant callers and checks. For design, include the proposal, constraints, alternatives and unresolved choices. For documentation review, supply the reader’s question, entry point and reviewed revision or exact working changes. Select the reviewer tier by the risk to callers. If a required independent review is unavailable, identify the missing check and keep the affected decision open.
+2. **Send a bounded brief.** Follow [delegated work](CODEX.md#delegated-work). Include the coordinator, assignment, checkout, branch, expected HEAD, source revision, relevant callers and checks. For design, include the proposal, constraints, alternatives and unresolved choices. For documentation review, supply the reader’s question, entry point and reviewed revision or exact working changes. If a required independent review is unavailable, identify the missing check and keep the affected decision open.
 3. **Coordinate edits.** Only for requested changes, confirm the destination, scoped paths and checks and obtain [required approvals](AGENTS.md#knowledge-base). Draft directly or assign CLI builders disjoint note and diagram paths. Give each the agreed contract, sources and expected output. Inspect the drafts and their checks. Register new pages and update shared indexes yourself before running the full knowledge check. Keep user edits intact.
 4. **Verify.** For edits, run the [knowledge checks](knowledge%20base/how-to/write-notes.md#check-it-worked) after registration and [check the changes](knowledge%20base/how-to/commit-and-test.md#codex-checks). Render changed diagrams. Resolve findings and repeat affected checks and independent review after corrections. Report the source and documentation revisions, changes, evidence and remaining gaps.
 

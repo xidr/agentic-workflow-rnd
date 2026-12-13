@@ -14,7 +14,9 @@ At `4c1296e` the Foundry workflow already asked the user to carry the question a
 
 On 2026-12-13 the user confirmed that they start the architect in a chat and approved retiring the CLI entry point. The user carries both messages. Either chat can assign builders and reviewers through the CLI. Reserve the coordinator names even when old profiles remain on disk.
 
-This replaces the [separate architect threshold setting](2026-12-13-main-chat-compaction.md) with the shared chat configuration. The existing thresholds remain unchanged. The architect’s higher reasoning effort is a per-chat recommendation.
+The user also approved [architecture-specific tier guidance](../../templates/foundry/generalized/CODEX_ARCHITECT.md#choose-architecture-tiers) for the same six delegates. A short proposal can change who may write data before a feature plan exists. Its risk warrants a Difficult reviewer regardless of how much drafting work it takes.
+
+Retiring the launcher replaces the [separate architect threshold setting](2026-12-13-main-chat-compaction.md) with the shared chat configuration. The existing thresholds remain unchanged. The architect’s higher reasoning effort is a per-chat recommendation.
 
 ## Alternatives considered
 
