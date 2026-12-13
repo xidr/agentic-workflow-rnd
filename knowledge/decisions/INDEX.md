@@ -9,6 +9,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Why might a routine edit need a difficult review? | [Choose builder and reviewer tiers independently](2026-12-11-independent-builder-and-reviewer-tiers.md) |
 | Why does `AGENTS.md` lead to `CODEX.md` and a separate workflow file? | [Separate repository rules, tool instructions and workflows](2026-12-12-agent-and-workflow-instructions.md) |
 | Who handles design questions here and why does Foundry still have an architect? | [Keep design decisions with the maintainer planner](2026-12-13-maintainer-planner.md) |
-| Why do maintainers delegate through the CLI and share a compaction threshold? | [Use CLI roles with a shared default](2026-12-13-maintainer-cli-roles.md) |
+| Why do maintainers delegate through the CLI? | [Use CLI roles with a shared default](2026-12-13-maintainer-cli-roles.md) |
+| Why does the main chat have a higher compaction threshold than delegated work? | [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) |
 
 [Knowledge index](../INDEX.md) · [Record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision) · [Decision template](../templates/decision.md)

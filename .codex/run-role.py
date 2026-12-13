@@ -14,7 +14,7 @@ parser.add_argument("role", choices=roles)
 parser.add_argument("brief")
 args = parser.parse_args()
 
-with (config_dir / "config.toml").open("rb") as stream:
+with (config_dir / "role-defaults.toml").open("rb") as stream:
     defaults = tomllib.load(stream)
 with (config_dir / "roles" / f"{args.role}.config.toml").open("rb") as stream:
     profile = tomllib.load(stream)

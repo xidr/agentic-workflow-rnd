@@ -27,7 +27,14 @@ Use the [CLI only](knowledge/decisions/2026-12-13-maintainer-cli-roles.md) for d
 
 ### Auto-compaction
 
-The planner and all six CLI roles share the 128,000-token default in [`.codex/config.toml`](.codex/config.toml). To override it for one role, set `model_auto_compact_token_limit` to a positive integer in that role’s `.config.toml` file. Omit the key to inherit the project default. [Check the effective settings](knowledge/how-to/verify-a-knowledge-base-change.md#check-codex-roles) after a change.
+The main chat and delegated work use [separate thresholds](knowledge/decisions/2026-12-13-main-chat-compaction.md).
+
+| Session | Default | Setting |
+|---|---:|---|
+| Planner in the main chat | 192,000 tokens | [`.codex/config.toml`](.codex/config.toml) |
+| CLI builders and reviewers | 128,000 tokens | [`.codex/role-defaults.toml`](.codex/role-defaults.toml) |
+
+To override the CLI default for one role, set `model_auto_compact_token_limit` to a positive integer in its [role profile](.codex/roles/). Omit the key to inherit the CLI default. [Check the effective settings](knowledge/how-to/verify-a-knowledge-base-change.md#check-codex-roles) after a change.
 
 ## Continuing in another session
 
