@@ -144,22 +144,23 @@ for src in sorted(notes | {repo / name for name in entry_files}):
                     errors.append(f"{location}:{number}: expected principle, applicability and status")
                 continue
             target = (principles / unquote(row[1])).resolve()
-            if target.parent != principles or target == catalog or target not in notes:
+            if principles not in target.parents or target == catalog or target not in notes:
                 errors.append(f"{location}:{number}: expected a local principle")
             if target in registrations:
                 errors.append(f"{location}:{number}: duplicate principle")
             registrations[target] = row[2]
         continue
-    if src.parent != principles and src.parent.name != "decisions":
+    if principles not in src.parents and src.parent.name != "decisions":
         continue
     metadata = re.findall(r"^([a-z_]+):[ \t]*([^\n]*)$", header, flags=re.M)
     fields = {key: value.strip().strip("\"'") for key, value in metadata}
-    if src.parent == principles:
+    if principles in src.parents:
         if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "status", "tags", "updated")):
             errors.append(f"{location}: missing or duplicate principle fields")
         rules[src] = fields, lines
         continue
-    decisions[src.relative_to(vault).as_posix()] = fields.get("status")
+    if src.parent == vault / "decisions":
+        decisions[src.relative_to(vault).as_posix()] = fields.get("status")
     if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "date", "status", "tags")):
         errors.append(f"{location}: missing or duplicate decision fields")
     try:
@@ -187,6 +188,19 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     if any(re.match(r"^(Date|Status):", line) for _, line in lines):
         errors.append(f"{location}: decision date and status belong in frontmatter")
 
+accepted = {"accepted", "replaced in part"}
+def replacement(target):
+    if target in rules:
+        return rules[target][0].get("status") == "active"
+    if target.parent == repo:
+        return target.name in entry_files
+    if target not in notes or target == catalog:
+        return False
+    path = target.relative_to(vault)
+    if path.parts[0] == "decisions":
+        return decisions.get(path.as_posix()) in accepted
+    return path.parts[0] not in {"templates", "archive"}
+
 for src, (fields, lines) in rules.items():
     location = src.relative_to(repo)
     status = fields.get("status", "")
@@ -201,9 +215,8 @@ for src, (fields, lines) in rules.items():
                 for raw in re.findall(r"\]\(([^()\s]+)\)", line):
                     url = urlsplit(raw)
                     if not url.scheme and not url.netloc:
-                        targets.add((principles / unquote(url.path)).resolve())
-        if not any(t in notes and t != src and (t not in rules or rules[t][0].get("status") == "active")
-                   for t in targets):
+                        targets.add((src.parent / unquote(url.path)).resolve())
+        if not any(replacement(t) for t in targets):
             errors.append(f"{location}: link the replacement guidance")
     if status != "active":
         continue
@@ -212,7 +225,7 @@ for src, (fields, lines) in rules.items():
         direct = source.startswith("user ") and date.fromisoformat(source[5:]).isoformat() == source[5:]
     except ValueError:
         direct = False
-    if not direct and decisions.get(source) not in {"accepted", "replaced in part"}:
+    if not direct and decisions.get(source) not in accepted:
         errors.append(f"{location}: expected dated user approval or an accepted local decision")
 
 for note in sorted(notes - indexed - {vault / "INDEX.md"}):
