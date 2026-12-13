@@ -14,11 +14,13 @@ Codex is the only agent tool currently used here. Follow [CODEX.md](CODEX.md) to
 
 ## Hard rules
 
-- Before editing any file, propose a concise plan naming the target, intended changes, and verification. Ask the user about any uncertainty that could change the scope, content, or destination. Wait for their answer before editing when a question is open.
-- Apply the [accepted principles](knowledge/principles.md) when planning, implementing, and reviewing.
-- Create new task worktrees under `.worktree/<task-name>/` in this repository’s main checkout. If the task already has an assigned worktree, reuse it at its existing path. Verify the checkout root and branch before editing. Leave other tasks’ worktrees alone.
-- Keep `PLAN.md` out of the delivered tree.
-- Keep reports concise. State what changed, what you verified, and anything that needs a decision or check.
+- Stay within the agreed scope. Treat questions and investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
+- Before editing, propose a concise plan identifying the target, intended changes and verification. Ask the user about uncertainties that could affect scope, content, destination or agreed verification. Wait for resolution before proceeding with affected work.
+- Apply the [accepted principles](knowledge/principles.md) throughout the task.
+- Prepare changes in the task’s assigned isolated checkout. Reuse an existing assignment at its current path. For this repository, create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates another location or assignment procedure. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
+- Preserve existing work, including overlapping local edits. Resolve conflicts before replacing it. Keep unrelated changes out of commits and delivery.
+- Deliver only when authorized by the user. Follow the destination’s procedure and verify what it received. Keep task-generated `PLAN.md` files out of the delivered tree.
+- Keep reports concise. State the outcome, what was verified and where, and any unresolved questions or verification gaps.
 
 ## Repository layout
 

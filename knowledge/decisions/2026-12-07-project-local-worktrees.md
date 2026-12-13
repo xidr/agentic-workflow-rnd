@@ -1,7 +1,7 @@
 ---
 title: "Keep new task worktrees under the main checkout"
 date: 2026-12-07
-status: accepted
+status: replaced in part
 ---
 
 # Keep new task worktrees under the main checkout
@@ -13,6 +13,8 @@ Maintainers want to browse task files in the IDE alongside the main project. Som
 ## Decision
 
 Use `.worktree/<task-name>/` under the main checkout for new task worktrees. Commit `41f1ed3` adopted this location and retained the existing rule to reuse an assigned checkout at its original path.
+
+The [environment exception](2026-12-12-worktree-requirements.md) replaces the location requirement only where the environment mandates a different location or assignment procedure. The project-local default and reuse of assigned checkouts still apply.
 
 ## Alternatives considered
 

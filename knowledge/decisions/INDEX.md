@@ -5,7 +5,8 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Question | Decision |
 |---|---|
 | Why are there two sets of agent instructions and knowledge indexes? | [Separate maintainer guidance from distributed templates](2026-12-07-separate-maintainer-guidance.md) |
-| Why do new worktrees live under the project while assigned checkouts can be elsewhere? | [Keep new task worktrees under the main checkout](2026-12-07-project-local-worktrees.md) |
+| Why do new worktrees default to the main checkout? | [Keep new task worktrees under the main checkout](2026-12-07-project-local-worktrees.md) |
+| When can a new worktree live elsewhere? | [Honor required worktree locations and assignment procedures](2026-12-12-worktree-requirements.md) |
 | Why might a routine edit need a difficult review? | [Choose builder and reviewer tiers independently](2026-12-11-independent-builder-and-reviewer-tiers.md) |
 | Why does `AGENTS.md` lead to `CODEX.md` and a separate workflow file? | [Separate repository rules, tool instructions and workflows](2026-12-12-agent-and-workflow-instructions.md) |
 | Who handles design questions here and why does Foundry still have an architect? | [Keep design decisions with the maintainer planner](2026-12-13-maintainer-planner.md) |
