@@ -21,6 +21,8 @@ Report the revision or working copy, the check performed, the result, and any ga
 
 From the root of a trusted checkout, run `python3 tools/check-note-templates.py`. The [test script](../../tools/check-note-templates.py) executes the embedded Python check in temporary copies of all three layouts. It exercises valid and broken decision histories, metadata, template links and bug locations. Check permissions and the meaning of recorded evidence manually.
 
+For [gotchas](../decisions/2026-12-13-foundry-gotchas.md), check the shared list from the installed index and the applicable list from its package guide. Follow both package guides to the Babele warning. Review alphabetization, symptoms, practical checks and source evidence manually. On a populated copy, preserve local examples, verification dates and evidence links, including a translation warning already owned by a local note.
+
 The maintainer test checks the [shared procedure format](../../templates/foundry/generalized/knowledge%20base/how-to/write-notes.md#write-a-procedure) on the how-to template and generalized guides before adding overlays or project records. Keep historical creation dates unset when unknown. Check the source and recovery instructions by reading them. Follow existing fragments after heading changes. [Why the paths stay stable](../decisions/2026-12-13-foundry-how-tos.md)
 
 In each layout, check that a retired principle linking to a draft procedure fails, including a nested path with a heading fragment. A current or statusless legacy procedure should still pass the structural check. Check the replacement’s scope and approval separately. On upgrade, preserve the existing obligation until a replacement is approved.

@@ -1,7 +1,7 @@
 ---
 title: "Foundry system guide"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-13
 tags: [foundry, system, template]
 status: draft
 ---
@@ -20,4 +20,4 @@ Start with `system.json`. Identify the game this package implements and the Foun
 
 Use the [system smoke checklist](../../how-to/check-a-foundry-system.md) to turn the first trace into a case someone can repeat in the designated world.
 
-Check [system gotchas](gotchas.md) when changing a data model, migration or sheet.
+Check [system gotchas](gotchas.md) when changing a data model, migration or sheet. For translated packs, check [shared gotchas](../../gotchas.md) for Babele name collisions.

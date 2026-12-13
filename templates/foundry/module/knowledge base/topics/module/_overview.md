@@ -1,7 +1,7 @@
 ---
 title: "Foundry module guide"
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-13
 tags: [foundry, module, template]
 status: draft
 ---
@@ -19,4 +19,4 @@ For a module that ships both, trace the contribution affected by the change. Rec
 
 Identify the test world and its host system in the [project settings](../../../AGENTS.md#what-this-is). Use the [module smoke checklist](../../how-to/check-a-foundry-module.md) to exercise the relevant contribution there.
 
-Check [module gotchas](gotchas.md) when changing translated packs, host integrations or item drops.
+Check [module gotchas](gotchas.md) for host integrations and item drops. For translated packs, including content-only modules, check [shared gotchas](../../gotchas.md) for Babele name collisions.

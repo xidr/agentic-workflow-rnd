@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote
 
 FOUNDRY = Path(__file__).resolve().parents[1] / "templates" / "foundry"
 
@@ -24,7 +25,7 @@ def procedure_field(key, raw):
     return "" if plain.lower() in {"null", "~"} else plain
 
 
-def procedure_prose(name, body):
+def visible_prose(name, body):
     """Exclude hidden comments and examples from headings and evidence."""
     lines = []
     fence = None
@@ -77,7 +78,7 @@ def check_shared_procedures(vault):
                 except ValueError:
                     raise AssertionError(f"{name}: expected YYYY-MM-DD for {field}") from None
 
-        body = procedure_prose(name, text[header.end():])
+        body = visible_prose(name, text[header.end():])
         if re.findall(r"^# (.+)$", body, re.M) != [fields["title"]]:
             raise AssertionError(f"{name}: title must match the one action heading")
         parts = re.split(r"^## (.+)$", body, flags=re.M)
@@ -138,6 +139,74 @@ Check the fixture.
     guide.unlink()
 
 
+def check_gotchas(vault, kind):
+    """Check only the supplied pages, before any project-specific notes are added."""
+    def body(path):
+        text = path.read_text(encoding="utf-8")
+        text = re.sub(r"\A---\n.*?^---\n", "", text, count=1, flags=re.M | re.S)
+        return visible_prose(path, text)
+
+    def route(source, target):
+        text = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", body(source))
+        links = re.findall(r"(?<!!)\[(?=[^\]\n]*[^\]\s])[^\]\n]+\]\(([^()\s]+)\)", text)
+        if target not in links or not (source.parent / unquote(target)).is_file():
+            raise AssertionError(f"{source}: expected direct link to {target}")
+
+    def entries(path):
+        count = 0
+        for line in body(path).splitlines():
+            if not line.strip():
+                continue
+            if not count and not re.match(r"\s*(?:[-+*]|\d+[.)])", line):
+                continue  # Page title and introduction.
+            entry = re.fullmatch(r"- \*\*([^*]+)\*\* +(.+)", line)
+            if not entry or entry[1] != entry[1].strip() or not entry[2].strip():
+                raise AssertionError(f"{path}: expected a bold symptom and a check in {line!r}")
+            count += 1
+        if not count:
+            raise AssertionError(f"{path}: missing gotchas")
+
+    route(vault.parent / "AGENTS.md", "knowledge%20base/INDEX.md")
+    route(vault / "INDEX.md", "gotchas.md")
+    entries(vault / "gotchas.md")
+    if kind != "generalized":
+        area = vault / "topics" / kind
+        route(vault / "INDEX.md", f"topics/{kind}/_overview.md")
+        route(area / "_overview.md", "gotchas.md")
+        route(area / "_overview.md", "../../gotchas.md")
+        entries(area / "gotchas.md")
+        route(area / "gotchas.md", "../../gotchas.md")
+
+
+def exercise_gotchas(vault, kind):
+    check_gotchas(vault, kind)
+    area = vault if kind == "generalized" else vault / "topics" / kind
+    page = area / "gotchas.md"
+    owner = area / ("INDEX.md" if kind == "generalized" else "_overview.md")
+
+    def reject(path, text, expected):
+        original = path.read_text()
+        try:
+            path.write_text(text)
+            check_gotchas(vault, kind)
+        except AssertionError as error:
+            if expected not in str(error) or str(path) not in str(error):
+                raise
+        else:
+            raise AssertionError(f"{path}: accepted malformed gotchas or navigation")
+        finally:
+            path.write_text(original)
+
+    example = "- **Stale value.** Reload the record."
+    for hidden in ("", f"<!-- {example} -->", f"```md\n{example}\n```"):
+        reject(page, "# Warnings\n" + hidden, "missing gotchas")
+    for malformed in ("- No title", "- ** Padded** Check it.", "- **No check.** <!-- hidden -->"):
+        reject(page, example + "\n" + malformed, "expected a bold symptom")
+    other = "INDEX.md" if kind == "generalized" else "../../gotchas.md"
+    wrong = owner.read_text().replace("](gotchas.md)", f"]({other})")
+    reject(owner, wrong + "\n``[Warnings](gotchas.md)``", "expected direct link to gotchas.md")
+
+
 def exercise(root, kind):
     shutil.copytree(FOUNDRY / "generalized", root, ignore=shutil.ignore_patterns("SETUP.md"))
     vault = root / "knowledge base"
@@ -149,6 +218,7 @@ def exercise(root, kind):
         with index.open("a") as out:
             out.write(f"\n## Package guide\n\n[Guide](topics/{kind}/_overview.md)\n")
 
+    exercise_gotchas(vault, kind)
     guide = (vault / "how-to/write-notes.md").read_text()
     script = guide.split("python3 - <<'CHECK'\n")[1].split("\nCHECK\n")[0]
 

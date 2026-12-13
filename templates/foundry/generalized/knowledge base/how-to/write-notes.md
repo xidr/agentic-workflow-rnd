@@ -69,13 +69,21 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 ### When to write what
 
 - **Principle.** Follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) and the [principle template](../templates/principle.md). New project rules start as drafts. Reserve `source: template` for the [unchanged defaults](../principles/_overview.md#inherited-defaults). Give each rule one file with a brief rationale, scope, observable checks and references. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
-- **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
+- **Gotcha.** For a recurring trap, [record a gotcha](#record-a-gotcha) where affected readers will find it.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature.** Use the [feature template](../templates/feature.md) for a substantial request. Capture the agreement and observable acceptance criteria before describing the implementation. Follow [feature and bug evidence](#feature-and-bug-evidence).
 - **Bug.** When edits are authorized, start a [bug report](../templates/bug.md) at the first symptom. Register it in the [index](../INDEX.md) under Open bugs or the local reports section while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
 - **How-to.** For a repeated task where order, decisions or recovery matter, follow [writing a procedure](#write-a-procedure).
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
 - **Topic.** Use the [topic template](../templates/topic.md) to help the next reader find their way into an area. Refer to [the owning notes](architecture/author-architecture-notes.md#choose-the-owning-note) for details of shared contracts.
+
+### Record a gotcha
+
+Use [shared gotchas](../gotchas.md) for traps that affect both systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the local topic that owns the behavior.
+
+- Write one bullet per trap. Start with a bold symptom, name any version or condition that matters and give a practical check with an observable result. Link to the procedure or rule that owns the details.
+- An active page is ready to consult. Warnings supplied by the template are advisory. For each locally confirmed finding, link the supporting bug, feature or test with the revision checked. Label pending observations. A procedure link alone provides no evidence of a local result.
+- On upgrade, keep local examples, statuses and evidence at their existing paths. Identify incoming warnings as inherited when mixing them into local notes. Avoid a page-wide verification date for mixed findings.
 
 ### Write a procedure
 
