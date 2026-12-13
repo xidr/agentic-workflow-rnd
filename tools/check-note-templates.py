@@ -76,6 +76,10 @@ def exercise(root, kind):
     check("surviving scope with historical intermediate")
     probe(last, decision().replace('"accepted"', "accepted"), None)
     probe(first, decision(first), "cycle")
+    probe(first, decision(middle, "Writes").replace(middle.name, f'" {middle.name}"'), "invalid replaced_by")
+    probe(last, decision().replace('"accepted"', '"accepted "'), "invalid decision status")
+    probe(rule, rule.read_text().replace(f"source: decisions/{first.name}", f'source: "decisions/{first.name} "'),
+          "expected dated user approval")
     probe(first, decision(vault / "absent.md"), "invalid replaced_by")
     probe(last, decision().replace('"accepted"', "draft"), "invalid decision status")
     probe(last, decision(first), "cycle")
@@ -84,24 +88,42 @@ def exercise(root, kind):
     probe(first, decision(middle), "expected dated user approval")
     probe(rule, rule.read_text().replace(f"decisions/{first.name}\n", "user 2026-01-01\n"), None)
 
+    # Retirement requires unambiguous replacement guidance.
+    rule.write_text(rule.read_text().replace("status: active", "status: outdated")
+                    + "\n**Replacement** [Local guidance](../how-to/local.md)\n")
+    catalog.write_text(catalog.read_text().replace("| active |", "| outdated |"))
+    procedure = vault / "how-to/local.md"
+    procedure.write_text("---\nstatus: active\n---\n# Local guidance\n")
+    with index.open("a") as out:
+        out.write("\n[Local guidance](how-to/local.md)\n")
+    check("current replacement")
+    probe(procedure, "---\nstatus: outdated\nstatus: active\n---\n# Local guidance\n",
+          "link the replacement guidance")
+
     report = vault / "bugs/access.md"
     report.write_text("---\nstatus: open # local comment\n---\n# Access\n")
     old_index = index.read_text()
     index.write_text(old_index.replace("### Open bugs", "### Open bugs\n\n[Access](bugs/access.md)"))
     check("open report")
+    probe(index, old_index.replace("### Open bugs", "  ### Open bugs ###") + "\n[Access](bugs/access.md)\n",
+          "Open bugs")
     probe(report, "---\nstatus: open\nstatus: fixed\n---\n", "duplicate bug status")
     probe(index, old_index.replace("### Open bugs", "### Reports\n[Access](bugs/access.md)"), None)
     probe(index, old_index + "\n[Access](bugs/access.md)\n", "Open bugs")
-    probe(report, report.read_text().replace("open", "fixed"), "bugs/fixed/")
+    index.write_text(old_index + "\n[History](bugs/access.md)\n")
+    probe(report, report.read_text().replace("open", "fixed"), "move to bugs/fixed/")
     closed = report.rename(report.parent / "fixed" / report.name)
     index.write_text(old_index + "\n[History](bugs/fixed/access.md)\n")
-    check("misplaced open report", "Open bugs")
+    check("misplaced open report", "move open report to bugs/")
+    under_open = old_index.replace("### Open bugs", "### Open bugs\n\n[Access](bugs/fixed/access.md)")
+    probe(index, under_open, "move open report to bugs/")
+    closed.write_text("# Legacy closure\n")
+    probe(index, under_open, "remove resolved report from Open bugs")
     closed.write_text("---\nstatus: wontfix\n---\n# Access\nHost limitation.\n")
     check("historical reference")
     probe(closed, closed.read_text().replace("wontfix", "outdated"), None)
     probe(closed, closed.read_text().replace("wontfix", "investigating"), "Open bugs")
-    probe(index, old_index.replace("### Open bugs", "### Open bugs\n\n[Access](bugs/fixed/access.md)"),
-          "Open bugs")
+    probe(index, under_open, "Open bugs")
     print(f"{kind}: note checks passed")
 
 

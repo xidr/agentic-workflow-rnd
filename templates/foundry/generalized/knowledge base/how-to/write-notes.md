@@ -108,7 +108,7 @@ principles = vault / "principles"
 catalog = principles / "_overview.md"
 registrations = {}
 rules = {}
-historical = set()
+invalid_replacements = set()
 decisions = {}
 successors = {}
 bugs = {}
@@ -139,7 +139,7 @@ def field_value(raw):
     text = raw.strip()
     quoted = re.fullmatch(r"""(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)')(?:\s+#.*)?""", text)
     if quoted:
-        return (quoted[1] or quoted[2] or "").strip()
+        return quoted[1] or quoted[2] or ""
     return re.split(r"(?:^|\s)#", text, 1)[0].strip()
 
 for src in sorted(notes | {repo / name for name in entry_files}):
@@ -158,10 +158,11 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     metadata = re.findall(r"^([a-z_]+):[ \t]*(.*)$", header, re.M)
     fields = {key: field_value(value) for key, value in metadata}
     status = fields.get("status", "")
-    if status in {"outdated", "replaced"}:
-        historical.add(src)
+    duplicate_status = sum(key == "status" for key, _ in metadata) > 1
+    if duplicate_status or status in {"outdated", "replaced"}:
+        invalid_replacements.add(src)
     if src.parent in {vault / "bugs", vault / "bugs/fixed"}:
-        if sum(key == "status" for key, _ in metadata) > 1:
+        if duplicate_status:
             errors.append(f"{location}: duplicate bug status")
         bugs[src] = status
     lines = list(prose(body, first_line))
@@ -171,7 +172,7 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     open_level = 0
     for number, line in lines:
         if src == index:
-            heading = re.fullmatch(r"(#{1,6})\s+(.+?)\s*", line)
+            heading = re.fullmatch(r" {0,3}(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*", line)
             if heading and len(heading[1]) <= open_level:
                 open_level = 0
             if heading and heading[2].casefold() == "open bugs":
@@ -210,12 +211,12 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     if principles not in src.parents and src.parent != vault / "decisions":
         continue
     if principles in src.parents:
-        if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "status", "tags", "updated")):
+        if len(metadata) != len(fields) or not all(fields.get(key, "").strip() for key in ("title", "status", "tags", "updated")):
             errors.append(f"{location}: missing or duplicate principle fields")
         rules[src] = fields, lines
         continue
     decisions[src.relative_to(vault).as_posix()] = status
-    if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "date", "status", "tags")):
+    if len(metadata) != len(fields) or not all(fields.get(key, "").strip() for key in ("title", "date", "status", "tags")):
         errors.append(f"{location}: missing or duplicate decision fields")
     try:
         decision_date = date.fromisoformat(fields.get("date", "")).isoformat()
@@ -224,7 +225,7 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     if not decision_date or not src.name.startswith(f"{decision_date}-"):
         errors.append(f"{location}: decision date must match the filename")
     replacement = fields.get("replaced_by", "")
-    scope = fields.get("replaced_part", "")
+    scope = fields.get("replaced_part", "").strip()
     if status not in {"proposed", "accepted", "replaced", "replaced in part"}:
         errors.append(f"{location}: invalid decision status {status}")
     if status.startswith("replaced"):
@@ -260,7 +261,7 @@ for start in successors:
 
 accepted = {"accepted", "replaced in part"}
 def replacement(target):
-    if target in historical:
+    if target in invalid_replacements:
         return False
     if target in rules:
         return rules[target][0].get("status") == "active"
@@ -325,11 +326,14 @@ for name in sorted(templates):
 for report, status in bugs.items():
     resolved = report.parent == vault / "bugs/fixed"
     if status in {"open", "investigating"}:
-        if resolved or report not in (open_reports if has_open_section else main_links):
-            errors.append(f"{report.relative_to(repo)}: keep in bugs/ and list under Open bugs")
-    elif status in {"fixed", "wontfix", "outdated"}:
-        if not resolved or report in open_reports:
-            errors.append(f"{report.relative_to(repo)}: move to bugs/fixed/ and remove from Open bugs")
+        if resolved:
+            errors.append(f"{report.relative_to(repo)}: move open report to bugs/")
+        if report not in (open_reports if has_open_section else main_links):
+            errors.append(f"{report.relative_to(repo)}: list under Open bugs")
+    elif status in {"fixed", "wontfix", "outdated"} and not resolved:
+        errors.append(f"{report.relative_to(repo)}: move to bugs/fixed/")
+    if resolved and report in open_reports:
+        errors.append(f"{report.relative_to(repo)}: remove resolved report from Open bugs")
 if errors:
     raise SystemExit("\n".join(errors))
 CHECK
