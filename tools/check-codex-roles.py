@@ -117,7 +117,15 @@ def check(root, upgrade=False):
     launcher = config / "run-role.py"
     if maintainer and upgrade:
         raise SystemExit("--upgrade requires a Foundry package checkout")
-    profile(config / "config.toml", "high", MAIN_CHAT_LIMIT, upgrade)
+    if not maintainer:
+        # Only the supplied launcher is known to dispatch solely through os.execvp.
+        supported = ROOT / "templates/foundry/generalized/.codex/run-role.py"
+        if launcher.read_text(encoding="utf-8") != supported.read_text(encoding="utf-8"):
+            raise SystemExit(f"{launcher}: unsupported launcher, compare with {supported} before checking")
+    project = profile(config / "config.toml", "high", MAIN_CHAT_LIMIT, upgrade)
+    registrations = [name for name, value in project.get("agents", {}).items() if isinstance(value, dict)]
+    if registrations:
+        raise SystemExit(f"{config}/config.toml: native agent registrations: {registrations}")
     cli_roles = DELEGATED.copy()
     rejected = ["reviewer"]
     if maintainer:
@@ -139,7 +147,8 @@ def check(root, upgrade=False):
         ("agents", set()),
     ]:
         directory = config / folder
-        expect(directory, {p.name for p in directory.glob("*.toml")}, names)
+        pattern = "*.config.toml" if upgrade and folder == "roles" else "*.toml"
+        expect(directory, {p.name for p in directory.glob(pattern)}, names)
 
     for role, effort in cli_roles.items():
         path = config / "roles" / f"{role}.config.toml"
@@ -153,7 +162,9 @@ def check(root, upgrade=False):
             raise SystemExit(f"{path}: missing instructions")
         brief = instructions + "\n" + BRIEF
         if role != "architect":
-            sandbox = cli.get("sandbox_mode")
+            command.append("exec")
+        sandbox = cli.get("sandbox_mode")
+        if role != "architect" or sandbox is not None:
             if role in DELEGATED or role.startswith("reviewer-"):
                 expected = "read-only" if role.startswith("reviewer-") else "workspace-write"
                 expect(f"{path} sandbox", sandbox, expected)
@@ -161,7 +172,7 @@ def check(root, upgrade=False):
                 raise SystemExit(f"{path}: missing or unsupported sandbox")
             else:
                 print(f"Check local permissions {role}: {sandbox}")
-            command.extend(["exec", "-s", sandbox])
+            command.extend(["-s", sandbox])
         command.extend(["-C", str(root), "-m", cli["model"],
                         "-c", f"model_reasoning_effort={cli['model_reasoning_effort']}",
                         "-c", f"{COMPACTION}={limit}", "--", brief])

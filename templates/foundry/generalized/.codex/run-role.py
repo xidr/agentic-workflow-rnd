@@ -24,14 +24,16 @@ if not isinstance(instructions, str) or not instructions.strip():
 command = ["codex"]
 brief = instructions + "\n" + args.brief
 if args.role != "architect":
-    sandbox = profile.get("sandbox_mode")
+    command.append("exec")
+sandbox = profile.get("sandbox_mode")
+if args.role != "architect" or sandbox is not None:
     if sandbox not in ("read-only", "workspace-write"):
         parser.error(f"{args.role} requires an explicit read-only or workspace-write sandbox")
     if args.role.startswith("reviewer-") and sandbox != "read-only":
         parser.error(f"{args.role} requires a read-only sandbox")
     if args.role in {"builder-routine", "builder-standard", "builder-difficult"} and sandbox != "workspace-write":
         parser.error(f"{args.role} requires a workspace-write sandbox")
-    command.extend(["exec", "-s", sandbox])
+    command.extend(["-s", sandbox])
 
 command.extend(["-C", str(config_dir.parent), "-m", profile["model"],
                 "-c", f"model_reasoning_effort={profile['model_reasoning_effort']}",

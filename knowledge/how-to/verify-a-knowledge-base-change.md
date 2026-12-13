@@ -27,7 +27,7 @@ By default the checker tests both sets of roles. Both reject an untiered `review
 - [Maintainer roles](../../CODEX.md#roles-and-execution) include three CLI builders and three CLI reviewers. The checker also rejects an `architect` command here. It checks the [main chat and CLI defaults](../../CODEX.md#auto-compaction) separately, verifies each role’s instructions, sandbox and effective threshold, then tests inheritance, overrides and invalid values in memory.
 - [Foundry roles](../../templates/foundry/generalized/CODEX.md) include six delegated CLI profiles and the interactive `architect`. Check the installed routes to the [Planner](../../templates/foundry/generalized/CODEX_PLANNER.md) and [Architect](../../templates/foundry/generalized/CODEX_ARCHITECT.md) workflows and confirm that the architect command opens an interactive session while builders and reviewers use `codex exec`.
 
-Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The check runs each Python launcher and intercepts the call to Codex, so no agent sessions start.
+Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The checker compares each Foundry launcher with the template in this checkout before execution. Use the same template revision as the candidate. If the launcher differs, inspect and reconcile local changes first. The check intercepts the supplied launchers’ calls to Codex so no agent sessions start.
 
 For a populated Foundry upgrade, run the checker on the actual trusted candidate as well as the pristine stage. Substitute the absolute candidate path.
 
@@ -35,6 +35,6 @@ For a populated Foundry upgrade, run the checker on the actual trusted candidate
 python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
 ```
 
-This mode requires the supplied roles and validates launcher arguments against the installed profiles. It reports additional CLI roles and local model, effort or compaction differences for review. Check those differences and each custom sandbox against the pre-upgrade decisions. Inspect the instruction text separately for obsolete branch restrictions or references to removed files. The checker verifies forwarding, not the meaning of the instructions.
+This mode requires the supplied roles, rejects leftover native registrations and validates launcher arguments against installed `*.config.toml` profiles. It ignores unrelated metadata in the roles directory. It reports additional CLI roles and local model, effort or compaction differences for review. Check those differences and each custom sandbox against the pre-upgrade decisions. Inspect the instruction text separately for obsolete branch restrictions or references to removed files. The checker verifies forwarding, not the meaning of the instructions.
 
 Compare the role table and commands with the checked settings. Follow the agent instructions to the local knowledge index and confirm that the selected review tier covers the risk of the change.

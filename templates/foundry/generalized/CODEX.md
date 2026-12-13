@@ -20,7 +20,9 @@ python3 .codex/run-role.py builder-standard 'Assigned checkout, branch, steps an
 python3 .codex/run-role.py reviewer-standard 'Checkout, branch, revision range, risks and results'
 ```
 
-The architect command starts an interactive session for the user. For each delegated assignment, use `builder-<tier>` or `reviewer-<tier>` with the selected [builder](CODEX_PLANNER.md#approve-the-plan-and-first-batch) or [reviewer](CODEX_PLANNER.md#review-each-batch) tier in lowercase. The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
+The architect command starts an interactive session for the user. The launcher forwards an explicit `read-only` or `workspace-write` sandbox from the architect profile. Otherwise the interactive CLI selects its sandbox.
+
+For each delegated assignment, use `builder-<tier>` or `reviewer-<tier>` with the selected [builder](CODEX_PLANNER.md#approve-the-plan-and-first-batch) or [reviewer](CODEX_PLANNER.md#review-each-batch) tier in lowercase. The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
 
 ## Models and auto-compaction
 
