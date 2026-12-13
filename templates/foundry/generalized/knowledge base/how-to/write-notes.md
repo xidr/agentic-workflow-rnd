@@ -44,7 +44,7 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 - **Example.** Record a shared interface in [Component boundaries](../architecture/component-boundaries.md), its rationale in the decision record and a test outcome in the feature record. Link the records so each fact has one owner.
 - Keep every note, including retired records. Never delete one. Use `outdated` where the note type supports it and link the replacement when available. Move a retired area to `archive/<area>/`.
 - **Decisions are replaced by a new record.** Preserve the original reasoning. Change the earlier record’s frontmatter when a later decision replaces it. Fixing a typo or a broken link is fine. Link the successor from the index and describe the scope of any partial replacement.
-- Installed files may be served to clients. Summarize requests and decisions by role, date and channel. Omit private quotes, account identifiers, credentials and material the project lacks permission to distribute. Follow the [live evidence precautions](run-live-foundry-checks/run-live-foundry-checks.md#if-it-goes-wrong) for captures and traces.
+- Installed files may be served to clients. Summarize requests and decisions by role, date and channel. Exclude secrets (including passwords, keys and tokens), personal and account identifiers, private quotes and material the project lacks permission to distribute. Follow the [live evidence precautions](run-live-foundry-checks/run-live-foundry-checks.md#if-it-goes-wrong) for captures and traces.
 - **Ask before** large restructures (moving or renaming many files).
 
 ## Decision records
@@ -87,7 +87,9 @@ Keep lasting results in the record before removing `PLAN.md`. Cite the tested re
 
 ## Check it worked
 
-Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, required note templates, decision structure, principle registration, sections, status and source format. Confirm the actual approval and its scope manually, especially for partially replaced decisions. Fenced examples and inline code are skipped. For a changed section link, also follow it from the installed entry point and confirm it reaches the intended heading.
+Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
+
+Confirm that copied prompts were replaced, approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
 
 ```bash
 python3 - <<'CHECK'
@@ -108,6 +110,12 @@ registrations = {}
 rules = {}
 historical = set()
 decisions = {}
+successors = {}
+bugs = {}
+index = vault / "INDEX.md"
+main_links = set()
+open_reports = set()
+has_open_section = False
 indexed = set()
 errors = []
 
@@ -126,19 +134,49 @@ def prose(document, first_line):
         if fence is None:
             yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", "", line)
 
+def field_value(raw):
+    # Match the entire quoted scalar before discarding a trailing YAML comment.
+    text = raw.strip()
+    quoted = re.fullmatch(r"""(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)')(?:\s+#.*)?""", text)
+    if quoted:
+        return (quoted[1] or quoted[2] or "").strip()
+    return re.split(r"(?:^|\s)#", text, 1)[0].strip()
+
 for src in sorted(notes | {repo / name for name in entry_files}):
     body = src.read_text()
     location = src.relative_to(repo)
+    header = ""
+    first_line = 1
     if body.startswith("---\n"):
-        _, header, body = body.split("---\n", 2)
-    else:
-        header = ""
-    if re.search(r"""^status:[ \t]*['"]?(outdated|replaced)['"]?[ \t]*(?:#.*)?$""", header, re.M):
+        block = re.match(r"---\n(.*?)^---[ \t]*(?:\n|\Z)", body, re.M | re.S)
+        if not block:
+            errors.append(f"{location}: unterminated frontmatter")
+            continue
+        header = block[1]
+        first_line = block[0].count("\n") + 1
+        body = body[block.end():]
+    metadata = re.findall(r"^([a-z_]+):[ \t]*(.*)$", header, re.M)
+    fields = {key: field_value(value) for key, value in metadata}
+    status = fields.get("status", "")
+    if status in {"outdated", "replaced"}:
         historical.add(src)
-    first_line = header.count("\n") + 3 if header else 1
+    if src.parent in {vault / "bugs", vault / "bugs/fixed"}:
+        if sum(key == "status" for key, _ in metadata) > 1:
+            errors.append(f"{location}: duplicate bug status")
+        bugs[src] = status
     lines = list(prose(body, first_line))
-    indexing = src == vault / "INDEX.md" or src.name == "_overview.md"
+    if src.parent == vault / "templates" and src.name in templates and not any(line.strip() for _, line in lines):
+        errors.append(f"{location}: empty note template")
+    indexing = src == index or src.name == "_overview.md"
+    open_level = 0
     for number, line in lines:
+        if src == index:
+            heading = re.fullmatch(r"(#{1,6})\s+(.+?)\s*", line)
+            if heading and len(heading[1]) <= open_level:
+                open_level = 0
+            if heading and heading[2].casefold() == "open bugs":
+                has_open_section = True
+                open_level = len(heading[1])
         for raw in re.findall(r"\]\((<[^>]+>|[^()\s]+)\)", line):
             url = urlsplit(raw.strip("<>"))
             if url.scheme or url.netloc or not url.path.endswith(".md"):
@@ -148,6 +186,10 @@ for src in sorted(notes | {repo / name for name in entry_files}):
                 errors.append(f"{location}:{number}: invalid Markdown target {raw}")
             elif indexing:
                 indexed.add(target)
+                if src == index:
+                    main_links.add(target)
+                    if open_level:
+                        open_reports.add(target)
         if re.search(r"(?<!\\)\[\[(?!\s*\d+d\d)[^\[\]]+\]\]", line):
             errors.append(f"{location}:{number}: use a relative Markdown link")
 
@@ -165,17 +207,14 @@ for src in sorted(notes | {repo / name for name in entry_files}):
                 errors.append(f"{location}:{number}: duplicate principle")
             registrations[target] = row[2]
         continue
-    if principles not in src.parents and src.parent.name != "decisions":
+    if principles not in src.parents and src.parent != vault / "decisions":
         continue
-    metadata = re.findall(r"^([a-z_]+):[ \t]*([^\n]*)$", header, flags=re.M)
-    fields = {key: value.strip().strip("\"'") for key, value in metadata}
     if principles in src.parents:
         if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "status", "tags", "updated")):
             errors.append(f"{location}: missing or duplicate principle fields")
         rules[src] = fields, lines
         continue
-    if src.parent == vault / "decisions":
-        decisions[src.relative_to(vault).as_posix()] = fields.get("status")
+    decisions[src.relative_to(vault).as_posix()] = status
     if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "date", "status", "tags")):
         errors.append(f"{location}: missing or duplicate decision fields")
     try:
@@ -184,15 +223,16 @@ for src in sorted(notes | {repo / name for name in entry_files}):
         decision_date = ""
     if not decision_date or not src.name.startswith(f"{decision_date}-"):
         errors.append(f"{location}: decision date must match the filename")
-    status = fields.get("status", "")
     replacement = fields.get("replaced_by", "")
     scope = fields.get("replaced_part", "")
     if status not in {"proposed", "accepted", "replaced", "replaced in part"}:
         errors.append(f"{location}: invalid decision status {status}")
     if status.startswith("replaced"):
         target = (src.parent / replacement).resolve()
-        if Path(replacement).is_absolute() or target not in notes or target.parent.name != "decisions":
+        if Path(replacement).is_absolute() or target not in notes or target.parent != src.parent:
             errors.append(f"{location}: invalid replaced_by path {replacement!r}")
+        else:
+            successors[src] = target
     elif replacement:
         errors.append(f"{location}: replaced_by needs a replacement status")
     if bool(scope) != (status == "replaced in part"):
@@ -202,6 +242,21 @@ for src in sorted(notes | {repo / name for name in entry_files}):
         errors.append(f"{location}: expected {decision_headings}")
     if any(re.match(r"^(Date|Status):", line) for _, line in lines):
         errors.append(f"{location}: decision date and status belong in frontmatter")
+
+# Follow full and partial replacements, including historical intermediate records.
+visited = set()
+for start in successors:
+    path = set()
+    current = start
+    while current in successors and current not in visited:
+        if current in path:
+            errors.append(f"{current.relative_to(repo)}: decision replacement cycle")
+            break
+        path.add(current)
+        current = successors[current]
+    if current not in visited and decisions.get(current.relative_to(vault).as_posix()) == "proposed":
+        errors.append(f"{start.relative_to(repo)}: proposed successor {current.name}")
+    visited.update(path)
 
 accepted = {"accepted", "replaced in part"}
 def replacement(target):
@@ -260,8 +315,21 @@ for note in sorted(notes - indexed - {vault / "INDEX.md"}):
     if parts[0] not in {"templates", "archive"} and parts[:2] != ("bugs", "fixed"):
         errors.append(f"Missing index entry: {note.relative_to(vault)}")
 for name in sorted(templates):
-    if not (vault / "templates" / name).is_file():
+    template = vault / "templates" / name
+    if not template.is_file():
         errors.append(f"Missing note template: {name}")
+    elif template not in main_links:
+        errors.append(f"INDEX.md: missing link to templates/{name}")
+
+# A legacy index without a dedicated section can still list open reports directly.
+for report, status in bugs.items():
+    resolved = report.parent == vault / "bugs/fixed"
+    if status in {"open", "investigating"}:
+        if resolved or report not in (open_reports if has_open_section else main_links):
+            errors.append(f"{report.relative_to(repo)}: keep in bugs/ and list under Open bugs")
+    elif status in {"fixed", "wontfix", "outdated"}:
+        if not resolved or report in open_reports:
+            errors.append(f"{report.relative_to(repo)}: move to bugs/fixed/ and remove from Open bugs")
 if errors:
     raise SystemExit("\n".join(errors))
 CHECK

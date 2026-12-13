@@ -19,6 +19,8 @@ Report the revision or working copy, the check performed, the result, and any ga
 
 ## Check Foundry note templates
 
+From the root of a trusted checkout, run `python3 tools/check-note-templates.py`. The [test script](../../tools/check-note-templates.py) executes the embedded Python check in temporary copies of all three layouts. It exercises valid and broken decision histories, metadata, template links and bug locations. Check permissions and the meaning of recorded evidence manually.
+
 For [starter defaults and project evidence](../decisions/2026-12-13-foundry-note-templates.md), follow the installed `AGENTS.md` to the knowledge index, the seven templates and the authoring guide. Check each destination and required permission. Confirm that fresh topics, references and procedures start as drafts without `verified`. Try a topic at both supported depths and move a resolved bug, checking links in both directions. Follow the verification links to the bug template's Fix heading.
 
 Repeat on a populated copy before adopting new defaults. Include an accepted decision with a local exception, an older feature with a yes/no check and a procedure missing a creation date. Compare the records, index and local checks before and after the upgrade. A fresh copy of the decision template should still start as a proposal. Remove the temporary plan from the test copy and confirm that evidence remains reachable.
