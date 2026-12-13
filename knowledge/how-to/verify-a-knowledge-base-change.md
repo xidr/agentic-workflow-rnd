@@ -6,6 +6,7 @@ Start with the intended result, the checkout or source revision under test, and 
 |---|---|---|
 | Maintainer note or index | Start at the maintainer’s entry point and follow the affected links, including heading fragments. For a move, search for the old path. | The reader can reach the answer or complete the procedure. |
 | Distributed template | [Stage the selected template](assemble-a-foundry-template.md) in a fresh directory, including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
+| Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
 | Codex configuration or role | Run the [role checks](#check-codex-roles) and inspect the instructions and paths in the checkout that uses them. | Each changed role resolves its instructions and points to files present in that checkout. |
 | Snapshot | Restore the recorded files and empty directories into a fresh scratch directory. Compare the restored inventory and file contents with the named source. | Paths and contents match the stated scope, and a link between two captured notes still works. [Render a snapshot](render-a-knowledge-base-snapshot.md) |
 | Upgrade to an existing project | Inspect the target diff, follow the changed route from its own entry point, and check affected local rules and decisions against the pre-upgrade revision. | The requested change is reachable and every material change to local guidance is accounted for. [Upgrade a project](upgrade-a-project-knowledge-base.md) |
@@ -38,3 +39,17 @@ python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
 This mode requires the supplied roles, rejects leftover native registrations and validates launcher arguments against installed `*.config.toml` profiles. It ignores unrelated metadata in the roles directory. It reports additional CLI roles and local model, effort or compaction differences for review. Check those differences and each custom sandbox against the pre-upgrade decisions. Inspect the instruction text separately for obsolete branch restrictions or references to removed files. The checker verifies forwarding, not the meaning of the instructions.
 
 Compare the role table and commands with the checked settings. Follow the agent instructions to the local knowledge index and confirm that the selected review tier covers the risk of the change.
+
+## Check Foundry architecture
+
+For changes shared across Foundry packages, [stage the base, system and module](assemble-a-foundry-template.md) separately. Follow each installed `AGENTS.md` to the knowledge index, architect guide and authoring instructions. Run the installed note check and the [offline role checks](#check-codex-roles). Exercise the affected cases below.
+
+| Question | What to check |
+|---|---|
+| Can a design be challenged before feature planning finishes? | Start with a proposed change to preview permissions at a pinned revision, with no feature plan or diff. Follow the planner checkpoint into the separate architect chat. Trace the design review brief to a read-only reviewer in an assigned linked checkout. Return agreed wording for a pending note and locate the planner’s recording step before implementation. Retain the committed range for a planner’s batch review. |
+| Who may change the notes? | Compare a read-only evidence request with an authorized documentation assignment. Check that the architect controls shared indexes, the builder has bounded paths, protected notes retain their approvals and the original planner retains feature Git writes. |
+| How much documentation does the package need? | For a module with only a pack, trace its manifest entry, stable identity and consumer without inventing code. For a system, compare two callers, follow the workflow to its writer and return via the parent links. Check that untraced paths remain visible. |
+| Can a reader tell what is known? | Compare a newer proposal with an older accepted contract. Check source, automated, live and navigation evidence separately. Render each affected Mermaid example and inspect the same action across levels. |
+| Does the upgrade keep local decisions? | [Upgrade a populated copy](upgrade-a-project-knowledge-base.md). Preserve its inventory path, evidence, approval history, incoming links and local role settings. Repeat the checks there. |
+
+Report simulated briefs and intercepted launcher arguments separately from actual agent sessions. Cite the tested revision, entry routes, observed outputs and any outstanding checks. [Why the architect can delegate](../decisions/2026-12-12-foundry-architecture.md)

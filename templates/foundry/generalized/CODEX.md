@@ -16,9 +16,9 @@ Use only the Codex CLI for delegated work. Run the [role launcher](.codex/run-ro
 
 ```bash
 python3 .codex/run-role.py architect 'Architecture assignment and source revision'
-python3 .codex/run-role.py builder-standard 'Planner, feature steps, checkout, branch, assigned steps and checks'
-python3 .codex/run-role.py reviewer-standard 'Planner, batch review, checkout, branch, revision range, risks and results'
-python3 .codex/run-role.py reviewer-difficult 'Architect, design review, checkout, branch, source revision, proposal, callers and open choices'
+python3 .codex/run-role.py builder-standard 'Planner, feature steps, checkout, branch, expected HEAD, assigned steps and checks'
+python3 .codex/run-role.py reviewer-standard 'Planner, batch review, checkout, branch, expected HEAD, revision range, risks and results'
+python3 .codex/run-role.py reviewer-difficult 'Architect, design review, checkout, branch, expected HEAD, source revision, proposal, callers and open choices'
 ```
 
 The architect command starts an interactive session for the user. The launcher forwards an explicit `read-only` or `workspace-write` sandbox from the architect profile. Otherwise the interactive CLI selects its sandbox.
