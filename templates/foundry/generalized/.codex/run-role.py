@@ -9,21 +9,28 @@ import tomllib
 config_dir = Path(__file__).resolve().parent
 profiles = config_dir / "roles"
 parser = argparse.ArgumentParser(description=__doc__)
-delegated = [f"{role}-{tier}" for role in ("builder", "reviewer")
-             for tier in ("routine", "standard", "difficult")]
-parser.add_argument("role", choices=["architect", *delegated])
+roles = {p.name.removesuffix(".config.toml") for p in profiles.glob("*.config.toml")}
+parser.add_argument("role", choices=sorted(roles - {"builder", "reviewer"}))
 parser.add_argument("brief")
 args = parser.parse_args()
 
 with (profiles / f"{args.role}.config.toml").open("rb") as stream:
     profile = tomllib.load(stream)
 
+instructions = profile.get("developer_instructions")
+if not isinstance(instructions, str) or not instructions.strip():
+    parser.error(f"{args.role} requires developer_instructions in its CLI profile")
+
 command = ["codex"]
-brief = profile["developer_instructions"] + "\n" + args.brief
+brief = instructions + "\n" + args.brief
 if args.role != "architect":
-    sandbox = "read-only" if args.role.startswith("reviewer-") else "workspace-write"
-    if profile.get("sandbox_mode") != sandbox:
-        parser.error(f"{args.role} requires sandbox_mode = {sandbox!r}")
+    sandbox = profile.get("sandbox_mode")
+    if sandbox not in ("read-only", "workspace-write"):
+        parser.error(f"{args.role} requires an explicit read-only or workspace-write sandbox")
+    if args.role.startswith("reviewer-") and sandbox != "read-only":
+        parser.error(f"{args.role} requires a read-only sandbox")
+    if args.role in {"builder-routine", "builder-standard", "builder-difficult"} and sandbox != "workspace-write":
+        parser.error(f"{args.role} requires a workspace-write sandbox")
     command.extend(["exec", "-s", sandbox])
 
 command.extend(["-C", str(config_dir.parent), "-m", profile["model"],

@@ -29,4 +29,12 @@ By default the checker tests both sets of roles. Both reject an untiered `review
 
 Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The check runs each Python launcher and intercepts the call to Codex, so no agent sessions start.
 
+For a populated Foundry upgrade, run the checker on the actual trusted candidate as well as the pristine stage. Substitute the absolute candidate path.
+
+```bash
+python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
+```
+
+This mode requires the supplied roles and validates launcher arguments against the installed profiles. It reports additional CLI roles and local model, effort or compaction differences for review. Check those differences and each custom sandbox against the pre-upgrade decisions. Inspect the instruction text separately for obsolete branch restrictions or references to removed files. The checker verifies forwarding, not the meaning of the instructions.
+
 Compare the role table and commands with the checked settings. Follow the agent instructions to the local knowledge index and confirm that the selected review tier covers the risk of the change.

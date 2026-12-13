@@ -33,7 +33,7 @@ The architect command starts an interactive session for the user. For each deleg
 | Difficult builder | GPT-6.3 Astra | high | 128,000 |
 | Difficult reviewer | GPT-6.3 Astra | xhigh | 128,000 |
 
-The planner uses the project configuration. Every CLI profile supplies its own model, reasoning effort and compaction threshold in tokens.
+The planner uses the project configuration. The launcher discovers additional local CLI profiles in `.codex/roles/`. Each custom delegate must declare its instructions and an explicit `read-only` or `workspace-write` sandbox. Every CLI profile supplies its own model, reasoning effort and compaction threshold in tokens.
 
 ## Task checkouts
 

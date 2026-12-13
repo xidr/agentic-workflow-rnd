@@ -31,10 +31,22 @@ def expect(label, actual, expected):
         raise SystemExit(f"{label}: expected {expected!r}, got {actual!r}")
 
 
-def profile(path, effort):
+def profile(path, effort, limit, upgrade):
     data = tomllib.loads(path.read_text(encoding="utf-8"))
-    expect(f"{path} model", data.get("model"), MODEL)
-    expect(f"{path} reasoning", data.get("model_reasoning_effort"), effort)
+    for key, default in (("model", MODEL), ("model_reasoning_effort", effort), (COMPACTION, limit)):
+        value = data.get(key)
+        if key == COMPACTION:
+            if limit is None and key not in data:
+                continue  # Maintainer roles can inherit the shared CLI limit.
+            if type(value) is not int or value <= 0:
+                raise SystemExit(f"{path}: {key} must be a positive integer")
+        elif not isinstance(value, str) or not value.strip():
+            raise SystemExit(f"{path}: missing {key}")
+        if upgrade:
+            if value != default:
+                print(f"Check local setting {path.name}: {key} = {value!r}")
+        elif default is not None:
+            expect(f"{path} {key}", value, default)
     return data
 
 
@@ -99,12 +111,13 @@ def check_reviewer_sandbox(launcher):
             expect_rejection(launcher, "reviewer-routine")
 
 
-def check(root):
+def check(root, upgrade=False):
     maintainer = root == ROOT
     config = root / ".codex"
     launcher = config / "run-role.py"
-    planner = profile(config / "config.toml", "high")
-    expect(f"{config} planner compaction", planner.get(COMPACTION), MAIN_CHAT_LIMIT)
+    if maintainer and upgrade:
+        raise SystemExit("--upgrade requires a Foundry package checkout")
+    profile(config / "config.toml", "high", MAIN_CHAT_LIMIT, upgrade)
     cli_roles = DELEGATED.copy()
     rejected = ["reviewer"]
     if maintainer:
@@ -114,6 +127,12 @@ def check(root):
         rejected.append("architect")
     else:
         cli_roles["architect"] = "xhigh"
+        if upgrade:
+            for path in sorted((config / "roles").glob("*.config.toml")):
+                role = path.name.removesuffix(".config.toml")
+                if role not in cli_roles:
+                    print(f"Check local role {role}")
+                    cli_roles[role] = None
 
     for folder, names in [
         ("roles", {f"{role}.config.toml" for role in cli_roles}),
@@ -124,26 +143,27 @@ def check(root):
 
     for role, effort in cli_roles.items():
         path = config / "roles" / f"{role}.config.toml"
-        cli = profile(path, effort)
-        if maintainer:
-            limit = cli.get(COMPACTION, role_limit)
-            if type(limit) is not int or limit <= 0:
-                raise SystemExit(f"{path}: {COMPACTION} must be a positive integer")
-        else:
-            limit = MAIN_CHAT_LIMIT if role == "architect" else DELEGATED_CLI_LIMIT
-            expect(f"{path} compaction", cli.get(COMPACTION), limit)
+        default = MAIN_CHAT_LIMIT if role == "architect" else DELEGATED_CLI_LIMIT
+        cli = profile(path, effort, None if maintainer else default, upgrade)
+        limit = cli.get(COMPACTION, role_limit) if maintainer else cli[COMPACTION]
 
         command = ["codex"]
         instructions = cli.get("developer_instructions", "")
-        if not instructions.strip():
+        if not isinstance(instructions, str) or not instructions.strip():
             raise SystemExit(f"{path}: missing instructions")
         brief = instructions + "\n" + BRIEF
-        if role in DELEGATED:
-            sandbox = "read-only" if role.startswith("reviewer-") else "workspace-write"
-            expect(f"{path} sandbox", cli.get("sandbox_mode"), sandbox)
+        if role != "architect":
+            sandbox = cli.get("sandbox_mode")
+            if role in DELEGATED or role.startswith("reviewer-"):
+                expected = "read-only" if role.startswith("reviewer-") else "workspace-write"
+                expect(f"{path} sandbox", sandbox, expected)
+            elif sandbox not in ("read-only", "workspace-write"):
+                raise SystemExit(f"{path}: missing or unsupported sandbox")
+            else:
+                print(f"Check local permissions {role}: {sandbox}")
             command.extend(["exec", "-s", sandbox])
-        command.extend(["-C", str(root), "-m", MODEL,
-                        "-c", f"model_reasoning_effort={effort}",
+        command.extend(["-C", str(root), "-m", cli["model"],
+                        "-c", f"model_reasoning_effort={cli['model_reasoning_effort']}",
                         "-c", f"{COMPACTION}={limit}", "--", brief])
         expect(f"{launcher} {role}", launch(launcher, role), command)
 
@@ -159,6 +179,10 @@ def check(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roots", nargs="*", type=Path, help="Trusted checkout or installation roots")
+    parser.add_argument("--upgrade", action="store_true",
+                        help="Check an upgraded Foundry package and report local roles and settings")
     args = parser.parse_args()
+    if args.upgrade and not args.roots:
+        parser.error("--upgrade requires a trusted Foundry package path")
     for project in args.roots or [ROOT, ROOT / "templates/foundry/generalized"]:
-        check(project.resolve())
+        check(project.resolve(), args.upgrade)
