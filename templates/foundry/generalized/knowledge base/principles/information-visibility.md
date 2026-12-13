@@ -23,7 +23,7 @@ Applies when the package handles information with a restricted audience. Identif
 ## Checks
 
 - Compare the sender, a permitted recipient and an excluded viewer. Check fields available to each client as well as the rendered output and follow-up messages.
-- Where access can change, revoke a recipient's access in a test fixture. Reopen or reload the saved result and exercise a follow-up. Compare each outcome with the agreed policy and confirm a still-authorized viewer retains access.
+- Where access can change, revoke a recipient's access while the result is open in a test fixture. Immediately exercise a follow-up from the open view and check any newly returned fields. Reload the saved result and repeat. Compare both outcomes with the agreed policy and confirm a still-authorized viewer retains access.
 
 ## References
 

@@ -22,9 +22,10 @@ Applies to state changes the package controls. For repeatable or multi-step writ
 
 ## Checks
 
-- Try a denied request and verify no mutation. For shared actions, trigger one action with two clients connected and verify one intended result. Where repetition is allowed, perform a new action and verify the second result.
+- Try a denied request and verify no mutation. For shared actions, trigger one action with two clients connected and verify one intended result.
+- Where retries are possible, simulate a lost acknowledgment after success. Replay the completed operation with the same identity and verify no additional effect. Where repetition is allowed, perform a new action with a fresh identity and verify the second result.
 - Where recovery is supported, interrupt after a partial success and retry the same operation, including after GM handover when relevant. Only unfinished work should run. Preserve the original subject and recorded facts, recheck authorization and reread any mutable state needed for the next step.
-- For a write targeting one of two unlinked tokens sharing a base actor, verify that only the acting token's actor changes, including on resumption.
+- For two unlinked tokens sharing a base actor, have one act on the other. For an effect confined to the target, verify that only the originally targeted token's actor changes. Check again on resumption, even if the current selection has changed.
 
 ## References
 
