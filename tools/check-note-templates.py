@@ -17,8 +17,11 @@ def procedure_field(key, raw):
     if key != "tags":
         quoted = re.fullmatch(r"""(?:"([^"]*)"|'([^']*)')(?:\s+#.*)?""", value)
         if quoted:
-            return (quoted[1] or quoted[2] or "").strip()
-    return re.split(r"(?:^|\s)#", value, maxsplit=1)[0].strip()
+            # Whitespace inside quotes belongs to the field, including dates and status.
+            content = quoted[1] or quoted[2] or ""
+            return content if content.strip() else ""
+    plain = re.split(r"(?:^|\s)#", value, maxsplit=1)[0].strip()
+    return "" if plain.lower() in {"null", "~"} else plain
 
 
 def procedure_prose(name, body):
@@ -37,7 +40,8 @@ def procedure_prose(name, body):
             lines.append(line)
     if fence:
         raise AssertionError(f"{name}: unterminated code fence")
-    return re.sub(r"<!--.*?(?:-->|\Z)", "", "\n".join(lines), flags=re.S)
+    # Keep blank space between fragments so comments cannot create a heading or marker.
+    return re.sub(r"<!--.*?(?:-->|\Z)", " ", "\n".join(lines), flags=re.S)
 
 
 def check_shared_procedures(vault):
@@ -112,7 +116,11 @@ Check the fixture.
     with guide.open('x') as out:
         out.write(valid)
     check_shared_procedures(vault)
-    for old, new in (('"Test #1"', "# add later"), (", testing", ",  "),
+    for old, new in (('"Test #1"', "# add later"), ('"Test #1"', "null"),
+                     ("'draft'", "' draft '"), ("updated: 2026-01-02", 'updated: "2026-01-02 "'),
+                     (", testing", ",  "), ("## Steps", "#<!-- old --># Steps"),
+                     ("## Steps", "<!-- old -->## Steps"),
+                     ("TODO: unverified", "TODO: un<!--\n-->verified"),
                      ("During setup.", "<!-- hidden -->"),
                      ("TODO: unverified", "<!-- TODO: unverified -->"),
                      ("~~~text", "~~~~text")):
