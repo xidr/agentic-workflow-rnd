@@ -1,4 +1,4 @@
-"""Verify the shared Codex role settings and capture launcher arguments offline."""
+"""Verify maintainer and Foundry Codex settings and capture launcher arguments offline."""
 
 import argparse
 from contextlib import redirect_stderr
@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "gpt-6.3-astra"
+COMPACTION = "model_auto_compact_token_limit"
 LIMIT = 128000
 DELEGATED = {
     "builder-routine": "low",
@@ -29,13 +30,10 @@ def expect(label, actual, expected):
         raise SystemExit(f"{label}: expected {expected!r}, got {actual!r}")
 
 
-def profile(path, effort, *, native=False):
+def profile(path, effort):
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     expect(f"{path} model", data.get("model"), MODEL)
     expect(f"{path} reasoning", data.get("model_reasoning_effort"), effort)
-    # Native agents inherit the project limit unless explicitly overridden.
-    limit = data.get("model_auto_compact_token_limit", LIMIT if native else None)
-    expect(f"{path} compaction", limit, LIMIT)
     return data
 
 
@@ -48,20 +46,57 @@ def launch(script, role):
         return argv
 
 
+def expect_rejection(script, role):
+    with redirect_stderr(StringIO()):
+        try:
+            launch(script, role)
+        except SystemExit as error:
+            expect(f"{script} rejected {role}", error.code, 2)
+        else:
+            raise SystemExit(f"{script} accepted {role}")
+
+
+def check_compaction(launcher):
+    # Vary just the compaction fields in memory so read-only reviewers can run this check.
+    load = tomllib.load
+
+    def settings(stream):
+        data = load(stream)
+        if Path(stream.name).name == "config.toml":
+            data[COMPACTION] = 96000
+        elif override is None:
+            data.pop(COMPACTION, None)
+        else:
+            data[COMPACTION] = override
+        return data
+
+    role = "reviewer-routine"
+    with patch("tomllib.load", settings):
+        for override in (None, 160000):
+            argv = launch(launcher, role)
+            limits = [arg for arg in argv if arg.startswith(f"{COMPACTION}=")]
+            expect(f"{role} compaction", limits, [f"{COMPACTION}={override or 96000}"])
+        for override in (0, -1, True, "160000"):
+            expect_rejection(launcher, role)
+
+
 def check(root):
+    maintainer = root == ROOT
     config = root / ".codex"
     launcher = config / "run-role.py"
-    profile(config / "config.toml", "high")
+    planner = profile(config / "config.toml", "high")
+    expect(f"{config} default compaction", planner.get(COMPACTION), LIMIT)
     cli_roles = DELEGATED.copy()
     rejected = ["reviewer"]
-    if root == ROOT:
+    if maintainer:
         rejected.append("architect")
     else:
         cli_roles["architect"] = "xhigh"
+    native_roles = {} if maintainer else DELEGATED
 
     for folder, names in [
         ("roles", {f"{role}.config.toml" for role in cli_roles}),
-        ("agents", {f"{role}.toml" for role in DELEGATED}),
+        ("agents", {f"{role}.toml" for role in native_roles}),
     ]:
         directory = config / folder
         expect(directory, {p.name for p in directory.glob("*.toml")}, names)
@@ -69,33 +104,41 @@ def check(root):
     for role, effort in cli_roles.items():
         path = config / "roles" / f"{role}.config.toml"
         cli = profile(path, effort)
+        if maintainer:
+            limit = cli.get(COMPACTION, planner[COMPACTION])
+            if type(limit) is not int or limit <= 0:
+                raise SystemExit(f"{path}: {COMPACTION} must be a positive integer")
+        else:
+            limit = LIMIT
+            expect(f"{path} compaction", cli.get(COMPACTION), limit)
+
         command = ["codex"]
         brief = BRIEF
         if role in DELEGATED:
-            agent_path = config / "agents" / f"{role}.toml"
-            agent = profile(agent_path, effort, native=True)
-            expect(agent_path, agent.get("name"), role)
+            source, agent = path, cli
+            if role in native_roles:
+                source = config / "agents" / f"{role}.toml"
+                agent = profile(source, effort)
+                expect(source, agent.get("name"), role)
+                expect(f"{source} compaction", agent.get(COMPACTION, LIMIT), LIMIT)
             instructions = agent.get("developer_instructions", "")
             if not instructions.strip():
-                raise SystemExit(f"{agent_path}: missing instructions")
+                raise SystemExit(f"{source}: missing instructions")
             brief = instructions + "\n" + BRIEF
             sandbox = "read-only" if role.startswith("reviewer-") else "workspace-write"
-            expect(f"{path} sandbox", cli.get("sandbox_mode", "workspace-write"), sandbox)
+            mode = cli.get("sandbox_mode", None if maintainer else "workspace-write")
+            expect(f"{path} sandbox", mode, sandbox)
             command.extend(["exec", "-s", sandbox])
         command.extend(["-C", str(root), "-m", MODEL,
                         "-c", f"model_reasoning_effort={effort}",
-                        "-c", f"model_auto_compact_token_limit={LIMIT}", "--", brief])
+                        "-c", f"{COMPACTION}={limit}", "--", brief])
         expect(f"{launcher} {role}", launch(launcher, role), command)
 
     for role in rejected:
-        with redirect_stderr(StringIO()):
-            try:
-                launch(launcher, role)
-            except SystemExit as error:
-                expect(f"{launcher} rejected {role}", error.code, 2)
-            else:
-                raise SystemExit(f"{launcher} accepted {role}")
-    print(f"PASS {root}: planner, {len(cli_roles)} CLI roles, {len(DELEGATED)} native agents, "
+        expect_rejection(launcher, role)
+    if maintainer:
+        check_compaction(launcher)
+    print(f"PASS {root}: planner, {len(cli_roles)} CLI roles, {len(native_roles)} native agents, "
           f"rejected {', '.join(rejected)}")
 
 

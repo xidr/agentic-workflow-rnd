@@ -12,7 +12,7 @@ Implementation effort and review risk can differ. Changing a template default ca
 
 ## Decision
 
-Choose the builder tier for the implementation work and the reviewer tier for the risks the reviewer must investigate. Commit `f4b73a8` adopted separate criteria for the maintainer roles across CLI and native agents.
+Choose the builder tier for the implementation work and the reviewer tier for the risks the reviewer must investigate. Commit `f4b73a8` adopted separate criteria for the maintainer roles across CLI and native agents. The later [CLI-only decision](2026-12-13-maintainer-cli-roles.md) keeps these selection criteria.
 
 ## Alternatives considered
 

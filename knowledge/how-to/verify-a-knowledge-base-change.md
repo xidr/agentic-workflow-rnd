@@ -22,7 +22,10 @@ Run [the role checker](../../tools/check-codex-roles.py) from the repository roo
 python3 tools/check-codex-roles.py
 ```
 
-By default the checker tests this repository and the generalized Foundry template. Both provide three builder tiers and three reviewer tiers through the CLI and as native agents. Both reject an untiered `reviewer`. This repository rejects `architect`, while Foundry provides it as a seventh CLI role.
+By default the checker tests both sets of roles. Both reject an untiered `reviewer`.
+
+- [Maintainer roles](../../CODEX.md#roles-and-execution) include three CLI builders and three CLI reviewers. The checker rejects native role files and an `architect` command. It checks each role’s instructions, sandbox and effective compaction threshold, then tests inheritance, overrides and invalid values in memory.
+- [Foundry roles](../../templates/foundry/generalized/CODEX.md) include the six delegated roles as both CLI profiles and native agents, plus an `architect` CLI role.
 
 Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The check runs each Python launcher and intercepts the call to Codex, so no agent sessions start.
 

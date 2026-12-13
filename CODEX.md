@@ -11,8 +11,8 @@ Use the [General workflow](CODEX_GENERAL.md) for all maintainer tasks. If you re
 | Role | Responsibility | How to run it |
 |---|---|---|
 | Planner | Resolve design questions with the user, agree on scope and checks, coordinate work and report the result. | Main session |
-| Builder | Implement and verify the assigned batch. | CLI or native agent |
-| Reviewer | Independently check the assigned revision range against the request. | CLI or native agent |
+| Builder | Implement and verify the assigned batch. | Codex CLI |
+| Reviewer | Independently check the assigned revision range against the request. | Codex CLI |
 
 ### Codex CLI
 
@@ -23,11 +23,11 @@ python3 .codex/run-role.py builder-standard 'Assignment and checks'
 python3 .codex/run-role.py reviewer-standard 'Review scope, revisions, risks and results'
 ```
 
-The launcher reads [CLI profiles](.codex/roles/) and includes the [agent instructions](.codex/agents/) for builders and reviewers. CLI builders run with `workspace-write` and CLI reviewers run with `read-only`.
+Use the [CLI only](knowledge/decisions/2026-12-13-maintainer-cli-roles.md) for delegated work. Each [role profile](.codex/roles/) supplies its model, reasoning effort, sandbox and instructions. The launcher prepends those instructions to the brief and runs `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
 
-### Native agents
+### Auto-compaction
 
-Use the same builder and reviewer names as the CLI. Native agents inherit the parent session’s permissions. For enforced read-only native review, start from a read-only parent.
+The planner and all six CLI roles share the 128,000-token default in [`.codex/config.toml`](.codex/config.toml). To override it for one role, set `model_auto_compact_token_limit` to a positive integer in that role’s `.config.toml` file. Omit the key to inherit the project default. [Check the effective settings](knowledge/how-to/verify-a-knowledge-base-change.md#check-codex-roles) after a change.
 
 ## Continuing in another session
 
