@@ -2,9 +2,8 @@
 title: "Area name"
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-verified: YYYY-MM-DD
 tags: [area]
-status: active  # active | draft | outdated
+status: draft  # draft | active | outdated
 source: code, discussion, or other evidence
 ---
 

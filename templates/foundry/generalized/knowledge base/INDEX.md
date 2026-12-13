@@ -1,7 +1,7 @@
 ---
 title: Knowledge base index
 created: 2026-12-07
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [index]
 status: draft
 ---
@@ -27,17 +27,22 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 
 ## Project records
 
-Paths below are relative to this index. When setting up from a snapshot, create these directories even if they have no notes yet. As records are added, list them here or link their area overview.
+Register new records here or in the relevant area overview. When restoring a snapshot, create the top-level directories in the [layout](how-to/write-notes.md#layout) even when empty. Include `bugs/fixed/` for resolved reports and `archive/` for retired material.
 
-| Location | What to look for |
-|---|---|
-| `topics/` | How a project area works today. Start at its `_overview.md` when present. |
-| `reference/` | Identifiers, formats, paths, and conventions used by this package. |
-| `decisions/` | Dated choices, the alternatives considered, and the reasons for the outcome. |
-| `features/` | What was requested, what was agreed, what shipped, and how it was checked. |
-| `bugs/` | Open reports. Search `bugs/fixed/` for an earlier occurrence of a symptom. |
-| `archive/` | Retired material retained for historical lookup. |
+### Open bugs
+
+List open and investigating reports here. Search `bugs/fixed/` for earlier occurrences.
 
 ## Note templates
 
-[Bug](templates/bug.md) · [Decision](templates/decision.md) · [Feature](templates/feature.md) · [How-to](templates/how-to.md) · [Principle](templates/principle.md) · [Reference](templates/reference.md) · [Topic](templates/topic.md)
+Check [edit permissions](../AGENTS.md#knowledge-base) and [how to write and register a note](how-to/write-notes.md#rules). Paths are relative to this index.
+
+| What do you need to record? | Start with | Save in |
+|---|---|---|
+| A reproducible problem or an issue to investigate | [Bug](templates/bug.md) | `bugs/` |
+| A choice between alternatives and its consequences | [Decision](templates/decision.md) | `decisions/YYYY-MM-DD-short-title.md` |
+| A feature request, agreed behavior and verification | [Feature](templates/feature.md) | `features/` |
+| A repeatable procedure and how to check it | [How-to](templates/how-to.md) | `how-to/` |
+| A standing rule, its scope and observable checks | [Principle](templates/principle.md) | `principles/` |
+| Facts to look up, such as identifiers or formats | [Reference](templates/reference.md) | `reference/` |
+| How an area works today and where to start | [Topic](templates/topic.md) | `topics/` or `topics/<area>/` |

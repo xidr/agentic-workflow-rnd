@@ -16,6 +16,12 @@ Prefer automation for recurring checks with a clear pass or fail result. Pair ea
 
 Report the revision or working copy, the check performed, the result, and any gap. If the branch changes before delivery, repeat checks whose inputs changed. When reusing a result, identify the revision it covered.
 
+## Check Foundry note templates
+
+For [starter defaults and project evidence](../decisions/2026-12-13-foundry-note-templates.md), follow the installed `AGENTS.md` to the knowledge index, the seven templates and the authoring guide. Check each destination and required permission. Try a topic at both supported depths and move a resolved bug, checking links in both directions. Follow the verification links to the bug template's Fix heading.
+
+Repeat on a populated copy before adopting new defaults. Include an accepted decision with a local exception, an older feature with a yes/no check and a procedure missing a creation date. Compare the records, index and local checks before and after the upgrade. A fresh copy of the decision template should still start as a proposal. Remove the temporary plan from the test copy and confirm that evidence remains reachable.
+
 ## Check delegation approval
 
 Start at the [maintainer rules](../../AGENTS.md#hard-rules) and each staged package’s `AGENTS.md`. Follow General, Planner and Architect to their local approval procedure. Compare the two default rules and procedures. Walk through these cases without sending project data.

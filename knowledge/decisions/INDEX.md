@@ -14,6 +14,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | How does a question reach the Foundry architect? | [Keep the planner and architect in separate chats](2026-12-13-architect-chat.md) |
 | How can a Foundry architect review a design before a feature plan exists? | [Review Foundry architecture before implementation](2026-12-12-foundry-architecture.md) |
 | Which Foundry principles apply after setup or upgrade? | [Adopt project principles locally](2026-12-13-foundry-principles.md) |
+| How should new Foundry notes record adoption and verification? | [Separate starter defaults from project evidence](2026-12-13-foundry-note-templates.md) |
 | Why do maintainers delegate through the CLI? | [Use CLI roles with a shared default](2026-12-13-maintainer-cli-roles.md) |
 | When can a coordinator launch a builder or reviewer without asking again? | [Standing CLI authorization](2026-12-13-standing-delegation.md) replaces the [earlier task-only default](2026-12-12-delegation-approval.md) for covered assignments. |
 | Why does the main chat have a higher compaction threshold than delegated work? | [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) |

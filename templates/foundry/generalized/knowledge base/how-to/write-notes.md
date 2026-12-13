@@ -8,7 +8,7 @@ status: draft
 
 # Writing and reading knowledge-base notes
 
-Start from the template for the note type. Register it in the main index or the relevant area overview. Keep conclusions, preserve decision history and link to the note that owns the current guidance.
+Check [edit permissions](../../AGENTS.md#knowledge-base) before changing a protected note. Choose a [note template](../INDEX.md#note-templates). Register it in the main index or the relevant area overview. Keep conclusions, preserve decision history and link to the note that owns the current guidance.
 
 ## Layout
 
@@ -16,13 +16,13 @@ Start from the template for the note type. Register it in the main index or the 
 knowledge base/
 ├── INDEX.md          # map of the notes (start here)
 ├── gotchas.md        # Foundry behavior shared by systems and modules
-├── architecture/    # dependency map, responsibilities and implementation index
+├── architecture/     # dependency map, responsibilities and implementation index
 ├── principles/       # project rules and adoption status in _overview.md
-├── topics/<area>/    # how an area is shaped and why: _overview.md + one note per subject
+├── topics/           # individual notes or <area>/_overview.md and its subjects
 ├── how-to/           # procedures someone will repeat
 ├── reference/        # lookup material: paths, ids, specs, conventions, rule extracts
-├── decisions/        # YYYY-MM-DD-short-title.md, never rewritten
-├── features/         # one record per feature built
+├── decisions/        # YYYY-MM-DD-short-title.md, preserve the reasoning
+├── features/         # requests, agreed behavior and results
 ├── bugs/             # open bug reports: <short-title>.md
 │   └── fixed/        # fixed, wontfix and outdated reports; not indexed, found by search
 ├── archive/<area>/   # retired material for historical lookup
@@ -33,14 +33,16 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 
 ## Rules
 
-- **One idea per file**, lowercase-kebab-case names; decisions start with their date. **Start from the template for the note type** and fill in its frontmatter.
+- Give each note one subject and a lowercase-kebab-case filename. Copy the template to its destination. Fill the applicable fields and replace prompts with findings or explicit gaps. Remove unused optional prompts.
+- Quote YAML text when a colon or number sign could introduce a mapping or comment. Use `YYYY-MM-DD` dates. Set `created` on creation and change `updated` on edits where the note uses these fields. Decisions use their own [dated format](#decision-records).
+- Start topics, references and procedures as `draft`. Mark them `active` when ready for project use. Add `verified` only after checking the relevant claim against the named source or running the procedure. Record the date and identify the revision or edition checked. If the claim changes, recheck it or remove the stale date and identify the remaining gap.
 - **Conclusions, not transcripts.** Link to code rather than paraphrasing it; write what a newcomer couldn't learn from five minutes with the code: why it's shaped this way, what depends on it, what is half-finished.
 - **Links** use Markdown with a descriptive label and a path relative to the file containing the link. From `INDEX.md`, use `[Write notes](how-to/write-notes.md)`. From a topic subfolder, use `[Write notes](../../how-to/write-notes.md)`. Keep the `.md` extension and any section fragment.
 - **Size:** topic notes under ~60 lines. When an area outgrows one file it becomes `topics/<area>/` with an `_overview.md` that links the rest. Reference notes may be longer.
 - **Register every note**, alphabetically within its section. Use `INDEX.md` entries of the form `- [Title](path.md): summary. Read when: …`. Register each topic subfolder's notes in its own `_overview.md`, architecture subjects in the [architecture overview](../architecture/_overview.md) and diagram pages in their [level indexes](../architecture/_overview.md#diagrams), and principles in the [principles overview](../principles/_overview.md). Keep gotchas alphabetical within their headings.
-- **Update, don't duplicate.** Edit the existing note and change `updated`. `verified:` changes only after a real check against the code.
+- Update the existing note that owns the subject. Follow the specific lifecycle for [decisions](#decision-records), [principles](../principles/_overview.md#adopt-or-revise-a-principle) and [feature and bug records](#when-to-write-what).
 - **Example.** Record a shared interface in [Component boundaries](../architecture/component-boundaries.md), its rationale in the decision record and a test outcome in the feature record. Link the records so each fact has one owner.
-- **Never delete a note.** Set `status: outdated` and link the replacement, or move a retired area to `archive/<area>/`.
+- Keep every note, including retired records. Never delete one. Use `outdated` where the note type supports it and link the replacement when available. Move a retired area to `archive/<area>/`.
 - **Decisions are replaced by a new record.** Preserve the original reasoning. Change the earlier record’s frontmatter when a later decision replaces it. Fixing a typo or a broken link is fine. Link the successor from the index and describe the scope of any partial replacement.
 - **No secrets** (passwords, keys, tokens, personal IDs) or content the project lacks permission to distribute. Installed files may be served to clients.
 - **Ask before** large restructures (moving or renaming many files).

@@ -2,9 +2,8 @@
 title: "Do X"
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-verified: YYYY-MM-DD
 tags: [procedure, area]
-status: active  # active | draft | outdated
+status: draft  # draft | active | outdated
 source: where this procedure came from
 ---
 

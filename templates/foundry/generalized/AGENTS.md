@@ -78,5 +78,5 @@ decision, procedure, or symptom has never been recorded.
 
 Follow [Write notes](knowledge%20base/how-to/write-notes.md). Update the note that owns
 the information and register it in the main index or its area overview. Use
-relative Markdown links. Change `verified:` after checking the claim against
-the implementation. Preserve earlier decision reasoning and link its successor.
+relative Markdown links. Follow the [verification guidance](knowledge%20base/how-to/write-notes.md#rules)
+before dating a check. Preserve earlier decision reasoning and link its successor.

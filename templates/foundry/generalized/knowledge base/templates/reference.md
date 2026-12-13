@@ -2,9 +2,8 @@
 title: "Subject"
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-verified: YYYY-MM-DD
 tags: [reference, area]
-status: active  # active | draft | outdated
+status: draft  # draft | active | outdated
 source: code path, specification, book and page, or URL
 ---
 

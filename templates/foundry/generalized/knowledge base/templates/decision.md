@@ -2,7 +2,7 @@
 title: "Decision title"
 date: YYYY-MM-DD
 # proposed | accepted | replaced | replaced in part
-status: accepted
+status: proposed
 # Path relative to this record.
 # replaced_by: "YYYY-MM-DD-newer-record.md"
 # Use only with status: replaced in part.
