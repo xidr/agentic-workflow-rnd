@@ -1,7 +1,7 @@
 ---
 title: Writing and reading knowledge-base notes
 created: 2026-11-11
-updated: 2026-12-07
+updated: 2026-12-12
 tags: [knowledge-base, process]
 status: draft
 ---
@@ -87,7 +87,7 @@ from urllib.parse import unquote, urlsplit
 vault = Path("knowledge base").resolve()
 repo = vault.parent
 notes = set(vault.rglob("*.md"))
-entry_files = ("AGENTS.md", "CODEX.md")
+entry_files = ("AGENTS.md", "CODEX.md", "CODEX_PLANNER.md", "CODEX_ARCHITECT.md")
 templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md", "bug.md", "principle.md"}
 decision_headings = ["Context", "Decision", "Alternatives", "Consequences"]
 indexed = set()

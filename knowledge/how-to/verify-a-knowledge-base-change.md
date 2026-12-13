@@ -22,10 +22,10 @@ Run [the role checker](../../tools/check-codex-roles.py) from the repository roo
 python3 tools/check-codex-roles.py
 ```
 
-By default the checker tests both sets of roles. Both reject an untiered `reviewer`.
+By default the checker tests both sets of roles. Both reject an untiered `reviewer` and native role files. The checker verifies the CLI instructions and sandbox for each delegated role and tests rejection of missing or writable reviewer sandbox settings.
 
-- [Maintainer roles](../../CODEX.md#roles-and-execution) include three CLI builders and three CLI reviewers. The checker rejects native role files and an `architect` command. It checks the [main chat and CLI defaults](../../CODEX.md#auto-compaction) separately, verifies each role’s instructions, sandbox and effective threshold, then tests inheritance, overrides and invalid values in memory.
-- [Foundry roles](../../templates/foundry/generalized/CODEX.md) include the six delegated roles as both CLI profiles and native agents, plus an `architect` CLI role.
+- [Maintainer roles](../../CODEX.md#roles-and-execution) include three CLI builders and three CLI reviewers. The checker also rejects an `architect` command here. It checks the [main chat and CLI defaults](../../CODEX.md#auto-compaction) separately, verifies each role’s instructions, sandbox and effective threshold, then tests inheritance, overrides and invalid values in memory.
+- [Foundry roles](../../templates/foundry/generalized/CODEX.md) include six delegated CLI profiles and the interactive `architect`. Check the installed routes to the [Planner](../../templates/foundry/generalized/CODEX_PLANNER.md) and [Architect](../../templates/foundry/generalized/CODEX_ARCHITECT.md) workflows and confirm that the architect command opens an interactive session while builders and reviewers use `codex exec`.
 
 Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The check runs each Python launcher and intercepts the call to Codex, so no agent sessions start.
 

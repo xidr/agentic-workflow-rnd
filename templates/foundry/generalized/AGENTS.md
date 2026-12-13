@@ -1,15 +1,6 @@
 # Agent instructions
 
-Start at the [knowledge index](knowledge%20base/INDEX.md). Codex uses [the Codex workflow](CODEX.md). A delegated builder or reviewer follows its assignment in the supplied checkout.
-
-## User-assigned role
-
-The user chooses the role for each planner or architect chat. If the assignment is unclear, ask which role the user wants before starting either workflow.
-
-- [Work as a planner](knowledge%20base/how-to/work-as-a-planner.md) when the user asks you to plan a feature.
-- [Work as an architect](knowledge%20base/how-to/architecture/work-as-an-architect.md) when the user assigns architecture design, documentation, review, or a decision.
-
-When a plan needs an architecture decision, the planner gives the user a prompt for a separate architect chat. The user brings the agreed decision back to the original planner chat and asks the planner to continue.
+Start at the [knowledge index](knowledge%20base/INDEX.md).
 
 ## What this is
 
@@ -19,17 +10,40 @@ During setup, fill in these project facts from the receiving package and its ope
 - **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision.
 - **Test environment** — Record the approved test world, host system and test roles. For a module, identify which module to enable in that world. Keep credentials outside the repository.
 
+## Available workflows
+
+| Assignment | Use it for | Expected result |
+|---|---|---|
+| [Planner](knowledge%20base/how-to/work-as-a-planner.md) | Plan and deliver a feature or fix | An approved plan, verified batches and a delivery report |
+| [Architect](knowledge%20base/how-to/architecture/work-as-an-architect.md) | Design, document or review architecture, or resolve a planner’s question | A design, documentation, findings or a decision for the planner |
+| Read-only inquiry | Answer a question or compare existing behavior | An answer with evidence and remaining uncertainty |
+
+Answer inquiries directly. The user assigns the planner or architect role to a chat. If the assignment is unclear, ask before starting either workflow. When a planner needs an architecture decision, the user takes the prompt to a separate architect chat and brings the decision back to the planner.
+
+## AI-specific instructions
+
+Codex users follow [CODEX.md](CODEX.md) to the assigned workflow. Delegated builders and reviewers go directly to [delegated work](CODEX.md#delegated-work).
+
+## Hard rules
+
+- Stay within the agreed scope. Treat investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
+- Before editing, identify the target, planned changes and checks. Resolve uncertainties that affect scope, behavior, destination or verification with the user. Delegated roles follow the approved plan and raise questions with the planner.
+- Apply the [principles adopted by this project](knowledge%20base/principles/_overview.md) throughout the task.
+- For runtime changes, start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Complete the [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan.
+- Prepare changes in an isolated task worktree. Reuse an existing assignment at its current path. Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
+- Preserve existing work, including overlapping local edits. Resolve conflicts before replacing it. Keep unrelated changes out of commits and delivery.
+- Keep credentials, private browser artifacts and task-generated `PLAN.md` files out of the delivered tree.
+- Verify affected behavior through its normal entry points. For [live checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md), identify the deployed revision and test environment. Record role, action, expected result, observation and reasons for pending steps. Isolate sessions when comparing roles.
+- Obtain user authorization before merging or updating an installed package. If Foundry serves the destination checkout, include the live update in the merge approval. Follow the [delivery procedure](knowledge%20base/how-to/merge-a-task-branch.md) and verify each approved destination. The user controls the service and pushes changes.
+- Keep reports concise. Lead with the outcome, what was verified and where, and any remaining decisions or checks.
+
 ## Commands
 
-The included CLI launcher requires Python 3.11 or later and Codex CLI on PATH. Fill the remaining rows from the project's scripts and procedures. Mark a check inapplicable when the project has no corresponding tool or artifact. Run commands from the assigned checkout. Use the project procedures for checks
-that depend on a running service, a particular user role, or generated data.
+Fill in the project’s commands and procedures. Mark a check inapplicable when the project has no corresponding tool or artifact. Run commands from the assigned checkout. Follow local procedures for checks involving a running service, a user role or generated data.
 
 | Task | Command or procedure |
 |---|---|
 | Set up a task checkout | <setup command and documentation-only exception> |
-| Start a separate architect chat | `python3 .codex/run-role.py architect '<architect brief>'` |
-| Launch a CLI builder | `python3 .codex/run-role.py builder-standard '<batch brief>'`. Choose the [builder tier](CODEX.md#3-approve-and-record-the-plan) and supply the absolute checkout, branch, steps and checks. |
-| Launch a CLI reviewer | `python3 .codex/run-role.py reviewer-standard '<review brief>'`. Substitute the [selected review tier](CODEX.md#choose-the-review-tier) and include the checkout, branch, base, tested commit, risk, affected callers and check results. CLI reviewers run read-only. |
 | Run targeted tests | <command> |
 | Run the full suite | <command> |
 | Lint | <command and applicable paths> |
@@ -37,24 +51,6 @@ that depend on a running service, a particular user role, or generated data.
 | Validate in the application | [Live Foundry checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md) |
 | Check knowledge notes | [Write notes](knowledge%20base/how-to/write-notes.md) |
 | Verify a commit or delivery | [Commit and test](knowledge%20base/how-to/commit-and-test.md) |
-
-## Hard rules
-
-- Be concise when answering the user. Lead with the answer or outcome and include only the details the user needs to understand it, verify it, or decide what to do next.
-- Apply the [accepted principles](knowledge%20base/principles/_overview.md) when
-  planning, implementing, and reviewing. For runtime changes, start at the
-  [architecture implementation index](knowledge%20base/architecture/_overview.md#task-index).
-- Before presenting a finished feature plan, complete the
-  [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint).
-  Trace the normal entry points, the code that owns the behavior, and affected callers.
-- Reuse the worktree assigned to the task at its existing path, including an
-  IDE-managed worktree. If none is assigned, create `.worktree/<task-name>/`
-  at the root of this project's main checkout. Verify the checkout root and
-  branch before editing. Leave other tasks' worktrees alone.
-- Keep credentials, private browser artifacts, and `PLAN.md` out of the delivered tree.
-- For browser checks, identify the deployed revision and test environment.
-  Record the role, action, expected result, observation, and reason for any
-  pending step. Use isolated sessions when comparing roles.
 
 ## Knowledge base
 

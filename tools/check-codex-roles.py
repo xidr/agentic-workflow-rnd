@@ -81,6 +81,24 @@ def check_compaction(launcher):
             expect_rejection(launcher, role)
 
 
+def check_reviewer_sandbox(launcher):
+    # A missing or misconfigured review sandbox must never start a writable session.
+    load = tomllib.load
+
+    def settings(stream):
+        data = load(stream)
+        if Path(stream.name).name == "reviewer-routine.config.toml":
+            if mode is None:
+                data.pop("sandbox_mode", None)
+            else:
+                data["sandbox_mode"] = mode
+        return data
+
+    with patch("tomllib.load", settings):
+        for mode in (None, "workspace-write"):
+            expect_rejection(launcher, "reviewer-routine")
+
+
 def check(root):
     maintainer = root == ROOT
     config = root / ".codex"
@@ -96,11 +114,10 @@ def check(root):
         rejected.append("architect")
     else:
         cli_roles["architect"] = "xhigh"
-    native_roles = {} if maintainer else DELEGATED
 
     for folder, names in [
         ("roles", {f"{role}.config.toml" for role in cli_roles}),
-        ("agents", {f"{role}.toml" for role in native_roles}),
+        ("agents", set()),
     ]:
         directory = config / folder
         expect(directory, {p.name for p in directory.glob("*.toml")}, names)
@@ -117,32 +134,25 @@ def check(root):
             expect(f"{path} compaction", cli.get(COMPACTION), limit)
 
         command = ["codex"]
-        brief = BRIEF
+        instructions = cli.get("developer_instructions", "")
+        if not instructions.strip():
+            raise SystemExit(f"{path}: missing instructions")
+        brief = instructions + "\n" + BRIEF
         if role in DELEGATED:
-            source, agent = path, cli
-            if role in native_roles:
-                source = config / "agents" / f"{role}.toml"
-                agent = profile(source, effort)
-                expect(source, agent.get("name"), role)
-                expect(f"{source} inherits planner compaction", agent.get(COMPACTION), None)
-            instructions = agent.get("developer_instructions", "")
-            if not instructions.strip():
-                raise SystemExit(f"{source}: missing instructions")
-            brief = instructions + "\n" + BRIEF
             sandbox = "read-only" if role.startswith("reviewer-") else "workspace-write"
-            mode = cli.get("sandbox_mode", None if maintainer else "workspace-write")
-            expect(f"{path} sandbox", mode, sandbox)
+            expect(f"{path} sandbox", cli.get("sandbox_mode"), sandbox)
             command.extend(["exec", "-s", sandbox])
         command.extend(["-C", str(root), "-m", MODEL,
                         "-c", f"model_reasoning_effort={effort}",
                         "-c", f"{COMPACTION}={limit}", "--", brief])
         expect(f"{launcher} {role}", launch(launcher, role), command)
 
+    check_reviewer_sandbox(launcher)
     for role in rejected:
         expect_rejection(launcher, role)
     if maintainer:
         check_compaction(launcher)
-    print(f"PASS {root}: planner, {len(cli_roles)} CLI roles, {len(native_roles)} native agents, "
+    print(f"PASS {root}: planner, {len(cli_roles)} CLI roles, no native agents, "
           f"rejected {', '.join(rejected)}")
 
 

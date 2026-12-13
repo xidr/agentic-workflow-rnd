@@ -24,6 +24,6 @@ The planner can carry the agreed design directly into the plan. Role checks must
 
 ## Related knowledge
 
-[Plan a change](../../CODEX_GENERAL.md#plan-and-implement-a-change) · [Maintainer roles](../../CODEX.md#roles-and-execution) · [Foundry assignments](../../templates/foundry/generalized/AGENTS.md#user-assigned-role) · [Prefer simplicity](../principles.md#prefer-simplicity-and-avoid-unnecessary-complexity) · [Instruction structure](2026-12-12-agent-and-workflow-instructions.md)
+[Plan a change](../../CODEX_GENERAL.md#plan-and-implement-a-change) · [Maintainer roles](../../CODEX.md#roles-and-execution) · [Foundry assignments](../../templates/foundry/generalized/AGENTS.md#available-workflows) · [Prefer simplicity](../principles.md#prefer-simplicity-and-avoid-unnecessary-complexity) · [Instruction structure](2026-12-12-agent-and-workflow-instructions.md)
 
 [Maintainer decisions](INDEX.md) · [How to record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision)

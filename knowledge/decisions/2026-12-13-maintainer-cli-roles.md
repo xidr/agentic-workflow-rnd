@@ -12,7 +12,7 @@ At `482b95d`, the maintainer CLI launcher read settings from one file and instru
 
 ## Decision
 
-On 2026-12-13 the user approved CLI-only delegation for this repository and a shared 128,000-token auto-compaction default with optional per-role overrides. The planner stays in the main session. Foundry templates keep their existing roles.
+On 2026-12-13 the user approved CLI-only delegation for this repository and a shared 128,000-token auto-compaction default with optional per-role overrides. The planner stays in the main session. For the separate project template, see the [Foundry workflow decision](2026-12-12-foundry-cli-workflows.md).
 
 [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) replaces the shared threshold for the planner. CLI-only delegation, the shared CLI default and per-role overrides still apply.
 

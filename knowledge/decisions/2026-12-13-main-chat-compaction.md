@@ -14,7 +14,7 @@ The planner can carry decisions across several batches. Each builder or reviewer
 
 On 2026-12-13 the user chose 192,000 tokens for main chats in this repository. This replaces the planner’s part of the [shared default](2026-12-13-maintainer-cli-roles.md). The six CLI roles keep their shared 128,000-token default and optional per-role overrides. The original change in `b547cc1` covered only this repository.
 
-On 2026-12-13 the user extended the same main chat default to the [generalized Foundry template](../../templates/foundry/generalized/CODEX.md#4-assign-one-batch). The planner and architect both run as interactive chats. The architect launcher supplies its own threshold, so both settings must agree. Existing installations retain their local settings until upgraded.
+On 2026-12-13 the user extended the same main chat default to the [generalized Foundry template](../../templates/foundry/generalized/CODEX.md#models-and-auto-compaction). The planner and architect both run as interactive chats. The architect launcher supplies its own threshold, so both settings must agree. Existing installations retain their local settings until upgraded.
 
 ## Alternatives considered
 
