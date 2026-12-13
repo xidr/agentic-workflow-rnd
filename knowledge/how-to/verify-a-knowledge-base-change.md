@@ -22,6 +22,7 @@ Start at the [maintainer rules](../../AGENTS.md#hard-rules) and each staged pack
 
 - A pre-plan design review has approval for the proposal only. The first implementation review needs additional coverage for the diff and test results.
 - The user explicitly covers all batch and corrective reviews for this task. After a handoff, a second review within scope proceeds without another request. A builder, a different service or extra private inputs outside that scope require a new decision.
+- During a batch, follow the [planner’s prompt](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) into a separate chat. Withdraw review permission there. Carry the withdrawal back in the [return message](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) and confirm the planner stops affected launches while retaining unrelated permissions.
 - Automatic approval review rejects a required launch. Identify the blocked action and what remains unchecked. Confirm the instructions preserve independent review, host restrictions and separate delivery approval.
 
 Check that a populated upgrade retains stricter local sharing rules. Report walkthroughs separately from actual launches. [Why approval follows the task](../decisions/2026-12-12-delegation-approval.md)

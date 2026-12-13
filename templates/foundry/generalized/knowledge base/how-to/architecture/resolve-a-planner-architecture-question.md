@@ -14,7 +14,7 @@ Use this procedure in the architect session when the user brings a question from
 
 ## Steps
 
-1. **Restate the decision.** Read the planner’s requested behavior, draft approach, revision, known callers, and evidence. Express the unresolved question in one sentence. For example, “When a user reopens a saved result, which component decides what that user may see?”
+1. **Restate the decision.** Read the planner’s requested behavior, draft approach, revision, known callers, and evidence. Check the [delegation approval](../../../CODEX.md#delegation-approval) carried in the prompt against the user’s current instructions before assigning work. Express the unresolved question in one sentence. For example, “When a user reopens a saved result, which component decides what that user may see?”
 
 2. **Verify the premise.** Locate the owning note in the [architecture task index](../../architecture/_overview.md#task-index) and trace the named callers. Search for additional entry points that share the contract. Identify where the paths genuinely differ and what each caller needs to remain compatible.
 
@@ -37,6 +37,8 @@ Use this procedure in the architect session when the user brings a question from
 > **Verification:** <test or live check for each affected path; identify evidence already available and checks still pending>
 >
 > **Record:** <source revision, user agreement and existing or updated note, section, checkout and revision or unstaged changes. For pending edits, give the exact wording, intended location and responsible planner>
+>
+> **Delegation approval** — <current service, roles, material and repeat work authorized for this task, or none. Include restrictions, revocations and pending requests, especially changes made in this chat.>
 >
 > Continue planning with this decision.
 

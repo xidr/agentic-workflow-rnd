@@ -43,6 +43,8 @@ Give the user a prompt that makes sense in a fresh session. Fill in the paths, r
 >
 > The affected entry points are <callers and what each relies on>. The evidence is <code, tests, observations, or conflicting examples>.
 >
+> **Delegation approval** — <service, roles, material and repeat work the user authorized for this task, or none. Include restrictions, revocations and pending requests.>
+>
 > Please settle this question: <specific decision about ownership or shared behavior>.
 >
 > Start at the architect guide in the project’s `AGENTS.md` and follow “Resolve a planner’s architecture question.” Check for other affected callers, settle the design with me, and give me a decision I can take back to the planner.
@@ -50,6 +52,8 @@ Give the user a prompt that makes sense in a fresh session. Fill in the paths, r
 ## Resume planning
 
 When the user brings back the architect’s decision and asks you to continue, verify the decision against the cited source and user agreement. Locate the recorded note by checkout and revision, or include pending wording and its destination as the first affected plan step. Verify the approved record in the feature checkout before implementing the dependent change. Use the agreed owner, caller obligations, migration scope, and verification cases in the finished plan. Ask the user to approve that plan separately.
+
+Before delegating again, reconcile the returned [delegation approval](../../../CODEX.md#delegation-approval) with the user’s instructions. Apply withdrawals and narrower limits immediately. Resolve any uncertainty about the affected permission before relying on it.
 
 If a builder raised the question mid-batch, identify which plan steps the decision changes and revise those steps before resuming the affected work.
 
