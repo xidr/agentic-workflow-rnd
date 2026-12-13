@@ -8,6 +8,8 @@ For a question or investigation, answer with what you found, where you checked a
 
 ## Plan and implement a change
 
+Plans can stay in chat. When using `PLAN.md`, give each batch and each actionable step a Markdown checkbox (`- [ ]`). The planner checks off each step (`- [x]`) as it finishes, including delegated work. The planner marks a batch complete only after implementation, verification, commit and independent review, with all findings resolved.
+
 1. **Agree on the outcome.** Follow the [planning and worktree rules](AGENTS.md#hard-rules). Name the destination and the checks that will demonstrate success. When design choices arise, [discuss the trade-offs directly with the user](knowledge/decisions/2026-12-13-maintainer-planner.md) and include the agreed choice in the plan.
 2. **Prepare the checkout.** Confirm the assigned root, branch, starting revision and local changes. For work in a receiving project, follow its own instructions for changes and commits and preserve its local decisions in its own knowledge base.
 3. **Implement a verifiable batch.** Keep related changes together. [Record significant maintainer decisions](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) alongside the affected instructions. For larger tasks, split the work where each result can be checked independently. Implement the batch or [assign a builder](#delegated-work).
