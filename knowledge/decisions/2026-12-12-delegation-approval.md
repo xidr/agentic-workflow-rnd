@@ -1,7 +1,7 @@
 ---
 title: "Scope delegation approval to the task"
 date: 2026-12-12
-status: accepted
+status: replaced in part
 ---
 
 # Scope delegation approval to the task
@@ -13,6 +13,8 @@ During the architecture work delivered at `b6d392e`, the user had approved shari
 ## Decision
 
 On 2026-12-12 the user approved applying scoped delegation approval to this repository and the generalized Foundry template. The coordinator checks permission before launching a role. The user can authorize the expected work with the plan or separately for an earlier assignment. A change of task, recipient, role or material requires checking what the user actually covered.
+
+[Standing CLI authorization](2026-12-13-standing-delegation.md) replaces the task-only default for covered builders and reviewers. Checks before launch, limits on sharing, task-specific exceptions and handling of blocked launches still apply.
 
 ## Alternatives considered
 

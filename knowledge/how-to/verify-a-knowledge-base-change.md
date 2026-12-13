@@ -7,7 +7,7 @@ Start with the intended result, the checkout or source revision under test, and 
 | Maintainer note or index | Start at the maintainer’s entry point and follow the affected links, including heading fragments. For a move, search for the old path. | The reader can reach the answer or complete the procedure. |
 | Distributed template | [Stage the selected template](assemble-a-foundry-template.md) in a fresh directory, including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
-| Delegation approval | [Trace approval before launch](#check-delegation-approval) in both workflows. | Covered reviews proceed once authorized. Expanded scope and blocked launches remain visible. |
+| Delegation approval | [Trace approval before launch](#check-delegation-approval) in both workflows. | Covered launches proceed without a new sharing request. Uncertain matches, expanded scope and blocked launches remain visible. |
 | Codex configuration or role | Run the [role checks](#check-codex-roles) and inspect the instructions and paths in the checkout that uses them. | Each changed role resolves its instructions and points to files present in that checkout. |
 | Snapshot | Restore the recorded files and empty directories into a fresh scratch directory. Compare the restored inventory and file contents with the named source. | Paths and contents match the stated scope, and a link between two captured notes still works. [Render a snapshot](render-a-knowledge-base-snapshot.md) |
 | Upgrade to an existing project | Inspect the target diff, follow the changed route from its own entry point, and check affected local rules and decisions against the pre-upgrade revision. | The requested change is reachable and every material change to local guidance is accounted for. [Upgrade a project](upgrade-a-project-knowledge-base.md) |
@@ -20,12 +20,13 @@ Report the revision or working copy, the check performed, the result, and any ga
 
 Start at the [maintainer rules](../../AGENTS.md#hard-rules) and each staged package’s `AGENTS.md`. Follow General, Planner and Architect to their local approval procedure. Compare the two default rules and procedures. Walk through these cases without sending project data.
 
-- A pre-plan design review has approval for the proposal only. The first implementation review needs additional coverage for the diff and test results.
-- The user explicitly covers all batch and corrective reviews for this task. After a handoff, a second review within scope proceeds without another request. A builder, a different service or extra private inputs outside that scope require a new decision.
-- During a batch, follow the [planner’s prompt](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) into a separate chat. Withdraw review permission there. Carry the withdrawal back in the [return message](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) and confirm the planner stops affected launches while retaining unrelated permissions.
-- Automatic approval review rejects a required launch. Identify the blocked action and what remains unchecked. Confirm the instructions preserve independent review, host restrictions and separate delivery approval.
+- With standing approval and a confirmed match, trace a design review, a builder assignment and a corrective review. Repeat for a new assigned task in the same repository. Expect no new sharing request. Check that the normal plan, protected edit and delivery approvals still apply.
+- Change one condition at a time. Try an unconfirmed sign-in, another account or workspace, a different service, a different repository, a custom role or extra material. Check for explicit coverage or pause the affected launch. Exclude secrets and unrelated private data in every case.
+- Try a fresh installation without local approval and an upgrade with stricter limits. A proposal-only review grant cannot authorize implementation diffs or builders. An explicit grant covering batch and corrective reviews permits both within its scope.
+- Carry the [planner’s prompt](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) into a separate chat. Check the match there. Withdraw review permission and carry it back in the [return message](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message). Confirm the planner honors the withdrawal even with standing approval.
+- Simulate an automatic approval denial. Check that the coordinator stops that launch, reports the gap and preserves the independent review requirement. Standing authorization cannot override host controls.
 
-Check that a populated upgrade retains stricter local sharing rules. Report walkthroughs separately from actual launches. [Why approval follows the task](../decisions/2026-12-12-delegation-approval.md)
+Report walkthroughs separately from actual launches. [Why authorization can carry across tasks](../decisions/2026-12-13-standing-delegation.md)
 
 ## Check Codex roles
 

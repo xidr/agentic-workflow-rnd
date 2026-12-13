@@ -26,13 +26,29 @@ The launcher prepends the instructions from the [selected profile](.codex/roles/
 
 ## Delegation approval
 
-1. **Check before launch.** The coordinator identifies the service the CLI will use and checks the user’s latest instructions for this task. Even a read-only reviewer can send the brief, project instructions, file contents and command output to that service. Approval to edit or adopt a design alone does not cover sharing.
-2. **Ask once for the expected work.** Ask for missing permission with the plan or before the affected launch, whichever comes first. Name the recipient, roles, purpose, relevant material and any repeat work. Wait for the answer before sending anything outside the approved scope.
-3. **Keep the assignment bounded.** Summarize the user’s answer and limits in the task chat for later batches and handoffs. Check each launch against that answer, including any later restrictions. Give the delegate explicit limits on files and checks. Exclude secrets and unrelated private data. If the assignment cannot stay within those limits, do not launch. State the relevant scope in any execution approval request.
+Use the [local delegation setting](AGENTS.md#what-this-is). Standing authorization requires the project user’s approval. Otherwise check for [explicit permission](#when-permission-is-missing) under the same assignment limits.
 
-> May I send the relevant project instructions, changed code and test results to OpenAI’s Codex service for this task’s read-only batch reviews and reviews of fixes?
+### Check every assignment
 
-A yes to this example covers repeat reviews of fixes. It excludes builders and other services. Adapt the question to the actual assignment. Sharing permission grants no authority to edit, merge or deploy.
+Before each launch, identify the service and verify the assigned repository, checkout, task and role. Apply stricter local rules, the user’s latest limits and any withdrawal immediately. A review-only restriction excludes builders. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
+
+Limit the brief, files and commands to the assignment. Share only necessary project instructions, task files, diffs and check results. Even a read-only reviewer can send file contents and command output. Exclude secrets and unrelated private data. If a delegate cannot stay within those limits, do not launch.
+
+### When standing authorization applies
+
+With standing approval, use the project’s Codex CLI builders and reviewers across user-assigned tasks in this repository without another sharing request. This covers design reviews, implementation, batch reviews and corrections. Additional custom roles require explicit coverage.
+
+The CLI and coordinating chat must both use OpenAI through the same approved account and workspace. Establish the match using trusted account and workspace information or the user’s confirmation for this setup. A sign-in method alone cannot establish a match. Reuse confirmation while the setup is unchanged. Recheck after a sign-in, workspace, host, provider or routing change. Never request credentials.
+
+### When permission is missing
+
+If standing authorization is absent, uncertain or exceeded, check for explicit permission covering the actual service, account and workspace, repository, task, roles and material. A task-specific exception stays within its stated scope. Approval of a design or edit alone grants no sharing permission.
+
+Pause any uncovered launch. Ask once for the missing confirmation or permission, naming the recipient, purpose, roles, material and repeat work. Wait for the answer. Continue independent work.
+
+### Handoffs and host approvals
+
+Summarize the basis, limits and any withdrawal in the task chat and carry them through handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse. State the relevant scope in any execution approval request.
 
 If automatic approval review blocks a launch, stop that launch. Continue independent work. Use a materially safer permitted alternative only if it meets the same requirements. Otherwise report the blocked action, reason, risk and outstanding check. Ask for missing authorization only if it can resolve the block. Never bypass a denial or count a blocked review as complete.
 

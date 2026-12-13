@@ -8,6 +8,7 @@ During setup, fill in these project facts from the receiving package and its ope
 
 - **Package** — Describe its purpose here. Record its ID, version, supported Foundry versions and entry points in the [package map](knowledge%20base/architecture/current-system-map.md) using the package manifest (`system.json` or `module.json`).
 - **Languages** — Record the working language, promised player-facing locales and any fallback or translated-content conventions. Link the owning procedure when applicable.
+- **Delegation** — During setup, record whether the user approves [standing CLI authorization](CODEX.md#delegation-approval) for this repository and any narrower limits. Until approved, use explicit permission. Keep account identifiers and credentials out of the project.
 - **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision and any corresponding artifact.
 - **Test environment** — Record the approved test world, host system and test roles. For a module, identify which module to enable in that world. Keep credentials outside the repository.
 
@@ -30,7 +31,7 @@ Codex users follow [CODEX.md](CODEX.md) to the assigned workflow. Delegated buil
 - Stay within the agreed scope. Treat investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
 - Before editing, identify the target, planned changes and checks. Resolve uncertainties that affect scope, behavior, destination or verification with the user. Delegates follow the assigning planner’s or architect’s brief and return unresolved questions to that coordinator. A read-only assignment never authorizes edits.
 - Keep the planner and architect in separate chats. The user manually carries the [planner’s prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) to the architect and brings the [decision](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) back. Neither coordinator may launch the other or send the handoff directly.
-- Before [delegating through an external service](CODEX.md#delegation-approval), confirm the user has authorized the task, service, roles and material to share. Reuse that approval within its scope. Ask only for what is missing.
+- Check [delegation approval](CODEX.md#delegation-approval) before every launch. Use standing authorization for covered Codex CLI builders and reviewers without prompting again. Honor narrower restrictions and ask only for missing permission.
 - Apply the [active project principles](knowledge%20base/principles/_overview.md) within their approved scope. Drafts impose no additional requirements.
 - For runtime changes, start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Complete the [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan.
 - Prepare changes in an isolated task worktree. Reuse an existing assignment at its current path. Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
