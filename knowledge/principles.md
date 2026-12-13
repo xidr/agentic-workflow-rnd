@@ -14,7 +14,7 @@ These principles guide people and agents maintaining this repository. Follow the
 
 ### Give each subject one authoritative home
 
-**Rule** — Within each knowledge base, keep each rule, procedure, decision or fact in one place and link to it. Record significant decisions and their reasoning there. When a decision changes, preserve the earlier reasoning and identify its replacement. If distribution requires copies, identify the owner and how to check for drift.
+**Rule** — Within each knowledge base, keep each rule, procedure, decision or fact in one place and link to it. Keep standing principles here, current requirements and steps in the relevant instructions, and the reasoning behind significant choices in [decision records](decisions/INDEX.md). When a decision changes, preserve the earlier reasoning and identify its replacement. If distribution requires copies, identify the owner and how to check for drift.
 
 **Rationale** — Readers need to know where to make a correction and why a decision still applies. Separate projects can make different decisions about the same subject.
 
@@ -70,11 +70,11 @@ These principles guide people and agents maintaining this repository. Follow the
 
 ### Prefer simplicity and avoid unnecessary complexity
 
-**Rule** — Use the simplest structure that meets the need. Before adding a note, role, tool or workflow step, identify the problem it solves and consider extending what exists.
+**Rule** — Use the simplest structure that meets the need. Document only the workflows and roles each project supports. Before adding a note, role, tool or workflow step, identify the problem it solves and consider extending what exists.
 
 **Rationale** — Each extra place to look or step to perform adds maintenance work and another opportunity for guidance to diverge.
 
-**Check** — Explain what would be missing without the addition. Before retiring a redundant element, check its callers and incoming links.
+**Check** — Explain what would be missing without the addition. Compare the listed workflows and roles with the project’s instructions and available tools. Before retiring a redundant element, check its callers and incoming links.
 
 ### Respect trust, permission and disclosure boundaries
 
