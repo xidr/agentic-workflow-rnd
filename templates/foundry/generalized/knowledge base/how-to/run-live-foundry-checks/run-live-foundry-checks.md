@@ -25,11 +25,20 @@ Choose a case from the project’s smoke checklist, the feature’s acceptance c
 
 3. **Prepare the case.** Identify the action, the expected result, and the starting state needed to tell whether it worked. Use a disposable scene, document or other fixture when the action changes game state. Record relevant starting values such as a setting, a document field or the user's permissions.
 
-4. **Join with the required roles.** Use an approved account for each role the case needs. For a cross-client check, use independent sessions and confirm the scene and permissions in each. If the action depends on active-GM automation, confirm that the active GM is connected and has loaded the tested build. [Client reloads](../deploy-to-live.md#check-it-worked)
+4. **Join with the required roles.** Use an approved account for each role the case needs. For a [cross-client check](#check-multiple-clients), use independent sessions and confirm the scene and permissions in each. If the action depends on active-GM automation, confirm that the active GM is connected and has loaded the tested build. [Client reloads](../deploy-to-live.md#check-it-worked)
 
 5. **Exercise the normal entry point.** Perform the action through the sheet, chat card, macro, or canvas control named in the case. Observe what the initiating client sees and what each affected client sees. For a state change, read the resulting value from the affected document, setting or control. Watch the browser console throughout the check. During a manual run, open it with F12. Record any red error as a failure.
 
 6. **Check persistence when required.** If the acceptance criterion includes a browser reload, player rejoin, or return to a scene, perform each required transition separately. Confirm the intended scene and inspect the same fixture or visible result after each transition.
+
+### Check multiple clients
+
+Use these cases as applicable during steps 4–6. Use independent sessions with the same disposable fixture. Preserve the visibility limits for each role. Record which role requests the action, which client may write and who may read the result. Watch each console.
+
+1. For a shared write, note the starting value from an authorized client. Trigger the action once. Check the intended subject and count the effects. For example, spending one charge with a GM and player connected should reduce the total by one. Try a denied request and verify no mutation.
+2. For a retry, use the project’s supported test path to replay the same operation. Compare its result with a fresh authorized action. Where applicable, repeat after a GM handover and check that only unfinished effects run. Follow [safe retry cases](../../principles/authorized-writes-and-safe-retries.md#checks).
+3. For restricted results, compare what the sender, recipient and excluded viewer can see, including fields available to each client. With approved test permissions, exercise a follow-up after revocation and again after reload. Compare each result with the [agreed visibility policy](../../principles/information-visibility.md#checks). Record the outcome without copying restricted values.
+4. Restore the agreed test configuration after the comparison, including after an interruption. If a necessary role, isolated session or fixture is missing, keep the affected observations pending and report any cleanup still needed.
 
 ## Check it worked
 

@@ -51,7 +51,8 @@ Fill in the project’s commands and procedures. Mark a check inapplicable when 
 | Run targeted tests | <command> |
 | Run the full suite | <command> |
 | Lint | <command and applicable paths> |
-| Build or verify generated data | <command or relative link> |
+| Build or verify generated data | <command or relative link> · [Check compendium packs](knowledge%20base/how-to/build-and-verify-compendium-packs.md) |
+| Check a saved data transition | [Verify a data migration](knowledge%20base/how-to/verify-a-data-migration.md) |
 | Validate in the application | [Live Foundry checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md) |
 | Check knowledge notes | [Write notes](knowledge%20base/how-to/write-notes.md) |
 | Verify a commit or delivery | [Commit and test](knowledge%20base/how-to/commit-and-test.md) |
