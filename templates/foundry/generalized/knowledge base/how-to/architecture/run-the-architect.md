@@ -1,7 +1,7 @@
 ---
 title: Run the architecture checkpoint as a planner
 created: 2026-12-02
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [procedure, architecture, planning]
 status: draft
 ---
@@ -18,7 +18,7 @@ The checkpoint answers one question: does the existing approved architecture cov
 
 1. **State the intended behavior.** Describe what the user should be able to do and through which entry points. For example, a document action may be available from both a sheet and a macro.
 2. **Find the owner.** Look up the behavior in the [architecture implementation index](../../architecture/_overview.md#task-index). Read the owning architecture note and trace the affected entry points in code. Identify what each caller relies on, including stored results or hooks where relevant.
-3. **Compare the request with the approved contract.** Can the current owner deliver the requested behavior while preserving what its callers rely on? Cite the code and the [principles](../../principles/_overview.md) that determine your answer.
+3. **Compare the request with the approved contract.** Can the current owner deliver the requested behavior while preserving what its callers rely on? Cite the code and [active principles](../../principles/_overview.md) that determine your answer. If [Architecture first](../../principles/architecture-first.md) is active, show how each contract obligation will be checked.
 4. **Report the checkpoint to the user.** Use the format below and wait for their response.
 
 ### Checkpoint report

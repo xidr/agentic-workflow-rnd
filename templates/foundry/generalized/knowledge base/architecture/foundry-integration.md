@@ -1,7 +1,7 @@
 ---
 title: "Foundry integration"
 created: 2026-12-07
-updated: 2026-12-12
+updated: 2026-12-13
 status: draft
 tags: [architecture, template]
 ---
@@ -14,6 +14,8 @@ Trace each boundary from registration to the callback that does the work. Identi
 |---|---|---|---|
 
 For a system, useful starting points include document class registration, sheet actions and lifecycle hooks. For a module, look for hook registration, settings, controls, public APIs, and any host-specific adapters. Record dependencies and supported versions from the local manifest and code. Where behavior depends on startup order, multiple clients, or reload, include the relevant check.
+
+For a published interface, trace an external consumer through discovery, readiness and authorization. Compare the result with [Public package API](../principles/public-module-api.md) if adopted.
 
 [Package map](current-system-map.md) · [State and authority](state-and-authority.md)
 

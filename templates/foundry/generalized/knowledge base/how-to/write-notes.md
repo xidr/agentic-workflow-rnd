@@ -193,11 +193,13 @@ for src in sorted(notes | {repo / name for name in entry_files}):
 
 accepted = {"accepted", "replaced in part"}
 def replacement(target):
+    if target in historical:
+        return False
     if target in rules:
         return rules[target][0].get("status") == "active"
     if target.parent == repo:
         return target.name in entry_files
-    if target not in notes or target == catalog or target in historical:
+    if target not in notes or target == catalog:
         return False
     path = target.relative_to(vault)
     if path.parts[0] == "decisions":

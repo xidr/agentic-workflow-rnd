@@ -22,7 +22,9 @@ Read the matching notes before planning, designing or reviewing a change. Each n
 
 | Principle | When it applies | Status |
 |---|---|---|
+| [Authorized writes and safe retries](authorized-writes-and-safe-retries.md) | Changing state, retrying an action or recovering after interruption | draft |
 | [Player-facing localization](languages.md) | Checking promised locales, translated content and fallbacks | draft |
+| [Respect information visibility](information-visibility.md) | Storing or showing information to a restricted audience | draft |
 | [Saved data compatibility](saved-data-compatibility.md) | Reading existing records or changing stable identities | draft |
 
 ## Verification
