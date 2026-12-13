@@ -23,6 +23,7 @@ DELEGATED = {
     "reviewer-standard": "medium",
     "reviewer-difficult": "xhigh",
 }
+CHAT_ROLES = ("planner", "architect")
 BRIEF = "Check the assigned batch.\nReport findings."
 
 
@@ -127,20 +128,19 @@ def check(root, upgrade=False):
     if registrations:
         raise SystemExit(f"{config}/config.toml: native agent registrations: {registrations}")
     cli_roles = DELEGATED.copy()
-    rejected = ["reviewer"]
+    rejected = ["builder", "reviewer", *CHAT_ROLES]
     if maintainer:
         defaults = config / "role-defaults.toml"
         role_limit = tomllib.loads(defaults.read_text(encoding="utf-8")).get(COMPACTION)
         expect(f"{defaults} compaction", role_limit, DELEGATED_CLI_LIMIT)
-        rejected.append("architect")
-    else:
-        cli_roles["architect"] = "xhigh"
-        if upgrade:
-            for path in sorted((config / "roles").glob("*.config.toml")):
-                role = path.name.removesuffix(".config.toml")
-                if role not in cli_roles:
-                    print(f"Check local role {role}")
-                    cli_roles[role] = None
+    elif upgrade:
+        for path in sorted((config / "roles").glob("*.config.toml")):
+            role = path.name.removesuffix(".config.toml")
+            if role in CHAT_ROLES:
+                raise SystemExit(f"{path}: chat-only role, reconcile local settings before retiring the profile")
+            if role not in cli_roles:
+                print(f"Check local role {role}")
+                cli_roles[role] = None
 
     for folder, names in [
         ("roles", {f"{role}.config.toml" for role in cli_roles}),
@@ -152,30 +152,24 @@ def check(root, upgrade=False):
 
     for role, effort in cli_roles.items():
         path = config / "roles" / f"{role}.config.toml"
-        default = MAIN_CHAT_LIMIT if role == "architect" else DELEGATED_CLI_LIMIT
-        cli = profile(path, effort, None if maintainer else default, upgrade)
+        cli = profile(path, effort, None if maintainer else DELEGATED_CLI_LIMIT, upgrade)
         limit = cli.get(COMPACTION, role_limit) if maintainer else cli[COMPACTION]
 
-        command = ["codex"]
         instructions = cli.get("developer_instructions", "")
         if not isinstance(instructions, str) or not instructions.strip():
             raise SystemExit(f"{path}: missing instructions")
         brief = instructions + "\n" + BRIEF
-        if role != "architect":
-            command.append("exec")
         sandbox = cli.get("sandbox_mode")
-        if role != "architect" or sandbox is not None:
-            if role in DELEGATED or role.startswith("reviewer-"):
-                expected = "read-only" if role.startswith("reviewer-") else "workspace-write"
-                expect(f"{path} sandbox", sandbox, expected)
-            elif sandbox not in ("read-only", "workspace-write"):
-                raise SystemExit(f"{path}: missing or unsupported sandbox")
-            else:
-                print(f"Check local permissions {role}: {sandbox}")
-            command.extend(["-s", sandbox])
-        command.extend(["-C", str(root), "-m", cli["model"],
-                        "-c", f"model_reasoning_effort={cli['model_reasoning_effort']}",
-                        "-c", f"{COMPACTION}={limit}", "--", brief])
+        if role in DELEGATED or role.startswith("reviewer-"):
+            expected = "read-only" if role.startswith("reviewer-") else "workspace-write"
+            expect(f"{path} sandbox", sandbox, expected)
+        elif sandbox not in ("read-only", "workspace-write"):
+            raise SystemExit(f"{path}: missing or unsupported sandbox")
+        else:
+            print(f"Check local permissions {role}: {sandbox}")
+        command = ["codex", "exec", "-s", sandbox, "-C", str(root), "-m", cli["model"],
+                   "-c", f"model_reasoning_effort={cli['model_reasoning_effort']}",
+                   "-c", f"{COMPACTION}={limit}", "--", brief]
         expect(f"{launcher} {role}", launch(launcher, role), command)
 
     check_reviewer_sandbox(launcher)
@@ -183,8 +177,8 @@ def check(root, upgrade=False):
         expect_rejection(launcher, role)
     if maintainer:
         check_compaction(launcher)
-    print(f"PASS {root}: planner, {len(cli_roles)} CLI roles, no native agents, "
-          f"rejected {', '.join(rejected)}")
+    print(f"PASS {root}: {len(cli_roles)} CLI roles, no native agents, "
+          f"rejected CLI names: {', '.join(rejected)}")
 
 
 if __name__ == "__main__":

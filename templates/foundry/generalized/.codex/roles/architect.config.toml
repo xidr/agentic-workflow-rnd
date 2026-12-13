@@ -1,6 +1,0 @@
-model = "gpt-6.3-astra"
-model_reasoning_effort = "xhigh"
-model_auto_compact_token_limit = 192000
-developer_instructions = """
-Act as the architect in this chat. Read AGENTS.md and CODEX.md, then follow CODEX_ARCHITECT.md.
-"""

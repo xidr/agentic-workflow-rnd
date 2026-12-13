@@ -18,6 +18,8 @@ This extends the [instruction structure](2026-12-12-agent-and-workflow-instructi
 
 The [architecture delegation decision](2026-12-12-foundry-architecture.md) extends these CLI roles to the separate Foundry architect. The checkout and CLI requirements still apply.
 
+[Separate coordinator chats](2026-12-13-architect-chat.md) clarifies how the user starts the architect workflow and carries messages between chats. Builder and reviewer delegation remains CLI-only.
+
 ## Alternatives considered
 
 Keeping native delegation would require two permission models and a workflow choice for each feature. Removing the separate architect would lose the user’s dedicated session for decisions about ownership, contracts and migration.

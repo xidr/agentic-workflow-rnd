@@ -12,16 +12,13 @@ Start with the [project rules](AGENTS.md#hard-rules) and [knowledge index](knowl
 
 ## Codex CLI
 
-Use only the Codex CLI for delegated work. Check [delegation approval](#delegation-approval) before starting a role. Run the [role launcher](.codex/run-role.py) from the verified project checkout with Python 3.11 or later and `codex` on `PATH`. Replace the example briefs with the actual assignments.
+The planner and architect coordinate work in [separate chats](AGENTS.md#hard-rules). Both delegate only to builders and reviewers through the Codex CLI. Check [delegation approval](#delegation-approval) before starting a role. Run the [role launcher](.codex/run-role.py) from the verified project checkout with Python 3.11 or later and `codex` on `PATH`. Replace the example briefs with the actual assignments.
 
 ```bash
-python3 .codex/run-role.py architect 'Architecture assignment and source revision'
 python3 .codex/run-role.py builder-standard 'Planner, feature steps, checkout, branch, expected HEAD, assigned steps and checks'
 python3 .codex/run-role.py reviewer-standard 'Planner, batch review, checkout, branch, expected HEAD, revision range, risks and results'
 python3 .codex/run-role.py reviewer-difficult 'Architect, design review, checkout, branch, expected HEAD, source revision, proposal, callers and open choices'
 ```
-
-The architect command starts an interactive session for the user. The launcher forwards an explicit `read-only` or `workspace-write` sandbox from the architect profile. Otherwise the interactive CLI selects its sandbox.
 
 Use `builder-<tier>` or `reviewer-<tier>`. For either coordinator, choose the [builder tier](CODEX_PLANNER.md#approve-the-plan-and-first-batch) by complexity and the [reviewer tier](CODEX_PLANNER.md#review-each-batch) independently by risk. The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
 
@@ -41,14 +38,15 @@ If automatic approval review blocks a launch, stop that launch. Continue indepen
 
 | Session | Default model | Reasoning effort | Compaction threshold |
 |---|---|---|---|
-| [Planner](.codex/config.toml) | GPT-6.3 Astra | high | 192,000 |
-| [Architect](.codex/roles/architect.config.toml) | GPT-6.3 Astra | xhigh | 192,000 |
+| [Planner and architect chats](.codex/config.toml) | GPT-6.3 Astra | high | 192,000 |
 | Routine builder or reviewer | GPT-6.3 Astra | low | 128,000 |
 | Standard builder or reviewer | GPT-6.3 Astra | medium | 128,000 |
 | Difficult builder | GPT-6.3 Astra | high | 128,000 |
 | Difficult reviewer | GPT-6.3 Astra | xhigh | 128,000 |
 
-The planner uses the project configuration. The launcher discovers additional local CLI profiles in `.codex/roles/`. Each custom delegate must declare its instructions and an explicit `read-only` or `workspace-write` sandbox. Every CLI profile supplies its own model, reasoning effort and compaction threshold in tokens.
+For the architect chat, `xhigh` reasoning is recommended when available. The user can select it for that chat while keeping the shared `high` default.
+
+The launcher discovers additional local CLI profiles in `.codex/roles/`. The names `planner` and `architect` are reserved for chats. Each custom delegate must declare its instructions and an explicit `read-only` or `workspace-write` sandbox. Every CLI profile supplies its own model, reasoning effort and compaction threshold in tokens.
 
 ## Task checkouts
 

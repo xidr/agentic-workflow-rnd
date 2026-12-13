@@ -18,7 +18,7 @@ During setup, fill in these project facts from the receiving package and its ope
 | [Architect](knowledge%20base/how-to/architecture/work-as-an-architect.md) | Design, document or review architecture, or resolve a planner’s question | A design, documentation, findings or a decision for the planner |
 | Read-only inquiry | Answer a question or compare existing behavior | An answer with evidence and remaining uncertainty |
 
-Answer inquiries directly. The user assigns the planner or architect role to a chat. If the assignment is unclear, ask before starting either workflow. When a planner needs an architecture decision, the user takes the prompt to a separate architect chat and brings the decision back to the planner.
+Answer inquiries directly. The user assigns the planner or architect role to a chat. If the assignment is unclear, ask before starting either workflow. For a standalone architecture task, start in the architect chat.
 
 ## AI-specific instructions
 
@@ -28,6 +28,7 @@ Codex users follow [CODEX.md](CODEX.md) to the assigned workflow. Delegated buil
 
 - Stay within the agreed scope. Treat investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
 - Before editing, identify the target, planned changes and checks. Resolve uncertainties that affect scope, behavior, destination or verification with the user. Delegates follow the assigning planner’s or architect’s brief and return unresolved questions to that coordinator. A read-only assignment never authorizes edits.
+- Keep the planner and architect in separate chats. The user manually carries the [planner’s prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) to the architect and brings the [decision](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) back. Neither coordinator may launch the other or send the handoff directly.
 - Before [delegating through an external service](CODEX.md#delegation-approval), confirm the user has authorized the task, service, roles and material to share. Reuse that approval within its scope. Ask only for what is missing.
 - Apply the [principles adopted by this project](knowledge%20base/principles/_overview.md) throughout the task.
 - For runtime changes, start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Complete the [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan.

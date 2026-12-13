@@ -1,6 +1,6 @@
 # Architect workflow for Codex
 
-Use this workflow in the user’s architect chat. Read the [project rules](AGENTS.md#hard-rules) and [architect guide](knowledge%20base/how-to/architecture/work-as-an-architect.md#choose-the-assignment). A [separate interactive CLI session](CODEX.md#codex-cli) can take a planner’s question or a standalone assignment.
+Use this workflow when the user assigns this chat to architecture. Take a standalone request or the [planner’s prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) from the user. Read the [project rules](AGENTS.md#hard-rules) and [architect guide](knowledge%20base/how-to/architecture/work-as-an-architect.md#choose-the-assignment).
 
 ## Establish the assignment
 

@@ -35,10 +35,10 @@ Run [the role checker](../../tools/check-codex-roles.py) from the repository roo
 python3 tools/check-codex-roles.py
 ```
 
-By default the checker tests both sets of roles. Both reject an untiered `reviewer` and native role files. The checker verifies the CLI instructions and sandbox for each delegated role and tests rejection of missing or writable reviewer sandbox settings.
+By default the checker tests both sets of roles. Both reject `planner`, `architect`, untiered `builder` and `reviewer` commands and native role files. The checker verifies the CLI instructions and sandbox for each delegated role and tests rejection of missing or writable reviewer sandbox settings.
 
-- [Maintainer roles](../../CODEX.md#roles-and-execution) include three CLI builders and three CLI reviewers. The checker also rejects an `architect` command here. It checks the [main chat and CLI defaults](../../CODEX.md#auto-compaction) separately, verifies each role’s instructions, sandbox and effective threshold, then tests inheritance, overrides and invalid values in memory.
-- [Foundry roles](../../templates/foundry/generalized/CODEX.md) include six delegated CLI profiles and the interactive `architect`. Check the installed routes to the [Planner](../../templates/foundry/generalized/CODEX_PLANNER.md) and [Architect](../../templates/foundry/generalized/CODEX_ARCHITECT.md) workflows and confirm that the architect command opens an interactive session while builders and reviewers use `codex exec`.
+- [Maintainer roles](../../CODEX.md#roles-and-execution) include three CLI builders and three CLI reviewers. The checker tests the [main chat and CLI defaults](../../CODEX.md#auto-compaction) separately, verifies each role’s instructions, sandbox and effective threshold, then tests inheritance, overrides and invalid values in memory.
+- [Foundry roles](../../templates/foundry/generalized/CODEX.md) include six delegated CLI profiles. Follow the installed [Planner](../../templates/foundry/generalized/CODEX_PLANNER.md) and [Architect](../../templates/foundry/generalized/CODEX_ARCHITECT.md) routes. Trace the prompt and decision through the user. Verify that both chats share the project defaults, the architect’s `xhigh` preference is optional and only delegates use `codex exec`.
 
 Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The checker compares each Foundry launcher with the template in this checkout before execution. Use the same template revision as the candidate. If the launcher differs, inspect and reconcile local changes first. The check intercepts the supplied launchers’ calls to Codex so no agent sessions start.
 
@@ -48,7 +48,9 @@ For a populated Foundry upgrade, run the checker on the actual trusted candidate
 python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
 ```
 
-This mode requires the supplied roles, rejects leftover native registrations and validates launcher arguments against installed `*.config.toml` profiles. It ignores unrelated metadata in the roles directory. It reports additional CLI roles and local model, effort or compaction differences for review. Check those differences and each custom sandbox against the pre-upgrade decisions. Inspect the instruction text separately for obsolete branch restrictions or references to removed files. The checker verifies forwarding, not the meaning of the instructions.
+This mode requires the supplied roles, rejects leftover native registrations and validates launcher arguments against installed `*.config.toml` profiles. It ignores unrelated metadata in the roles directory. It rejects leftover coordinator profiles and reports additional delegates and local model, effort or compaction differences for review. Check those differences and each custom sandbox against the pre-upgrade decisions. Inspect the instruction text separately for obsolete branch restrictions or references to removed files. The checker verifies forwarding, not the meaning of the instructions.
+
+On a copy with the new launcher, keep a legacy `architect.config.toml` with an explicit sandbox. Confirm that launcher help omits `architect` and `--upgrade` flags the profile. Follow the [migration steps](../../templates/foundry/generalized/SETUP.md#upgrade-an-existing-package), verify local restrictions survived and repeat the check.
 
 Compare the role table and commands with the checked settings. Follow the agent instructions to the local knowledge index and confirm that the selected review tier covers the risk of the change.
 
