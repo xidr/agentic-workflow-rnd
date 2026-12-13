@@ -26,6 +26,7 @@ Codex is the only agent tool currently used here. Follow [CODEX.md](CODEX.md) to
 |---|---|
 | `knowledge/how-to/` | [Assemble](knowledge/how-to/assemble-a-foundry-template.md) or [modify](knowledge/how-to/modify-a-template.md) a template, [render a snapshot](knowledge/how-to/render-a-knowledge-base-snapshot.md) or [upgrade a project](knowledge/how-to/upgrade-a-project-knowledge-base.md). |
 | `knowledge/principles.md` | Standing rules and their acceptance status. |
+| [`knowledge/decisions/`](knowledge/decisions/INDEX.md) | Significant maintainer choices and their reasoning. [Record a decision](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision). |
 | `knowledge/topics/` | How this repository works and where to find concrete knowledge bases on the server. |
 | `knowledge/templates/` | Starting points for records produced while working in this repository. |
 | `templates/foundry/generalized/` | Shared agent instructions, roles and starter knowledge base for all Foundry packages. |

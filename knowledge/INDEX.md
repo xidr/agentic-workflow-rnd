@@ -5,6 +5,7 @@ Use this index when maintaining the template repository or working with a receiv
 | Task | Start here |
 |---|---|
 | Find the rules that govern the work | [Project principles](principles.md) |
+| Find why a maintainer choice was made or record a new one | [Maintainer decisions](decisions/INDEX.md) · [Record a decision](how-to/write-knowledge-notes.md#record-a-maintainer-decision) · [Decision template](templates/decision.md) |
 | Distinguish the repository’s own guidance from the files installed in a receiving project | [Repository layout](topics/repository-layout.md) |
 | Find a concrete system or module knowledge base on this server | [Foundry knowledge bases](topics/references.md) |
 | Set up a repository-local package knowledge base | [Assemble a Foundry template](how-to/assemble-a-foundry-template.md) |

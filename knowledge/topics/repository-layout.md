@@ -9,6 +9,7 @@ The repository has two audiences. A maintainer starts at the [root agent instruc
 | How Codex plans, implements, reviews and delivers maintainer work | [CODEX_GENERAL.md](../../CODEX_GENERAL.md) |
 | Codex role settings, agent instructions and launcher | [`.codex/`](../../.codex/) |
 | What maintainers know about templates, snapshots, and upgrades | `knowledge/` |
+| Why maintainers chose or changed an approach | [Maintainer decisions](../decisions/INDEX.md) · [Record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision) |
 | Files shared by all Foundry installations | `templates/foundry/generalized/`, including its own `.codex/` and `knowledge base/` |
 | Guidance specific to a package kind | `templates/foundry/system/` or `templates/foundry/module/`. Install the selected files beside the shared base using [Assemble a Foundry template](../how-to/assemble-a-foundry-template.md). |
 | One existing project’s knowledge or local decisions | That project’s assigned checkout |
