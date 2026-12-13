@@ -76,11 +76,11 @@ def exercise(root, kind):
     original = catalog.read_text()
     rule = principles / "regression-evidence.md"
 
-    def catalog_status(status):
+    def catalog_status(status, origin="local"):
         return re.sub(r"(?m)^(\| .*?\(regression-evidence\.md\).*?\| )active \| template \|$",
-                      rf"\g<1>{status} | local |", original)
+                      rf"\g<1>{status} | {origin} |", original)
 
-    probe(catalog, catalog_status("draft"), "mismatched principles catalog")
+    probe(catalog, catalog_status("draft", "template"), "mismatched principles catalog")
     probe(rule, defaults[rule].replace("source: template", ""), "expected dated user approval")
     revised = defaults[rule].replace("## Scope\n", "## Scope\n\nLocal exception.\n")
     probe(rule, revised, "unchanged default")
