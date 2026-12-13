@@ -112,6 +112,8 @@ invalid_replacements = set()
 decisions = {}
 successors = {}
 bugs = {}
+open_statuses = {"open", "investigating"}
+closed_statuses = {"fixed", "wontfix", "outdated"}
 index = vault / "INDEX.md"
 main_links = set()
 open_reports = set()
@@ -159,11 +161,13 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     fields = {key: field_value(value) for key, value in metadata}
     status = fields.get("status", "")
     duplicate_status = sum(key == "status" for key, _ in metadata) > 1
-    if duplicate_status or status in {"outdated", "replaced"}:
+    if duplicate_status or status.strip() in {"outdated", "replaced"}:
         invalid_replacements.add(src)
     if src.parent in {vault / "bugs", vault / "bugs/fixed"}:
         if duplicate_status:
             errors.append(f"{location}: duplicate bug status")
+        if status != status.strip() and status.strip() in open_statuses | closed_statuses:
+            errors.append(f"{location}: remove whitespace inside quoted bug status")
         bugs[src] = status
     lines = list(prose(body, first_line))
     if src.parent == vault / "templates" and src.name in templates and not any(line.strip() for _, line in lines):
@@ -325,12 +329,12 @@ for name in sorted(templates):
 # A legacy index without a dedicated section can still list open reports directly.
 for report, status in bugs.items():
     resolved = report.parent == vault / "bugs/fixed"
-    if status in {"open", "investigating"}:
+    if status in open_statuses:
         if resolved:
             errors.append(f"{report.relative_to(repo)}: move open report to bugs/")
         if report not in (open_reports if has_open_section else main_links):
             errors.append(f"{report.relative_to(repo)}: list under Open bugs")
-    elif status in {"fixed", "wontfix", "outdated"} and not resolved:
+    elif status in closed_statuses and not resolved:
         errors.append(f"{report.relative_to(repo)}: move to bugs/fixed/")
     if resolved and report in open_reports:
         errors.append(f"{report.relative_to(repo)}: remove resolved report from Open bugs")

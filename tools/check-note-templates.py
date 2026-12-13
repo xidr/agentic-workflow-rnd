@@ -97,6 +97,8 @@ def exercise(root, kind):
     with index.open("a") as out:
         out.write("\n[Local guidance](how-to/local.md)\n")
     check("current replacement")
+    probe(procedure, '---\nstatus: "outdated " # old\n---\n# Local guidance\n',
+          "link the replacement guidance")
     probe(procedure, "---\nstatus: outdated\nstatus: active\n---\n# Local guidance\n",
           "link the replacement guidance")
 
@@ -112,6 +114,9 @@ def exercise(root, kind):
     probe(index, old_index + "\n[Access](bugs/access.md)\n", "Open bugs")
     index.write_text(old_index + "\n[History](bugs/access.md)\n")
     probe(report, report.read_text().replace("open", "fixed"), "move to bugs/fixed/")
+    for status in ("fixed ", " open", "investigating ", " wontfix", "outdated "):
+        probe(report, report.read_text().replace("open", f'"{status}"'), "whitespace inside quoted bug status")
+    probe(report, report.read_text().replace("open", "under-review"), None)
     closed = report.rename(report.parent / "fixed" / report.name)
     index.write_text(old_index + "\n[History](bugs/fixed/access.md)\n")
     check("misplaced open report", "move open report to bugs/")
