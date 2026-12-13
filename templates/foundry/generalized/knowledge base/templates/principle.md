@@ -4,26 +4,29 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: [principles, <area>]
 status: draft
-source: "<Dated decision or user approval>"
 ---
 
 # <Principle name>
 
-<In one or two sentences, state the standing rule. Name who or what must follow it and what the rule requires.>
+## Rule
+
+<State the standing obligation in one or two sentences.>
+
+## Rationale
+
+<Which failure does the rule prevent? Keep the history in a decision record.>
 
 ## Scope
 
-<Describe when the rule applies. Include any approved exceptions and the conditions under which they apply.>
+<When does this apply? Describe any approved exceptions and their limits.>
 
 ## Checks
 
-- <What can a planner, builder, or reviewer inspect to tell whether the rule was followed?>
-- <If an exception applies, what evidence shows that its conditions were met?>
+- <What observable result shows compliance through a real entry point?>
+- <Which failure case or exception should a reviewer verify?>
 
-## Sources
+## References
 
-Link to the decision or agreement that established the rule. Add a relative link to a related procedure or verified example when available.
+<Link the governing decision if applicable and any related procedure or architecture note.>
 
-<!-- Obtain user approval before adding or changing a note in knowledge base/principles/.
-     Once approved, set status to active, record the approval source, and register
-     the note in knowledge base/principles/_overview.md. -->
+<!-- Follow ../principles/_overview.md for adoption, source metadata and retirement. -->

@@ -30,7 +30,7 @@ Codex users follow [CODEX.md](CODEX.md) to the assigned workflow. Delegated buil
 - Before editing, identify the target, planned changes and checks. Resolve uncertainties that affect scope, behavior, destination or verification with the user. Delegates follow the assigning planner’s or architect’s brief and return unresolved questions to that coordinator. A read-only assignment never authorizes edits.
 - Keep the planner and architect in separate chats. The user manually carries the [planner’s prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) to the architect and brings the [decision](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) back. Neither coordinator may launch the other or send the handoff directly.
 - Before [delegating through an external service](CODEX.md#delegation-approval), confirm the user has authorized the task, service, roles and material to share. Reuse that approval within its scope. Ask only for what is missing.
-- Apply the [principles adopted by this project](knowledge%20base/principles/_overview.md) throughout the task.
+- Apply the [active project principles](knowledge%20base/principles/_overview.md) within their approved scope. Drafts impose no additional requirements.
 - For runtime changes, start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Complete the [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan.
 - Prepare changes in an isolated task worktree. Reuse an existing assignment at its current path. Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
 - Preserve existing work, including overlapping local edits. Resolve conflicts before replacing it. Keep unrelated changes out of commits and delivery.
@@ -62,7 +62,7 @@ decision, procedure, or symptom has never been recorded.
 
 | Location | What belongs there | User approval required for changes? |
 |---|---|---|
-| `knowledge base/principles/` | Current wording, scope, and checks for accepted standing rules | **Yes** |
+| `knowledge base/principles/` | [Adoption and revision](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle), scope and checks for project rules | **Yes** |
 | `knowledge base/architecture/` | Current architecture diagrams, contracts, owners, callers, verified examples, and planned transitions | No |
 | `knowledge base/topics/` | How each project area works: its purpose, key files, connections to other areas, and current state. Start with the area’s `_overview.md` when present. | No |
 | `knowledge base/how-to/` | Repeatable procedures and their verification steps | **Yes** |

@@ -1,7 +1,7 @@
 ---
 title: Writing and reading knowledge-base notes
 created: 2026-11-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [knowledge-base, process]
 status: draft
 ---
@@ -17,7 +17,7 @@ knowledge base/
 ├── INDEX.md          # map of the notes (start here)
 ├── gotchas.md        # Foundry behavior shared by systems and modules
 ├── architecture/    # dependency map, responsibilities and implementation index
-├── principles/       # accepted project principles, indexed in _overview.md
+├── principles/       # project rules and adoption status in _overview.md
 ├── topics/<area>/    # how an area is shaped and why: _overview.md + one note per subject
 ├── how-to/           # procedures someone will repeat
 ├── reference/        # lookup material: paths, ids, specs, conventions, rule extracts
@@ -56,7 +56,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 ## When to write what
 
-- **Principle.** Use the [principle template](../templates/principle.md) for a standing project rule the user has accepted. Give it one file with its scope, observable checks and sources. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
+- **Principle.** Follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) and the [principle template](../templates/principle.md). Give each rule one file with a brief rationale, scope, observable checks and references. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
 - **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature:** behaviour added (not a one-line tweak) → `features/` from [the feature template](../templates/feature.md): the request in **Request**, the user's choices in **Decided**, what was built in **Behaviour**, what it deliberately doesn't do in **Out of scope**, then **Implementation** with "Checked in Foundry: yes / no" (passing tests don't show that anyone saw it work) and `status: done`.
@@ -75,7 +75,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 ## Check it worked
 
-Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, required note templates and decision structure. Fenced examples and inline code are skipped. For a changed section link, also follow it from the installed entry point and confirm it reaches the intended heading.
+Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, required note templates, decision structure, principle registration, status and source format. Confirm the actual approval and its scope manually, especially for partially replaced decisions. Fenced examples and inline code are skipped. For a changed section link, also follow it from the installed entry point and confirm it reaches the intended heading.
 
 ```bash
 python3 - <<'CHECK'
@@ -90,6 +90,11 @@ notes = set(vault.rglob("*.md"))
 entry_files = ("AGENTS.md", "CODEX.md", "CODEX_PLANNER.md", "CODEX_ARCHITECT.md")
 templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md", "bug.md", "principle.md"}
 decision_headings = ["Context", "Decision", "Alternatives", "Consequences"]
+principles = vault / "principles"
+catalog = principles / "_overview.md"
+registrations = {}
+rules = {}
+decisions = {}
 indexed = set()
 errors = []
 
@@ -131,10 +136,30 @@ for src in sorted(notes | {repo / name for name in entry_files}):
         if re.search(r"(?<!\\)\[\[(?!\s*\d+d\d)[^\[\]]+\]\]", line):
             errors.append(f"{location}:{number}: use a relative Markdown link")
 
-    if src.parent.name != "decisions":
+    if src == catalog:
+        for number, line in lines:
+            row = re.fullmatch(r"\|\s*\[[^]]+\]\(([^()\s]+)\)\s*\|\s*[^|\s][^|]*\|\s*(\w+)\s*\|", line.strip())
+            if not row:
+                if line.lstrip().startswith("|") and "](" in line:
+                    errors.append(f"{location}:{number}: expected principle, applicability and status")
+                continue
+            target = (principles / unquote(row[1])).resolve()
+            if target.parent != principles or target == catalog or target not in notes:
+                errors.append(f"{location}:{number}: expected a local principle")
+            if target in registrations:
+                errors.append(f"{location}:{number}: duplicate principle")
+            registrations[target] = row[2]
+        continue
+    if src.parent != principles and src.parent.name != "decisions":
         continue
     metadata = re.findall(r"^([a-z_]+):[ \t]*([^\n]*)$", header, flags=re.M)
     fields = {key: value.strip().strip("\"'") for key, value in metadata}
+    if src.parent == principles:
+        if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "status", "tags", "updated")):
+            errors.append(f"{location}: missing or duplicate principle fields")
+        rules[src] = fields, lines
+        continue
+    decisions[src.relative_to(vault).as_posix()] = fields.get("status")
     if len(metadata) != len(fields) or not all(fields.get(key) for key in ("title", "date", "status", "tags")):
         errors.append(f"{location}: missing or duplicate decision fields")
     try:
@@ -161,6 +186,34 @@ for src in sorted(notes | {repo / name for name in entry_files}):
         errors.append(f"{location}: expected {decision_headings}")
     if any(re.match(r"^(Date|Status):", line) for _, line in lines):
         errors.append(f"{location}: decision date and status belong in frontmatter")
+
+for src, (fields, lines) in rules.items():
+    location = src.relative_to(repo)
+    status = fields.get("status", "")
+    if status not in {"draft", "active", "outdated"}:
+        errors.append(f"{location}: invalid principle status")
+    if registrations.get(src) != status:
+        errors.append(f"{location}: missing or mismatched principles catalog entry")
+    if status == "outdated":
+        targets = set()
+        for _, line in lines:
+            if line.startswith("**Replacement**"):
+                for raw in re.findall(r"\]\(([^()\s]+)\)", line):
+                    url = urlsplit(raw)
+                    if not url.scheme and not url.netloc:
+                        targets.add((principles / unquote(url.path)).resolve())
+        if not any(t in notes and t != src and (t not in rules or rules[t][0].get("status") == "active")
+                   for t in targets):
+            errors.append(f"{location}: link the replacement guidance")
+    if status != "active":
+        continue
+    source = fields.get("source", "")
+    try:
+        direct = source.startswith("user ") and date.fromisoformat(source[5:]).isoformat() == source[5:]
+    except ValueError:
+        direct = False
+    if not direct and decisions.get(source) not in {"accepted", "replaced in part"}:
+        errors.append(f"{location}: expected dated user approval or an accepted local decision")
 
 for note in sorted(notes - indexed - {vault / "INDEX.md"}):
     parts = note.relative_to(vault).parts

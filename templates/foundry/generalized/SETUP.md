@@ -10,6 +10,10 @@ Open the staged [agent instructions](AGENTS.md). Follow the knowledge index to s
 
 Check for Python 3.11 or later and Codex CLI on `PATH`. Run `python3 .codex/run-role.py --help` in the stage. Expect three builder tiers and three reviewer tiers. Compare their settings with [the role table](CODEX.md#models-and-auto-compaction). Check that the [manual handoff](AGENTS.md#hard-rules) runs through the user in both directions. In a new package, install the stage including hidden files beside the manifest and fill in the project settings in `AGENTS.md`.
 
+## Review project principles
+
+From the installed `AGENTS.md`, follow [project principles](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle). All supplied principles start as drafts. Review applicable rules with the user and check the catalog after any adoption.
+
 ## Initialize architecture
 
 Keep `architecture/`, `how-to/architecture/` and `principles/` together under `knowledge base/`, including when restoring a [snapshot](../../../knowledge/how-to/render-a-knowledge-base-snapshot.md). Start from the [package map](knowledge%20base/architecture/current-system-map.md) and follow [Author architecture notes](knowledge%20base/how-to/architecture/author-architecture-notes.md) for the first trace or proposed boundary.
@@ -17,6 +21,8 @@ Keep `architecture/`, `how-to/architecture/` and `principles/` together under `k
 ## Upgrade an existing package
 
 Follow the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowledge-base.md) on a copy first. Preserve project facts, commands, approvals, notes and intentional overrides. Add `/.worktree/` alongside existing root ignore rules if missing.
+
+Map each current principle to its proposed home before replacing notes or checks. Record its approved scope, source, exceptions and incoming links. Preserve local names and stricter rules. For a split, trace every obligation to its destination. Keep the existing rule active until the user approves replacements covering that scope. A new draft cannot carry an existing obligation. Do not copy approval to expanded wording. Follow [adoption and retirement](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle) for agreed changes. Reconcile local formats and catalog paths with the checker on the copy first. Keep local checks until the candidate preserves those rules and passes.
 
 1. Adopt the four entry files together. Reconcile [delegation approval](CODEX.md#delegation-approval) with local sharing restrictions. Installing these instructions grants no permission to share project material. Merge local planner and architect procedures into the corresponding workflow. Update links to moved sections. Check active plans and briefs for the manual handoff. Migrate any native or untiered builder and reviewer assignments to the [tiered CLI commands](CODEX.md#codex-cli).
 2. Inventory callers of `.codex/roles/architect.config.toml` and any local `planner` profile. Both names are reserved for chats. For a custom delegate using either name, agree on a new name with the operator and update its callers. For a coordinator, replace CLI calls with a user handoff or standalone chat. Preserve local instructions in the corresponding workflow. Check model, effort, compaction and sandbox settings against the [project defaults](CODEX.md#models-and-auto-compaction) and actual chat permissions. Resolve differences with the operator and verify stricter controls still apply before retiring the old profiles.

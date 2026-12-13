@@ -13,6 +13,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | How do Foundry planners and architects work with CLI-only delegation? | [Use separate Foundry workflows and CLI delegation](2026-12-12-foundry-cli-workflows.md) |
 | How does a question reach the Foundry architect? | [Keep the planner and architect in separate chats](2026-12-13-architect-chat.md) |
 | How can a Foundry architect review a design before a feature plan exists? | [Review Foundry architecture before implementation](2026-12-12-foundry-architecture.md) |
+| Which Foundry principles apply after setup or upgrade? | [Adopt project principles locally](2026-12-13-foundry-principles.md) |
 | Why do maintainers delegate through the CLI? | [Use CLI roles with a shared default](2026-12-13-maintainer-cli-roles.md) |
 | When can a coordinator reuse approval for a CLI review? | [Scope delegation approval to the task](2026-12-12-delegation-approval.md) |
 | Why does the main chat have a higher compaction threshold than delegated work? | [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) |
