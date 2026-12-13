@@ -110,6 +110,8 @@ TODO: unverified in this project. Record the checked revision, outcome and remai
 
 Run this check from the project root with Python 3. A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
 
+A retired principle cannot name a draft procedure as replacement guidance. Confirm that the user approved the replacement and that it covers the old obligations. For a legacy procedure without a status, check this directly before relying on it.
+
 The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
 
 ```bash
@@ -176,7 +178,7 @@ def field_value(raw):
     quoted = re.fullmatch(r"""(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)')(?:\s+#.*)?""", text)
     if quoted:
         return quoted[1] or quoted[2] or ""
-    return re.split(r"(?:^|\s)#", text, 1)[0].strip()
+    return re.split(r"(?:^|\s)#", text, maxsplit=1)[0].strip()
 
 for src in sorted(notes | {repo / name for name in entry_files}):
     document = body = src.read_text(encoding="utf-8")
@@ -195,7 +197,8 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     fields = {key: field_value(value) for key, value in metadata}
     status = fields.get("status", "")
     duplicate_status = sum(key == "status" for key, _ in metadata) > 1
-    if duplicate_status or status.strip() in {"outdated", "replaced"}:
+    draft_procedure = (vault / "how-to") in src.parents and status.strip() == "draft"
+    if duplicate_status or draft_procedure or status.strip() in {"outdated", "replaced"}:
         invalid_replacements.add(src)
     if src.parent in {vault / "bugs", vault / "bugs/fixed"}:
         if duplicate_status:

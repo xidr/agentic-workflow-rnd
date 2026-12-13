@@ -1,5 +1,6 @@
 """Exercise the trusted Foundry authoring check in disposable package copies."""
 
+from datetime import date
 from pathlib import Path
 import re
 import shutil
@@ -10,11 +11,57 @@ import tempfile
 FOUNDRY = Path(__file__).resolve().parents[1] / "templates" / "foundry"
 
 
+def check_shared_procedures(vault):
+    """Check only the supplied format, before adding package or project notes."""
+    template = vault / "templates/how-to.md"
+    headings = ["When to use", "Steps", "Check it worked", "If it goes wrong"]
+    for path in [template, *sorted((vault / "how-to").rglob("*.md"))]:
+        name = path.relative_to(vault)
+        text = path.read_text(encoding="utf-8")
+        header = re.match(r"\A---\n(.*?)^---\n", text, re.M | re.S)
+        if not header:
+            raise AssertionError(f"{name}: expected frontmatter")
+        pairs = re.findall(r"^([a-z_]+):[ \t]*(.*)$", header[1], re.M)
+        fields = {k: v.split("  #", 1)[0].strip().strip('"') for k, v in pairs}
+        required = ("title", "updated", "tags", "status", "source")
+        if len(pairs) != len(fields) or not all(fields.get(k) for k in required):
+            raise AssertionError(f"{name}: missing or duplicate procedure fields")
+        if fields["status"] != "draft" or "verified" in fields:
+            raise AssertionError(f"{name}: expected a draft without project verification")
+        if not re.fullmatch(r"\[procedure, [^]]+\]", fields["tags"]):
+            raise AssertionError(f"{name}: expected procedure and subject tags")
+        if path == template:
+            if fields.get("created") != "YYYY-MM-DD" or fields["updated"] != "YYYY-MM-DD":
+                raise AssertionError(f"{name}: expected date placeholders")
+        else:
+            # The original delivery guides have no documented creation date.
+            for field in ("updated", "created"):
+                if field == "created" and field not in fields:
+                    continue
+                try:
+                    if date.fromisoformat(fields[field]).isoformat() != fields[field]:
+                        raise ValueError
+                except ValueError:
+                    raise AssertionError(f"{name}: expected YYYY-MM-DD for {field}") from None
+
+        body = re.sub(r"^```.*?^```[ \t]*$", "", text[header.end():], flags=re.M | re.S)
+        if re.findall(r"^# (.+)$", body, re.M) != [fields["title"]]:
+            raise AssertionError(f"{name}: title must match the one action heading")
+        parts = re.split(r"^## (.+)$", body, flags=re.M)
+        if parts[1::2] != headings or not all(s.strip() for s in parts[2::2]):
+            raise AssertionError(f"{name}: expected nonempty sections {headings}")
+        sections = dict(zip(parts[1::2], parts[2::2]))
+        if "TODO: unverified" not in sections["Check it worked"]:
+            raise AssertionError(f"{name}: mark project verification pending")
+
+
 def exercise(root, kind):
     shutil.copytree(FOUNDRY / "generalized", root, ignore=shutil.ignore_patterns("SETUP.md"))
     vault = root / "knowledge base"
     index = vault / "INDEX.md"
-    if kind != "generalized":
+    if kind == "generalized":
+        check_shared_procedures(vault)
+    else:
         shutil.copytree(FOUNDRY / kind, root, dirs_exist_ok=True, ignore=shutil.ignore_patterns("SETUP.md"))
         with index.open("a") as out:
             out.write(f"\n## Package guide\n\n[Guide](topics/{kind}/_overview.md)\n")
@@ -139,6 +186,12 @@ def exercise(root, kind):
     with index.open("a") as out:
         out.write("\n[Local guidance](how-to/local.md)\n")
     check("current replacement")
+    probe(procedure, "# Legacy local procedure\n", None)
+    for status in ("draft", '"draft " # pending'):
+        probe(procedure, f"---\nstatus: {status}\n---\n# Local guidance\n",
+              "link the replacement guidance")
+    nested = "../how-to/architecture/work-as-an-architect.md#steps"
+    probe(rule, rule.read_text().replace("../how-to/local.md", nested), "link the replacement guidance")
     probe(procedure, '---\nstatus: "outdated " # old\n---\n# Local guidance\n',
           "link the replacement guidance")
     probe(procedure, "---\nstatus: outdated\nstatus: active\n---\n# Local guidance\n",
