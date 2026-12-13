@@ -1,17 +1,30 @@
 ---
 title: Regression evidence
 created: 2026-12-03
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [principles, testing]
 status: draft
 ---
 
 # Regression evidence
 
-Start a bug fix with a test that reproduces the failure. Run it before and after the fix so the evidence shows the change in behavior. When the bug can only be reached in a running Foundry world, explain why in the bug report's Fix section and record the results of the applicable Foundry checks. Cover changed behavior with an applicable regression check.
+## Rule
 
-Preserve the assertions that expose a failure. Never delete or weaken a test to make it pass. Run targeted checks for the behavior each step touched. For Codex, follow the [Codex checks](../how-to/commit-and-test.md#codex-checks) for each batch, rebase and deployment. Use the receiving project’s commands for its test suite, lint and documentation checks.
+Keep a repeatable case that exposes the original failure through the affected entry point and verifies the intended behavior after the fix.
 
-Report the checks run and their outcomes. If a failure remains and you cannot fix its cause, stop, record why in the bug report and tell the user.
+## Rationale
 
-Consult the hard rules in the receiving package’s `AGENTS.md`. [Checks and commands](../how-to/commit-and-test.md#details)
+A test of a helper alone can pass while the sheet, macro or pack consumer still fails.
+
+## Scope
+
+Applies to bug fixes. When reproduction requires a running world, preserve the live case and its starting conditions so another tester can repeat it.
+
+## Checks
+
+- Compare the same action, inputs, role and expected outcome before and after the fix. Verify the case still detects the original failure.
+- Trace a live-only case to the fixture, tested builds and observations. Identify any missing evidence explicitly.
+
+## References
+
+[Required fix checks](../how-to/commit-and-test.md#verify-a-fix) · [Bug record](../templates/bug.md#fix)

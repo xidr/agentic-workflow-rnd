@@ -1,20 +1,30 @@
 ---
 title: Refactor pilots and caller verification
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-13
 tags: [principles, architecture, testing]
 status: draft
 ---
 
 # Refactor pilots and caller verification
 
-Before expanding a new refactor contract, identify its prerequisites, a real caller that can exercise it, any baseline the task requires, and the outcomes that would justify expansion or adjustment.
+## Rule
 
-Record the pilot and caller-verification decisions independently.
+Decide separately whether a refactor can expand beyond its pilot and whether every caller in scope has been verified. Keep closure open while any caller lacks evidence.
 
-- **Pilot passed.** Name the caller and observed result, then identify the callers approved for expansion. If the pilot fails, record the failing case and repeat the pilot after adjusting the contract or implementation.
-- **All callers verified.** Record the results for every caller in scope, including intentional differences. Keep closure open while any caller lacks evidence. When the pilot covers the entire scope, its evidence can support both decisions.
+## Rationale
 
-Reuse pilot evidence for matching workflow contracts. Run a separate pilot for each materially different workflow. For each decision, give the tested revision and link the evidence. Distinguish automated results from observations in Foundry, including which roles performed the live checks.
+A pilot can prove a shared calculation while missing a second caller's permission or persistence requirements.
 
-[Architecture delivery plan](../architecture/refactor-plan.md)
+## Scope
+
+Use a real caller for each materially different workflow. Matching contracts can share pilot evidence. If the pilot covers the entire scope, its evidence can support both decisions.
+
+## Checks
+
+- For expansion, identify prerequisites, any required baseline, the expected and observed result, and which callers may proceed. After a failure, repeat the pilot against the correction before expanding.
+- For closure, trace every caller and its intentional differences to results at the tested revision. Distinguish automated checks from live observations and name the roles used.
+
+## References
+
+[Architecture delivery plan](../architecture/refactor-plan.md) · [Design a new architecture](../how-to/architecture/design-a-new-architecture.md)

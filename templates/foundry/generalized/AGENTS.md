@@ -7,7 +7,8 @@ Start at the [knowledge index](knowledge%20base/INDEX.md).
 During setup, fill in these project facts from the receiving package and its operator. Keep existing project decisions and link them from the relevant section.
 
 - **Package** — Describe its purpose here. Record its ID, version, supported Foundry versions and entry points in the [package map](knowledge%20base/architecture/current-system-map.md) using the package manifest (`system.json` or `module.json`).
-- **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision.
+- **Languages** — Record the working language, promised player-facing locales and any fallback or translated-content conventions. Link the owning procedure when applicable.
+- **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision and any corresponding artifact.
 - **Test environment** — Record the approved test world, host system and test roles. For a module, identify which module to enable in that world. Keep credentials outside the repository.
 
 ## Available workflows

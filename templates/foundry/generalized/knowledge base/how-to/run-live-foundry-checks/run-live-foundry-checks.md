@@ -1,7 +1,7 @@
 ---
 title: Run live Foundry checks
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-13
 tags: [how-to, foundry, validation]
 status: draft
 ---
@@ -16,7 +16,7 @@ Choose a case from the receiving project's smoke checklist or the feature's acce
 
 ## Steps
 
-1. **Identify the build.** Read the test world and deployment details from **What this is** in the receiving package’s `AGENTS.md`. Match the installed package ID and version to its manifest and record the deployed revision or build identifier. For a system, confirm the world runs that system. For a module, confirm the host system is supported and the module is enabled in that world. If the intended build is unavailable, record the available build and mark the check pending.
+1. **Identify the build.** Read the test world and deployment details from **What this is** in the receiving package’s `AGENTS.md`. Match the installed package ID and version to its manifest and record the deployed revision. For a built package, also match the build identifier to that revision using the [deployment record](../deploy-to-live.md). For a system, confirm the world runs that system. For a module, confirm the host system is supported and the module is enabled in that world. If the intended build is unavailable or its origin cannot be confirmed, record the available build and mark the check pending.
 
 2. **Prepare the case.** Identify the action, the expected result, and the starting state needed to tell whether it worked. Use a disposable scene, document or other fixture when the action changes game state. Record relevant starting values such as a setting, a document field or the user's permissions.
 

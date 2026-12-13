@@ -60,7 +60,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 - **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature:** behaviour added (not a one-line tweak) → `features/` from [the feature template](../templates/feature.md): the request in **Request**, the user's choices in **Decided**, what was built in **Behaviour**, what it deliberately doesn't do in **Out of scope**, then **Implementation** with "Checked in Foundry: yes / no" (passing tests don't show that anyone saw it work) and `status: done`.
-- **Bug:** found → `bugs/` from [the bug template](../templates/bug.md), listed under *Open bugs* in the index. Fixing it starts with a failing test ([commit-and-test](commit-and-test.md)); in the same commit, record what didn't work under **Tried and failed**, complete **Fix** (cause, commit, test added), set `status: fixed`, move the file to `bugs/fixed/`, remove its index entry, and record any recurring lesson using the gotcha guidance above.
+- **Bug:** found → `bugs/` from [the bug template](../templates/bug.md), listed under *Open bugs* in the index. Follow [Verify a fix](commit-and-test.md#verify-a-fix), including the live-only case. Record unsuccessful attempts under **Tried and failed** and the evidence in **Fix** with the change. Keep the report open for missing evidence. On verification, set `status: fixed`, move the file to `bugs/fixed/`, remove its index entry, and record any recurring lesson using the gotcha guidance above.
 - **How-to** ([template](../templates/how-to.md)): a procedure someone will repeat, where a command line is not enough (several steps, an order that matters, a way to break something). Link it from the matching line in the entry files' Commands. A procedure you haven't seen work is marked `TODO: unverified`.
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
 - **Topic** ([template](../templates/topic.md)): how an area is shaped and why, what depends on it, what is half-finished.
@@ -75,7 +75,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 ## Check it worked
 
-Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, required note templates, decision structure, principle registration, status and source format. Confirm the actual approval and its scope manually, especially for partially replaced decisions. Fenced examples and inline code are skipped. For a changed section link, also follow it from the installed entry point and confirm it reaches the intended heading.
+Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, required note templates, decision structure, principle registration, sections, status and source format. Confirm the actual approval and its scope manually, especially for partially replaced decisions. Fenced examples and inline code are skipped. For a changed section link, also follow it from the installed entry point and confirm it reaches the intended heading.
 
 ```bash
 python3 - <<'CHECK'
@@ -94,6 +94,7 @@ principles = vault / "principles"
 catalog = principles / "_overview.md"
 registrations = {}
 rules = {}
+historical = set()
 decisions = {}
 indexed = set()
 errors = []
@@ -120,6 +121,8 @@ for src in sorted(notes | {repo / name for name in entry_files}):
         _, header, body = body.split("---\n", 2)
     else:
         header = ""
+    if re.search(r"""^status:[ \t]*['"]?(outdated|replaced)['"]?[ \t]*(?:#.*)?$""", header, re.M):
+        historical.add(src)
     first_line = header.count("\n") + 3 if header else 1
     lines = list(prose(body, first_line))
     indexing = src == vault / "INDEX.md" or src.name == "_overview.md"
@@ -194,7 +197,7 @@ def replacement(target):
         return rules[target][0].get("status") == "active"
     if target.parent == repo:
         return target.name in entry_files
-    if target not in notes or target == catalog:
+    if target not in notes or target == catalog or target in historical:
         return False
     path = target.relative_to(vault)
     if path.parts[0] == "decisions":
@@ -216,8 +219,18 @@ for src, (fields, lines) in rules.items():
                     url = urlsplit(raw)
                     if not url.scheme and not url.netloc:
                         targets.add((src.parent / unquote(url.path)).resolve())
-        if not any(replacement(t) for t in targets):
+        if not targets or not all(replacement(t) for t in targets):
             errors.append(f"{location}: link the replacement guidance")
+    else:
+        expected = ["Rule", "Rationale", "Scope", "Checks", "References"]
+        sections = []
+        for _, line in lines:
+            if line.startswith("## "):
+                sections.append((line[3:], []))
+            elif sections and line.strip():
+                sections[-1][1].append(line)
+        if [name for name, _ in sections] != expected or any(not content for _, content in sections):
+            errors.append(f"{location}: expected principle sections {expected} with content")
     if status != "active":
         continue
     source = fields.get("source", "")

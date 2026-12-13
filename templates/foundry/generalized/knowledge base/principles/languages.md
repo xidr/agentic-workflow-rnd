@@ -1,14 +1,30 @@
 ---
-title: "Working and player-facing languages"
-updated: 2026-12-07
+title: Player-facing localization
+created: 2026-12-07
+updated: 2026-12-13
 tags: [principles, i18n]
 status: draft
 ---
 
-# Working and player-facing languages
+# Player-facing localization
 
-Record the project's chosen working language and any translation policy when adopting this principle. For player-facing text, use the languages and localization files declared by the receiving package. Record any separate conventions for translated content alongside its owning procedure.
+## Rule
 
-## Check
+Resolve player-facing text through the package's declared localization or translated-content mechanism. Honor each promised locale and its agreed fallback behavior.
 
-Resolve a changed string through its normal user interface for each locale the project promises to support. Run the package's language-key check if one is configured.
+## Rationale
+
+A passing key check can hide an untranslated control or a translation applied to the wrong pack entry.
+
+## Scope
+
+Applies to text covered by the project's language commitments, including generated content. The project selects its supported locales and any fallback. Working language is a project setting.
+
+## Checks
+
+- Exercise the changed string through its normal interface in each supported locale. Run the configured key check. If a translation can be missing, verify the agreed outcome.
+- For translated packs, inspect the emitted entries in the target language. When names serve as keys, check for collisions and verify both entries involved.
+
+## References
+
+[Project settings](../../AGENTS.md#what-this-is) · [Pack verification](../how-to/commit-and-test.md#codex-checks)

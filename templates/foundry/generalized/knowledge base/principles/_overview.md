@@ -22,14 +22,13 @@ Read the matching notes before planning, designing or reviewing a change. Each n
 
 | Principle | When it applies | Status |
 |---|---|---|
+| [Player-facing localization](languages.md) | Checking promised locales, translated content and fallbacks | draft |
 | [Saved data compatibility](saved-data-compatibility.md) | Reading existing records or changing stable identities | draft |
-| [Working and player-facing languages](languages.md) | Setting language policy and checking visible strings | draft |
 
 ## Verification
 
 | Principle | When it applies | Status |
 |---|---|---|
-| [Isolated work and approved deployment](approved-deployment.md) | Preparing and delivering a change | draft |
 | [Refactor pilots and caller verification](refactor-pilot-and-caller-verification.md) | Expanding or closing a contract change | draft |
 | [Regression evidence](regression-evidence.md) | Showing a fix through its affected entry point | draft |
 
@@ -38,5 +37,5 @@ Read the matching notes before planning, designing or reviewing a change. Each n
 1. During setup, review applicable drafts together with the user. On upgrade, match obligations by purpose. Keep local wording, approvals, exceptions and links in force until the user authorizes a change. Installing a template grants no approval.
 2. Agree on the rule, scope, exceptions and observable checks. Obtain [user approval](../../AGENTS.md#knowledge-base) before adding, revising or retiring a note, including changes to this catalog. Create new notes from the [template](../templates/principle.md). Leave unadopted proposals in draft.
 3. For an approved rule, set `status: active` and record its local source once in frontmatter. Use `source: user YYYY-MM-DD` for direct approval on that date or `source: decisions/YYYY-MM-DD-name.md` for an accepted local decision. Link the decision in References. Confirm the source covers this wording and any exceptions. For a partially replaced decision, identify the surviving scope and follow its successor for the rest.
-4. Keep an existing active rule in place while discussing a revision. On an approved retirement, mark the old note `outdated` and add a line beginning `**Replacement**` followed by a relative Markdown link to the current guidance. Preserve the earlier approval history.
+4. Keep an existing active rule in place while discussing a revision. On an approved retirement, mark the old note `outdated` and add a line beginning `**Replacement**` followed by a relative Markdown link to the current guidance. Link to an active successor rule, an accepted decision or the applicable instructions. Keep historical links on separate lines. Preserve the earlier approval history.
 5. Update the date and the matching table row together. Register each note here once, alphabetically within its section. Include the relative subfolder path for any existing nested principle. Link from the affected workflows and architecture records. Run the [knowledge check](../how-to/write-notes.md#check-it-worked) and follow the links to confirm approval and scope. Resolve discrepancies with the user before relying on a disputed rule.

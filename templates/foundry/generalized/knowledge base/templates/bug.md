@@ -48,4 +48,4 @@ Filled in while investigating: what was tried and why it didn't work, one line p
 
 ## Fix
 
-Filled in when fixing: the cause, the commit or PR, the test added.
+Record the cause, commit or PR and before-and-after evidence. Name the test added or explain why live reproduction is required. List any pending checks and keep the report open until verified.

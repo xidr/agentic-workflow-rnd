@@ -1,16 +1,31 @@
 ---
-title: "Public package API"
-updated: 2026-12-07
+title: Public package API
+created: 2026-12-07
+updated: 2026-12-13
 tags: [principles, architecture, api]
 status: draft
 ---
 
 # Public package API
 
-When the package publishes an API, document how consumers discover it, when it is ready, and which actions or extensions it supports. Name the public entry point and its owner in the [Foundry integration record](../architecture/foundry-integration.md). Route each public action through the feature's ordinary workflow and permission checks.
+## Rule
 
-Preserve documented arguments, results, errors and permissions. Give incompatible changes a versioned transition. For an extension, identify a concrete consumer and define how contributions combine and how failures surface.
+Publish a supported entry point with a named owner, discovery and readiness rules, and documented arguments, results, errors and permissions. Route actions through the ordinary workflow and its permission checks.
 
-## Check
+## Rationale
 
-Exercise the public entry point from a supported consumer. Compare the result and permissions with the ordinary workflow and check any documented composition or failure case.
+Another package can rely on a public action across upgrades or call it without opening the sheet. Either route must preserve the same guarantees.
+
+## Scope
+
+Applies to systems and modules that offer an API to other packages. Give incompatible changes a versioned transition. For extensions, specify how contributions combine and how failures surface.
+
+## Checks
+
+- Exercise the published action from a supported consumer. Compare allowed and denied outcomes with the ordinary workflow, including any stored effects.
+- Check the documented response before readiness and for unavailable or unsupported integrations where applicable. Verify a real extension's composition and failure cases.
+- During a transition, exercise a supported older caller and the replacement entry point.
+
+## References
+
+[Foundry integration](../architecture/foundry-integration.md) · [Content and compatibility](../architecture/content-and-compatibility.md)

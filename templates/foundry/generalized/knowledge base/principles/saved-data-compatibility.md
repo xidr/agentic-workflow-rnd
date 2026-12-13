@@ -1,17 +1,31 @@
 ---
 title: Saved data compatibility
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-13
 tags: [principles, architecture, persistence]
 status: draft
 ---
 
 # Saved data compatibility
 
-Preserve the meaning of existing saved records and keep each legacy reader through its owning migration task. If a stored shape or its meaning changes, specify the version, how earlier records are read and who owns any migration. Persist the original subject and facts when a later operation needs them. Read mutable state again when the next operation depends on it.
+## Rule
 
-For a persisted operation that can fail partway, define the authorized writer, exact original subjects, receipt and recovery. Preserve linked and unlinked actor identity where it determines who receives the write. [State and authority](../architecture/state-and-authority.md)
+Preserve the meaning and stable identity of supported records and references across upgrades. Define the supported versions, reader and migration owner before changing a stored shape or its meaning.
 
-## Check
+## Rationale
 
-Use an existing saved record through its normal reader. Where applicable, check reload, changed live state, and recovery after partial success. Verify that the reader or migration preserves the recorded meaning and that a retry respects the persisted receipt.
+A new pack entry may open successfully while a link saved in an existing world points nowhere.
+
+## Scope
+
+Includes documents, flags, settings, saved results and published pack entries, even for content-only modules. For a delayed operation, persist its original subject and facts. Read mutable state again when the next step depends on it. Keep a legacy reader until the migration is verified and no supported input still requires it. Record the agreed handling of unsupported records.
+
+## Checks
+
+- Open an existing record through its normal consumer. After migration and reload, compare its type, meaning and values. Repeat or resume the migration where applicable and verify that completed changes survive.
+- Follow a previously saved reference into the emitted pack. Check that it resolves to the intended entry, including after a rename or an approved identity transition.
+- Before retiring a reader, account for each supported older shape and show how it is read or migrated. Check the agreed outcome for an unsupported version.
+
+## References
+
+[Content and compatibility](../architecture/content-and-compatibility.md) · [State and authority](../architecture/state-and-authority.md)

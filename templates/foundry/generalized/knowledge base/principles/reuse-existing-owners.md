@@ -1,17 +1,30 @@
 ---
 title: Reuse existing owners
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-13
 tags: [principles, architecture]
 status: draft
 ---
 
 # Reuse existing owners
 
-Use the existing owner when its contract fits. Trace the normal entry points and share the rule or prepared fact when callers must agree. Keep caller-specific policy with the workflow that owns it. [Component boundaries](../architecture/component-boundaries.md)
+## Rule
 
-Compare write families before extracting shared operations. Compare the requester, authority, original subjects, audience, retry key, persisted receipts and recovery. Share write machinery once a second family shows the same semantics. [State and authority](../architecture/state-and-authority.md)
+Use the existing owner when its contract fits. Share the rule or prepared fact that callers must agree on and keep each caller's distinct policy with that caller.
 
-## Check
+## Rationale
 
-Name the existing owner and relevant callers. If a change extracts shared behavior, show which callers require the same result and how their distinct behavior is preserved.
+Duplicated calculations can drift. Combining operations just because they write the same field can bypass a permission check or change who receives the result.
+
+## Scope
+
+Applies when adding a caller or extracting shared behavior. Before extracting a common write operation, demonstrate a second distinct workflow with equivalent behavior.
+
+## Checks
+
+- Compare callers through their normal entry points. A sheet and a macro may require the same total while allowing different users to initiate the action.
+- For writes, compare requesters, authority, original subjects, audience, retry identity, persisted receipts and recovery. Keep differences explicit and share only the parts that agree.
+
+## References
+
+[Component boundaries](../architecture/component-boundaries.md) · [State and authority](../architecture/state-and-authority.md)
