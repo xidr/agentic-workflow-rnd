@@ -40,8 +40,8 @@ def procedure_prose(name, body):
             lines.append(line)
     if fence:
         raise AssertionError(f"{name}: unterminated code fence")
-    # Keep blank space between fragments so comments cannot create a heading or marker.
-    return re.sub(r"<!--.*?(?:-->|\Z)", " ", "\n".join(lines), flags=re.S)
+    # Tabs are blank for content checks but cannot supply a literal space in a heading or marker.
+    return re.sub(r"<!--.*?(?:-->|\Z)", "\t", "\n".join(lines), flags=re.S)
 
 
 def check_shared_procedures(vault):
@@ -120,6 +120,9 @@ Check the fixture.
                      ("'draft'", "' draft '"), ("updated: 2026-01-02", 'updated: "2026-01-02 "'),
                      (", testing", ",  "), ("## Steps", "#<!-- old --># Steps"),
                      ("## Steps", "<!-- old -->## Steps"),
+                     ("## Steps", "##<!-- old -->Steps"),
+                     ("When to use", "When<!-- old -->to use"),
+                     ("TODO: unverified", "TODO:<!-- old -->unverified"),
                      ("TODO: unverified", "TODO: un<!--\n-->verified"),
                      ("During setup.", "<!-- hidden -->"),
                      ("TODO: unverified", "<!-- TODO: unverified -->"),
