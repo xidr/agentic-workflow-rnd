@@ -26,6 +26,8 @@ Find the [owner of a task](#task-index), jump to [traced examples](#verified-sta
 
 ## Diagrams
 
+[Choose a view](../how-to/architecture/author-architecture-notes.md#choose-a-diagram-level) or [follow one proposed preview](diagrams/01-system/_overview.md#example-diagram) through the examples.
+
 [Level 1 · System or module](diagrams/01-system/_overview.md) · [Level 2 · Subsystems](diagrams/02-subsystems/_overview.md) · [Level 3 · Workflows](diagrams/03-workflows/_overview.md) · [Level 4 · Component implementation](diagrams/04-component-implementation/_overview.md)
 
 ## Procedures

@@ -53,6 +53,17 @@ For example, the source may show that a quantity change writes an embedded item 
 
 Use the shallowest view that answers the question. Prioritize workflows with several callers, branches or clients. Add Level 4 when a consequential guarantee needs detail, for example who can repeat a write, which identity survives migration or how a failed update recovers. A direct trace can suffice for a simple field mapping. Always identify caller obligations and checks.
 
+## Write a diagram page
+
+Use a short, descriptive Markdown filename beside the level index. Keep the diagram source in a fenced `mermaid` block so it can be reviewed with the text. The [preview example](../../architecture/diagrams/01-system/_overview.md#example-diagram) follows one request across all four views. It illustrates the levels without establishing a project contract.
+
+1. Open with the reader’s question. Link back to the parent or owning note. Give the scope, design status and source revision or decision. Keep unapproved details visibly proposed.
+2. Name nodes after roles, responsibilities, records or symbols that readers can locate. Label each arrow with the call, event, data or write it represents. For a state diagram label each transition with its trigger. For a data model show identities and relationships.
+3. At a handoff, identify who requests the action, which client acts and which subject it can change. Include failure and no-change paths that affect the outcome. Link to the owning contract for rules that apply across workflows.
+4. Below the view, link to more specific pages and the source, checks or open questions behind the claim. For a design, give the case that would show the proposal fails. For an implementation, trace the reader or writer that establishes the result.
+
+Render at the width readers use. Check labels, arrows and branch outcomes. If text shrinks or lines obscure the handoff, split the view by reader question and connect the pages. Keep the same names for shared responsibilities from one level to the next.
+
 ## Register the route
 
 1. Record each discovered workflow once in the [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory), even when it lacks a diagram. Reuse an established local inventory. Link to it from the level index.

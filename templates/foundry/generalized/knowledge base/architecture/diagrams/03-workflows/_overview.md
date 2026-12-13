@@ -8,7 +8,7 @@ tags: [architecture, template]
 
 # Level 3 · Workflows
 
-What happens from one real trigger to its observable outcome? Trace the normal entry point, input, owner, meaningful branches, side effects, and final reader. Name which client acts at each boundary. Link the path to source, tests, or a role-specific observation.
+What happens from one real trigger to its observable outcome? Trace the normal entry point, input, owner, meaningful branches, side effects, and final reader. Name which client acts at each boundary. Include the next reader of any saved value. Use a sequence for timing across clients or a branching flow for alternate outcomes. [Write a diagram page](../../../how-to/architecture/author-architecture-notes.md#write-a-diagram-page) when the trace needs one.
 
 ## Example diagram
 
@@ -22,18 +22,18 @@ sequenceDiagram
   participant Reader as Document reader
   Viewer->>Control: Open selected document preview
   Control->>Service: buildPreview(documentId, viewer)
-  Service->>Reader: Look up selected document
-  Reader-->>Service: Document or missing result
-  alt Document exists and viewer may see it
+  Service->>Reader: Look up document ID
+  Reader-->>Service: Document or missing
+  alt Found and permitted
     Service-->>Control: Visible fields
     Control-->>Viewer: Display preview
-  else Document missing or viewer lacks access
+  else Missing or denied
     Service-->>Control: Unavailable
     Control-->>Viewer: Display unavailable message
   end
 ```
 
-[Parent: owners of the preview](../02-subsystems/_overview.md#example-diagram) · [Next: how buildPreview selects fields or returns unavailable](../04-component-implementation/_overview.md#example-diagram)
+[Preview owners](../02-subsystems/_overview.md#example-diagram) · [How buildPreview checks access](../04-component-implementation/_overview.md#example-diagram)
 
 ## Workflow inventory
 
