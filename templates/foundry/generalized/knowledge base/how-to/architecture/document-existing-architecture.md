@@ -1,9 +1,10 @@
 ---
 title: Document an existing architecture
 created: 2026-12-07
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [procedure, architecture, documentation]
 status: draft
+source: Foundry generalized template, architecture task index and architect workflow at the installed revision
 ---
 
 # Document an existing architecture
@@ -18,7 +19,7 @@ Use this procedure when a codebase, subsystem, or workflow exists and its archit
 
 2. **Inventory the entry points.** Find where users, Foundry, modules, or offline tools invoke the package. Begin with registrations, hooks, sheets, macros, public APIs, or tool commands as appropriate. Identify the package boundary and relevant subsystems. Add discovered actions to the [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory).
 
-3. **Trace one representative workflow.** Follow a real action from its entry point to its observable outcome. For code, record calls, decisions, values and document reads or writes. For packaged content, trace the declared path, type and identity to the entry a user can open. Where authority changes hands, identify the requesting client, the acting client, and the document that receives the write.
+3. **Trace one representative workflow.** Follow a real action from its entry point to its observable outcome. For code, record calls, decisions and reads or writes. For content, trace the declared path and stable identity to an entry the user can open. Record its type. Where authority changes hands, identify the requesting client, the acting client, and the document that receives the write.
 
 4. **Check other callers before generalizing.** Look for callers of the same helper, hook, stored field, or public action. Record where paths converge and where they intentionally differ. For example, tracing a sheet action establishes the sheet path. Follow the macro separately before claiming both use the same owner.
 
@@ -27,6 +28,8 @@ Use this procedure when a codebase, subsystem, or workflow exists and its archit
 6. **Attach evidence to each claim.** Link to the source path and symbol or manifest field at the pinned revision. Identify what an automated check covers. For an observation in Foundry, give the tested revision, role, and outcome. Keep untraced callers and unobserved behavior visible as coverage gaps.
 
 ## Check it worked
+
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
 Render any diagrams. Give a fresh reader the overview and a concrete question, such as “After reload, which component reads the saved result and decides whether the current user can see it?” Check whether they can find the workflow, identify the owner and stored value, reach the evidence, and navigate back. Record any broken route or unsupported claim. [Diagram levels](../../architecture/_overview.md#diagrams)
 

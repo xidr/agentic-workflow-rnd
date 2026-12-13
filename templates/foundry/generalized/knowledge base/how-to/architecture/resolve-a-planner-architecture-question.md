@@ -4,6 +4,7 @@ created: 2026-12-07
 updated: 2026-12-13
 tags: [procedure, architecture, planning, handoff]
 status: draft
+source: Foundry generalized template, architecture task index and architect workflow at the installed revision
 ---
 
 # Resolve a planner’s architecture question
@@ -22,9 +23,11 @@ Use this procedure in the architect session when the user brings a question from
 
 4. **Settle the choice with the user.** [Review consequential proposals independently](review-architecture-design.md#when-to-use) before adoption. Explain any material consequences for saved data, integrations, permissions, timing, or migration. Identify a verification case for each affected path. Ask the user to resolve open choices before recording the decision as approved.
 
-5. **Record and return the decision.** Cite an existing contract by section. For an agreed change, update the owning note and implementation index only in an authorized destination. If the planner has no feature checkout yet or edits are outside the assignment, mark the note update pending. Return the exact agreed wording, user agreement and intended note and section. The planner must include the recording step and verify the record before affected implementation. Fill in the return message below. Give it to the user to paste into the original planner chat.
+5. **Locate the decision record.** Cite an existing contract by section. For an agreed change, update the owning note and implementation index only in an authorized destination. If the planner has no feature checkout yet or edits are outside the assignment, mark the note update pending. Return the exact agreed wording, user agreement and intended note and section. The planner must include the recording step and verify the record before affected implementation.
 
-## Return message
+6. **Return the decision.** Fill in the return message below. Give it to the user to paste into the original planner chat.
+
+### Return message
 
 > **Decision:** <agreed owner and contract, with the reason>
 >
@@ -43,6 +46,8 @@ Use this procedure in the architect session when the user brings a question from
 > Continue planning with this decision.
 
 ## Check it worked
+
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
 A planner in a separate session can locate the decision, use it to revise the affected steps, and write acceptance checks without reconstructing the architect conversation. The user approves the finished feature plan separately.
 

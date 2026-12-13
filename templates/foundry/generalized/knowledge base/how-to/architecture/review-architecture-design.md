@@ -1,9 +1,10 @@
 ---
 title: Review an architecture design
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [procedure, architecture, design, review]
 status: draft
+source: Foundry generalized template, architecture task index and architect workflow at the installed revision
 ---
 
 # Review an architecture design
@@ -20,6 +21,8 @@ Before the user adopts a proposal, obtain independent review if it changes share
 4. **Report the consequence.** For each finding, give the disputed claim, evidence or counterexample, affected caller, smallest correction or open decision, and a check that distinguishes the outcomes. State what was reviewed and what remains unknown even when no issue was found.
 
 ## Check it worked
+
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
 The architect can explain which choices survived review and which changed. For example, a viewer reopens a saved preview after access is revoked. Does the proposed owner check current access before returning saved fields? Identify the responsible component and the expected result for both authorized and revoked viewers. The user decides the policy.
 

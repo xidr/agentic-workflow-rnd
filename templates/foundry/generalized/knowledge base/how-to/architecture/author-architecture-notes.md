@@ -1,9 +1,10 @@
 ---
 title: Author architecture notes
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [procedure, architecture, writing]
 status: draft
+source: Foundry generalized template, architecture task index and architect workflow at the installed revision
 ---
 
 # Author architecture notes
@@ -12,13 +13,15 @@ status: draft
 
 Use this guide to place a finding, an agreed design or a trace where the next reader will look. Choose the [architect assignment](work-as-an-architect.md#choose-the-assignment) first. Use [Write notes](../write-notes.md) for metadata, registration and decision history.
 
-## Start with one question
+## Steps
+
+### Start with one question
 
 Choose a concrete action and the result a reader needs to explain. For example, “If I edit a quantity on an actor sheet, which document changes?” Start at the [task index](../../architecture/_overview.md#task-index). Find the caller and the writer. Compare a neighboring field before saying all fields have the same owner.
 
 For an existing package, pin the revision and trace a normal entry point. For a new design, identify the intended boundary and assumptions. Use the existing local note for each subject. Fill only the records needed to answer the question.
 
-## Choose the owning note
+### Choose the owning note
 
 | Record | What to put there and when |
 |---|---|
@@ -34,7 +37,7 @@ For an existing package, pin the revision and trace a normal entry point. For a 
 
 A content-only module can start with the package map and a trace in Content and compatibility. Follow the pack declaration to one entry and its stable ID. A system with multiple callers may need a workflow page per distinct outcome. Link shared rules and writers to their owning notes.
 
-## Separate decisions from evidence
+### Separate decisions from evidence
 
 - **Proposed** describes an option. State assumptions and open questions. **Approved target** describes the agreed contract. Link the user’s decision and applicable scope. Follow [decision history](../write-notes.md#decision-records) for replacements. Keep the current implementation visible until it actually changes.
 - **Implemented** describes behavior traced at a named revision. Link the path and symbol or concrete manifest field. Where callers differ, identify which ones were traced. An approved target can have implemented and pending callers at the same time.
@@ -42,7 +45,7 @@ A content-only module can start with the package map and a trace in Content and 
 
 For example, the source may show that a quantity change writes an embedded item and a missing row produces no write. A test with a document double can check that call. Persistence after reopening the sheet as a player remains pending until observed.
 
-## Choose a diagram level
+### Choose a diagram level
 
 | View | Use it to explain | Suitable representation |
 |---|---|---|
@@ -53,7 +56,7 @@ For example, the source may show that a quantity change writes an embedded item 
 
 Use the shallowest view that answers the question. Prioritize workflows with several callers, branches or clients. Add Level 4 when a consequential guarantee needs detail, for example who can repeat a write, which identity survives migration or how a failed update recovers. A direct trace can suffice for a simple field mapping. Always identify caller obligations and checks.
 
-## Write a diagram page
+### Write a diagram page
 
 Use a short, descriptive Markdown filename beside the level index. Keep the diagram source in a fenced `mermaid` block so it can be reviewed with the text. The [preview example](../../architecture/diagrams/01-system/_overview.md#example-diagram) follows one request across all four views. It illustrates the levels without establishing a project contract.
 
@@ -64,13 +67,15 @@ Use a short, descriptive Markdown filename beside the level index. Keep the diag
 
 Render at the width readers use. Check labels, arrows and branch outcomes. If text shrinks or lines obscure the handoff, split the view by reader question and connect the pages. Keep the same names for shared responsibilities from one level to the next.
 
-## Register the route
+### Register the route
 
 1. Record each discovered workflow once in the [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory), even when it lacks a diagram. Reuse an established local inventory. Link to it from the level index.
 2. Keep the sequence on its workflow page or in a relevant subject section for a simple trace. Use [the level indexes](../../architecture/_overview.md#diagrams) for diagram pages. Link each page from its index and parent, with a way back. Use an owning note as parent when no wider diagram is needed.
 3. Give common tasks a shortcut in [Verified starting points](../../architecture/_overview.md#verified-starting-points) after tracing them. Link to evidence, dated decisions and planned transitions. Preserve existing records and their revisions.
 
 ## Check it worked
+
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
 Start at the overview with the reader’s question. Find the owner, caller, expected outcome and evidence, then return to the overview. Check whether a reader can distinguish the approved target from what runs today. Render any diagrams and follow [documentation review](review-architecture-documentation.md) for independent checks.
 

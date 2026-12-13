@@ -1,14 +1,34 @@
 ---
 title: "Merge a task branch"
-updated: 2026-12-08
-tags: [git, deploy, workflow]
+updated: 2026-12-13
+tags: [procedure, git, deploy, workflow]
 status: draft
+source: Foundry generalized template, AGENTS.md delivery rules at the installed revision
 ---
 
 # Merge a task branch
 
-1. Read the base branch and delivery destination from **What this is** in the receiving package’s `AGENTS.md`. Identify the task and destination checkouts with `git worktree list`. If Foundry serves the destination directly, include the live update in the merge approval and check the [deployment preconditions](deploy-to-live.md) before merging.
-2. In the task checkout, rebase onto the agreed base as needed. Resolve conflicts while retaining both sides’ knowledge entries. Run the applicable [verification](commit-and-test.md#codex-checks) on the resulting revision. Inspect the delivery diff. Confirm `git ls-tree --name-only HEAD -- PLAN.md` prints nothing and record `git rev-parse HEAD`.
-3. Check the destination branch and working tree with `git status --short --branch`. Preserve local changes. With approval, fast-forward the intended base branch using `git merge --ff-only <verified-commit>` in its checkout. If the branch diverged, revisit the candidate and its checks.
-4. Confirm the destination’s `git rev-parse HEAD` matches the tested commit. For an approved live update, follow [Deploy to live](deploy-to-live.md). Report merge and deployment status separately when the package has a build or release step.
-5. The user pushes. Before releasing a finished task checkout, confirm its path, branch, clean status and that the chat has moved away from it. Remove only the worktree and merged branch assigned to that task.
+## When to use
+
+Use this after the assigned coordinator has verified the delivery candidate. Read the base branch and deployment details in [project settings](../../AGENTS.md#what-this-is). The user authorizes the merge, controls the service and pushes changes.
+
+## Steps
+
+1. From the task root, use `git worktree list` to locate the base checkout. Verify both roots and branches with `git rev-parse --show-toplevel` and `git status --short --branch`. Identify separately any installed clone or release artifact.
+2. In the task checkout, set `base` to the agreed local branch. Run `git merge-base --is-ancestor "$base" HEAD`. If the base has advanced beyond the candidate, reconcile it in the task checkout and preserve both sides of knowledge conflicts. Stop if the base cannot be resolved.
+3. Inspect `git diff "$base"...HEAD`. Check `git diff --name-status --no-renames "$base"...HEAD -- ':(top,glob)**/PLAN.md'` for changed plans at any depth. Exclude task-generated plans and preserve existing work.
+4. Run the [applicable checks](commit-and-test.md#codex-checks) on the final candidate. Confirm any required reviews cover it. Record `git rev-parse HEAD` as the verified commit.
+5. Obtain approval for the base and verified commit. When Foundry serves that checkout, include the live update and complete [deployment preparation](deploy-to-live.md#prepare-the-destination) before merging.
+6. In the base checkout, recheck the branch and local changes. Confirm its tip is still the base you checked. If the update can preserve local work, set `verified_commit` to the approved commit ID and run `git merge --ff-only "$verified_commit"`.
+
+## Check it worked
+
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
+
+Compare `git rev-parse HEAD` in the base checkout with the verified commit. For a directly served checkout, continue at [verify the installation](deploy-to-live.md#check-it-worked). For a separate installation, [deploy](deploy-to-live.md) only with its own approval. Report merge, installation and live results separately.
+
+Release only this task’s merged branch and clean worktree after confirming the path, branch and that the chat has moved away. Leave the push to the user.
+
+## If it goes wrong
+
+If the wrong branch is checked out, the base moved, local edits overlap or the fast-forward fails, stop. Check both branch tips and resolve conflicts in the task checkout. Repeat affected checks and obtain approval for a changed candidate. If the destination differs after merging, report its actual revision before taking further action.

@@ -2,15 +2,24 @@
 title: Writing and reading knowledge-base notes
 created: 2026-11-11
 updated: 2026-12-13
-tags: [knowledge-base, process]
+tags: [procedure, knowledge-base, process]
 status: draft
+source: Foundry generalized template, AGENTS.md knowledge base rules and note templates at the installed revision
 ---
 
 # Writing and reading knowledge-base notes
 
-Check [edit permissions](../../AGENTS.md#knowledge-base) before changing a protected note. Choose a [note template](../INDEX.md#note-templates). Register it in the main index or the relevant area overview. Keep conclusions, preserve decision history and link to the note that owns the current guidance.
+## When to use
 
-## Layout
+Use this guide to find, create or update a knowledge note. For an inquiry, follow [How to read](#how-to-read) and report what you found without editing.
+
+## Steps
+
+1. Check [edit permissions](../../AGENTS.md#knowledge-base) before changing a protected note. Search for the existing owner.
+2. Choose a [note template](../INDEX.md#note-templates) for a new record. Follow the [rules](#rules) and [guidance for the record type](#when-to-write-what).
+3. Register the note and verify the reader’s route. For a delegated architecture page, return the required links to the architect for registration.
+
+### Layout
 
 ```
 knowledge base/
@@ -31,7 +40,7 @@ knowledge base/
 
 There is no `inbox/`: file a note where it belongs. An area that retires moves whole to `archive/<area>/`, created then.
 
-## Rules
+### Rules
 
 - Give each note one subject and a lowercase-kebab-case filename. Copy the template to its destination. Fill the applicable fields and replace prompts with findings or explicit gaps. Remove unused optional prompts.
 - Quote YAML text when a colon or number sign could introduce a mapping or comment. Use `YYYY-MM-DD` dates. Set `created` on creation and change `updated` on edits where the note uses these fields. Decisions use their own [dated format](#decision-records).
@@ -47,7 +56,7 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 - Installed files may be served to clients. Summarize requests and decisions by role, date and channel. Exclude secrets (including passwords, keys and tokens), personal and account identifiers, private quotes and material the project lacks permission to distribute. Follow the [live evidence precautions](run-live-foundry-checks/run-live-foundry-checks.md#if-it-goes-wrong) for captures and traces.
 - **Ask before** large restructures (moving or renaming many files).
 
-## Decision records
+### Decision records
 
 Use [the decision template](../templates/decision.md) for choices evidenced in discussion, code, docs or git history. Keep the date and status in YAML frontmatter with `title` and `tags`. Write `Context`, `Decision`, `Alternatives` and `Consequences` as headings. Record what the evidence supports and mark missing evidence `TODO: unknown`.
 
@@ -57,18 +66,18 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 - For a partial replacement, set `status: replaced in part` and add `replaced_by` and `replaced_part`. Describe what changed and what still applies. Check that principles citing the earlier decision rely only on its surviving scope.
 - In the index, link the replacement, say what changed for a partial replacement and mark fully replaced records for historical reading.
 
-## When to write what
+### When to write what
 
 - **Principle.** Follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) and the [principle template](../templates/principle.md). New project rules start as drafts. Reserve `source: template` for the [unchanged defaults](../principles/_overview.md#inherited-defaults). Give each rule one file with a brief rationale, scope, observable checks and references. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
 - **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature.** Use the [feature template](../templates/feature.md) for a substantial request. Capture the agreement and observable acceptance criteria before describing the implementation. Follow [feature and bug evidence](#feature-and-bug-evidence).
-- **Bug.** Start a [bug report](../templates/bug.md) at the first symptom. Register it under [Open bugs](../INDEX.md#open-bugs) while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
+- **Bug.** When edits are authorized, start a [bug report](../templates/bug.md) at the first symptom. Register it under [Open bugs](../INDEX.md#open-bugs) while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
 - **How-to.** For a repeated task where order, decisions or recovery matter, follow [writing a procedure](#write-a-procedure).
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
 - **Topic.** Use the [topic template](../templates/topic.md) to help the next reader find their way into an area. Refer to [the owning notes](architecture/author-architecture-notes.md#choose-the-owning-note) for details of shared contracts.
 
-## Write a procedure
+### Write a procedure
 
 1. Check for an existing owner. Obtain [approval](../../AGENTS.md#knowledge-base) before editing a procedure. Start a new one from the [how-to template](../templates/how-to.md).
 2. Match the title to the action heading. Include `procedure` and the subject in `tags`. Name the origin and applicable version or revision in `source`. For shared instructions, identify the installed guidance they follow. Origin alone establishes neither approval nor execution.
@@ -78,7 +87,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 Keep existing project formats, approval history and evidence on upgrade. Leave unknown creation dates unset. Check with the user before replacing local instructions.
 
-## Feature and bug evidence
+### Feature and bug evidence
 
 Keep lasting results in the record before removing `PLAN.md`. Cite the tested revision and distinguish automated outcomes from [live observations](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked). Use that table once per tested build when runtime behavior matters. Record a contradictory observation as Fail and an unavailable check as Pending with a reason.
 
@@ -87,7 +96,7 @@ Keep lasting results in the record before removing `PLAN.md`. Cite the tested re
 - **Other resolutions.** For `wontfix` or `outdated`, record the reason under Resolution and omit unused fix prompts.
 - **Closing a report.** Move it to `bugs/fixed/` and remove the Open bugs entry. Repair links from other notes and adjust links inside the moved report for the extra directory level. Retain historical references and record recurring lessons as gotchas.
 
-## How to read
+### How to read
 
 - Read only the notes the task needs, starting at `INDEX.md` and an area's `_overview.md`.
 - Search before concluding that something isn't recorded: `rg -n -i "keyword" "knowledge base/"` (this covers `bugs/fixed/` and `archive/`).
@@ -97,7 +106,9 @@ Keep lasting results in the record before removing `PLAN.md`. Cite the tested re
 
 ## Check it worked
 
-Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
+
+Run this check from the project root with Python 3. A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
 
 The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
 
@@ -374,6 +385,10 @@ if errors:
 CHECK
 ```
 
-## Related
+## If it goes wrong
 
-- [commit-and-test](commit-and-test.md)
+Use the reported path to check the link, index entry or status against the owning note. If local approval or history is unclear, stop and ask the user before replacing evidence or changing a rule. Repeat the check and open the repaired route from the index.
+
+### Related
+
+[Check and commit a package change](commit-and-test.md)

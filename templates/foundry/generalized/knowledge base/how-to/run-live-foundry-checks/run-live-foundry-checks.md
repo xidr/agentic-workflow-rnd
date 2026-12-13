@@ -2,8 +2,9 @@
 title: Run live Foundry checks
 created: 2026-12-07
 updated: 2026-12-13
-tags: [how-to, foundry, validation]
+tags: [procedure, foundry, validation]
 status: draft
+source: Foundry generalized template, AGENTS.md test environment and live checks at the installed revision
 ---
 
 # Run live Foundry checks
@@ -14,23 +15,27 @@ Use a live check when an acceptance criterion depends on a running Foundry world
 
 For shared actions or restricted results, include applicable checks from the active [write and recovery](../../principles/authorized-writes-and-safe-retries.md) and [visibility](../../principles/information-visibility.md) rules.
 
-Choose a case from the receiving project's smoke checklist or the feature's acceptance criteria. For browser automation, also use [Playwright MCP for Foundry checks](use-playwright-mcp-for-foundry.md).
+Choose a case from the project’s smoke checklist, the feature’s acceptance criteria or the [bug reproduction steps](../../templates/bug.md#how-to-reproduce). For browser automation, also use [Playwright MCP for Foundry checks](use-playwright-mcp-for-foundry.md).
 
 ## Steps
 
-1. **Identify the build.** Read the test world and deployment details from **What this is** in the receiving package’s `AGENTS.md`. Match the installed package ID and version to its manifest and record the deployed revision. For a built package, also match the build identifier to that revision using the [deployment record](../deploy-to-live.md). For a system, confirm the world runs that system. For a module, confirm the host system is supported and the module is enabled in that world. If the intended build is unavailable or its origin cannot be confirmed, record the available build and mark the check pending.
+1. **Identify the build.** Read the [test world and deployment details](../../../AGENTS.md#what-this-is). Match the installed package ID and version to its manifest and record the deployed revision. For a built package, also match the build identifier to that revision using the project’s delivery record. Consult the [installed and served file checks](../deploy-to-live.md#check-it-worked) to confirm the build. A live check alone grants no permission to update it. If the intended build is unavailable or its origin cannot be confirmed, record the available build and mark the check pending. Stop before exercising that case.
 
-2. **Prepare the case.** Identify the action, the expected result, and the starting state needed to tell whether it worked. Use a disposable scene, document or other fixture when the action changes game state. Record relevant starting values such as a setting, a document field or the user's permissions.
+2. **Check the world.** For a system, confirm the world runs that system. For a module, confirm the host system is supported and the module is enabled in that world.
 
-3. **Join with the required roles.** Use an approved account for each role the case needs. For a cross-client check, use independent sessions and confirm the scene and permissions in each. If the action depends on active-GM automation, confirm that the active GM is connected and has loaded the tested build. [Deployment and client reloads](../deploy-to-live.md)
+3. **Prepare the case.** Identify the action, the expected result, and the starting state needed to tell whether it worked. Use a disposable scene, document or other fixture when the action changes game state. Record relevant starting values such as a setting, a document field or the user's permissions.
 
-4. **Exercise the normal entry point.** Perform the action through the sheet, chat card, macro, or canvas control named in the case. Observe what the initiating client sees and what each affected client sees. For a state change, read the resulting value from the affected document, setting or control. Watch the browser console throughout the check. During a manual run, open it with F12. Record any red error as a failure.
+4. **Join with the required roles.** Use an approved account for each role the case needs. For a cross-client check, use independent sessions and confirm the scene and permissions in each. If the action depends on active-GM automation, confirm that the active GM is connected and has loaded the tested build. [Client reloads](../deploy-to-live.md#check-it-worked)
 
-5. **Check persistence when required.** If the acceptance criterion includes a browser reload, player rejoin, or return to a scene, perform each required transition separately. Confirm the intended scene and inspect the same fixture or visible result after each transition.
+5. **Exercise the normal entry point.** Perform the action through the sheet, chat card, macro, or canvas control named in the case. Observe what the initiating client sees and what each affected client sees. For a state change, read the resulting value from the affected document, setting or control. Watch the browser console throughout the check. During a manual run, open it with F12. Record any red error as a failure.
+
+6. **Check persistence when required.** If the acceptance criterion includes a browser reload, player rejoin, or return to a scene, perform each required transition separately. Confirm the intended scene and inspect the same fixture or visible result after each transition.
 
 ## Check it worked
 
-Record the tested revision, world, and fixture once in the relevant feature or bug record. Give each role and action its own result.
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
+
+Record the tested revision, build identifier when applicable, Foundry version, world and fixture once per build in the relevant feature or bug record. For a read-only inquiry, report the observations directly. Give each role and action its own result.
 
 | Role and action | Expected | Observed | Result |
 |---|---|---|---|

@@ -4,6 +4,7 @@ created: 2026-12-07
 updated: 2026-12-13
 tags: [procedure, architecture, design]
 status: draft
+source: Foundry generalized template, architecture task index and architect workflow at the installed revision
 ---
 
 # Design a new architecture
@@ -26,9 +27,13 @@ Use this procedure when the user needs a target design for a Foundry system, mod
 
 6. **Map the design to delivery.** For each workflow, identify what can be reused, adapted, or replaced, and what is missing. Order the build steps by dependency. Name the compatibility obligations and a real caller that can exercise the first implementation. For a staged transition use the [architecture delivery plan](../../architecture/refactor-plan.md).
 
-7. **Prepare the next workflow for implementation.** Record the agreed contract and an observable check for every affected entry point. When the [Level 4 criteria](author-architecture-notes.md#choose-a-diagram-level) apply, label the sketch proposed and link the approved contract. Show the decision or write callers depend on. Leave private choices open to the builder. Once built, verify the implementation, update any sketch and link the revision and evidence. For a refactor, record separately what a successful pilot proves and what evidence will close the remaining callers. Apply any additional [pilot and caller verification](../../principles/refactor-pilot-and-caller-verification.md) requirements when the principle is active and applicable.
+7. **Prepare the next workflow for implementation.** Record the agreed contract and an observable check for every affected entry point. When the [Level 4 criteria](author-architecture-notes.md#choose-a-diagram-level) apply, label the sketch proposed and link the approved contract. Show the decision or write callers depend on. Leave private choices open to the builder.
+
+8. **Revisit the design after implementation.** Once built, verify the implementation, update any sketch and link the revision and evidence. For a refactor, record separately what a successful pilot proves and what evidence will close the remaining callers. Apply any additional [pilot and caller verification](../../principles/refactor-pilot-and-caller-verification.md) requirements when the principle is active and applicable.
 
 ## Check it worked
+
+TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
 Walk a concrete example through the contract and any diagrams. A builder should be able to name the entry point, owner, result, and verification case. If the workflow saves data for later use, the design should answer which value the later caller reads even when the original inputs have changed.
 
