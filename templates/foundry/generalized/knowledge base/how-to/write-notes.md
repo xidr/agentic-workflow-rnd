@@ -39,7 +39,7 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 - **Conclusions, not transcripts.** Link to code rather than paraphrasing it; write what a newcomer couldn't learn from five minutes with the code: why it's shaped this way, what depends on it, what is half-finished.
 - **Links** use Markdown with a descriptive label and a path relative to the file containing the link. From `INDEX.md`, use `[Write notes](how-to/write-notes.md)`. From a topic subfolder, use `[Write notes](../../how-to/write-notes.md)`. Keep the `.md` extension and any section fragment.
 - **Size:** topic notes under ~60 lines. When an area outgrows one file it becomes `topics/<area>/` with an `_overview.md` that links the rest. Reference notes may be longer.
-- **Register every note**, alphabetically within its section. Use `INDEX.md` entries of the form `- [Title](path.md): summary. Read when: …`. Register each topic subfolder's notes in its own `_overview.md`, architecture subjects in the [architecture overview](../architecture/_overview.md) and diagram pages in their [level indexes](../architecture/_overview.md#diagrams), and principles in the [principles overview](../principles/_overview.md). Keep gotchas alphabetical within their headings.
+- Register each note in the [index](../INDEX.md) or an area overview. Add a task and descriptive link to the matching table, or follow the local list format. Keep alphabetical sections alphabetical. Use topic overviews for their subfolders, the [architecture overview](../architecture/_overview.md) for subjects, [level indexes](../architecture/_overview.md#diagrams) for diagrams and the [principles overview](../principles/_overview.md) for rules. Keep gotchas alphabetical within their headings.
 - Update the existing note that owns the subject. Follow the specific lifecycle for [decisions](#decision-records), [principles](../principles/_overview.md#adopt-or-revise-a-principle) and [feature and bug records](#when-to-write-what).
 - **Example.** Record a shared interface in [Component boundaries](../architecture/component-boundaries.md), its rationale in the decision record and a test outcome in the feature record. Link the records so each fact has one owner.
 - Keep every note, including retired records. Never delete one. Use `outdated` where the note type supports it and link the replacement when available. Move a retired area to `archive/<area>/`.
@@ -64,9 +64,19 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature.** Use the [feature template](../templates/feature.md) for a substantial request. Capture the agreement and observable acceptance criteria before describing the implementation. Follow [feature and bug evidence](#feature-and-bug-evidence).
 - **Bug.** Start a [bug report](../templates/bug.md) at the first symptom. Register it under [Open bugs](../INDEX.md#open-bugs) while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
-- **How-to** ([template](../templates/how-to.md)): a procedure someone will repeat, where a command line is not enough (several steps, an order that matters, a way to break something). Link it from the matching line in the entry files' Commands. A procedure you haven't seen work is marked `TODO: unverified`.
+- **How-to.** For a repeated task where order, decisions or recovery matter, follow [writing a procedure](#write-a-procedure).
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
 - **Topic.** Use the [topic template](../templates/topic.md) to help the next reader find their way into an area. Refer to [the owning notes](architecture/author-architecture-notes.md#choose-the-owning-note) for details of shared contracts.
+
+## Write a procedure
+
+1. Check for an existing owner. Obtain [approval](../../AGENTS.md#knowledge-base) before editing a procedure. Start a new one from the [how-to template](../templates/how-to.md).
+2. Match the title to the action heading. Include `procedure` and the subject in `tags`. Name the origin and applicable version or revision in `source`. For shared instructions, identify the installed guidance they follow. Origin alone establishes neither approval nor execution.
+3. Keep the four template headings in order. Use descriptive subheadings for branches, tables and handoffs. Preserve linked headings when revising a guide. List prerequisites, actions, an observable check and recovery steps. Link to the project's commands and any rule that governs a step.
+4. Register the task where readers start. Link from [Commands](../../AGENTS.md#commands) when a row uses this procedure.
+5. Keep `TODO: unverified` until a first check. Then identify the steps exercised, revision, outcome and remaining gaps. Link to the owning evidence. A link check alone cannot establish runtime behavior. Date `verified` only for the scope actually checked, following the [rules](#rules).
+
+Keep existing project formats, approval history and evidence on upgrade. Leave unknown creation dates unset. Check with the user before replacing local instructions.
 
 ## Feature and bug evidence
 
