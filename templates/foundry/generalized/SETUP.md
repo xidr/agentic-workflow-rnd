@@ -32,6 +32,8 @@ Preserve the project’s principle notes and catalog entries, including drafts a
 
 Map each current principle to its proposed home before replacing notes or checks. Record its approved scope, source, exceptions and incoming links. Preserve local names and stricter rules. For a split, trace every obligation to its destination. Keep each existing active rule in force until the user approves replacements covering that scope. A new draft cannot carry an existing obligation. Do not copy approval to expanded wording. Follow [adoption and retirement](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle) for agreed changes. Reconcile local formats and catalog paths with the checker on the copy first. Keep local checks until the candidate preserves those rules and passes.
 
+Check retirement links for advisory gotchas, including pages kept under local names. If a replacement relies on a warning, preserve the history and resolve the obligation with the project owner before adopting the check. Keep example links separate from the [replacement guidance](knowledge%20base/how-to/write-notes.md#check-it-worked).
+
 For earlier versions, compare these responsibilities before moving them.
 
 | Earlier guidance | What to preserve |

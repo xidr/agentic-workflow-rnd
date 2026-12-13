@@ -118,7 +118,7 @@ TODO: unverified in this project. Record the checked revision, outcome and remai
 
 Run this check from the project root with Python 3. A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
 
-A retired principle cannot name a draft procedure as replacement guidance. Confirm that the user approved the replacement and that it covers the old obligations. For a legacy procedure without a status, check this directly before relying on it.
+A retired principle cannot name a draft procedure or an advisory gotchas page as replacement guidance. Link examples on a separate line below `**Replacement**`. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review other local paths by hand. Confirm that the user approved the replacement and that it covers the old obligations. For a legacy procedure without a status, check this directly before relying on it.
 
 The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
 
@@ -152,7 +152,12 @@ template_hashes = {
 }
 registrations = {}
 rules = {}
-invalid_replacements = set()
+# Only the three supplied paths are known to be advisory. Review local names separately.
+invalid_replacements = {
+    vault / "gotchas.md",
+    vault / "topics/system/gotchas.md",
+    vault / "topics/module/gotchas.md",
+}
 decisions = {}
 successors = {}
 bugs = {}

@@ -339,6 +339,29 @@ def exercise(root, kind):
     with index.open("a") as out:
         out.write("\n[Local guidance](how-to/local.md)\n")
     check("current replacement")
+
+    # Warnings may support an approved replacement, but cannot carry the obligation.
+    current = rule.read_text()
+    for successor in ("../../AGENTS.md#hard-rules", "languages.md#checks", f"../decisions/{last.name}"):
+        probe(rule, current.replace("../how-to/local.md", successor), None)
+    warnings = ["gotchas.md"]
+    if kind != "generalized":
+        warnings.append(f"topics/{kind}/gotchas.md")
+    for relative in warnings:
+        warning = vault / relative
+        original_page = warning.read_text()
+        link = f"[Example](../{relative})"
+        probe(rule, current + "\n" + link + "\n", None)
+        probe(rule, current.rstrip() + " " + link + "\n", "link the replacement guidance")
+        for status in ("active", "draft"):
+            warning.write_text(original_page.replace("status: active", f"status: {status}"))
+            replacement = current.replace("../how-to/local.md", "../" + relative)
+            probe(rule, replacement, "link the replacement guidance")
+        warning.write_text(original_page)
+        probe(warning, "# Local warnings\n\nAn older project format.\n", None)
+    probe(rule, current.replace("../how-to/local.md", "../gotchas.md#shared-foundry-gotchas"),
+          "link the replacement guidance")
+
     probe(procedure, "# Legacy local procedure\n", None)
     for status in ("draft", '"draft " # pending'):
         probe(procedure, f"---\nstatus: {status}\n---\n# Local guidance\n",
