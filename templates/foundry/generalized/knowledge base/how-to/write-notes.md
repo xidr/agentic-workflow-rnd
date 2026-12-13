@@ -44,16 +44,17 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 - **Example.** Record a shared interface in [Component boundaries](../architecture/component-boundaries.md), its rationale in the decision record and a test outcome in the feature record. Link the records so each fact has one owner.
 - Keep every note, including retired records. Never delete one. Use `outdated` where the note type supports it and link the replacement when available. Move a retired area to `archive/<area>/`.
 - **Decisions are replaced by a new record.** Preserve the original reasoning. Change the earlier record’s frontmatter when a later decision replaces it. Fixing a typo or a broken link is fine. Link the successor from the index and describe the scope of any partial replacement.
-- **No secrets** (passwords, keys, tokens, personal IDs) or content the project lacks permission to distribute. Installed files may be served to clients.
+- Installed files may be served to clients. Summarize requests and decisions by role, date and channel. Omit private quotes, account identifiers, credentials and material the project lacks permission to distribute. Follow the [live evidence precautions](run-live-foundry-checks/run-live-foundry-checks.md#if-it-goes-wrong) for captures and traces.
 - **Ask before** large restructures (moving or renaming many files).
 
 ## Decision records
 
 Use [the decision template](../templates/decision.md) for choices evidenced in discussion, code, docs or git history. Keep the date and status in YAML frontmatter with `title` and `tags`. Write `Context`, `Decision`, `Alternatives` and `Consequences` as headings. Record what the evidence supports and mark missing evidence `TODO: unknown`.
 
-- Use `proposed` while the choice is open and `accepted` once it is adopted.
+- Use `proposed` while the choice is open. Mark it `accepted` only when adoption is evidenced. In Decision, state what the evidence establishes, when, the applicable scope and any exceptions. Adoption alone says nothing about delivery.
+- Only an adopted successor can replace a decision. Trace later replacements to the current choice. Never point back to the same decision or form a cycle.
 - For a full replacement, set `status: replaced` and `replaced_by: "YYYY-MM-DD-new-record.md"`. The value is the file path relative to the earlier decision.
-- For a partial replacement, set `status: replaced in part` and add `replaced_by` and `replaced_part`. Describe exactly which part changed.
+- For a partial replacement, set `status: replaced in part` and add `replaced_by` and `replaced_part`. Describe what changed and what still applies. Check that principles citing the earlier decision rely only on its surviving scope.
 - In the index, link the replacement, say what changed for a partial replacement and mark fully replaced records for historical reading.
 
 ## When to write what
@@ -61,11 +62,20 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 - **Principle.** Follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) and the [principle template](../templates/principle.md). Give each rule one file with a brief rationale, scope, observable checks and references. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
 - **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
-- **Feature:** behaviour added (not a one-line tweak) → `features/` from [the feature template](../templates/feature.md): the request in **Request**, the user's choices in **Decided**, what was built in **Behaviour**, what it deliberately doesn't do in **Out of scope**, then **Implementation** with "Checked in Foundry: yes / no" (passing tests don't show that anyone saw it work) and `status: done`.
-- **Bug:** found → `bugs/` from [the bug template](../templates/bug.md), listed under *Open bugs* in the index. Follow [Verify a fix](commit-and-test.md#verify-a-fix), including the live-only case. Record unsuccessful attempts under **Tried and failed** and the evidence in **Fix** with the change. Keep the report open for missing evidence. On verification, set `status: fixed`, move the file to `bugs/fixed/`, remove its index entry, and record any recurring lesson using the gotcha guidance above.
+- **Feature.** Use the [feature template](../templates/feature.md) for a substantial request. Capture the agreement and observable acceptance criteria before describing the implementation. Follow [feature and bug evidence](#feature-and-bug-evidence).
+- **Bug.** Start a [bug report](../templates/bug.md) at the first symptom. Register it under [Open bugs](../INDEX.md#open-bugs) while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
 - **How-to** ([template](../templates/how-to.md)): a procedure someone will repeat, where a command line is not enough (several steps, an order that matters, a way to break something). Link it from the matching line in the entry files' Commands. A procedure you haven't seen work is marked `TODO: unverified`.
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
-- **Topic** ([template](../templates/topic.md)): how an area is shaped and why, what depends on it, what is half-finished.
+- **Topic.** Use the [topic template](../templates/topic.md) to help the next reader find their way into an area. Refer to [the owning notes](architecture/author-architecture-notes.md#choose-the-owning-note) for details of shared contracts.
+
+## Feature and bug evidence
+
+Keep lasting results in the record before removing `PLAN.md`. Cite the tested revision and distinguish automated outcomes from [live observations](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked). Use that table once per tested build when runtime behavior matters. Record a contradictory observation as Fail and an unavailable check as Pending with a reason.
+
+- **Features.** Start as `proposed`. Record the outcome of the request as `accepted` or `rejected`. Use `done` for the implemented scope. Report acceptance against each agreed criterion, merge, deployment and runtime results separately. If a required check fails or remains pending, identify the affected behavior as unverified.
+- **Fixes.** Preserve unsuccessful attempts under Tried and failed. Follow [Verify a fix](commit-and-test.md#verify-a-fix) and record both observations in Fix, including the live-only case. Keep the report open if required evidence is missing or the case still fails. Use `fixed` only after successful verification.
+- **Other resolutions.** For `wontfix` or `outdated`, record the reason under Resolution and omit unused fix prompts.
+- **Closing a report.** Move it to `bugs/fixed/` and remove the Open bugs entry. Repair links from other notes and adjust links inside the moved report for the extra directory level. Retain historical references and record recurring lessons as gotchas.
 
 ## How to read
 

@@ -4,14 +4,12 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: [bug, area]
 status: open          # open | investigating | fixed | wontfix | outdated
-source: who reported it and where (chat, table session, check)
+source: reporting role and channel or check
 ---
 
-<!-- Open bugs live in bugs/ and are listed in INDEX.md. Once fixed (or wontfix/outdated), move the file to bugs/fixed/ and remove its index entry. -->
+<!-- After resolution follow the bug move instructions in Write notes. Repair links in both directions. -->
 
 # Bug: short statement of what goes wrong
-
-**TL;DR:** One sentence: what you did and what went wrong.
 
 ## Where
 
@@ -32,20 +30,25 @@ What should have happened, with numbers where possible.
 
 ## Actual
 
-What happens instead, with numbers. Whether and how it repeats (every time, once, only after a reload).
-
-## Screenshots / data
-
-"Before" and "after" captures, chat cards, console errors (F12 → Console).
+Describe the symptom, observed values and frequency. Summarize relevant errors or captures without private data. Keep raw artifacts outside the repository and Foundry `Data/`.
 
 ## Notes
 
-Anything else: a workaround, when it started, which other fixtures are affected.
+Optional workaround, onset or other affected fixtures.
 
 ## Tried and failed
 
-Filled in while investigating: what was tried and why it didn't work, one line per attempt. This saves the next session time.
+Record each attempt and why it failed in one line.
 
 ## Fix
 
-Record the cause, commit or PR and before-and-after evidence. Name the test added or explain why live reproduction is required. List any pending checks and keep the report open until verified.
+Identify the cause and change, including the commit or pull request. Name the regression test or explain why only a live check can reproduce the issue.
+
+- **Before** — Failing revision, inputs, action and observed result against the expectation above.
+- **After** — Changed revision, same case and observed result. Include any remaining failures or pending checks and reasons.
+
+For live reproduction use the [live results table](../how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) for both builds. Keep the report open until the required evidence is complete.
+
+## Resolution
+
+For `wontfix` or `outdated`, explain why the report was closed and omit unused fix prompts. For a verified fix, omit this section. Link any successor or decision when applicable.

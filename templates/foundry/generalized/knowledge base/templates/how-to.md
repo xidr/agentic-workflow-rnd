@@ -4,16 +4,14 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: [procedure, area]
 status: draft  # draft | active | outdated
-source: where this procedure came from
+source: procedure origin and applicable revision or version
 ---
 
 # Do X
 
-**TL;DR:** What the procedure accomplishes.
-
 ## When to use
 
-The situation that calls for this procedure and any prerequisites.
+Describe the goal, prerequisites and applicable environment.
 
 ## Steps
 
@@ -21,7 +19,7 @@ The situation that calls for this procedure and any prerequisites.
 
 ## Check it worked
 
-What to check after the final step. Mark an untested procedure `TODO: unverified`.
+Give an observable success condition and how to check it. Record the version or revision tested and any gaps. Mark an untested procedure `TODO: unverified`.
 
 ## If it goes wrong
 

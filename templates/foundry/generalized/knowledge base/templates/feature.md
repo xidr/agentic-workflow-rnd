@@ -4,39 +4,40 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: [feature, area]
 status: proposed      # proposed | accepted | done | rejected | outdated
-source: who asked for it and where (chat, table session, playtest)
+source: requesting role and channel
 ---
 
 # Feature: short statement of what it adds
 
-**TL;DR:** One sentence: what the feature does, and for whom.
-
 ## Request
 
-- **Where:** affected entry point, such as a sheet, canvas control, setting or compendium
-- **Who:** GM, players, or both
-- **Scope:** applicable package versions, settings or integrations, if relevant
-- **What:** the request in the requester's words
-- **Why:** what was missing or annoying; source or requirement if any
-- **Must not:** limits the requester set, if any
+- **Who and where** — Affected roles and normal entry points such as a sheet, canvas control, setting or pack.
+- **Need** — Summarize the request, why it matters and what must stay unchanged. Include applicable versions, settings or integrations.
 
 ## Decided
 
-Record each agreed choice, who made it and when.
+Record the agreed choices, decision-making role and date. Link governing decisions or architecture contracts when applicable.
+
+## Acceptance criteria
+
+For each affected entry point, identify the role, starting conditions, action and expected observable result. Include permission limits or persistence when relevant.
 
 ## Behaviour
 
-What it does now, as built: what the user sees, what happens, edge cases
-(for example, missing data or a user with limited permissions).
+Describe what users can do in the implemented version and any known limitations.
 
 ## Out of scope
 
-What it deliberately doesn't do, and anything left for later.
+Identify exclusions and deferred work.
 
 ## Implementation
 
-Filled in when built:
-- **Change:** files, commit or PR
-- **Tests:** tests added
-- **Checked in Foundry:** yes / no
-- **Docs:** link to the owning knowledge notes
+- **Change** — Files or pack entries, revision and related notes.
+- **Delivery** — Record merge and deployment separately when known. Identify the served build if deployed.
+
+## Verification
+
+Record the outcome for each criterion. Identify any missing evidence and explain why.
+
+- **Automated checks** — Tested revision, case or command, expected result and outcome.
+- **Live checks** — When required, use the [live results table](../how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) for each build. Otherwise explain why live checks do not apply.

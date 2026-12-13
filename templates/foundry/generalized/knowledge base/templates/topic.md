@@ -4,25 +4,23 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: [area]
 status: draft  # draft | active | outdated
-source: code, discussion, or other evidence
+source: relevant revision, documentation or discussion
 ---
 
 # Area name
 
-**TL;DR:** One to three sentences with the key point.
-
 ## Purpose
 
-What this area does and why it exists.
+What does this area do for a player or GM? Where do they encounter it?
 
 ## Key files
 
-- `path/to/file` — its role in this area.
+Point to the starting file and its role. For content, identify the manifest declaration, pack and an example entry.
 
 ## How it connects
 
-Its dependencies, callers, and the interfaces they share.
+Briefly describe how to follow the action. Link the owning architecture notes for callers and contracts when applicable. Adjust relative paths for the depth of this note.
 
 ## Current state
 
-What works, what is incomplete, and known limitations.
+What works at the stated revision? Identify gaps or limitations and link the relevant feature or bug evidence.

@@ -6,6 +6,7 @@ Start with the intended result, the checkout or source revision under test, and 
 |---|---|---|
 | Maintainer note or index | Start at the maintainer’s entry point and follow the affected links, including heading fragments. For a move, search for the old path. | The reader can reach the answer or complete the procedure. |
 | Distributed template | [Stage the selected template](assemble-a-foundry-template.md) in a fresh directory, including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
+| Foundry note templates and authoring | [Check new and populated records](#check-foundry-note-templates) in each layout. | New copies have the intended defaults. Existing approvals and evidence survive. |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
 | Delegation approval | [Trace approval before launch](#check-delegation-approval) in both workflows. | Covered launches proceed without a new sharing request. Uncertain matches, expanded scope and blocked launches remain visible. |
 | Codex configuration or role | Run the [role checks](#check-codex-roles) and inspect the instructions and paths in the checkout that uses them. | Each changed role resolves its instructions and points to files present in that checkout. |
@@ -18,7 +19,7 @@ Report the revision or working copy, the check performed, the result, and any ga
 
 ## Check Foundry note templates
 
-For [starter defaults and project evidence](../decisions/2026-12-13-foundry-note-templates.md), follow the installed `AGENTS.md` to the knowledge index, the seven templates and the authoring guide. Check each destination and required permission. Try a topic at both supported depths and move a resolved bug, checking links in both directions. Follow the verification links to the bug template's Fix heading.
+For [starter defaults and project evidence](../decisions/2026-12-13-foundry-note-templates.md), follow the installed `AGENTS.md` to the knowledge index, the seven templates and the authoring guide. Check each destination and required permission. Confirm that fresh topics, references and procedures start as drafts without `verified`. Try a topic at both supported depths and move a resolved bug, checking links in both directions. Follow the verification links to the bug template's Fix heading.
 
 Repeat on a populated copy before adopting new defaults. Include an accepted decision with a local exception, an older feature with a yes/no check and a procedure missing a creation date. Compare the records, index and local checks before and after the upgrade. A fresh copy of the decision template should still start as a proposal. Remove the temporary plan from the test copy and confirm that evidence remains reachable.
 

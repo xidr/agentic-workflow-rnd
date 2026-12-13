@@ -14,16 +14,16 @@ tags: []
 
 ## Context
 
-What problem required a decision?
+What problem, constraints and evidence prompted this choice?
 
 ## Decision
 
-What did we choose?
+What do we propose or what did we adopt? Identify the affected callers, scope and any exceptions. For an adopted choice, cite the dated agreement or other evidence of adoption. Mark unknown details explicitly.
 
 ## Alternatives
 
-Which options were considered, and why was this one selected?
+Which alternatives were considered? What led to this choice?
 
 ## Consequences
 
-What changes, and which trade-offs were accepted?
+Which obligations, trade-offs or follow-up checks result? Link affected contracts or principles when relevant. Distinguish the agreed target from behavior verified in a build.
