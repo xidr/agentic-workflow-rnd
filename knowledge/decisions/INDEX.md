@@ -13,6 +13,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | How do Foundry planners and architects work with CLI-only delegation? | [Use separate Foundry workflows and CLI delegation](2026-12-12-foundry-cli-workflows.md) |
 | How can a Foundry architect review a design before a feature plan exists? | [Review Foundry architecture before implementation](2026-12-12-foundry-architecture.md) |
 | Why do maintainers delegate through the CLI? | [Use CLI roles with a shared default](2026-12-13-maintainer-cli-roles.md) |
+| When can a coordinator reuse approval for a CLI review? | [Scope delegation approval to the task](2026-12-12-delegation-approval.md) |
 | Why does the main chat have a higher compaction threshold than delegated work? | [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) |
 
 [Knowledge index](../INDEX.md) · [Record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision) · [Decision template](../templates/decision.md)

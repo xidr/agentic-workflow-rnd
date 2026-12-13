@@ -7,6 +7,7 @@ Start with the intended result, the checkout or source revision under test, and 
 | Maintainer note or index | Start at the maintainer’s entry point and follow the affected links, including heading fragments. For a move, search for the old path. | The reader can reach the answer or complete the procedure. |
 | Distributed template | [Stage the selected template](assemble-a-foundry-template.md) in a fresh directory, including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
+| Delegation approval | [Trace approval before launch](#check-delegation-approval) in both workflows. | Covered reviews proceed once authorized. Expanded scope and blocked launches remain visible. |
 | Codex configuration or role | Run the [role checks](#check-codex-roles) and inspect the instructions and paths in the checkout that uses them. | Each changed role resolves its instructions and points to files present in that checkout. |
 | Snapshot | Restore the recorded files and empty directories into a fresh scratch directory. Compare the restored inventory and file contents with the named source. | Paths and contents match the stated scope, and a link between two captured notes still works. [Render a snapshot](render-a-knowledge-base-snapshot.md) |
 | Upgrade to an existing project | Inspect the target diff, follow the changed route from its own entry point, and check affected local rules and decisions against the pre-upgrade revision. | The requested change is reachable and every material change to local guidance is accounted for. [Upgrade a project](upgrade-a-project-knowledge-base.md) |
@@ -14,6 +15,16 @@ Start with the intended result, the checkout or source revision under test, and 
 Prefer automation for recurring checks with a clear pass or fail result. Pair each check with any judgment it leaves to a reader. For example, a link checker can confirm that a heading exists. Follow the link yourself to see whether it answers the reader’s question. Record any manual checks still pending.
 
 Report the revision or working copy, the check performed, the result, and any gap. If the branch changes before delivery, repeat checks whose inputs changed. When reusing a result, identify the revision it covered.
+
+## Check delegation approval
+
+Start at the [maintainer rules](../../AGENTS.md#hard-rules) and each staged package’s `AGENTS.md`. Follow General, Planner and Architect to their local approval procedure. Compare the two default rules and procedures. Walk through these cases without sending project data.
+
+- A pre-plan design review has approval for the proposal only. The first implementation review needs additional coverage for the diff and test results.
+- The user explicitly covers all batch and corrective reviews for this task. After a handoff, a second review within scope proceeds without another request. A builder, a different service or extra private inputs outside that scope require a new decision.
+- Automatic approval review rejects a required launch. Identify the blocked action and what remains unchecked. Confirm the instructions preserve independent review, host restrictions and separate delivery approval.
+
+Check that a populated upgrade retains stricter local sharing rules. Report walkthroughs separately from actual launches. [Why approval follows the task](../decisions/2026-12-12-delegation-approval.md)
 
 ## Check Codex roles
 

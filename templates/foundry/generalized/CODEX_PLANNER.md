@@ -15,7 +15,7 @@ Reopen this checkpoint if a builder uncovers a shared contract or ownership conf
 
 ## Approve the plan and first batch
 
-Present the requirements, affected files, numbered steps, batch boundaries and acceptance checks. Give each affected caller a check through its normal entry point. Include migration and compatibility work, the proposed first batch and its recommended builder tier. Obtain explicit approval of the plan and first batch before preparing the implementation checkout.
+Present the requirements, affected files, numbered steps, batch boundaries and acceptance checks. Give each affected caller a check through its normal entry point. Include migration and compatibility work, the proposed first batch and its recommended builder tier. Check [delegation approval](CODEX.md#delegation-approval) for the planned builders, reviewers and corrective work. Obtain explicit approval of the plan and first batch before preparing the implementation checkout.
 
 | Builder tier | Choose for |
 |---|---|

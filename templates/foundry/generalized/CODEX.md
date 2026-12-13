@@ -12,7 +12,7 @@ Start with the [project rules](AGENTS.md#hard-rules) and [knowledge index](knowl
 
 ## Codex CLI
 
-Use only the Codex CLI for delegated work. Run the [role launcher](.codex/run-role.py) from the verified project checkout with Python 3.11 or later and `codex` on `PATH`. Replace the example briefs with the actual assignments.
+Use only the Codex CLI for delegated work. Check [delegation approval](#delegation-approval) before starting a role. Run the [role launcher](.codex/run-role.py) from the verified project checkout with Python 3.11 or later and `codex` on `PATH`. Replace the example briefs with the actual assignments.
 
 ```bash
 python3 .codex/run-role.py architect 'Architecture assignment and source revision'
@@ -24,6 +24,18 @@ python3 .codex/run-role.py reviewer-difficult 'Architect, design review, checkou
 The architect command starts an interactive session for the user. The launcher forwards an explicit `read-only` or `workspace-write` sandbox from the architect profile. Otherwise the interactive CLI selects its sandbox.
 
 Use `builder-<tier>` or `reviewer-<tier>`. For either coordinator, choose the [builder tier](CODEX_PLANNER.md#approve-the-plan-and-first-batch) by complexity and the [reviewer tier](CODEX_PLANNER.md#review-each-batch) independently by risk. The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
+
+## Delegation approval
+
+1. **Check before launch.** The coordinator identifies the service the CLI will use and checks the user’s latest instructions for this task. Even a read-only reviewer can send the brief, project instructions, file contents and command output to that service. Approval to edit or adopt a design alone does not cover sharing.
+2. **Ask once for the expected work.** Ask for missing permission with the plan or before the affected launch, whichever comes first. Name the recipient, roles, purpose, relevant material and any repeat work. Wait for the answer before sending anything outside the approved scope.
+3. **Keep the assignment bounded.** Summarize the user’s answer and limits in the task chat for later batches and handoffs. Check each launch against that answer, including any later restrictions. Give the delegate explicit limits on files and checks. Exclude secrets and unrelated private data. If the assignment cannot stay within those limits, do not launch. State the relevant scope in any execution approval request.
+
+> May I send the relevant project instructions, changed code and test results to OpenAI’s Codex service for this task’s read-only batch reviews and reviews of fixes?
+
+A yes to this example covers repeat reviews of fixes. It excludes builders and other services. Adapt the question to the actual assignment. Sharing permission grants no authority to edit, merge or deploy.
+
+If automatic approval review blocks a launch, stop that launch. Continue independent work. Use a materially safer permitted alternative only if it meets the same requirements. Otherwise report the blocked action, reason, risk and outstanding check. Ask for missing authorization only if it can resolve the block. Never bypass a denial or count a blocked review as complete.
 
 ## Models and auto-compaction
 
@@ -68,4 +80,4 @@ Builders leave edits unstaged and report paths, commands, results and gaps. The 
 
 ## Continuing in another session
 
-Pass on the assignment, agreed decisions, checkout, branch, base and tested revisions, results, unresolved questions and next step. Identify uncommitted changes. A returning planner checks the chat history and any existing `PLAN.md` against the current checkout before continuing. Include any pending architect handoff and outstanding approvals.
+Pass on the assignment, agreed decisions, checkout, branch, base and tested revisions, results, unresolved questions and next step. Identify uncommitted changes. A returning planner checks the chat history and any existing `PLAN.md` against the current checkout before continuing. Include any pending architect handoff, the scope of existing approvals and outstanding requests.

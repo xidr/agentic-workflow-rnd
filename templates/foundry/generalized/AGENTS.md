@@ -28,6 +28,7 @@ Codex users follow [CODEX.md](CODEX.md) to the assigned workflow. Delegated buil
 
 - Stay within the agreed scope. Treat investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
 - Before editing, identify the target, planned changes and checks. Resolve uncertainties that affect scope, behavior, destination or verification with the user. Delegates follow the assigning planner’s or architect’s brief and return unresolved questions to that coordinator. A read-only assignment never authorizes edits.
+- Before [delegating through an external service](CODEX.md#delegation-approval), confirm the user has authorized the task, service, roles and material to share. Reuse that approval within its scope. Ask only for what is missing.
 - Apply the [principles adopted by this project](knowledge%20base/principles/_overview.md) throughout the task.
 - For runtime changes, start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Complete the [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan.
 - Prepare changes in an isolated task worktree. Reuse an existing assignment at its current path. Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. Verify the root and branch before editing. Leave other tasks’ worktrees alone.

@@ -16,6 +16,7 @@ Codex is the only agent tool currently used here. Follow [CODEX.md](CODEX.md) to
 
 - Stay within the agreed scope. Treat questions and investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
 - Before editing, propose a concise plan identifying the target, intended changes and verification. Ask the user about uncertainties that could affect scope, content, destination or agreed verification. Wait for resolution before proceeding with affected work.
+- Before [delegating through an external service](CODEX.md#delegation-approval), confirm the user has authorized the task, service, roles and material to share. Reuse that approval within its scope. Ask only for what is missing.
 - Apply the [accepted principles](knowledge/principles.md) throughout the task.
 - Prepare changes in the task’s assigned isolated checkout. Reuse an existing assignment at its current path. For this repository, create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates another location or assignment procedure. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
 - Preserve existing work, including overlapping local edits. Resolve conflicts before replacing it. Keep unrelated changes out of commits and delivery.
