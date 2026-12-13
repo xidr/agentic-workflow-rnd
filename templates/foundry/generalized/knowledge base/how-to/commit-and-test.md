@@ -23,12 +23,12 @@ After a rebase or deployment, reuse a result only when its files, dependencies a
 
 ## Verify a fix
 
-These checks apply even when no principles have been adopted.
+These checks apply even when no principles are active.
 
 1. Start with a failing test that reproduces the reported behavior. Preserve the assertions that expose it. Never weaken or remove a test to obtain a pass.
 2. When only a running world can reproduce the bug, explain why and use the [live procedure](run-live-foundry-checks/run-live-foundry-checks.md) for both observations in place of an automated test. If the required build, role or fixture is unavailable, record the missing observation as pending. Report the gap and keep the bug open.
 3. Run the same case after the change and require the expected result. Cover changed behavior with an applicable regression check. Record the entry point, inputs, tested revisions and both outcomes in the [bug record](../templates/bug.md#fix).
-4. If a failure remains and its cause cannot be resolved, stop, record the reason and tell the user. Apply any additional [regression evidence](../principles/regression-evidence.md) obligations adopted by the project.
+4. If a failure remains and its cause cannot be resolved, stop, record the reason and tell the user. Apply any additional [regression evidence](../principles/regression-evidence.md) obligations when that principle is active.
 
 ## Details
 

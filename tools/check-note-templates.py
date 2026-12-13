@@ -77,27 +77,41 @@ def exercise(root, kind):
     rule = principles / "regression-evidence.md"
 
     def catalog_status(status):
-        return re.sub(r"(?m)^(\| .*?\(regression-evidence\.md\).*?\| )active \|$", rf"\g<1>{status} |", original)
+        return re.sub(r"(?m)^(\| .*?\(regression-evidence\.md\).*?\| )active \| template \|$",
+                      rf"\g<1>{status} | local |", original)
 
     probe(catalog, catalog_status("draft"), "mismatched principles catalog")
     probe(rule, defaults[rule].replace("source: template", ""), "expected dated user approval")
     revised = defaults[rule].replace("## Scope\n", "## Scope\n\nLocal exception.\n")
     probe(rule, revised, "unchanged default")
     probe(rule, defaults[rule].replace("status: active", "status: draft"), "unchanged default")
-    probe(rule, revised.replace("source: template", "source: user 2026-01-01"), None)
+    local_rule = revised.replace("source: template", "source: user 2026-01-01")
+    probe(rule, local_rule, "mismatched principles catalog")
+    catalog.write_text(catalog_status("active"))
+    probe(rule, local_rule, None)
+    check("stock rule over local exception", "mismatched principles catalog")
+    catalog.write_text(original)
     copied = principles / "another-rule.md"
     copied.write_text(defaults[rule])
-    probe(catalog, original + "\n| [Local](another-rule.md) | Local | active |\n", "unchanged default")
+    probe(catalog, original + "\n| [Local](another-rule.md) | Local | active | template |\n", "unchanged default")
     copied.unlink()
 
     # An existing project may keep the earlier drafts and its own adoption history.
     for path, text in defaults.items():
         path.write_text(text.replace(inherited, "status: draft"))
-    catalog.write_text(original.replace("| active |", "| draft |"))
+    legacy = (original.replace("| Status | Origin |", "| Status |")
+              .replace("|---|---|---|---|", "|---|---|---|")
+              .replace("| active | template |", "| draft |"))
+    catalog.write_text(legacy)
     check("local drafts")
+    catalog.write_text(re.sub(r"(?m)^(\| .*?\(regression-evidence\.md\).*?\| )draft \|$",
+                              r"\g<1>active |", legacy))
+    rule.write_text(local_rule)
+    check("pre-inheritance catalog with local exception")
+    probe(rule, defaults[rule], "mismatched principles catalog")
     for path, text in defaults.items():
         path.write_text(text)
-    catalog.write_text(original)
+    catalog.write_text(catalog_status("active"))
 
     rule.write_text(revised.replace("source: template", f"source: decisions/{first.name}")
                     + f"\n[Decision](../decisions/{first.name})\n")

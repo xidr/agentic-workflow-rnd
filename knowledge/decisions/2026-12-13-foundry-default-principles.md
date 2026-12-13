@@ -20,7 +20,7 @@ Activating only six rules would leave projects to adopt the API, localization an
 
 ## Consequences
 
-The [installed check](../../templates/foundry/generalized/knowledge%20base/how-to/write-notes.md#check-it-worked) compares paths and text to detect drift. Even editorial changes require updating the comparison for an approved template revision. New project proposals still start as drafts. Upgrading a populated project preserves its existing statuses and exceptions.
+The [installed check](../../templates/foundry/generalized/knowledge%20base/how-to/write-notes.md#check-it-worked) compares the project catalog origin, path and text to detect drift. Keeping origin in the protected catalog lets a project detect a stock rule copied over a local exception even when both are active. Even editorial changes require updating the comparison for an approved template revision. New project proposals still start as drafts. Upgrading a populated project preserves its existing statuses and exceptions.
 
 ## Related knowledge
 

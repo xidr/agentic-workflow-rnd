@@ -89,7 +89,7 @@ Keep lasting results in the record before removing `PLAN.md`. Cite the tested re
 
 Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
 
-The check compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
+The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
 
 ```bash
 python3 - <<'CHECK'
@@ -213,17 +213,20 @@ for src in sorted(notes | {repo / name for name in entry_files}):
 
     if src == catalog:
         for number, line in lines:
-            row = re.fullmatch(r"\|\s*\[[^]]+\]\(([^()\s]+)\)\s*\|\s*[^|\s][^|]*\|\s*(\w+)\s*\|", line.strip())
+            row = re.fullmatch(
+                r"\|\s*\[[^]]+\]\(([^()\s]+)\)\s*\|\s*[^|\s][^|]*\|\s*(\w+)\s*\|"
+                r"(?:\s*(template|local)\s*\|)?", line.strip())
             if not row:
                 if line.lstrip().startswith("|") and "](" in line:
-                    errors.append(f"{location}:{number}: expected principle, applicability and status")
+                    errors.append(f"{location}:{number}: expected principle, applicability, status and optional origin")
                 continue
             target = (principles / unquote(row[1])).resolve()
             if principles not in target.parents or target == catalog or target not in notes:
                 errors.append(f"{location}:{number}: expected a local principle")
             if target in registrations:
                 errors.append(f"{location}:{number}: duplicate principle")
-            registrations[target] = row[2]
+            # Older catalogs predate inheritance. Their entries stay local.
+            registrations[target] = (row[2], row[3] or "local")
         continue
     if principles not in src.parents and src.parent != vault / "decisions":
         continue
@@ -300,8 +303,9 @@ for src, (fields, lines) in rules.items():
     status = fields.get("status", "")
     if status not in {"draft", "active", "outdated"}:
         errors.append(f"{location}: invalid principle status")
-    if registrations.get(src) != status:
-        errors.append(f"{location}: missing or mismatched principles catalog entry")
+    origin = "template" if fields.get("source") == "template" else "local"
+    if registrations.get(src) != (status, origin):
+        errors.append(f"{location}: missing or mismatched principles catalog status or origin")
     if status == "outdated":
         targets = set()
         for _, line in lines:

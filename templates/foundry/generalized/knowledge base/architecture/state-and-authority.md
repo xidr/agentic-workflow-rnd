@@ -15,7 +15,7 @@ For each stateful workflow, identify the requesting role, the client allowed to 
 
 Examples to investigate include a system updating an actor document and a module drawing a per-user overlay. Establish whether the effect persists, whether permissions are checked at the write, and whether a second client can repeat the action. Trace how the writer resolves the original subject, including linked and unlinked tokens when relevant. For a retried operation, identify the receipt or other duplicate check, the result after a partial failure and the next reader. Record any missing protection as an observation. Link a proposed correction separately.
 
-For repeatable writes, distinguish a retry from a new request. For restricted results, identify the enforcing reader and the agreed effect of changed permissions. Mark unsettled choices as open. Compare observed behavior with any adopted rules on [authorized writes and safe retries](../principles/authorized-writes-and-safe-retries.md), [information visibility](../principles/information-visibility.md) and [saved data compatibility](../principles/saved-data-compatibility.md).
+For repeatable writes, distinguish a retry from a new request. For restricted results, identify the enforcing reader and the agreed effect of changed permissions. Mark unsettled choices as open. Compare observed behavior with the applicable active rules on [authorized writes and safe retries](../principles/authorized-writes-and-safe-retries.md), [information visibility](../principles/information-visibility.md) and [saved data compatibility](../principles/saved-data-compatibility.md).
 
 [Foundry integration](foundry-integration.md) · [Workflow diagrams](diagrams/03-workflows/_overview.md)
 

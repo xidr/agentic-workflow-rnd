@@ -4,7 +4,7 @@ Follow the [project rules](AGENTS.md#hard-rules) and [planner guide](knowledge%2
 
 ## Architecture checkpoint
 
-Identify the requested behavior, affected users, normal entry points and acceptance checks. Resolve uncertainties that affect scope, design or verification. Inspect the relevant code, tests, saved data, callers, architecture notes and adopted principles.
+Identify the requested behavior, affected users, normal entry points and acceptance checks. Resolve uncertainties that affect scope, design or verification. Inspect the relevant code, tests, saved data, callers, architecture notes and active principles.
 
 Follow the [planning checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan. Give the user the draft approach, existing contract and owner, affected callers and whether the architecture must change.
 

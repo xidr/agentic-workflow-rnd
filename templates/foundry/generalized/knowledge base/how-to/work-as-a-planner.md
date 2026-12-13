@@ -1,7 +1,7 @@
 ---
 title: Work as a planner
 created: 2026-12-08
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [procedure, planning]
 status: draft
 ---
@@ -12,7 +12,7 @@ Use this guide when the user assigns you the planner role. Start with the reques
 
 ## Check the architecture
 
-Use the [knowledge index](../INDEX.md) to find existing decisions and the [accepted principles](../principles/_overview.md). Run the [architecture checkpoint](architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan. Trace the relevant entry points to the owner and check what each caller relies on.
+Use the [knowledge index](../INDEX.md) to find existing decisions and the [active principles](../principles/_overview.md). Run the [architecture checkpoint](architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan. Trace the relevant entry points to the owner and check what each caller relies on.
 
 - **The existing architecture covers the change.** Report the owner, callers, and reason. Wait for the user to ask you to continue.
 - **An architecture decision is needed.** Fill in the [architect prompt](architecture/run-the-architect.md#architect-prompt) and give it to the user. Pause the affected planning while the user takes the prompt to a separate architect chat. When the user brings the agreed decision back and asks you to continue, [resume planning](architecture/run-the-architect.md#resume-planning) from the recorded decision or the approved wording returned for a pending note. Verify the record before the affected implementation.

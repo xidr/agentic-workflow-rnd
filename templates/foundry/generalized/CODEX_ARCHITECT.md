@@ -4,7 +4,7 @@ Use this workflow when the user assigns this chat to architecture. Take a standa
 
 ## Establish the assignment
 
-Confirm the question, scope and expected result. Identify the source checkout, exact revision and any uncommitted inputs. Start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Check the affected callers, adopted principles, evidence and existing decisions. For questions and assessments, report findings directly unless edits are requested.
+Confirm the question, scope and expected result. Identify the source checkout, exact revision and any uncommitted inputs. Start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Check the affected callers, active principles, evidence and existing decisions. For questions and assessments, report findings directly unless edits are requested.
 
 The architect owns the analysis, recommendations, shared architecture indexes and verification. The user settles design choices. When proposing a design, apply the [design review triggers](knowledge%20base/how-to/architecture/review-architecture-design.md#when-to-use) before recommending adoption. Present findings and material trade-offs. Recheck revised proposals against the affected callers before recording agreement.
 

@@ -14,31 +14,31 @@ Read the matching notes before planning, designing or reviewing a change. Each n
 
 Fresh installations start with all nine supplied principles active. `source: template` identifies an unchanged default at its supplied path. For example, a pack-only module must preserve supported references. The defaults alone require no new API, additional locales or write operations. A refactor whose pilot covers every affected caller can use the same evidence for expansion and closure.
 
-The catalog summarizes when to look. Use each note’s Scope and the package’s [project settings](../../AGENTS.md#what-this-is) to choose applicable checks. A template source records origin only. It grants no permissions.
+The Origin column identifies which rules the project still inherits. Use `template` only for unchanged defaults inherited at setup. Use `local` for project rules, including drafts, local revisions and retirements. Older three-column rows count as local. Use each note’s Scope and the package’s [project settings](../../AGENTS.md#what-this-is) to choose applicable checks. A template source records origin only. It grants no permissions.
 
 ## Architecture
 
-| Principle | When it applies | Status |
-|---|---|---|
-| [Architecture first](architecture-first.md) | Establishing the contract for runtime behavior | active |
-| [Public package API](public-module-api.md) | Publishing a supported interface for other packages | active |
-| [Reuse existing owners](reuse-existing-owners.md) | Sharing a rule or operation across callers | active |
+| Principle | When it applies | Status | Origin |
+|---|---|---|---|
+| [Architecture first](architecture-first.md) | Establishing the contract for runtime behavior | active | template |
+| [Public package API](public-module-api.md) | Publishing a supported interface for other packages | active | template |
+| [Reuse existing owners](reuse-existing-owners.md) | Sharing a rule or operation across callers | active | template |
 
 ## Compatibility and integrity
 
-| Principle | When it applies | Status |
-|---|---|---|
-| [Authorized writes and safe retries](authorized-writes-and-safe-retries.md) | Changing state, retrying an action or recovering after interruption | active |
-| [Player-facing localization](languages.md) | Checking promised locales, translated content and fallbacks | active |
-| [Respect information visibility](information-visibility.md) | Storing or showing information to a restricted audience | active |
-| [Saved data compatibility](saved-data-compatibility.md) | Reading existing records or changing stable identities | active |
+| Principle | When it applies | Status | Origin |
+|---|---|---|---|
+| [Authorized writes and safe retries](authorized-writes-and-safe-retries.md) | Changing state, retrying an action or recovering after interruption | active | template |
+| [Player-facing localization](languages.md) | Checking promised locales, translated content and fallbacks | active | template |
+| [Respect information visibility](information-visibility.md) | Storing or showing information to a restricted audience | active | template |
+| [Saved data compatibility](saved-data-compatibility.md) | Reading existing records or changing stable identities | active | template |
 
 ## Verification
 
-| Principle | When it applies | Status |
-|---|---|---|
-| [Refactor pilots and caller verification](refactor-pilot-and-caller-verification.md) | Checking a pilot or a refactor across callers | active |
-| [Regression evidence](regression-evidence.md) | Showing a fix through its affected entry point | active |
+| Principle | When it applies | Status | Origin |
+|---|---|---|---|
+| [Refactor pilots and caller verification](refactor-pilot-and-caller-verification.md) | Checking a pilot or a refactor across callers | active | template |
+| [Regression evidence](regression-evidence.md) | Showing a fix through its affected entry point | active | template |
 
 ## Adopt or revise a principle
 
@@ -46,4 +46,4 @@ The catalog summarizes when to look. Use each note’s Scope and the package’s
 2. Agree on the rule, scope, exceptions and observable checks. Obtain [user approval](../../AGENTS.md#knowledge-base) before adding, revising or retiring a note, including changes to this catalog. Create new notes from the [template](../templates/principle.md). Leave unadopted proposals in draft.
 3. For a locally approved rule or a change to an inherited rule, set `status: active` and record the local source in frontmatter, replacing any `source: template`. Use `source: user YYYY-MM-DD` for direct approval on that date or `source: decisions/YYYY-MM-DD-name.md` for an accepted local decision. Link the decision in References. Confirm the source covers this wording and any exceptions. For a partially replaced decision, identify the surviving scope and follow its successor for the rest.
 4. Keep an existing active rule in place while discussing a revision. On an approved retirement, mark the old note `outdated` and add a line beginning `**Replacement**` followed by a relative Markdown link to the current guidance. Link to an active successor rule, an accepted decision or the applicable instructions. Keep historical links on separate lines. Preserve the earlier approval history. For an inherited rule, record its origin in the retirement explanation and remove `source: template`.
-5. Update the date and the matching table row together. Register each note here once, alphabetically within its section. Include the relative subfolder path for any existing nested principle. Link from the affected workflows and architecture records. Run the [knowledge check](../how-to/write-notes.md#check-it-worked) and follow the links to confirm approval and scope. Resolve discrepancies with the user before relying on a disputed rule.
+5. Update the date, status and catalog origin together. Change the origin to `local` when taking ownership of an inherited rule. Register each note here once, alphabetically within its section. Include the relative subfolder path for any existing nested principle. Link from the affected workflows and architecture records. Run the [knowledge check](../how-to/write-notes.md#check-it-worked) and follow the links to confirm approval and scope. Resolve discrepancies with the user before relying on a disputed rule.

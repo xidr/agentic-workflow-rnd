@@ -12,7 +12,7 @@ status: draft
 
 Use a live check when an acceptance criterion depends on a running Foundry world. Examples include which controls a player can use, what another client sees in chat, how a template appears on the canvas, which actor receives an update, and whether a result survives a reload.
 
-For shared actions or restricted results, include applicable checks from the adopted [write and recovery](../../principles/authorized-writes-and-safe-retries.md) and [visibility](../../principles/information-visibility.md) rules.
+For shared actions or restricted results, include applicable checks from the active [write and recovery](../../principles/authorized-writes-and-safe-retries.md) and [visibility](../../principles/information-visibility.md) rules.
 
 Choose a case from the receiving project's smoke checklist or the feature's acceptance criteria. For browser automation, also use [Playwright MCP for Foundry checks](use-playwright-mcp-for-foundry.md).
 
