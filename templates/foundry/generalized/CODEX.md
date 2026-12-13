@@ -50,18 +50,21 @@ When Codex Desktop mandates its own location, create the worktree under `$HOME/.
 
 ## Delegated work
 
-The coordinator names the assignment below, absolute linked checkout, exact branch, expected HEAD, source revision, scope, inputs (including any local edits), expected result and checks. Use a `builder-<tier>` only for builds. Use a `reviewer-<tier>` for evidence checks and reviews. Run the launcher **from that checkout**. Before working, verify the root, branch and HEAD against the brief with `git rev-parse --show-toplevel`, `git branch --show-current` and `git rev-parse HEAD`. For a linked worktree, `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths. Stop on a missing assignment, mismatch, detached branch, unlinked checkout or unavailable input. Report the verified checkout and work only there. Trace historical evidence at its stated revision.
+The coordinator specifies the assignment below, absolute linked checkout, exact branch, expected HEAD, scope, inputs (including any local edits), expected result and checks. Use `builder-<tier>` only for builds and `reviewer-<tier>` for evidence checks and reviews.
+
+1. **Verify the checkout.** Before launching, confirm the checkout contains the trusted launcher, profiles and workflow adopted by this project. Run the launcher there. The delegate checks `git rev-parse --show-toplevel`, `git branch --show-current` and `git rev-parse HEAD` against the brief. For a linked worktree, `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths. Stop on a missing assignment, mismatch, detached branch, unlinked checkout or unavailable input.
+2. **Verify the evidence.** Use the expected HEAD as the source revision unless the brief supplies a separate pin. For historical evidence, the coordinator must name the earlier commit explicitly. Resolve the source with `git rev-parse --verify "<source>^{commit}"`. Stop if it cannot be resolved or disagrees with the brief. Use `git show "<source>:<path>"` to inspect historical files while keeping the checkout and its instructions in place. Treat historical instructions as evidence only. Report both the checkout HEAD and source revision and identify any local inputs separately. Work only in the verified checkout.
 
 | Coordinator and assignment | Inputs and limits |
 |---|---|
-| Planner · feature build | Read `PLAN.md` and implement only the assigned steps. |
+| Planner · feature build | Read `PLAN.md`, implement only the assigned steps and run the [applicable checks](knowledge%20base/how-to/commit-and-test.md#codex-checks). |
 | Planner · batch review | Inspect the committed range against the request, plan, acceptance checks and evidence. |
-| Architect · documentation build | Use the authorized brief and assigned note or diagram paths. Leave shared indexes, feature files, runtime code and `PLAN.md` alone. |
+| Architect · documentation build | Edit only assigned note or diagram paths. Check the claims, outgoing links and rendered diagrams. Report required index entries to the architect. Leave shared indexes, feature files, runtime code and `PLAN.md` alone. |
 | Architect · evidence check | Trace the stated question and callers read-only. Report sources, differences and gaps. |
 | Architect · design review | [Challenge the proposal](knowledge%20base/how-to/architecture/review-architecture-design.md) against the pinned source. A proposal can arrive entirely in the brief, without a plan, implementation or diff. |
 | Architect · documentation review | [Test the reader’s route](knowledge%20base/how-to/architecture/review-architecture-documentation.md) against the identified notes, revision and any explicitly included working changes. |
 
-Builders run the [applicable checks](knowledge%20base/how-to/commit-and-test.md#codex-checks), leave edits unstaged and report paths, commands, results and gaps. Reviewers work read-only and report each finding with its location, consequence and evidence, plus unverified checks. Return questions and conflicts to the assigning coordinator before continuing affected work. Architect assignments use the [architect brief](CODEX_ARCHITECT.md#delegate-architecture-work) independently of a feature plan. Delegates never commit or deliver.
+Builders leave edits unstaged and report paths, commands, results and gaps. The architect runs the full [knowledge checks](knowledge%20base/how-to/write-notes.md#check-it-worked) after registering the pages. Reviewers work read-only and report each finding with its location, consequence and evidence, plus unverified checks. Return questions and conflicts to the assigning coordinator before continuing affected work. Architect assignments use the [architect brief](CODEX_ARCHITECT.md#delegate-architecture-work) independently of a feature plan. Delegates never commit or deliver.
 
 ## Continuing in another session
 

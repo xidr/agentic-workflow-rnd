@@ -57,8 +57,8 @@ Use the shallowest view that answers the question. Prioritize workflows with sev
 
 Use a short, descriptive Markdown filename beside the level index. Keep the diagram source in a fenced `mermaid` block so it can be reviewed with the text. The [preview example](../../architecture/diagrams/01-system/_overview.md#example-diagram) follows one request across all four views. It illustrates the levels without establishing a project contract.
 
-1. Open with the reader’s question. Link back to the parent or owning note. Give the scope, design status and source revision or decision. Keep unapproved details visibly proposed.
-2. Name nodes after roles, responsibilities, records or symbols that readers can locate. Label each arrow with the call, event, data or write it represents. For a state diagram label each transition with its trigger. For a data model show identities and relationships.
+1. Open with the reader’s question. Link back to the parent or owning note. State the scope and [status](#separate-decisions-from-evidence). For an open proposal, identify the question to settle. For an approved target, link the decision. For implemented behavior, cite the source revision.
+2. Name nodes after roles, responsibilities, records or symbols that readers can locate. Label each arrow with the call, event, data, write or branch outcome it represents. For a state diagram label each transition with its trigger. For a data model show identities and relationships.
 3. At a handoff, identify who requests the action, which client acts and which subject it can change. Include failure and no-change paths that affect the outcome. Link to the owning contract for rules that apply across workflows.
 4. Below the view, link to more specific pages and the source, checks or open questions behind the claim. For a design, give the case that would show the proposal fails. For an implementation, trace the reader or writer that establishes the result.
 

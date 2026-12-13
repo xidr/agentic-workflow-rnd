@@ -14,17 +14,17 @@ For shipped behavior, link the source at a named revision and a test or observat
 
 ## Example diagram
 
-**Proposed example.** The Preview service owns `buildPreview(documentId, viewer)`. It calls the Document reader through `documents.get`, checks access, and returns a result to the Preview control. The caller receives the same unavailable result for a missing document and a denied request. These symbols illustrate the proposed design.
+**Proposed example.** Should the control be able to tell a missing document from a denied request? The Preview service owns `buildPreview(documentId, viewer)`. It calls the Document reader through `documents.get`, checks access, and returns a result to the Preview control. This proposal gives the control the same unavailable result in both cases.
 
 ```mermaid
 flowchart TD
-  Call["buildPreview(documentId, viewer)"] --> Lookup["Document reader: documents.get(documentId)"]
-  Lookup --> Found{"Document found?"}
+  Call["buildPreview(documentId, viewer)"] -->|document ID| Lookup["Document reader: documents.get(documentId)"]
+  Lookup -->|document or missing| Found{"Document found?"}
   Found -->|No| Unavailable["Return unavailable to the Preview control"]
   Found -->|Yes| Allowed{"canView(document, viewer)?"}
   Allowed -->|No| Unavailable
   Allowed -->|Yes| Project["visibleFields(document, viewer)"]
-  Project --> Return["Return those fields to the Preview control"]
+  Project -->|permitted fields| Return["Return to the Preview control"]
 ```
 
 Pending checks cover a missing document, a viewer whose permission was revoked after an earlier preview, and an authorized viewer. The first two cases must return the same unavailable result with no document fields. The third may return only permitted fields.
