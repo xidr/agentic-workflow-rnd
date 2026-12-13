@@ -16,6 +16,8 @@ On 2026-12-12 the user requested CLI-only delegation, a separate Architect workf
 
 This extends the [instruction structure](2026-12-12-agent-and-workflow-instructions.md) to the shared Foundry template. The [maintainer CLI decision](2026-12-13-maintainer-cli-roles.md) covered the template repository itself. Maintainer roles and the [interactive chat thresholds](2026-12-13-main-chat-compaction.md) stay unchanged.
 
+The [architecture delegation decision](2026-12-12-foundry-architecture.md) extends these CLI roles to the separate Foundry architect. The checkout and CLI requirements still apply.
+
 ## Alternatives considered
 
 Keeping native delegation would require two permission models and a workflow choice for each feature. Removing the separate architect would lose the user’s dedicated session for decisions about ownership, contracts and migration.

@@ -8,7 +8,7 @@ Start with the [project rules](AGENTS.md#hard-rules) and [knowledge index](knowl
 |---|---|---|
 | Planner | [Planner workflow](CODEX_PLANNER.md) | Coordinate the feature, approvals, assignments, evidence and delivery in the main chat |
 | Architect | [Architect workflow](CODEX_ARCHITECT.md) | Work with the user in a separate chat on design, documentation, assessment or a planner’s question |
-| Builder or reviewer | [Delegated work](#delegated-work) | Complete only the planner’s assignment and return the result |
+| Builder or reviewer | [Delegated work](#delegated-work) | Complete only the assigning planner’s or architect’s brief and return the result |
 
 ## Codex CLI
 
@@ -16,13 +16,14 @@ Use only the Codex CLI for delegated work. Run the [role launcher](.codex/run-ro
 
 ```bash
 python3 .codex/run-role.py architect 'Architecture assignment and source revision'
-python3 .codex/run-role.py builder-standard 'Assigned checkout, branch, steps and checks'
-python3 .codex/run-role.py reviewer-standard 'Checkout, branch, revision range, risks and results'
+python3 .codex/run-role.py builder-standard 'Planner, feature steps, checkout, branch, assigned steps and checks'
+python3 .codex/run-role.py reviewer-standard 'Planner, batch review, checkout, branch, revision range, risks and results'
+python3 .codex/run-role.py reviewer-difficult 'Architect, design review, checkout, branch, source revision, proposal, callers and open choices'
 ```
 
 The architect command starts an interactive session for the user. The launcher forwards an explicit `read-only` or `workspace-write` sandbox from the architect profile. Otherwise the interactive CLI selects its sandbox.
 
-For each delegated assignment, use `builder-<tier>` or `reviewer-<tier>` with the selected [builder](CODEX_PLANNER.md#approve-the-plan-and-first-batch) or [reviewer](CODEX_PLANNER.md#review-each-batch) tier in lowercase. The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
+Use `builder-<tier>` or `reviewer-<tier>`. For either coordinator, choose the [builder tier](CODEX_PLANNER.md#approve-the-plan-and-first-batch) by complexity and the [reviewer tier](CODEX_PLANNER.md#review-each-batch) independently by risk. The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
 
 ## Models and auto-compaction
 
@@ -49,10 +50,18 @@ When Codex Desktop mandates its own location, create the worktree under `$HOME/.
 
 ## Delegated work
 
-Check the absolute root and branch in the brief against `git rev-parse --show-toplevel` and `git branch --show-current` in that directory. For a linked worktree, `git rev-parse --path-format=absolute --git-dir --git-common-dir` must print two different paths. Stop and report any mismatch or detached state. Report the verified checkout and branch. Use that checkout throughout the assignment.
+The coordinator names the assignment below, absolute linked checkout, exact branch, expected HEAD, source revision, scope, inputs (including any local edits), expected result and checks. Use a `builder-<tier>` only for builds. Use a `reviewer-<tier>` for evidence checks and reviews. Run the launcher **from that checkout**. Before working, verify the root, branch and HEAD against the brief with `git rev-parse --show-toplevel`, `git branch --show-current` and `git rev-parse HEAD`. For a linked worktree, `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths. Stop on a missing assignment, mismatch, detached branch, unlinked checkout or unavailable input. Report the verified checkout and work only there. Trace historical evidence at its stated revision.
 
-- **Builder** — Read `PLAN.md`. Implement only the assigned steps, run the [applicable checks](knowledge%20base/how-to/commit-and-test.md#codex-checks) and leave edits unstaged. Report changed paths, commands, results and gaps. Raise invalid assumptions and shared-contract conflicts with the planner before continuing affected work.
-- **Reviewer** — Inspect the committed revision range read-only against the request, covered steps, applicable principles, acceptance checks and evidence. Give locations and failing behavior for each finding. Report missing checks and any broader risk to the planner.
+| Coordinator and assignment | Inputs and limits |
+|---|---|
+| Planner · feature build | Read `PLAN.md` and implement only the assigned steps. |
+| Planner · batch review | Inspect the committed range against the request, plan, acceptance checks and evidence. |
+| Architect · documentation build | Use the authorized brief and assigned note or diagram paths. Leave shared indexes, feature files, runtime code and `PLAN.md` alone. |
+| Architect · evidence check | Trace the stated question and callers read-only. Report sources, differences and gaps. |
+| Architect · design review | [Challenge the proposal](knowledge%20base/how-to/architecture/review-architecture-design.md) against the pinned source. A proposal can arrive entirely in the brief, without a plan, implementation or diff. |
+| Architect · documentation review | [Test the reader’s route](knowledge%20base/how-to/architecture/review-architecture-documentation.md) against the identified notes, revision and any explicitly included working changes. |
+
+Builders run the [applicable checks](knowledge%20base/how-to/commit-and-test.md#codex-checks), leave edits unstaged and report paths, commands, results and gaps. Reviewers work read-only and report each finding with its location, consequence and evidence, plus unverified checks. Return questions and conflicts to the assigning coordinator before continuing affected work. Architect assignments use the [architect brief](CODEX_ARCHITECT.md#delegate-architecture-work) independently of a feature plan. Delegates never commit or deliver.
 
 ## Continuing in another session
 

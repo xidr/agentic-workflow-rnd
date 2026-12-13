@@ -1,7 +1,7 @@
 ---
 title: Run the architecture checkpoint as a planner
 created: 2026-12-02
-updated: 2026-12-08
+updated: 2026-12-12
 tags: [procedure, architecture, planning]
 status: draft
 ---
@@ -49,7 +49,7 @@ Give the user a prompt that makes sense in a fresh session. Fill in the paths, r
 
 ## Resume planning
 
-When the user brings back the architect’s decision and asks you to continue, locate the recorded note using its worktree and revision. Use the agreed owner, caller obligations, migration scope, and verification cases in the finished plan. Ask the user to approve that plan separately.
+When the user brings back the architect’s decision and asks you to continue, verify the decision against the cited source and user agreement. Locate the recorded note by checkout and revision, or include pending wording and its destination as the first affected plan step. Verify the approved record in the feature checkout before implementing the dependent change. Use the agreed owner, caller obligations, migration scope, and verification cases in the finished plan. Ask the user to approve that plan separately.
 
 If a builder raised the question mid-batch, identify which plan steps the decision changes and revise those steps before resuming the affected work.
 

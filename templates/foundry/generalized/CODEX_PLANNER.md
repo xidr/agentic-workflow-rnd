@@ -9,7 +9,7 @@ Identify the requested behavior, affected users, normal entry points and accepta
 Follow the [planning checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan. Give the user the draft approach, existing contract and owner, affected callers and whether the architecture must change.
 
 - If the contract covers the change, wait for the user to say to continue.
-- If a decision is needed, provide the completed [architect prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt). Pause the affected work while the user takes it to a [separate architect chat](CODEX_ARCHITECT.md). When the user returns with the decision and asks to continue, [verify the record and resume](knowledge%20base/how-to/architecture/run-the-architect.md#resume-planning). Account for any pending architecture edits in the plan.
+- If a decision is needed, provide the completed [architect prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt). Pause the affected work while the user takes it to a [separate architect chat](CODEX_ARCHITECT.md). When the user returns with the decision and asks to continue, [verify the record and resume](knowledge%20base/how-to/architecture/run-the-architect.md#resume-planning). Include pending architecture edits in the plan. Incorporate the agreed wording and verify the owning note and index in the feature checkout before dependent implementation.
 
 Reopen this checkpoint if a builder uncovers a shared contract or ownership conflict. Revise affected steps and checks with the user before resuming them.
 
@@ -31,7 +31,7 @@ Use Markdown checkboxes (`- [ ]`) for every batch and actionable step. Keep step
 
 ## Build and verify a batch
 
-1. **Assign.** Start a fresh [CLI builder](CODEX.md#codex-cli) for each build or fix. Supply the absolute checkout, exact task branch, assigned steps, affected callers, expected behavior and applicable checks. Obtain [required knowledge approvals](AGENTS.md#knowledge-base) before assigning edits to protected areas.
+1. **Assign.** Start a fresh [CLI builder](CODEX.md#codex-cli) for each build or fix. Supply the absolute checkout, exact task branch, expected HEAD, assigned steps, affected callers, expected behavior and applicable checks. Obtain [required knowledge approvals](AGENTS.md#knowledge-base) before assigning edits to protected areas.
 2. **Verify.** Inspect the builder’s unstaged changes, paths and evidence against the plan. Follow [Commit and test](knowledge%20base/how-to/commit-and-test.md#codex-checks) and the [project commands](AGENTS.md#commands). Apply every matching category, including targeted checks, the configured full suite before batch review, lint, generated data, Markdown and CLI checks as applicable. For fixes, require [regression evidence](knowledge%20base/principles/regression-evidence.md).
 3. **Check live behavior.** When acceptance depends on Foundry, ask the user about [live checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md). Record the deployed revision, environment, role, action, expected and observed results, and reasons for pending checks.
 4. **Commit.** Stage only approved changes and compare the staged diff with the tested edits. Commit the verified batch. Record its immediate parent, tested commit, commands, results and remaining gaps.
@@ -46,7 +46,7 @@ Read the committed diff and check results. Select a fresh [CLI reviewer](CODEX.m
 | Standard | Agreement between callers or components within an established contract |
 | Difficult | Shared contracts, event ordering, cancellation, compatibility, migration or recovery from partial failure |
 
-Supply the absolute checkout, branch, revision immediately before the batch, tested commit, steps, acceptance criteria, risk, affected callers and check results. If the risk broadens, reassess the tier and assign a fresh reviewer.
+Supply the absolute checkout, branch, expected HEAD, revision immediately before the batch, tested commit, steps, acceptance criteria, risk, affected callers and check results. If the risk broadens, reassess the tier and assign a fresh reviewer.
 
 Present findings to the user. Record accepted fixes in `PLAN.md`. Repeat the build, verification, commit and review cycle with a fresh builder and reviewer for each corrective batch. Record how each finding was resolved.
 

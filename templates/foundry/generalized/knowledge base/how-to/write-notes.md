@@ -69,7 +69,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 - Read only the notes the task needs, starting at `INDEX.md` and an area's `_overview.md`.
 - Search before concluding that something isn't recorded: `rg -n -i "keyword" "knowledge base/"` (this covers `bugs/fixed/` and `archive/`).
-- Trust the note with the newer date, and tell the user when two notes contradict each other.
+- Check which record owns the subject, its approval status and any explicit replacement before comparing dates. A newer proposal cannot override an accepted decision. Establish shipped behavior from evidence at the stated revision. If sources still conflict, show the user the discrepancy and resolve it before relying on the disputed claim.
 - Read `outdated` and `replaced` records for history. For `replaced in part`, use the successor for the affected part.
 - A note describes the state on its date: check a path, branch, version or setting before relying on it.
 

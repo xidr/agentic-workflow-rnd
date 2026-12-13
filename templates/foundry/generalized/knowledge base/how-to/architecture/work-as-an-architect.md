@@ -1,7 +1,7 @@
 ---
 title: Work as an architect
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-12
 tags: [procedure, architecture]
 status: draft
 ---
@@ -18,6 +18,7 @@ Start here when acting as the project architect. The architect establishes who o
 |---|---|
 | A target design for a new Foundry system, module, subsystem, or workflow | [Design a new architecture](design-a-new-architecture.md) |
 | A map of behavior that already exists in code | [Document an existing architecture](document-existing-architecture.md) |
+| An independent challenge to a proposed design before adoption | [Review an architecture design](review-architecture-design.md) |
 | An assessment of whether existing architecture notes are accurate, complete enough, and usable | [Review architecture documentation](review-architecture-documentation.md) |
 | A decision about ownership or a shared contract raised at a feature checkpoint | [Resolve a planner’s architecture question](resolve-a-planner-architecture-question.md) |
 
@@ -25,8 +26,8 @@ Start here when acting as the project architect. The architect establishes who o
 
 1. Identify the assignment, its scope, and the decision or artifact the user needs. Record the source revision when the work makes claims about existing behavior.
 2. Read the [architecture overview](../../architecture/_overview.md) and the [accepted principles](../../principles/_overview.md) relevant to the assignment. Follow existing entries to their owners, callers, and evidence.
-3. Use the procedure above that matches the assignment. Trace code to establish current behavior. When several designs are possible, explain their consequences and settle the choice with the user before recording it as approved.
-4. Put the result in the note that owns the subject. Update the relevant index and link any dated decision that explains why the design was chosen. [Write notes](../write-notes.md)
+3. Use the procedure above that matches the assignment. Trace code to establish current behavior. For a proposed change, apply the [design review triggers](review-architecture-design.md#when-to-use), explain trade-offs and settle the choice with the user before recording it as approved.
+4. When edits are authorized, put the result in the owning note. Update the relevant index and link any dated decision explaining the choice. Have an independent reader [review substantial changes](review-architecture-documentation.md) to ownership, evidence or navigation. [Write notes](../write-notes.md)
 5. Return the result with its scope, location, revision, and remaining questions. For a planner handoff, include the decision and the checks the planner should carry into the feature plan.
 
 ## What belongs at the architecture root

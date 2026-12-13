@@ -1,7 +1,7 @@
 ---
 title: Design a new architecture
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-12
 tags: [procedure, architecture, design]
 status: draft
 ---
@@ -22,7 +22,7 @@ Use this procedure when the user needs a target design for a Foundry system, mod
 
 4. **Walk a real workflow.** At Level 3, follow a representative action from its normal entry point to its result. Include branches that change the outcome or the client allowed to act. Trace a second caller when it relies on the same behavior through a different entry point. For example, a sheet button and a macro may both update the same document.
 
-5. **Settle the design choices.** Explain the consequences of meaningful alternatives. Identify the choice the user needs to settle and record the approved design in the owning architecture note. Use a dated decision record when the reasoning should survive a future change.
+5. **Settle the design choices.** [Challenge consequential proposals independently](review-architecture-design.md#when-to-use) before adoption. Explain the consequences of meaningful alternatives. Identify the choice the user needs to settle and record the approved design in the owning architecture note. Use a dated decision record when the reasoning should survive a future change.
 
 6. **Map the design to delivery.** For each workflow, identify what can be reused, adapted, or replaced, and what is missing. Order the build steps by dependency. Name the compatibility obligations and a real caller that can exercise the first implementation. [Architecture delivery plan](../../architecture/refactor-plan.md)
 

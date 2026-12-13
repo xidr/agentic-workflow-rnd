@@ -1,7 +1,7 @@
 ---
 title: "Architecture"
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-12
 status: draft
 tags: [architecture, template]
 ---
@@ -35,7 +35,7 @@ Follow a workflow to the component that delivers its contract. Level 4 shows how
 
 ## Procedures
 
-[Start an architect assignment](../how-to/architecture/work-as-an-architect.md) · [Run the planner checkpoint](../how-to/architecture/run-the-architect.md) · [Design](../how-to/architecture/design-a-new-architecture.md) · [Trace existing code](../how-to/architecture/document-existing-architecture.md) · [Review documentation](../how-to/architecture/review-architecture-documentation.md) · [Resolve a planner question](../how-to/architecture/resolve-a-planner-architecture-question.md)
+[Start an architect assignment](../how-to/architecture/work-as-an-architect.md) · [Run the planner checkpoint](../how-to/architecture/run-the-architect.md) · [Design](../how-to/architecture/design-a-new-architecture.md) · [Trace existing code](../how-to/architecture/document-existing-architecture.md) · [Review a design](../how-to/architecture/review-architecture-design.md) · [Review documentation](../how-to/architecture/review-architecture-documentation.md) · [Resolve a planner question](../how-to/architecture/resolve-a-planner-architecture-question.md)
 
 ## Verified starting points
 

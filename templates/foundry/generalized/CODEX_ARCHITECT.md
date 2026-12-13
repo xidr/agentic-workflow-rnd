@@ -1,26 +1,24 @@
 # Architect workflow for Codex
 
-Use this workflow in the user’s architect chat. Start with the [project rules](AGENTS.md#hard-rules) and the [architect guide](knowledge%20base/how-to/architecture/work-as-an-architect.md). A [separate interactive CLI session](CODEX.md#codex-cli) can take a planner’s question or a standalone assignment.
+Use this workflow in the user’s architect chat. Read the [project rules](AGENTS.md#hard-rules) and [architect guide](knowledge%20base/how-to/architecture/work-as-an-architect.md#choose-the-assignment). A [separate interactive CLI session](CODEX.md#codex-cli) can take a planner’s question or a standalone assignment.
 
 ## Establish the assignment
 
-Confirm the question, affected package, scope and expected result. Identify the source checkout, revision and any uncommitted inputs. For a review or question, report findings directly unless the user also requests edits. Before writing notes, identify their destination and checks, verify the [assigned checkout](CODEX.md#task-checkouts) and obtain any [required approvals](AGENTS.md#knowledge-base).
+Confirm the question, scope and expected result. Identify the source checkout, exact revision and any uncommitted inputs. Start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Check the affected callers, adopted principles, evidence and existing decisions. For questions and assessments, report findings directly unless edits are requested.
 
-| Assignment | Procedure | Return to the user |
-|---|---|---|
-| Design a system, module or capability | [Design a new architecture](knowledge%20base/how-to/architecture/design-a-new-architecture.md) | Proposed boundaries, agreed contracts, compatibility obligations and a way to verify each path |
-| Explain existing behavior | [Document existing architecture](knowledge%20base/how-to/architecture/document-existing-architecture.md) | A map of entry points, owners, data and evidence at the inspected revision |
-| Assess the documentation | [Review architecture documentation](knowledge%20base/how-to/architecture/review-architecture-documentation.md) | Reproducible findings, evidence gaps and coverage |
-| Resolve a planner’s question | [Resolve a planner’s architecture question](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md) | A decision the user can take back to the original planner |
+The architect owns the analysis, recommendations, shared architecture indexes and verification. The user settles design choices. When proposing a design, apply the [design review triggers](knowledge%20base/how-to/architecture/review-architecture-design.md#when-to-use) before recommending adoption. Present findings and material trade-offs. Recheck revised proposals against the affected callers before recording agreement.
 
-## Trace and settle the design
+## Delegate architecture work
 
-Start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Trace callers through the code and compare their assumptions with existing decisions and the project’s [adopted principles](knowledge%20base/principles/_overview.md). Separate observations about shipped behavior from proposals. Explain material trade-offs and settle open design choices with the user before recording them as approved.
+Investigate directly or use a read-only reviewer for an evidence check. For consequential proposals, assign a fresh independent design reviewer. For substantial documentation changes, have a fresh reader independently test the changed routes and claims. A reader who helped draft a proposal or note cannot provide its independent review.
 
-For agreed changes, update the owning notes and indexes using [Write notes](knowledge%20base/how-to/write-notes.md). Preserve earlier reasoning. Follow the selected procedure’s checks, including rendering affected diagrams and tracing a reader’s question back to its evidence. Report changed paths, revision or working-copy state, checks and unresolved issues.
+1. **Identify the review source.** Reuse the assigned linked worktree. If the feature has no checkout yet, use a separate linked architecture checkout at the pinned revision for delegation. Keep this review checkout free of feature edits and return the decision through the handoff. Follow [task checkouts](CODEX.md#task-checkouts) for a new assignment. This does not start feature implementation. If local changes matter, identify them explicitly and verify they are available there. Resolve missing inputs before delegating.
+2. **Send a bounded brief.** Follow [delegated work](CODEX.md#delegated-work). Include the coordinator, assignment, checkout, branch, expected HEAD, source revision, relevant callers and checks. For design, include the proposal, constraints, alternatives and unresolved choices. For documentation review, supply the reader’s question, entry point and reviewed revision or exact working changes. Select the tier by the risk to callers.
+3. **Coordinate edits.** Only for requested changes, confirm the destination, scoped paths and checks and obtain [required approvals](AGENTS.md#knowledge-base). Draft directly or assign CLI builders disjoint note and diagram paths. Give each the agreed contract, sources and expected output. Inspect changes and update shared indexes yourself. Keep user edits intact.
+4. **Verify.** Follow the chosen procedure, [write notes](knowledge%20base/how-to/write-notes.md) and [check the changes](knowledge%20base/how-to/commit-and-test.md#codex-checks). Render changed diagrams. Resolve findings and repeat affected checks and independent review after corrections. Report the source and documentation revisions, changes, evidence and remaining gaps.
 
 ## Return a planner decision
 
-If an existing contract answers the question, cite its exact section. For a new or changed contract, record the agreed decision in the assigned worktree once the user authorizes the edits. Give the user the completed [return message](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message), including the worktree, branch or revision, callers, migration needs and verification cases. Identify any changes the planner still needs to incorporate.
+Follow [Resolve a planner’s question](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md). Give the user the completed [return message](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) to take back to the original chat. Distinguish recorded decisions from pending edits. Leave all feature Git writes, `PLAN.md`, implementation and delivery with the [original planner](CODEX_PLANNER.md#architecture-checkpoint). Only edit the feature’s notes if explicitly assigned while the planner has paused that work. Leave those changes unstaged.
 
-Leave the feature’s `PLAN.md`, implementation and delivery with the [original planner](CODEX_PLANNER.md#architecture-checkpoint). The user brings the decision back to that chat and requests continuation. Plan and merge approvals remain separate.
+For a separate documentation task, the architect coordinates its own isolated checkout, commits verified documentation and follows the [delivery procedure](knowledge%20base/how-to/merge-a-task-branch.md) only with user approval. Report a pending merge separately. An architecture decision alone grants no permission to implement, merge or deploy.

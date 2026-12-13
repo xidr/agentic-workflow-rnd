@@ -11,6 +11,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Why does `AGENTS.md` lead to `CODEX.md` and a separate workflow file? | [Separate repository rules, tool instructions and workflows](2026-12-12-agent-and-workflow-instructions.md) |
 | Who handles design questions here and why does Foundry still have an architect? | [Keep design decisions with the maintainer planner](2026-12-13-maintainer-planner.md) |
 | How do Foundry planners and architects work with CLI-only delegation? | [Use separate Foundry workflows and CLI delegation](2026-12-12-foundry-cli-workflows.md) |
+| How can a Foundry architect review a design before a feature plan exists? | [Review Foundry architecture before implementation](2026-12-12-foundry-architecture.md) |
 | Why do maintainers delegate through the CLI? | [Use CLI roles with a shared default](2026-12-13-maintainer-cli-roles.md) |
 | Why does the main chat have a higher compaction threshold than delegated work? | [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) |
 
