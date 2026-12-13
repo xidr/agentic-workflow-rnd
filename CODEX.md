@@ -68,6 +68,8 @@ If permission is still missing, pause that launch. Ask once for the missing conf
 
 ### Handoffs and host approvals
 
+When adopting this procedure, identify active or paused assignments that already have standing grants. Give their coordinators the current procedure before they resume delegation, including in older worktrees. Confirm they use the base check and retain stricter local limits before relying on any grant. Leave other tasks’ checkouts untouched.
+
 Distinguish task-only limits from lasting changes. Apply both immediately. For a lasting change, arrange an authorized update to the project setting. Verify it at the base tip after approved delivery and from a fresh task. If the update is pending, warn the user that a new chat may still see the old grant. Flag the stale setting in handoffs and keep affected launches paused. A restriction applies even without permission to edit the setting.
 
 Carry the basis, limits, duration, pending updates and withdrawals through task chats and handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse. State the relevant scope in any execution approval request.
