@@ -72,7 +72,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 - **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature.** Use the [feature template](../templates/feature.md) for a substantial request. Capture the agreement and observable acceptance criteria before describing the implementation. Follow [feature and bug evidence](#feature-and-bug-evidence).
-- **Bug.** When edits are authorized, start a [bug report](../templates/bug.md) at the first symptom. Register it under [Open bugs](../INDEX.md#open-bugs) while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
+- **Bug.** When edits are authorized, start a [bug report](../templates/bug.md) at the first symptom. Register it in the [index](../INDEX.md) under Open bugs or the local reports section while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
 - **How-to.** For a repeated task where order, decisions or recovery matter, follow [writing a procedure](#write-a-procedure).
 - **Reference** ([template](../templates/reference.md)): lookup material that would bloat a topic note: paths, ids, formats, naming and text conventions, rule extracts, external limits.
 - **Topic.** Use the [topic template](../templates/topic.md) to help the next reader find their way into an area. Refer to [the owning notes](architecture/author-architecture-notes.md#choose-the-owning-note) for details of shared contracts.
@@ -94,7 +94,7 @@ Keep lasting results in the record before removing `PLAN.md`. Cite the tested re
 - **Features.** Start as `proposed`. Record the outcome of the request as `accepted` or `rejected`. Use `done` for the implemented scope. Report acceptance against each agreed criterion, merge, deployment and runtime results separately. If a required check fails or remains pending, identify the affected behavior as unverified.
 - **Fixes.** Preserve unsuccessful attempts under Tried and failed. Follow [Verify a fix](commit-and-test.md#verify-a-fix) and record both observations in Fix, including the live-only case. Keep the report open if required evidence is missing or the case still fails. Use `fixed` only after successful verification.
 - **Other resolutions.** For `wontfix` or `outdated`, record the reason under Resolution and omit unused fix prompts.
-- **Closing a report.** Move it to `bugs/fixed/` and remove the Open bugs entry. Repair links from other notes and adjust links inside the moved report for the extra directory level. Retain historical references and record recurring lessons as gotchas.
+- **Closing a report.** Move it to `bugs/fixed/` and remove the open report’s index entry. Repair links from other notes and adjust links inside the moved report for the extra directory level. Retain historical references and record recurring lessons as gotchas.
 
 ### How to read
 

@@ -11,6 +11,35 @@ import tempfile
 FOUNDRY = Path(__file__).resolve().parents[1] / "templates" / "foundry"
 
 
+def procedure_field(key, raw):
+    """Read the simple single-line fields used by shared guides."""
+    value = raw.strip()
+    if key != "tags":
+        quoted = re.fullmatch(r"""(?:"([^"]*)"|'([^']*)')(?:\s+#.*)?""", value)
+        if quoted:
+            return (quoted[1] or quoted[2] or "").strip()
+    return re.split(r"(?:^|\s)#", value, maxsplit=1)[0].strip()
+
+
+def procedure_prose(name, body):
+    """Exclude hidden comments and examples from headings and evidence."""
+    lines = []
+    fence = None
+    for line in body.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence + r"+[ \t]*", line):
+                fence = None
+            continue
+        marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            fence = marker[1]
+        else:
+            lines.append(line)
+    if fence:
+        raise AssertionError(f"{name}: unterminated code fence")
+    return re.sub(r"<!--.*?(?:-->|\Z)", "", "\n".join(lines), flags=re.S)
+
+
 def check_shared_procedures(vault):
     """Check only the supplied format, before adding package or project notes."""
     template = vault / "templates/how-to.md"
@@ -22,13 +51,13 @@ def check_shared_procedures(vault):
         if not header:
             raise AssertionError(f"{name}: expected frontmatter")
         pairs = re.findall(r"^([a-z_]+):[ \t]*(.*)$", header[1], re.M)
-        fields = {k: v.split("  #", 1)[0].strip().strip('"') for k, v in pairs}
+        fields = {k: procedure_field(k, v) for k, v in pairs}
         required = ("title", "updated", "tags", "status", "source")
         if len(pairs) != len(fields) or not all(fields.get(k) for k in required):
             raise AssertionError(f"{name}: missing or duplicate procedure fields")
         if fields["status"] != "draft" or "verified" in fields:
             raise AssertionError(f"{name}: expected a draft without project verification")
-        if not re.fullmatch(r"\[procedure, [^]]+\]", fields["tags"]):
+        if not re.fullmatch(r"\[procedure(?:, *[a-z0-9_-]+)+\]", fields["tags"]):
             raise AssertionError(f"{name}: expected procedure and subject tags")
         if path == template:
             if fields.get("created") != "YYYY-MM-DD" or fields["updated"] != "YYYY-MM-DD":
@@ -44,15 +73,58 @@ def check_shared_procedures(vault):
                 except ValueError:
                     raise AssertionError(f"{name}: expected YYYY-MM-DD for {field}") from None
 
-        body = re.sub(r"^```.*?^```[ \t]*$", "", text[header.end():], flags=re.M | re.S)
+        body = procedure_prose(name, text[header.end():])
         if re.findall(r"^# (.+)$", body, re.M) != [fields["title"]]:
             raise AssertionError(f"{name}: title must match the one action heading")
         parts = re.split(r"^## (.+)$", body, flags=re.M)
         if parts[1::2] != headings or not all(s.strip() for s in parts[2::2]):
             raise AssertionError(f"{name}: expected nonempty sections {headings}")
         sections = dict(zip(parts[1::2], parts[2::2]))
-        if "TODO: unverified" not in sections["Check it worked"]:
+        if not re.search(r"^TODO: unverified\b", sections["Check it worked"], re.M):
             raise AssertionError(f"{name}: mark project verification pending")
+
+
+def exercise_procedure_format(vault):
+    check_shared_procedures(vault)
+    guide = vault / "how-to/format-probe.md"
+    valid = """---
+title: 'Check a fixture'
+created: 2026-01-02
+updated: 2026-01-02
+tags: [procedure, testing]
+status: 'draft' # pending
+source: "Test #1"
+---
+# Check a fixture
+## When to use
+During setup.
+## Steps
+1. Run the check.
+~~~text
+## Example
+~~~
+## Check it worked
+TODO: unverified
+Expect success.
+## If it goes wrong
+Check the fixture.
+"""
+    with guide.open('x') as out:
+        out.write(valid)
+    check_shared_procedures(vault)
+    for old, new in (('"Test #1"', "# add later"), (", testing", ",  "),
+                     ("During setup.", "<!-- hidden -->"),
+                     ("TODO: unverified", "<!-- TODO: unverified -->"),
+                     ("~~~text", "~~~~text")):
+        guide.write_text(valid.replace(old, new))
+        try:
+            check_shared_procedures(vault)
+        except AssertionError as error:
+            if guide.name not in str(error):
+                raise
+        else:
+            raise AssertionError(f"accepted malformed guide with {new!r}")
+    guide.unlink()
 
 
 def exercise(root, kind):
@@ -60,7 +132,7 @@ def exercise(root, kind):
     vault = root / "knowledge base"
     index = vault / "INDEX.md"
     if kind == "generalized":
-        check_shared_procedures(vault)
+        exercise_procedure_format(vault)
     else:
         shutil.copytree(FOUNDRY / kind, root, dirs_exist_ok=True, ignore=shutil.ignore_patterns("SETUP.md"))
         with index.open("a") as out:

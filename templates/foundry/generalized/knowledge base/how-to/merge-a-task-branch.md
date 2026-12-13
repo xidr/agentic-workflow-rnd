@@ -31,4 +31,6 @@ Release only this task’s merged branch and clean worktree after confirming the
 
 ## If it goes wrong
 
-If the wrong branch is checked out, the base moved, local edits overlap or the fast-forward fails, stop. Check both branch tips and resolve conflicts in the task checkout. Repeat affected checks and obtain approval for a changed candidate. If the destination differs after merging, report its actual revision before taking further action.
+- Stop on a wrong branch, a changed base, overlapping edits, a failed fast-forward or an unexpected revision.
+- If an update was attempted in a served checkout, first inspect the installed revision and affected files. Follow [deployment recovery](deploy-to-live.md#if-it-goes-wrong) for partial or uncertain results. Report the actual state before any retry.
+- Once the destination is accounted for, check both branch tips and resolve conflicts in the task checkout. Repeat affected checks and obtain approval for a changed candidate.

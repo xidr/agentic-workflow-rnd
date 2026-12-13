@@ -19,7 +19,7 @@ Use this procedure when a codebase, subsystem, or workflow exists and its archit
 
 2. **Inventory the entry points.** Find where users, Foundry, modules, or offline tools invoke the package. Begin with registrations, hooks, sheets, macros, public APIs, or tool commands as appropriate. Identify the package boundary and relevant subsystems. Add discovered actions to the [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory).
 
-3. **Trace one representative workflow.** Follow a real action from its entry point to its observable outcome. For code, record calls, decisions and reads or writes. For content, trace the declared path and stable identity to an entry the user can open. Record its type. Where authority changes hands, identify the requesting client, the acting client, and the document that receives the write.
+3. **Trace one representative workflow.** Follow a real action from its entry point to its observable outcome. For code, record calls, decisions, values and document reads or writes. For content, trace the declared path and stable identity to an entry the user can open. Record its type. Where authority changes hands, identify the requesting client, the acting client, and the document that receives the write.
 
 4. **Check other callers before generalizing.** Look for callers of the same helper, hook, stored field, or public action. Record where paths converge and where they intentionally differ. For example, tracing a sheet action establishes the sheet path. Follow the macro separately before claiming both use the same owner.
 

@@ -38,7 +38,7 @@ After a rebase or deployment, reuse a result only when its files, dependencies a
 
 Respect the [read-only boundary](../../AGENTS.md#hard-rules) during investigation. Request permission before any reproduction that needs a write.
 
-1. Search for the symptom in [open bugs](../INDEX.md#open-bugs), `bugs/fixed/` and [shared gotchas](../gotchas.md). Identify the entry point, version, role, starting state and expected result.
+1. Search for the symptom in the [index](../INDEX.md) under Open bugs or the local reports section, `bugs/fixed/` and [shared gotchas](../gotchas.md). Identify the entry point, version, role, starting state and expected result.
 2. Compare the observed behavior with a known working case. Trace the caller through the first value, decision or write that differs. Distinguish a suspected cause from one supported by evidence.
 3. For an investigation, report the evidence and gaps without changing files or game state. Stop here unless a fix is authorized.
 4. For an authorized fix, follow the [planner workflow](work-as-a-planner.md). Update or create the [bug record](../templates/bug.md) within scope. Preserve the failing case and unsuccessful attempts. After verification, follow [resolution and registration](write-notes.md#feature-and-bug-evidence).

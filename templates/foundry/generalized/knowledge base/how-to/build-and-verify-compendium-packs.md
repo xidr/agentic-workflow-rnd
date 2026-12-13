@@ -19,7 +19,9 @@ Use this for a system or module that ships a changed pack, including translated 
 2. **Capture a baseline.** For an existing entry, keep a previously saved reference from a supported version and note what it opens. For example, a link to a renamed item should open the same item under its new name. For a new entry, select a caller that should find it.
 3. **Build in isolation.** Run the project’s documented build in the assigned checkout, away from installed packs. Record the command, source revision, any working changes and output identity. Identify the pack in the actual release layout, including any packaging step.
 4. **Inspect a copy.** Keep the original output untouched. Copy the closed pack to a disposable location before opening it with a database reader or running a validator that might write. Run the project’s validation command on the copy. See the [pack inspection warning](../gotchas.md). Compare the emitted entry’s identity, type and expected fields with the source.
-5. **Exercise the consumer.** On an authorized test installation of that build, follow [live checks](run-live-foundry-checks/run-live-foundry-checks.md). Open the entry from its pack. For an existing entry, follow the saved reference through its usual consumer. For a new entry, exercise the caller from step 2. For a changed identity, [verify the transition](verify-a-data-migration.md). For translated content, repeat the applicable [locale checks](../principles/languages.md#checks) for promised languages.
+5. **Prepare the consumer.** For an identity or format change, [verify the transition](verify-a-data-migration.md) on a disposable copy before testing the migrated link. Preserve the baseline and confirm the installed build and world before the first trigger, including launch. Reuse the migration observations for the same case.
+6. **Check the result.** On an authorized test installation of that build, follow [live checks](run-live-foundry-checks/run-live-foundry-checks.md). Open the entry from its pack. For an existing entry, follow the saved reference through its usual consumer after any required migration. For a new entry, exercise the caller from step 2.
+7. For translated content, check the promised languages using the project’s approved conventions. Include the [locale checks](../principles/languages.md#checks) when active and applicable.
 
 ## Check it worked
 
@@ -31,4 +33,4 @@ Record the pack, build and entry in the feature or bug record. The emitted field
 
 - If the build path overlaps installed data or a required command is unknown, stop and confirm the project’s procedure with the operator.
 - If the pack is stale, compare the manifest path, build inputs and packaged output. If inspection touched the release copy, rebuild from the recorded inputs and verify the new artifact before requesting installation.
-- If an existing link breaks, preserve the old fixture. Trace the identity change against [saved data compatibility](../principles/saved-data-compatibility.md) before proposing a replacement.
+- If an existing link breaks, preserve the old fixture. Trace the identity change against the agreed contract, including [saved data compatibility](../principles/saved-data-compatibility.md) where active and applicable.
