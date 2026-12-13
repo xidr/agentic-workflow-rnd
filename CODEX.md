@@ -72,7 +72,18 @@ When adopting this procedure, identify active or paused assignments that already
 
 Distinguish task-only limits from lasting changes. Apply both immediately. For a lasting change, arrange an authorized update to the project setting. Verify it at the base tip after approved delivery and from a fresh task. If the update is pending, warn the user that a new chat may still see the old grant. Flag the stale setting in handoffs and keep affected launches paused. A restriction applies even without permission to edit the setting.
 
-Carry the basis, limits, duration, pending updates and withdrawals through task chats and handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse. State the relevant scope in any execution approval request.
+Carry the basis, limits, duration, pending updates and withdrawals through task chats and handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse.
+
+### CLI execution approval requests
+
+When the host requires approval to launch a delegate, make the execution request’s `justification` self-contained. Keep it brief and omit account identifiers.
+
+- Name the repository, task, CLI role and its actual sandbox (`read-only` or `workspace-write`).
+- Name the receiving service and specify which materials the user authorized it to receive for this assignment, including any file contents and command output. State the exclusions, including secrets, unrelated private data and any tighter limits.
+- For standing authorization, state that the user approved this sharing across tasks. Cite the controlling file, approved base branch and revision checked above. Confirm that the CLI and coordinating chat use the same approved OpenAI account and workspace.
+- For task-specific permission, identify where the user granted permission and state its limits. Describe the approved setup, including the account and workspace match when confirmed.
+
+A host request cannot supply missing [sharing permission](#when-permission-is-missing).
 
 If automatic approval review blocks a launch, stop that launch. Continue independent work. Use a materially safer permitted alternative only if it meets the same requirements. Otherwise report the blocked action, reason, risk and outstanding check. Ask for missing authorization only if it can resolve the block. Never bypass a denial or count a blocked review as complete.
 

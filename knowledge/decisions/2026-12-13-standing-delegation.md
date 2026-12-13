@@ -24,6 +24,8 @@ Asking for every task repeats the same decision even when the recipient and limi
 
 Coordinators can reuse an established match across assignments and corrections. They still resolve uncertain identity, honor withdrawals and limit what the delegate can share. Independent review, execution controls and delivery approvals remain in force.
 
+On 2026-12-13 the user approved [self-contained execution requests](../../CODEX.md#cli-execution-approval-requests) here and in the [Foundry template](../../templates/foundry/generalized/CODEX.md#cli-execution-approval-requests). At `7bb14b0` a coordinator checked the standing grant but omitted it from the launch justification. The host blocked the review, citing missing user authorization for the material and destination. Stating the grant makes the evidence available before the reviewer starts. The host can still refuse the launch.
+
 ## Related knowledge
 
 [Disclosure boundaries](../principles.md#respect-trust-permission-and-disclosure-boundaries) · [Check delegation approval](../how-to/verify-a-knowledge-base-change.md#check-delegation-approval) · [Maintainer decisions](INDEX.md)
