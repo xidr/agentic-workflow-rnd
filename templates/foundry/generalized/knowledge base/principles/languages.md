@@ -3,7 +3,8 @@ title: Player-facing localization
 created: 2026-12-07
 updated: 2026-12-13
 tags: [principles, i18n]
-status: draft
+status: active
+source: template
 ---
 
 # Player-facing localization

@@ -1,7 +1,7 @@
 ---
 title: Adopt Foundry project principles locally
 date: 2026-12-13
-status: accepted
+status: replaced in part
 ---
 
 # Adopt Foundry project principles locally
@@ -13,6 +13,8 @@ At `46d3022` the generalized template shipped eight drafts. Planner and verifica
 ## Decision
 
 On 2026-12-13 the user approved the revised proposal after independent design review. Ship individual candidates with a checked catalog. The note owns its adoption status and local approval source. Required workflow safeguards apply independently. Match existing obligations by purpose and retain local approvals and exceptions until a replacement is authorized.
+
+The [decision on active defaults](2026-12-13-foundry-default-principles.md) replaces the all-draft starting state and the local-source requirement for unchanged defaults. The catalog, project control over local changes and preservation of existing decisions still apply.
 
 ## Alternatives considered
 

@@ -16,7 +16,7 @@ Review [delegation approval](CODEX.md#delegation-approval) with the project user
 
 ## Review project principles
 
-From the installed `AGENTS.md`, follow [project principles](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle). All supplied principles start as drafts. Review applicable rules with the user and check the catalog after any adoption.
+From the installed `AGENTS.md`, follow the [inherited defaults](knowledge%20base/principles/_overview.md#inherited-defaults). For a fresh installation, verify that all nine supplied notes and their catalog rows are active. Apply each rule when its scope matches. New local proposals start as drafts. Follow [adoption and revision](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle) for exceptions and local changes.
 
 ## Initialize architecture
 
@@ -28,15 +28,17 @@ Follow the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowl
 
 Apply [note templates](knowledge%20base/INDEX.md#note-templates) to new records. On the populated copy, match existing templates, fields, status meanings, index sections and checks to the [authoring guide](knowledge%20base/how-to/write-notes.md). Preserve local formats, approvals, historical evidence and stricter checks. Reconcile differences before adopting new checks. A new default never changes an existing record's status or verification date. Test both a new note and existing records through the local index.
 
-Map each current principle to its proposed home before replacing notes or checks. Record its approved scope, source, exceptions and incoming links. Preserve local names and stricter rules. For a split, trace every obligation to its destination. Keep the existing rule active until the user approves replacements covering that scope. A new draft cannot carry an existing obligation. Do not copy approval to expanded wording. Follow [adoption and retirement](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle) for agreed changes. Reconcile local formats and catalog paths with the checker on the copy first. Keep local checks until the candidate preserves those rules and passes.
+Preserve the project’s principle notes and catalog entries, including drafts and retired rules. Merge the [inherited defaults](knowledge%20base/principles/_overview.md#inherited-defaults) and adoption guidance into the catalog when adopting the new checker. Verify incoming links to those sections. Offer missing or changed defaults for explicit adoption. Keep unapproved additions out of the active set. Record approved changes with their local source. Preserve existing inherited rules together with their matching checks until any replacements are authorized.
+
+Map each current principle to its proposed home before replacing notes or checks. Record its approved scope, source, exceptions and incoming links. Preserve local names and stricter rules. For a split, trace every obligation to its destination. Keep each existing active rule in force until the user approves replacements covering that scope. A new draft cannot carry an existing obligation. Do not copy approval to expanded wording. Follow [adoption and retirement](knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle) for agreed changes. Reconcile local formats and catalog paths with the checker on the copy first. Keep local checks until the candidate preserves those rules and passes.
 
 For earlier versions, compare these responsibilities before moving them.
 
 | Earlier guidance | What to preserve |
 |---|---|
-| Saved data compatibility and reuse of existing owners | Map any guarantees about original subjects, permissions, retry identity, receipts and partial recovery to [write and recovery](knowledge%20base/principles/authorized-writes-and-safe-retries.md). Keep them in their current home while the new rule is a draft. Preserve local [visibility](knowledge%20base/principles/information-visibility.md) and revocation decisions separately. |
+| Saved data compatibility and reuse of existing owners | Map any guarantees about original subjects, permissions, retry identity, receipts and partial recovery to [write and recovery](knowledge%20base/principles/authorized-writes-and-safe-retries.md). Keep them in their current home until the project approves the transition. Preserve local [visibility](knowledge%20base/principles/information-visibility.md) and revocation decisions separately. |
 | Working and player-facing languages | Trace the working language to [project settings](AGENTS.md#what-this-is) and player-facing commitments to [localization](knowledge%20base/principles/languages.md). |
-| Regression evidence | Preserve the [required fix checks](knowledge%20base/how-to/commit-and-test.md#verify-a-fix) even when no optional principles are active. |
+| Regression evidence | Preserve the [required fix checks](knowledge%20base/how-to/commit-and-test.md#verify-a-fix) even when a project has no active principles. |
 | Isolated work and approved deployment | Compare the local rule with [hard rules](AGENTS.md#hard-rules), [merge](knowledge%20base/how-to/merge-a-task-branch.md) and [deployment](knowledge%20base/how-to/deploy-to-live.md), including the exact build and source revision. Keep stricter safeguards. After approved retirement, retain the old note with replacement links and update callers. |
 
 ### Update workflows and roles

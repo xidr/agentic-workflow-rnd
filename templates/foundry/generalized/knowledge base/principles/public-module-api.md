@@ -3,7 +3,8 @@ title: Public package API
 created: 2026-12-07
 updated: 2026-12-13
 tags: [principles, architecture, api]
-status: draft
+status: active
+source: template
 ---
 
 # Public package API

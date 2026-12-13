@@ -3,7 +3,8 @@ title: Respect information visibility
 created: 2026-12-13
 updated: 2026-12-13
 tags: [principles, permissions, privacy]
-status: draft
+status: active
+source: template
 ---
 
 # Respect information visibility

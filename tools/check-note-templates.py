@@ -36,7 +36,7 @@ def exercise(root, kind):
         path.write_text(original)
 
     check("fresh package")
-    for name in ("decision", "how-to", "reference", "topic"):
+    for name in ("decision", "how-to", "principle", "reference", "topic"):
         header = (vault / f"templates/{name}.md").read_text().split("---\n")[1]
         default = "proposed" if name == "decision" else "draft"
         if not re.search(rf"^status: {default}(?: +#.*)?$", header, re.M) or re.search(r"^verified:", header, re.M):
@@ -67,11 +67,39 @@ def exercise(root, kind):
     with index.open("a") as out:
         for path in (first, middle, last):
             out.write(f"\n[Access](decisions/{path.name})\n")
-    rule = vault / "principles/regression-evidence.md"
-    catalog = vault / "principles/_overview.md"
-    catalog.write_text(re.sub(r"(?m)^(\| .*?\(regression-evidence\.md\).*?\| )draft \|$", r"\1active |",
-                              catalog.read_text()))
-    rule.write_text(rule.read_text().replace("status: draft", f"status: active\nsource: decisions/{first.name}")
+    principles = vault / "principles"
+    catalog = principles / "_overview.md"
+    defaults = {p: p.read_text() for p in principles.glob("*.md") if p != catalog}
+    inherited = "status: active\nsource: template"
+    if len(defaults) != 9 or any(inherited not in text.split("---\n")[1] for text in defaults.values()):
+        raise AssertionError(f"{kind}: expected nine inherited active principles")
+    original = catalog.read_text()
+    rule = principles / "regression-evidence.md"
+
+    def catalog_status(status):
+        return re.sub(r"(?m)^(\| .*?\(regression-evidence\.md\).*?\| )active \|$", rf"\g<1>{status} |", original)
+
+    probe(catalog, catalog_status("draft"), "mismatched principles catalog")
+    probe(rule, defaults[rule].replace("source: template", ""), "expected dated user approval")
+    revised = defaults[rule].replace("## Scope\n", "## Scope\n\nLocal exception.\n")
+    probe(rule, revised, "unchanged default")
+    probe(rule, defaults[rule].replace("status: active", "status: draft"), "unchanged default")
+    probe(rule, revised.replace("source: template", "source: user 2026-01-01"), None)
+    copied = principles / "another-rule.md"
+    copied.write_text(defaults[rule])
+    probe(catalog, original + "\n| [Local](another-rule.md) | Local | active |\n", "unchanged default")
+    copied.unlink()
+
+    # An existing project may keep the earlier drafts and its own adoption history.
+    for path, text in defaults.items():
+        path.write_text(text.replace(inherited, "status: draft"))
+    catalog.write_text(original.replace("| active |", "| draft |"))
+    check("local drafts")
+    for path, text in defaults.items():
+        path.write_text(text)
+    catalog.write_text(original)
+
+    rule.write_text(revised.replace("source: template", f"source: decisions/{first.name}")
                     + f"\n[Decision](../decisions/{first.name})\n")
     check("surviving scope with historical intermediate")
     probe(last, decision().replace('"accepted"', "accepted"), None)
@@ -91,7 +119,7 @@ def exercise(root, kind):
     # Retirement requires unambiguous replacement guidance.
     rule.write_text(rule.read_text().replace("status: active", "status: outdated")
                     + "\n**Replacement** [Local guidance](../how-to/local.md)\n")
-    catalog.write_text(catalog.read_text().replace("| active |", "| outdated |"))
+    catalog.write_text(catalog_status("outdated"))
     procedure = vault / "how-to/local.md"
     procedure.write_text("---\nstatus: active\n---\n# Local guidance\n")
     with index.open("a") as out:

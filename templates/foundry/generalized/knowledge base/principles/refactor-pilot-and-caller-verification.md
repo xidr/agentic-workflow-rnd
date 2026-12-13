@@ -3,7 +3,8 @@ title: Refactor pilots and caller verification
 created: 2026-12-03
 updated: 2026-12-13
 tags: [principles, architecture, testing]
-status: draft
+status: active
+source: template
 ---
 
 # Refactor pilots and caller verification
@@ -18,7 +19,7 @@ A pilot can prove a shared calculation while missing a second caller's permissio
 
 ## Scope
 
-Use a real caller for each materially different workflow. Matching contracts can share pilot evidence. If the pilot covers the entire scope, its evidence can support both decisions.
+Applies to refactors with a pilot or multiple callers. Use a real caller for each materially different workflow. Matching contracts can share pilot evidence. If the pilot covers the entire scope, its evidence can support both decisions.
 
 ## Checks
 

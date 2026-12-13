@@ -3,7 +3,8 @@ title: Regression evidence
 created: 2026-12-03
 updated: 2026-12-13
 tags: [principles, testing]
-status: draft
+status: active
+source: template
 ---
 
 # Regression evidence

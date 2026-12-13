@@ -3,7 +3,8 @@ title: Saved data compatibility
 created: 2026-12-03
 updated: 2026-12-13
 tags: [principles, architecture, persistence]
-status: draft
+status: active
+source: template
 ---
 
 # Saved data compatibility

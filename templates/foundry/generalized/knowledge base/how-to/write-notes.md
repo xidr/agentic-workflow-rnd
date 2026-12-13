@@ -59,7 +59,7 @@ Use [the decision template](../templates/decision.md) for choices evidenced in d
 
 ## When to write what
 
-- **Principle.** Follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) and the [principle template](../templates/principle.md). Give each rule one file with a brief rationale, scope, observable checks and references. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
+- **Principle.** Follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) and the [principle template](../templates/principle.md). New project rules start as drafts. Reserve `source: template` for the [unchanged defaults](../principles/_overview.md#inherited-defaults). Give each rule one file with a brief rationale, scope, observable checks and references. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
 - **Gotcha.** Record a recurring trap as one bullet with its symptom, a practical check and a link to the local evidence. Use [Shared Foundry gotchas](../gotchas.md) for behavior common to systems and modules. For package-specific findings, use the gotchas page in the installed package guide or the existing project topic that owns the behavior.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
 - **Feature.** Use the [feature template](../templates/feature.md) for a substantial request. Capture the agreement and observable acceptance criteria before describing the implementation. Follow [feature and bug evidence](#feature-and-bug-evidence).
@@ -89,11 +89,12 @@ Keep lasting results in the record before removing `PLAN.md`. Cite the tested re
 
 Run this check from the receiving project root with Python 3. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
 
-Confirm that copied prompts were replaced, approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
+The check compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
 
 ```bash
 python3 - <<'CHECK'
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
@@ -106,6 +107,18 @@ templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md
 decision_headings = ["Context", "Decision", "Alternatives", "Consequences"]
 principles = vault / "principles"
 catalog = principles / "_overview.md"
+# Unchanged Foundry defaults, keyed by path relative to principles/.
+template_hashes = {
+    "architecture-first.md": "3d38522648fea8afe2c6cdd57d8785736cab2c25cbce3ec62a558b940f125490",
+    "authorized-writes-and-safe-retries.md": "6697cba196ee7f0b3214b7f8ee1464f169fc38e381b718b197f14d83d4cd39d0",
+    "information-visibility.md": "edaa710c201595662a40705c64401efae01fabeddae24fa92946070eabecf531",
+    "languages.md": "52426b4a4b71d7b33c7a1050e4679614b4c73f8b1d65b769c2c2cfd54ed0b7ed",
+    "public-module-api.md": "2047ad9eac33c599cdafb6056eef6533059b85389a10efcdd7eee7cc32a37cad",
+    "refactor-pilot-and-caller-verification.md": "2f4d83a4b132fd13f33f7ff116be5918531abef5766dad8acdeba499e933921d",
+    "regression-evidence.md": "ce72346be4a2225751381903983d4ae75e94aef9c12fcea7a0bbe62ea8e4320a",
+    "reuse-existing-owners.md": "2ec78187cfacfe27d1ea8c459fab7390753f656732dc137c9f16de5b97e2e8fd",
+    "saved-data-compatibility.md": "144d9c8b63d1d2ba8f13009ac6f35ec4c0407d8376037283f07e7772ee3a7055",
+}
 registrations = {}
 rules = {}
 invalid_replacements = set()
@@ -145,7 +158,7 @@ def field_value(raw):
     return re.split(r"(?:^|\s)#", text, 1)[0].strip()
 
 for src in sorted(notes | {repo / name for name in entry_files}):
-    body = src.read_text()
+    document = body = src.read_text(encoding="utf-8")
     location = src.relative_to(repo)
     header = ""
     first_line = 1
@@ -217,6 +230,10 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     if principles in src.parents:
         if len(metadata) != len(fields) or not all(fields.get(key, "").strip() for key in ("title", "status", "tags", "updated")):
             errors.append(f"{location}: missing or duplicate principle fields")
+        if fields.get("source") == "template":
+            digest = sha256(document.encode()).hexdigest()
+            if status != "active" or template_hashes.get(src.relative_to(principles).as_posix()) != digest:
+                errors.append(f"{location}: template source requires an unchanged default at its supplied path")
         rules[src] = fields, lines
         continue
     decisions[src.relative_to(vault).as_posix()] = status
@@ -305,9 +322,9 @@ for src, (fields, lines) in rules.items():
                 sections[-1][1].append(line)
         if [name for name, _ in sections] != expected or any(not content for _, content in sections):
             errors.append(f"{location}: expected principle sections {expected} with content")
-    if status != "active":
-        continue
     source = fields.get("source", "")
+    if status != "active" or source == "template":
+        continue
     try:
         direct = source.startswith("user ") and date.fromisoformat(source[5:]).isoformat() == source[5:]
     except ValueError:

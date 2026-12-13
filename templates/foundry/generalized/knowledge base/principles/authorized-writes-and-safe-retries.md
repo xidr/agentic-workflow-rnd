@@ -3,7 +3,8 @@ title: Authorized writes and safe retries
 created: 2026-12-13
 updated: 2026-12-13
 tags: [principles, permissions, persistence]
-status: draft
+status: active
+source: template
 ---
 
 # Authorized writes and safe retries
@@ -18,14 +19,14 @@ Several clients may receive one hook. After an interrupted action, a different G
 
 ## Scope
 
-Applies to state changes the package controls. For repeatable or multi-step writes, define what identifies one operation across attempts and clients, what survives interruption and how recovery works. Use a persisted receipt or equivalent durable evidence when a retry can outlive the session.
+Applies to state changes the package controls. For repeatable or multi-step writes, define what identifies one operation across attempts and clients, what survives interruption and how recovery works. When a retry can outlive the session, use a persisted receipt or equivalent durable evidence. A single write with no replay path needs no receipt.
 
 ## Checks
 
 - Try a denied request and verify no mutation. For shared actions, trigger one action with two clients connected and verify one intended result.
 - Where retries are possible, simulate a lost acknowledgment after success. Replay the completed operation with the same identity and verify no additional effect. Where repetition is allowed, perform a new action with a fresh identity and verify the second result.
 - Where recovery is supported, interrupt after a partial success and retry the same operation, including after GM handover when relevant. Only unfinished work should run. Preserve the original subject and recorded facts, recheck authorization and reread any mutable state needed for the next step.
-- For two unlinked tokens sharing a base actor, have one act on the other. For an effect confined to the target, verify that only the originally targeted token's actor changes. Check again on resumption, even if the current selection has changed.
+- For token-specific effects, have one unlinked token act on another sharing the same base actor. For an effect confined to the target, verify that only the originally targeted token's actor changes. Check again on resumption, even if the current selection has changed.
 
 ## References
 

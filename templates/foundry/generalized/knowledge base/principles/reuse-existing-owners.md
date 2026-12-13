@@ -3,7 +3,8 @@ title: Reuse existing owners
 created: 2026-12-03
 updated: 2026-12-13
 tags: [principles, architecture]
-status: draft
+status: active
+source: template
 ---
 
 # Reuse existing owners
@@ -18,7 +19,7 @@ Duplicated calculations can drift. Combining operations just because they write 
 
 ## Scope
 
-Applies when adding a caller or extracting shared behavior. Before extracting a common write operation, demonstrate a second distinct workflow with equivalent behavior.
+Applies when adding a caller or extracting shared behavior. Before extracting a write operation for reuse across workflows, demonstrate a second distinct workflow with equivalent behavior. Private refactoring within one workflow requires no second caller.
 
 ## Checks
 
