@@ -42,11 +42,13 @@ To override the CLI default for one role, set `model_auto_compact_token_limit` t
 
 ## Delegation approval
 
-The user [approved standing authorization](knowledge/decisions/2026-12-13-standing-delegation.md) for this repository. It applies only to the confirmed setup.
+**Current setting for this repository.** Standing authorization covers CLI builders and reviewers on the user’s confirmed setup. Keep lasting changes here. The [original decision](knowledge/decisions/2026-12-13-standing-delegation.md) records the history.
 
 ### Check every assignment
 
-Before each launch, identify the service and verify the assigned repository, checkout, task and role. Apply stricter local rules, the user’s latest limits and any withdrawal immediately. A review-only restriction excludes builders. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
+At the start of each task, read the current project setting and any newer user instructions. Before each launch, verify the service, assigned repository, checkout, task and role. Apply stricter local rules and the user’s latest limits immediately. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
+
+If the user refuses or withdraws permission, or local rules prohibit an assignment, stop the affected launch without asking again. A review-only restriction excludes builders. Continue permitted work and report any required review that remains incomplete. Resume only if the restriction is lifted.
 
 Limit the brief, files and commands to the assignment. Share only necessary project instructions, task files, diffs and check results. Even a read-only reviewer can send file contents and command output. Exclude secrets and unrelated private data. If a delegate cannot stay within those limits, do not launch.
 
@@ -58,13 +60,15 @@ The CLI and coordinating chat must both use OpenAI through the same approved acc
 
 ### When permission is missing
 
-If standing authorization is absent, uncertain or exceeded, check for explicit permission covering the actual service, account and workspace, repository, task, roles and material. A task-specific exception stays within its stated scope. Approval of a design or edit alone grants no sharing permission.
+For an otherwise permitted assignment outside confirmed standing coverage, check for explicit permission covering the actual service, account and workspace, repository, task, roles and material. A task-specific exception stays within its stated scope. Approval of a design or edit alone grants no sharing permission.
 
-Pause any uncovered launch. Ask once for the missing confirmation or permission, naming the recipient, purpose, roles, material and repeat work. Wait for the answer. Continue independent work.
+If permission is still missing, pause that launch. Ask once for the missing confirmation or permission, naming the recipient, purpose, roles, material and repeat work. Wait for the answer. Continue independent work.
 
 ### Handoffs and host approvals
 
-Summarize the basis, limits and any withdrawal in the task chat and carry them through handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse. State the relevant scope in any execution approval request.
+Distinguish task-only limits from lasting changes. Apply both immediately. For a lasting change, arrange an authorized update to the current project setting and verify it from a fresh task. If the update is pending, warn the user that a new chat may still see the old grant. Flag the stale setting in handoffs and keep affected launches paused. A restriction applies even without permission to edit the setting.
+
+Carry the basis, limits, duration, pending updates and withdrawals through task chats and handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse. State the relevant scope in any execution approval request.
 
 If automatic approval review blocks a launch, stop that launch. Continue independent work. Use a materially safer permitted alternative only if it meets the same requirements. Otherwise report the blocked action, reason, risk and outstanding check. Ask for missing authorization only if it can resolve the block. Never bypass a denial or count a blocked review as complete.
 

@@ -43,7 +43,7 @@ Give the user a prompt that makes sense in a fresh session. Fill in the paths, r
 >
 > The affected entry points are <callers and what each relies on>. The evidence is <code, tests, observations, or conflicting examples>.
 >
-> **Delegation approval** — <standing, task-specific or none. Include the service, confirmed setup or uncertainty, allowed roles, material, repeat work, restrictions, revocations and pending requests. Omit account identifiers.>
+> **Delegation approval** — <standing, task-specific or none. Include the service, confirmed setup or uncertainty, allowed roles, material, repeat work, task-only or lasting restrictions, revocations, pending setting updates and requests. Omit account identifiers.>
 >
 > Please settle this question: <specific decision about ownership or shared behavior>.
 >

@@ -38,7 +38,7 @@ Use this procedure in the architect session when the user brings a question from
 >
 > **Record:** <source revision, user agreement and existing or updated note, section, checkout and revision or unstaged changes. For pending edits, give the exact wording, intended location and responsible planner>
 >
-> **Delegation approval** — <standing, task-specific or none. Include the service, confirmed setup or uncertainty, allowed roles, material, repeat work, restrictions, revocations and pending requests. Omit account identifiers.>
+> **Delegation approval** — <standing, task-specific or none. Include the service, confirmed setup or uncertainty, allowed roles, material, repeat work, task-only or lasting restrictions, revocations, pending setting updates and requests. Omit account identifiers.>
 >
 > Continue planning with this decision.
 
