@@ -71,8 +71,8 @@ checkout path, exact branch, assigned plan steps, and applicable checks.
 
 | Role | Default model and effort | CLI compaction | Assignment |
 |---|---|---|---|
-| Architect | GPT-6.3 Astra xhigh | 128k | Decide ownership and shared contracts, or document existing behavior. |
-| Planner | GPT-6.3 Astra high | 128k | Identify affected callers, define acceptance checks, and coordinate delivery. |
+| Architect | GPT-6.3 Astra xhigh | 192k | Decide ownership and shared contracts, or document existing behavior. |
+| Planner | GPT-6.3 Astra high | 192k | Identify affected callers, define acceptance checks, and coordinate delivery. |
 | Routine builder | GPT-6.3 Astra low | 128k | Follow a local precedent with direct checks. |
 | Standard builder | GPT-6.3 Astra medium | 128k | Implement across components within agreed contracts. |
 | Difficult builder | GPT-6.3 Astra high | 128k | Handle design, compatibility, concurrency, migration, or partial failure. |
@@ -80,7 +80,7 @@ checkout path, exact branch, assigned plan steps, and applicable checks.
 | Standard reviewer | GPT-6.3 Astra medium | 128k | Trace established contracts across affected components and callers. |
 | Difficult reviewer | GPT-6.3 Astra xhigh | 128k | Examine shared contracts, timing, persistent state, and recovery where they can break. |
 
-The project default starts a planner. Start an architect in a separate chat using the [architect command](AGENTS.md#commands). Native children inherit the planner's 128k compaction threshold.
+The planner uses the [project default](.codex/config.toml). The [architect command](AGENTS.md#commands) starts a separate chat with its own [profile](.codex/roles/architect.config.toml). Native builders and reviewers inherit the planner’s compaction threshold. The 128k limits in the table apply to CLI builders and reviewers.
 
 ## 5. Build, verify, and review
 

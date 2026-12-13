@@ -13,7 +13,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "gpt-6.3-astra"
 COMPACTION = "model_auto_compact_token_limit"
-FOUNDRY_LIMIT = 128000
+MAIN_CHAT_LIMIT = 192000
+DELEGATED_CLI_LIMIT = 128000
 DELEGATED = {
     "builder-routine": "low",
     "builder-standard": "medium",
@@ -85,14 +86,13 @@ def check(root):
     config = root / ".codex"
     launcher = config / "run-role.py"
     planner = profile(config / "config.toml", "high")
-    planner_limit = 192000 if maintainer else FOUNDRY_LIMIT
-    expect(f"{config} planner compaction", planner.get(COMPACTION), planner_limit)
+    expect(f"{config} planner compaction", planner.get(COMPACTION), MAIN_CHAT_LIMIT)
     cli_roles = DELEGATED.copy()
     rejected = ["reviewer"]
     if maintainer:
         defaults = config / "role-defaults.toml"
         role_limit = tomllib.loads(defaults.read_text(encoding="utf-8")).get(COMPACTION)
-        expect(f"{defaults} compaction", role_limit, 128000)
+        expect(f"{defaults} compaction", role_limit, DELEGATED_CLI_LIMIT)
         rejected.append("architect")
     else:
         cli_roles["architect"] = "xhigh"
@@ -113,7 +113,7 @@ def check(root):
             if type(limit) is not int or limit <= 0:
                 raise SystemExit(f"{path}: {COMPACTION} must be a positive integer")
         else:
-            limit = FOUNDRY_LIMIT
+            limit = MAIN_CHAT_LIMIT if role == "architect" else DELEGATED_CLI_LIMIT
             expect(f"{path} compaction", cli.get(COMPACTION), limit)
 
         command = ["codex"]
@@ -124,7 +124,7 @@ def check(root):
                 source = config / "agents" / f"{role}.toml"
                 agent = profile(source, effort)
                 expect(source, agent.get("name"), role)
-                expect(f"{source} compaction", agent.get(COMPACTION, FOUNDRY_LIMIT), FOUNDRY_LIMIT)
+                expect(f"{source} inherits planner compaction", agent.get(COMPACTION), None)
             instructions = agent.get("developer_instructions", "")
             if not instructions.strip():
                 raise SystemExit(f"{source}: missing instructions")
