@@ -15,7 +15,7 @@ In the assigned package checkout, use the commands listed in its `AGENTS.md`. Ap
 |---|---|
 | Package behavior, rules, tests or shared tooling | Exercise each affected entry point. Run the configured full suite before batch review and the applicable lint checks. For a bug, demonstrate the failure before and success after the fix. |
 | Pack sources, builders or translations | Run the project's build and validation steps for the affected content. Inspect the emitted pack or translated entries. |
-| Markdown | Run the knowledge checks in the receiving project’s authoring guide and follow changed routes from its agent entry point. For [delegated architecture notes](../../CODEX.md#delegated-work), the architect runs this batch check after registering the builder’s pages. |
+| Markdown | Run the knowledge checks in the receiving project’s authoring guide and follow changed routes from its agent entry point. Include planner-assigned architecture notes in the feature batch checks. When the architect [delegates a documentation build](../../CODEX.md#delegated-work), the architect runs these checks after registering the builder’s pages. |
 | Codex role settings | Parse the changed TOML profiles and check the effective model, effort and compaction settings. When a CLI launcher is configured, exercise its argument forwarding. |
 | Behavior observable only in Foundry | Use the [live procedure](run-live-foundry-checks/run-live-foundry-checks.md) on the authorized build and record the role, action and result. |
 
