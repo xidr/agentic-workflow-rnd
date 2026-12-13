@@ -50,6 +50,8 @@ python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
 
 This mode requires the supplied roles, rejects leftover native registrations and validates launcher arguments against installed `*.config.toml` profiles. It ignores unrelated metadata in the roles directory. It rejects leftover coordinator profiles and reports additional delegates and local model, effort or compaction differences for review. Check those differences and each custom sandbox against the pre-upgrade decisions. Inspect the instruction text separately for obsolete branch restrictions or references to removed files. The checker verifies forwarding, not the meaning of the instructions.
 
+Check active plans and briefs separately. The role checker does not inspect callers. Walk through resuming a paused assignment that previously used an untiered `reviewer`. Verify its amended brief selects a [risk-appropriate tier](../../templates/foundry/generalized/CODEX_PLANNER.md#review-each-batch) and a read-only sandbox.
+
 On a copy with the new launcher, keep a legacy `architect.config.toml` with an explicit sandbox. Confirm that launcher help omits `architect` and `--upgrade` flags the profile. Follow the [migration steps](../../templates/foundry/generalized/SETUP.md#upgrade-an-existing-package), verify local restrictions survived and repeat the check.
 
 Compare the role table and commands with the checked settings. Follow the agent instructions to the local knowledge index and confirm that the selected review tier covers the risk of the change.
