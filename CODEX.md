@@ -42,11 +42,13 @@ To override the CLI default for one role, set `model_auto_compact_token_limit` t
 
 ## Delegation approval
 
-**Current setting for this repository.** Standing authorization covers CLI builders and reviewers on the user’s confirmed setup. Keep lasting changes here. The [original decision](knowledge/decisions/2026-12-13-standing-delegation.md) records the history.
+**Current setting for this repository.** Standing authorization covers CLI builders and reviewers on the user’s confirmed setup. Keep lasting changes here. The authoritative setting is in `CODEX.md` on local `main`. The [original decision](knowledge/decisions/2026-12-13-standing-delegation.md) records the history.
 
 ### Check every assignment
 
-At the start of each task, read the current project setting and any newer user instructions. Before each launch, verify the service, assigned repository, checkout, task and role. Apply stricter local rules and the user’s latest limits immediately. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
+Before every launch, verify the service, assigned repository, checkout, task and role. Read the setting at the current tip of the approved base branch, even in a resumed worktree. Resolve `git rev-parse --verify "refs/heads/<base>^{commit}"` and inspect `git show "<commit>:<file>"` using the branch and file above. Read the setting as data without switching branches.
+
+Apply the tightest limits from the base, assigned checkout and current user instructions. A task branch cannot expand a grant. If the base or setting is uncertain or unavailable, pause and resolve coverage with the user before sharing. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
 
 If the user refuses or withdraws permission, or local rules prohibit an assignment, stop the affected launch without asking again. A review-only restriction excludes builders. Continue permitted work and report any required review that remains incomplete. Resume only if the restriction is lifted.
 
@@ -66,7 +68,7 @@ If permission is still missing, pause that launch. Ask once for the missing conf
 
 ### Handoffs and host approvals
 
-Distinguish task-only limits from lasting changes. Apply both immediately. For a lasting change, arrange an authorized update to the current project setting and verify it from a fresh task. If the update is pending, warn the user that a new chat may still see the old grant. Flag the stale setting in handoffs and keep affected launches paused. A restriction applies even without permission to edit the setting.
+Distinguish task-only limits from lasting changes. Apply both immediately. For a lasting change, arrange an authorized update to the project setting. Verify it at the base tip after approved delivery and from a fresh task. If the update is pending, warn the user that a new chat may still see the old grant. Flag the stale setting in handoffs and keep affected launches paused. A restriction applies even without permission to edit the setting.
 
 Carry the basis, limits, duration, pending updates and withdrawals through task chats and handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse. State the relevant scope in any execution approval request.
 
