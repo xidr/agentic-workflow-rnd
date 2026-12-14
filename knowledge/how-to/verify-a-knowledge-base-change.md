@@ -54,7 +54,7 @@ From the staged `AGENTS.md`, follow both workflows to [delegation approval](../.
 - Trace a design review, a builder assignment and a corrective review. Expect fresh native agents without a separate sharing prompt. Confirm that plan, protected edit and delivery approvals still apply.
 - Take a review-only restriction through the planner’s prompt and the architect’s return message. Check that it excludes builders. Apply a withdrawal before the base update lands. An older worktree or a task-only grant must never expand permissions.
 - Compare a permissive task branch with a narrower local base tip, then reverse them. Check that the tighter rule wins. Try an unresolved base and a paused CLI assignment. Follow the [upgrade procedure](../../templates/foundry/generalized/SETUP.md#update-workflows-and-roles) before resuming.
-- Try a host denial, an unavailable tier and a project requiring an enforced read-only reviewer in a writable environment. Expect no CLI fallback. Report the reason and keep the affected review open.
+- Try a host denial, an unavailable tier and a project requiring an enforced read-only reviewer in a writable environment. Check that the coordinator verifies capability limits before launch, even with a generic client. Expect no CLI fallback. Report the reason and keep the affected review open.
 
 Report walkthroughs separately from actual sessions. [Why the template uses native agents](../decisions/2026-12-14-foundry-native-agents.md)
 
@@ -83,6 +83,8 @@ python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
 ```
 
 This mode requires the six tiered roles. It flags retired CLI files, legacy registrations and chat-only or untiered role names. It reports additional agents, supported local settings and differences in supplied descriptions and instructions. Compare each notice with the project’s decisions. Preserve restrictions. Try a custom agent, a locally restricted reviewer and an obsolete planner-only reviewer. The latter two should both produce a notice. Read the text to distinguish them. Repeat with a paused plan and check that its updated brief selects the right tier and preserves permission limits.
+
+On an upgrade copy, add a `[[skills.config]]` entry with `enabled = false`. Check each [supported selector](https://learn.chatgpt.com/docs/config-file/config-reference) separately. A nonempty `name` or an absolute `path` to `SKILL.md` should produce a local settings notice. Missing, conflicting or malformed selectors should fail. Verify that the selector matches the intended skill in the receiving environment.
 
 ### Observe a native session
 

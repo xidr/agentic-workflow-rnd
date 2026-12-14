@@ -21,9 +21,9 @@ The planner and architect work in [separate chats](AGENTS.md#hard-rules). Each c
 | Difficult | [builder-difficult](.codex/agents/builder-difficult.toml) | [reviewer-difficult](.codex/agents/reviewer-difficult.toml) |
 
 1. Check [delegation approval](#delegation-approval). Select the tier independently for each [feature build](CODEX_PLANNER.md#approve-the-plan-and-first-batch), [batch review](CODEX_PLANNER.md#review-each-batch) or [architecture assignment](CODEX_ARCHITECT.md#choose-architecture-tiers).
-2. Prepare the [brief and verified checkout](#delegated-work). Start a fresh native subagent with only the assignment and relevant instructions. Follow the [context and tier settings](AGENTS.md#ai-specific-instructions). Select the profile by its `name` when the client can load the verified version.
-3. For a generic native subagent, explicitly supply the verified profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Check that the client can enforce any local capability restrictions.
-4. Wait for the result. Compare the reported checkout, revisions, findings and gaps with the assignment. If the required context, tier or limits are unavailable, pause that assignment. Report the gap and keep required reviews open.
+2. Prepare the [brief and verified checkout](#delegated-work). **Before launch**, confirm the client can supply the [fresh context and tier](AGENTS.md#ai-specific-instructions) and enforce all required restrictions, including local capability limits and any required isolation. If it cannot, pause the assignment, report the gap and keep required reviews open.
+3. Start a fresh native subagent with only the assignment and relevant instructions. Select the profile by its `name` when the client can load the verified version. For a generic native subagent, explicitly supply the verified profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Written instructions cannot enforce a capability limit.
+4. Wait for the result. Compare the reported checkout, revisions, findings and gaps with the assignment.
 
 Native agents inherit the parent’s permissions. Reviewers must work read-only. The coordinator [checks for changes](#review-safeguards) afterwards. If the project requires enforced read-only access, use only a parent environment that provides it.
 

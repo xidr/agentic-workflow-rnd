@@ -1,7 +1,7 @@
 """Check native Codex agent profiles offline, without starting agents or running project code."""
 
 import argparse
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import tomllib
 
 
@@ -98,6 +98,14 @@ def check_local_fields(path, data):
     for item in entries:
         if not isinstance(item, dict) or item.get("enabled") is not False:
             raise SystemExit(f"{path}: each skills.config entry must disable a skill")
+        if set(item) == {"enabled", "name"}:
+            required_text(path, item, "name")
+        elif set(item) == {"enabled", "path"}:
+            target = required_text(path, item, "path")
+            if not any(p.is_absolute() and p.name == "SKILL.md" for p in (Path(target), PureWindowsPath(target))):
+                raise SystemExit(f"{path}: skills.config requires an absolute path to SKILL.md")
+        else:
+            raise SystemExit(f"{path}: each skills.config entry needs exactly one name or path")
     for key in sorted(LOCAL_FIELDS.intersection(data)):
         if key not in ("features", "skills"):
             required_text(path, data, key)
