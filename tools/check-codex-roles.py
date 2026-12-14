@@ -1,4 +1,4 @@
-"""Verify maintainer and Foundry Codex settings and capture launcher arguments offline."""
+"""Check native maintainer agents and capture Foundry CLI arguments offline."""
 
 import argparse
 from contextlib import redirect_stderr
@@ -40,8 +40,6 @@ def profile(path, effort, limit, upgrade):
     for key, default in (("model", MODEL), ("model_reasoning_effort", effort), (COMPACTION, limit)):
         value = data.get(key)
         if key == COMPACTION:
-            if limit is None and key not in data:
-                continue  # Maintainer roles can inherit the shared CLI limit.
             if type(value) is not int or value <= 0:
                 raise SystemExit(f"{path}: {key} must be a positive integer")
         elif not isinstance(value, str) or not value.strip():
@@ -49,7 +47,7 @@ def profile(path, effort, limit, upgrade):
         if upgrade:
             if value != default:
                 print(f"Check local setting {path.name}: {key} = {value!r}")
-        elif default is not None:
+        else:
             expect(f"{path} {key}", value, default)
     return data
 
@@ -77,16 +75,13 @@ def expect_rejection(script, role):
             raise SystemExit(f"{script} accepted {role}")
 
 
-def check_compaction(launcher, maintainer):
+def check_compaction(launcher):
     # Keep a setting example in the synthetic brief to catch accidental option parsing.
     instructions = f"{COMPACTION}=112000\nCheck the local threshold."
     load = tomllib.load
 
     def settings(stream):
         data = load(stream)
-        if Path(stream.name).name == "role-defaults.toml":
-            data[COMPACTION] = 96000
-            return data
         data["developer_instructions"] = instructions
         if override is None:
             data.pop(COMPACTION, None)
@@ -96,16 +91,13 @@ def check_compaction(launcher, maintainer):
 
     role = "reviewer-routine"
     with patch("tomllib.load", settings):
-        for override in (None, 160000):
-            if override is None and not maintainer:
-                expect_rejection(launcher, role)  # Foundry profiles have no shared fallback.
-                continue
-            argv = launch(launcher, role)
-            expect(f"{role} brief", argv[-2:], ["--", instructions + "\n" + BRIEF])
-            limits = [value for flag, value in pairwise(argv[:-2])
-                      if flag == "-c" and value.startswith(f"{COMPACTION}=")]
-            expect(f"{role} compaction", limits, [f"{COMPACTION}={override or 96000}"])
-        for override in (0, -1, True, "160000"):
+        override = 160000
+        argv = launch(launcher, role)
+        expect(f"{role} brief", argv[-2:], ["--", instructions + "\n" + BRIEF])
+        limits = [value for flag, value in pairwise(argv[:-2])
+                  if flag == "-c" and value.startswith(f"{COMPACTION}=")]
+        expect(f"{role} compaction", limits, [f"{COMPACTION}={override}"])
+        for override in (None, 0, -1, True, "160000"):
             expect_rejection(launcher, role)
 
 
@@ -127,28 +119,48 @@ def check_reviewer_sandbox(launcher):
             expect_rejection(launcher, "reviewer-routine")
 
 
-def check(root, upgrade=False):
-    maintainer = root == ROOT
+def check_maintainer(config, project):
+    if project.get("features", {}).get("multi_agent", True) is not True:
+        raise SystemExit(f"{config}/config.toml: features.multi_agent must not disable native agents")
+    if project.get("agents", {}).get("enabled", True) is not True:
+        raise SystemExit(f"{config}/config.toml: native agents disabled")
+    for path in (config / "run-role.py", config / "role-defaults.toml"):
+        if path.exists() or path.is_symlink():
+            raise SystemExit(f"{path}: retired maintainer CLI file")
+    roles = config / "roles"
+    expect(roles, list(roles.glob("*.toml")), [])
+
+    agents = config / "agents"
+    expect(agents, {p.name for p in agents.glob("*.toml")}, {f"{role}.toml" for role in DELEGATED})
+    seen = {"description": {}, "developer_instructions": {}}
+    for role, effort in DELEGATED.items():
+        path = agents / f"{role}.toml"
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        expect(f"{path} fields", set(data), {"name", "model", "model_reasoning_effort", *seen})
+        expect(f"{path} name", data["name"], role)
+        expect(f"{path} model", data["model"], MODEL)
+        expect(f"{path} model_reasoning_effort", data["model_reasoning_effort"], effort)
+        for key, owners in seen.items():
+            value = data[key]
+            if not isinstance(value, str) or not value.strip():
+                raise SystemExit(f"{path}: missing {key}")
+            text = " ".join(value.split()).casefold()
+            if text in owners:
+                raise SystemExit(f"{path}: {key} duplicates {owners[text]}")
+            owners[text] = role
+    print(f"PASS {ROOT}: {len(DELEGATED)} native maintainer agents, no CLI roles")
+
+
+def check_foundry(root, upgrade):
     config = root / ".codex"
     launcher = config / "run-role.py"
-    if maintainer and upgrade:
-        raise SystemExit("--upgrade requires a Foundry package checkout")
-    if not maintainer:
-        # Only the supplied launcher is known to dispatch solely through os.execvp.
-        supported = FOUNDRY_CONFIG / "run-role.py"
-        if launcher.read_text(encoding="utf-8") != supported.read_text(encoding="utf-8"):
-            raise SystemExit(f"{launcher}: unsupported launcher, compare with {supported} before checking")
-    project = profile(config / "config.toml", "high", MAIN_CHAT_LIMIT, upgrade)
-    registrations = [name for name, value in project.get("agents", {}).items() if isinstance(value, dict)]
-    if registrations:
-        raise SystemExit(f"{config}/config.toml: native agent registrations: {registrations}")
+    # Only the supplied launcher is known to dispatch solely through os.execvp.
+    supported = FOUNDRY_CONFIG / "run-role.py"
+    if launcher.read_text(encoding="utf-8") != supported.read_text(encoding="utf-8"):
+        raise SystemExit(f"{launcher}: unsupported launcher, compare with {supported} before checking")
     cli_roles = DELEGATED.copy()
     rejected = RETIRED_ROLES + CHAT_ROLES
-    if maintainer:
-        defaults = config / "role-defaults.toml"
-        role_limit = tomllib.loads(defaults.read_text(encoding="utf-8")).get(COMPACTION)
-        expect(f"{defaults} compaction", role_limit, DELEGATED_CLI_LIMIT)
-    elif upgrade:
+    if upgrade:
         for path in sorted((config / "roles").glob("*.config.toml")):
             role = path.name.removesuffix(".config.toml")
             if role in CHAT_ROLES:
@@ -173,8 +185,8 @@ def check(root, upgrade=False):
 
     for role, effort in cli_roles.items():
         path = config / "roles" / f"{role}.config.toml"
-        cli = profile(path, effort, None if maintainer else DELEGATED_CLI_LIMIT, upgrade)
-        limit = cli.get(COMPACTION, role_limit) if maintainer else cli[COMPACTION]
+        cli = profile(path, effort, DELEGATED_CLI_LIMIT, upgrade)
+        limit = cli[COMPACTION]
 
         instructions = cli.get("developer_instructions", "")
         if not isinstance(instructions, str) or not instructions.strip():
@@ -201,9 +213,23 @@ def check(root, upgrade=False):
     check_reviewer_sandbox(launcher)
     for role in rejected:
         expect_rejection(launcher, role)
-    check_compaction(launcher, maintainer)
+    check_compaction(launcher)
     print(f"PASS {root}: {len(cli_roles)} CLI roles, no native agents, "
           f"rejected CLI names: {', '.join(rejected)}")
+
+
+def check(root, upgrade=False):
+    if root == ROOT and upgrade:
+        raise SystemExit("--upgrade requires a Foundry package checkout")
+    config = root / ".codex"
+    project = profile(config / "config.toml", "high", MAIN_CHAT_LIMIT, upgrade)
+    registrations = [name for name, value in project.get("agents", {}).items() if isinstance(value, dict)]
+    if registrations:
+        raise SystemExit(f"{config}/config.toml: native agent registrations: {registrations}")
+    if root == ROOT:
+        check_maintainer(config, project)
+    else:
+        check_foundry(root, upgrade)
 
 
 if __name__ == "__main__":

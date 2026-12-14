@@ -17,8 +17,8 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | How should new Foundry notes record adoption and verification? | [Separate starter defaults from project evidence](2026-12-13-foundry-note-templates.md) |
 | How should shared Foundry procedures change without breaking installed guidance? | [Keep procedures stable and distinguish project checks](2026-12-13-foundry-how-tos.md) |
 | How do inherited Foundry warnings relate to local evidence? | [Keep gotchas advisory](2026-12-13-foundry-gotchas.md) |
-| Why do maintainers delegate through the CLI? | [Use CLI roles with a shared default](2026-12-13-maintainer-cli-roles.md) |
-| When can a coordinator launch a builder or reviewer without asking again? | [Standing CLI authorization](2026-12-13-standing-delegation.md) replaces the [earlier task-only default](2026-12-12-delegation-approval.md) for covered assignments. |
-| Why does the main chat have a higher compaction threshold than delegated work? | [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) |
+| How do maintainers delegate work? | [Native Codex subagents](2026-12-14-maintainer-native-agents.md) replace the [maintainer CLI](2026-12-13-maintainer-cli-roles.md). |
+| When can a Foundry coordinator delegate without a new sharing request? | [Standing CLI authorization](2026-12-13-standing-delegation.md) replaces the [earlier task-only default](2026-12-12-delegation-approval.md) for covered assignments. |
+| Where do the main chat and Foundry CLI compaction settings come from? | [Separate main chat and CLI thresholds](2026-12-13-main-chat-compaction.md) |
 
 [Knowledge index](../INDEX.md) · [Record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision) · [Decision template](../templates/decision.md)

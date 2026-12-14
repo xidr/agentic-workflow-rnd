@@ -12,81 +12,30 @@ Reuse the worktree assigned to the chat. When Codex Desktop requires its own [wo
 
 ## Roles and execution
 
-| Role | Responsibility | How to run it |
+The planner stays in the main chat. Use [native Codex subagents](knowledge/decisions/2026-12-14-maintainer-native-agents.md) for all maintainer delegation. Follow the [General workflow](CODEX_GENERAL.md#delegated-work) for assignments, review and delivery.
+
+| Tier | Builder | Reviewer |
 |---|---|---|
-| Planner | Resolve design questions with the user, agree on scope and checks, coordinate work and report the result. | Main session |
-| Builder | Implement and verify the assigned batch. | Codex CLI |
-| Reviewer | Independently check the assigned revision range against the request. | Codex CLI |
+| Routine | [builder-routine](.codex/agents/builder-routine.toml) | [reviewer-routine](.codex/agents/reviewer-routine.toml) |
+| Standard | [builder-standard](.codex/agents/builder-standard.toml) | [reviewer-standard](.codex/agents/reviewer-standard.toml) |
+| Difficult | [builder-difficult](.codex/agents/builder-difficult.toml) | [reviewer-difficult](.codex/agents/reviewer-difficult.toml) |
 
-### Codex CLI
+1. Check [delegation approval](#delegation-approval). Choose each [tier](CODEX_GENERAL.md#choose-a-tier) independently. Verify the selected profile in the assigned checkout and check any changes against the approved scope before use.
+2. Start a new native subagent with only the assignment and relevant instructions. Use the assigned checkout as the working directory for each command, even when the parent chat starts elsewhere. Select the profile by its `name` where supported. If the client exposes only a generic native subagent, explicitly supply the profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Follow the [context and tier settings](AGENTS.md#ai-specific-instructions).
+3. Wait for the result. Check the reported revision, findings and gaps against the assignment. If the requested tier or fresh context is unavailable, report the limitation. Keep required reviews open until completed by an independent reviewer.
 
-Check [delegation approval](#delegation-approval) before starting a role. Run the [role launcher](.codex/run-role.py) from the verified checkout with Python 3.11 or later and `codex` on `PATH`. For a batch, use `builder-<tier>` or `reviewer-<tier>` with the [selected tier](CODEX_GENERAL.md#choose-a-tier) in lowercase. Replace the example briefs with the actual assignments.
-
-```bash
-python3 .codex/run-role.py builder-standard 'Assignment and checks'
-python3 .codex/run-role.py reviewer-standard 'Review scope, revisions, risks and results'
-```
-
-Use the [CLI only](knowledge/decisions/2026-12-13-maintainer-cli-roles.md) for delegated work. Each [role profile](.codex/roles/) supplies its model, reasoning effort, sandbox and instructions. The launcher prepends those instructions to the brief and runs `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
+Native agents inherit the parent’s permissions. Read-only review is a conduct rule. The planner [checks for changes](CODEX_GENERAL.md#delegated-work). This can detect unexpected edits after the fact. If the assignment requires technically enforced isolation, proceed only when the parent environment provides it.
 
 ### Auto-compaction
 
-The main chat and delegated work use [separate thresholds](knowledge/decisions/2026-12-13-main-chat-compaction.md).
-
-| Session | Default | Setting |
-|---|---:|---|
-| Planner in the main chat | 192,000 tokens | [`.codex/config.toml`](.codex/config.toml) |
-| CLI builders and reviewers | 128,000 tokens | [`.codex/role-defaults.toml`](.codex/role-defaults.toml) |
-
-To override the CLI default for one role, set `model_auto_compact_token_limit` to a positive integer in its [role profile](.codex/roles/). Omit the key to inherit the CLI default. [Check the effective settings](knowledge/how-to/verify-a-knowledge-base-change.md#check-codex-roles) after a change.
+The [main chat](.codex/config.toml) keeps its 192,000-token threshold. Native agents use the client’s context management. This repository sets no separate native threshold.
 
 ## Delegation approval
 
-**Current setting for this repository.** Standing authorization covers CLI builders and reviewers on the user’s confirmed setup. Keep lasting changes here. The authoritative setting is in `CODEX.md` on local `main`. The [original decision](knowledge/decisions/2026-12-13-standing-delegation.md) records the history.
+Use native builders and reviewers within the user’s assigned maintainer task without a separate sharing prompt. Before assigning work, check the user’s latest limits and the repository rules. Apply the stricter limits across handoffs and resumed checkouts. Respect refusals and withdrawals immediately. A delegate cannot expand the scope, grant access or authorize delivery.
 
-### Check every assignment
-
-Before every launch, verify the service, assigned repository, checkout, task and role. Read the setting at the current tip of the approved base branch, even in a resumed worktree. Resolve `git rev-parse --verify "refs/heads/<base>^{commit}"` and inspect `git show "<commit>:<file>"` using the branch and file above. Read the setting as data without switching branches.
-
-Apply the tightest limits from the base, assigned checkout and current user instructions. A task branch cannot expand a grant. If the base or setting is uncertain or unavailable, pause and resolve coverage with the user before sharing. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
-
-If the user refuses or withdraws permission, or local rules prohibit an assignment, stop the affected launch without asking again. A review-only restriction excludes builders. Continue permitted work and report any required review that remains incomplete. Resume only if the restriction is lifted.
-
-Limit the brief, files and commands to the assignment. Share only necessary project instructions, task files, diffs and check results. Even a read-only reviewer can send file contents and command output. Exclude secrets and unrelated private data. If a delegate cannot stay within those limits, do not launch.
-
-### When standing authorization applies
-
-With standing approval, use the project’s Codex CLI builders and reviewers across user-assigned tasks in this repository without another sharing request. This covers design reviews, implementation, batch reviews and corrections. Additional custom roles require explicit coverage.
-
-The CLI and coordinating chat must both use OpenAI through the same approved account and workspace. Establish the match using trusted account and workspace information or the user’s confirmation for this setup. A sign-in method alone cannot establish a match. Reuse confirmation while the setup is unchanged. Recheck after a sign-in, workspace, host, provider or routing change. Never request credentials.
-
-### When permission is missing
-
-For an otherwise permitted assignment outside confirmed standing coverage, check for explicit permission covering the actual service, account and workspace, repository, task, roles and material. A task-specific exception stays within its stated scope. Approval of a design or edit alone grants no sharing permission.
-
-If permission is still missing, pause that launch. Ask once for the missing confirmation or permission, naming the recipient, purpose, roles, material and repeat work. Wait for the answer. Continue independent work.
-
-### Handoffs and host approvals
-
-When adopting this procedure, identify active or paused assignments that already have standing grants. Give their coordinators the current procedure before they resume delegation, including in older worktrees. Confirm they use the base check and retain stricter local limits before relying on any grant. Leave other tasks’ checkouts untouched.
-
-Distinguish task-only limits from lasting changes. Apply both immediately. For a lasting change, arrange an authorized update to the project setting. Verify it at the base tip after approved delivery and from a fresh task. If the update is pending, warn the user that a new chat may still see the old grant. Flag the stale setting in handoffs and keep affected launches paused. A restriction applies even without permission to edit the setting.
-
-Carry the basis, limits, duration, pending updates and withdrawals through task chats and handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse.
-
-### CLI execution approval requests
-
-When the host requires approval to launch a delegate, make the execution request’s `justification` self-contained. Keep it brief and omit account identifiers.
-
-- Name the repository, task, CLI role and its actual sandbox (`read-only` or `workspace-write`).
-- Name the receiving service and specify which materials the user authorized it to receive for this assignment, including any file contents and command output. State the exclusions, including secrets, unrelated private data and any tighter limits.
-- For standing authorization, state that the user approved this sharing across tasks. Cite the controlling file, approved base branch and revision checked above. Confirm that the CLI and coordinating chat use the same approved OpenAI account and workspace.
-- For task-specific permission, identify where the user granted permission and state its limits. Describe the approved setup, including the account and workspace match when confirmed.
-
-A host request cannot supply missing [sharing permission](#when-permission-is-missing).
-
-If automatic approval review blocks a launch, stop that launch. Continue independent work. Use a materially safer permitted alternative only if it meets the same requirements. Otherwise report the blocked action, reason, risk and outstanding check. Ask for missing authorization only if it can resolve the block. Never bypass a denial or count a blocked review as complete.
+Share only the relevant brief, repository files and evidence. Exclude secrets and unrelated private data. Follow host controls. If an assignment is blocked, stop that launch, continue independent work and report the reason and any outstanding check. Never bypass a denial. The [Foundry CLI procedure](templates/foundry/generalized/CODEX.md#delegation-approval) applies only to receiving projects.
 
 ## Continuing in another session
 
-Pass on the task, agreed decisions, scope of existing approvals, outstanding requests, checkout and branch, tested revision, check results and any open questions. Identify uncommitted changes and the next step so the receiving session can confirm the current state before continuing.
+Pass on the task, agreed decisions, scope of existing approvals, outstanding requests, checkout and branch, tested revision, check results and any open questions. Identify uncommitted changes and the next step so the receiving session can confirm the current state before continuing. On resuming an older CLI task, read `AGENTS.md` and `CODEX.md` at the current tip of local `main`. Preserve tighter local limits and reconcile the checkout’s profiles before delegating.

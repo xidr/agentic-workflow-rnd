@@ -16,6 +16,8 @@ On 2026-12-12 the user approved applying scoped delegation approval to this repo
 
 [Standing CLI authorization](2026-12-13-standing-delegation.md) replaces the task-only default for covered builders and reviewers. Checks before launch, limits on sharing, task-specific exceptions and handling of blocked launches still apply.
 
+[Native maintainer delegation](2026-12-14-maintainer-native-agents.md) retires the remaining maintainer CLI procedure. The Foundry procedure remains in effect.
+
 ## Alternatives considered
 
 Asking at each launch repeats decisions during corrections. Blanket permission could expose material the user never considered. Changing the reviewer profile would take effect too late to address a blocked launch.

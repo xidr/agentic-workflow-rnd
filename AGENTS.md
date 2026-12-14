@@ -12,11 +12,15 @@ This repository develops reusable knowledge-base templates for Foundry VTT syste
 
 Codex is the only agent tool currently used here. Follow [CODEX.md](CODEX.md) to the General workflow. Instructions under `templates/` belong to receiving projects.
 
+Use native Codex subagents for delegated work. Spawn a fresh, independent reviewer for every committed batch, including each correction. Use a fresh builder when assigning implementation. Only the planner delegates.
+
+Start each assignment without the parent conversation (`fork_turns="none"` where available). Select `gpt-6.3-astra` and the [role](.codex/agents/) matching the [tier](CODEX_GENERAL.md#choose-a-tier). Use `low` for Routine and `medium` for Standard. Use `high` for a Difficult builder and `xhigh` for a Difficult reviewer. Follow [native execution](CODEX.md#roles-and-execution) even when the client has no role selector.
+
 ## Hard rules
 
 - Stay within the agreed scope. Treat questions and investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
 - Before editing, propose a concise plan identifying the target, intended changes and verification. Ask the user about uncertainties that could affect scope, content, destination or agreed verification. Wait for resolution before proceeding with affected work.
-- Check [delegation approval](CODEX.md#delegation-approval) before every launch. Use standing authorization for covered Codex CLI builders and reviewers without prompting again. Honor narrower restrictions and ask only for missing permission.
+- Check [delegation approval](CODEX.md#delegation-approval) before each native assignment. Honor user restrictions and keep reviewers read-only. Never use a CLI fallback for maintainer work.
 - Apply the [accepted principles](knowledge/principles.md) throughout the task.
 - Prepare changes in the task’s assigned isolated checkout. Reuse an existing assignment at its current path. For this repository, create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates another location or assignment procedure. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
 - Preserve existing work, including overlapping local edits. Resolve conflicts before replacing it. Keep unrelated changes out of commits and delivery.

@@ -5,9 +5,9 @@ The repository [separates maintainer guidance from distributed templates](../dec
 | If the change should affect… | Edit here |
 |---|---|
 | Repository rules and available workflows for all agents | [AGENTS.md](../../AGENTS.md) |
-| Codex roles, CLI delegation and session handoffs | [CODEX.md](../../CODEX.md) |
+| Maintainer roles, native delegation and session handoffs | [CODEX.md](../../CODEX.md) |
 | How Codex plans, implements, reviews and delivers maintainer work | [CODEX_GENERAL.md](../../CODEX_GENERAL.md) |
-| Codex project defaults, CLI role profiles and launcher | [`.codex/`](../../.codex/) |
+| Maintainer chat defaults and native agent profiles | [`.codex/`](../../.codex/) |
 | What maintainers know about templates, snapshots, and upgrades | `knowledge/` |
 | Why maintainers chose or changed an approach | [Maintainer decisions](../decisions/INDEX.md) · [Record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision) |
 | Files shared by all Foundry installations | `templates/foundry/generalized/`, including its own `.codex/` and `knowledge base/` |

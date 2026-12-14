@@ -16,7 +16,7 @@ On 2026-12-13 the user chose 192,000 tokens for main chats in this repository. T
 
 On 2026-12-13 the user extended the same main chat default to the [generalized Foundry template](../../templates/foundry/generalized/CODEX.md#models-and-auto-compaction). The planner and architect both run as interactive chats. The architect launcher supplies its own threshold, so both settings must agree. Existing installations retain their local settings until upgraded.
 
-[Separate coordinator chats](2026-12-13-architect-chat.md) retires only the architect launcher and its separate threshold setting. Both chats use the shared project default. The limits for chats and delegates stay in force.
+[Separate coordinator chats](2026-12-13-architect-chat.md) retires only the architect launcher and its separate threshold setting. Both chats use the shared project default. The [native maintainer workflow](2026-12-14-maintainer-native-agents.md) subsequently retires the maintainer CLI threshold. The main chat and Foundry settings stay in force.
 
 ## Alternatives considered
 
