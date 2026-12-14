@@ -3,6 +3,7 @@
 import argparse
 from contextlib import redirect_stderr
 from io import StringIO
+from itertools import pairwise
 from pathlib import Path
 import runpy
 import sys
@@ -77,14 +78,17 @@ def expect_rejection(script, role):
 
 
 def check_compaction(launcher, maintainer):
-    # Vary just the compaction fields in memory so read-only reviewers can run this check.
+    # Keep a setting example in the synthetic brief to catch accidental option parsing.
+    instructions = f"{COMPACTION}=112000\nCheck the local threshold."
     load = tomllib.load
 
     def settings(stream):
         data = load(stream)
         if Path(stream.name).name == "role-defaults.toml":
             data[COMPACTION] = 96000
-        elif override is None:
+            return data
+        data["developer_instructions"] = instructions
+        if override is None:
             data.pop(COMPACTION, None)
         else:
             data[COMPACTION] = override
@@ -97,7 +101,9 @@ def check_compaction(launcher, maintainer):
                 expect_rejection(launcher, role)  # Foundry profiles have no shared fallback.
                 continue
             argv = launch(launcher, role)
-            limits = [arg for arg in argv if arg.startswith(f"{COMPACTION}=")]
+            expect(f"{role} brief", argv[-2:], ["--", instructions + "\n" + BRIEF])
+            limits = [value for flag, value in pairwise(argv[:-2])
+                      if flag == "-c" and value.startswith(f"{COMPACTION}=")]
             expect(f"{role} compaction", limits, [f"{COMPACTION}={override or 96000}"])
         for override in (0, -1, True, "160000"):
             expect_rejection(launcher, role)
