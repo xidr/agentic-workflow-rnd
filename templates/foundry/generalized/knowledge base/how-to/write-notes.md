@@ -184,25 +184,43 @@ def visible_label(span):
 def prose(document, first_line):
     document = re.sub(r"<!--.*?(?:-->|\Z)", lambda comment: "\n" * comment[0].count("\n"), document, flags=re.S)
     fence = None
-    in_list = False
+    margins = [0]
+    blank = True
     for number, line in enumerate(document.splitlines(), first_line):
         marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
         if marker:
-            in_list = False
+            margins = [0]
             ticks, tail = marker.groups()
             if fence is None:
                 fence = ticks
             elif ticks.startswith(fence) and not tail.strip():
                 fence = None
             continue
-        if fence is None:
-            # A nested item can be indented further than the surrounding list.
-            if line.expandtabs(4).startswith("    "):
-                if not in_list:
-                    continue
-            else:
-                in_list = bool(re.match(r" {0,3}(?:[-+*]|\d+[.)])[ \t]+", line))
-            yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", visible_label, line)
+        if fence is not None:
+            continue
+        if not line.strip():
+            blank = True
+            continue
+
+        # Four spaces start code relative to the containing list item's content.
+        # Keep child items across blank lines and wrapped parent descriptions.
+        expanded = line.expandtabs(4)
+        content = expanded.lstrip(" ")
+        indent = len(expanded) - len(content)
+        item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +)", content)
+        divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}", content)
+        if blank or item or divider or content.startswith(("#", "|", ">")):
+            while indent < margins[-1]:
+                margins.pop()
+        blank = False
+        if indent >= margins[-1] + 4:
+            continue
+        if item and not divider:
+            if len(item[1]) > 4:
+                margins.append(indent + item.start(1) + 1)
+                continue
+            margins.append(indent + item.end())
+        yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", visible_label, line)
 
 def field_value(raw):
     # Match the entire quoted scalar before discarding a trailing YAML comment.

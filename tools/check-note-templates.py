@@ -463,10 +463,17 @@ def exercise(root, kind):
     probe(vault / "templates/feature.md", "", "empty note template")
     without_topic = index.read_text().replace("[Topic](templates/topic.md)", "Topic")
     probe(index, without_topic, "templates/topic.md")
-    example = '[`Topic` ](templates/topic.md "Example")'
-    for indent in ("    ", "\t"):
-        probe(index, without_topic + "\n\n" + indent + example, "templates/topic.md")
-    probe(index, without_topic + "\n\n- Templates\n    - " + example, None)
+
+    def check_list_links(document, marker, link, diagnostic):
+        for prefix in ("    ", "\t", "* * *\n\t\n    ", "- - -\n    \n\t",
+                       "- Notes\n\n      ", "- Notes\n\t\n      - "):
+            probe(index, document.replace(marker, prefix + link), diagnostic)
+        for prefix in ("- Notes\n    - ", "- Notes\n\n    - ", "- Notes\n  and examples\n    - ",
+                       "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. "):
+            probe(index, document.replace(marker, prefix + link), None)
+
+    check_list_links(without_topic + "\n\n@link@", "@link@", '[`Topic` ](templates/topic.md "Example")',
+                     "templates/topic.md")
 
     # A new page with only one incoming link must be visible to both checkers.
     page = vault / "how-to/visibility.md"
@@ -646,7 +653,8 @@ def exercise(root, kind):
     probe(index, titled, None)
     probe(index, titled.replace("[`Access`]", "[`Access` ]"), None)
     probe(index, titled.replace("[`Access`]", "[]"), "Open bugs")
-    probe(index, titled.replace("[`Access`]", "\n    [`Access` ]"), "Open bugs")
+    check_list_links(index.read_text(), "[Access](bugs/access.md)", '[`Access` ](bugs/access.md "Example")',
+                     "Open bugs")
     probe(index, old_index.replace("### Open bugs", "  ### Open bugs ###") + "\n[Access](bugs/access.md)\n",
           "Open bugs")
     probe(report, "---\nstatus: open\nstatus: fixed\n---\n", "duplicate bug status")
