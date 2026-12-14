@@ -185,14 +185,19 @@ def prose(document, first_line):
     document = re.sub(r"<!--.*?(?:-->|\Z)", lambda comment: "\n" * comment[0].count("\n"), document, flags=re.S)
     fence = None
     margins = [0]
+    empty_item = False
     paragraph = False
     for number, line in enumerate(document.splitlines(), first_line):
         expanded = line.expandtabs(4)
         content = expanded.lstrip(" ")
         indent = len(expanded) - len(content)
         if not content:
+            if empty_item:
+                margins.pop()
+                empty_item = False
             paragraph = False
             continue
+        empty_item = False
         if fence is not None:
             # A fence inside a list ends with its item or a matching closing fence.
             if indent >= margins[-1]:
@@ -204,7 +209,10 @@ def prose(document, first_line):
         # A heading requires whitespace after its hashes. An issue number is prose.
         item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +|$)", content)
         divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}", content)
+        # A lone dash can underline a paragraph only within its current list item.
         underline = paragraph and re.fullmatch(r"(?:-+|=+) *", content)
+        if item and indent < margins[-1]:
+            underline = False
         if not paragraph or item or divider or underline or re.match(r"#{1,6}(?: |$)|[|>]|`{3}|~{3}", content):
             while indent < margins[-1]:
                 margins.pop()
@@ -215,7 +223,8 @@ def prose(document, first_line):
                 continue
         else:
             if item and not divider and not underline:
-                spaces = len(item[1])
+                empty_item = item.end() == len(content)
+                spaces = 1 if empty_item else len(item[1])
                 margins.append(indent + item.start(1) + (spaces if 1 <= spaces <= 4 else 1))
                 if spaces > 4:
                     paragraph = False
