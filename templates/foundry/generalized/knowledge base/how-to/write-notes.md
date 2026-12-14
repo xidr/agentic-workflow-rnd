@@ -122,7 +122,7 @@ The checker reads single-line Markdown links with plain or angle-bracketed desti
 
 For a retired principle, put only links to current local guidance on each `**Replacement**` line. The checker examines every successor. Draft notes and advisory gotchas cannot carry the obligation. Ordinary references to drafts are fine. Put examples on a separate line. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review renamed warnings by hand. Confirm approval and coverage for every replacement, including a legacy procedure without a status.
 
-The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
+The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples, four-space code blocks and inline code. Check deeply nested project lists by hand.
 
 ```bash
 python3 - <<'CHECK'
@@ -176,16 +176,19 @@ errors = []
 
 def visible_label(span):
     # A code label may have padding before the closing bracket.
-    if span[0].strip("` \t") and span.string[span.end():].lstrip(" \t").startswith("]("):
+    width = len(span[1])
+    if span[0][width:-width].strip() and span.string[span.end():].lstrip(" \t").startswith("]("):
         return "code"
     return ""
 
 def prose(document, first_line):
     document = re.sub(r"<!--.*?(?:-->|\Z)", lambda comment: "\n" * comment[0].count("\n"), document, flags=re.S)
     fence = None
+    in_list = False
     for number, line in enumerate(document.splitlines(), first_line):
         marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
         if marker:
+            in_list = False
             ticks, tail = marker.groups()
             if fence is None:
                 fence = ticks
@@ -193,6 +196,12 @@ def prose(document, first_line):
                 fence = None
             continue
         if fence is None:
+            # A nested item can be indented further than the surrounding list.
+            if line.expandtabs(4).startswith("    "):
+                if not in_list:
+                    continue
+            else:
+                in_list = bool(re.match(r" {0,3}(?:[-+*]|\d+[.)])[ \t]+", line))
             yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", visible_label, line)
 
 def field_value(raw):

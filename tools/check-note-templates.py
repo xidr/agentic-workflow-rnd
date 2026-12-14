@@ -141,7 +141,7 @@ Check the fixture.
 
 def page_body(path):
     text = path.read_text(encoding="utf-8")
-    text = re.sub(r"\A---\n.*?^---\n", "", text, count=1, flags=re.M | re.S)
+    text = re.sub(r"\A---[ \t]*\n.*?^---[ \t]*(?:\n|\Z)", "", text, count=1, flags=re.M | re.S)
     # Resolve tab indentation before visible_prose uses tabs as comment markers.
     return visible_prose(path, text.expandtabs(4))
 
@@ -151,7 +151,12 @@ def navigation_text(path):
     # link labels visible, but never follow a link demonstrated inside a code span.
     prose = re.sub(r"^ {4}.*", "", page_body(path), flags=re.M)
     span = r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)"
-    return re.sub(span, "CODE", prose, flags=re.S)
+
+    def label(match):
+        width = len(match[1])
+        return "CODE" if match[0][width:-width].strip() else " "
+
+    return re.sub(span, label, prose, flags=re.S)
 
 
 # Match the standalone authoring check. The stage also checks headings and non-note files.
@@ -315,6 +320,9 @@ def exercise_navigation():
             reject_change(entry, start + f"<!-- sample --> [Probe]({link})", diagnostic, check_navigation, root)
         reject_change(index, "# Notes\n[One](one/_overview.md)\n",
                       f"{index}: unreachable pages", check_navigation, root)
+        for opening, closing in (("---  ", "---"), ("---", "---\t"), ("--- ", "---  ")):
+            metadata = f'{opening}\nsource: [One](one/_overview.md "Hidden")\n{closing}\n'
+            reject_change(index, metadata + back, "unreachable pages", check_navigation, root)
         for literal in ("`[One](one/_overview.md)`", r"\[One](one/_overview.md)", r"[One\](one/_overview.md)"):
             reject_change(index, back + literal, "unreachable pages", check_navigation, root)
         for link in (r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)",
@@ -453,7 +461,26 @@ def exercise(root, kind):
     if "\n## Fix\n" not in (vault / "templates/bug.md").read_text():
         raise AssertionError(f"{kind}: check links to templates/bug.md#fix")
     probe(vault / "templates/feature.md", "", "empty note template")
-    probe(index, index.read_text().replace("[Topic](templates/topic.md)", "Topic"), "templates/topic.md")
+    without_topic = index.read_text().replace("[Topic](templates/topic.md)", "Topic")
+    probe(index, without_topic, "templates/topic.md")
+    example = '[`Topic` ](templates/topic.md "Example")'
+    for indent in ("    ", "\t"):
+        probe(index, without_topic + "\n\n" + indent + example, "templates/topic.md")
+    probe(index, without_topic + "\n\n- Templates\n    - " + example, None)
+
+    # A new page with only one incoming link must be visible to both checkers.
+    page = vault / "how-to/visibility.md"
+    page.write_text("# Visibility\n")
+    saved = index.read_text()
+    for label in ("` ` ", "`` \t ``", " "):
+        hidden = saved + f'\n[{label}](how-to/visibility.md "Current")\n'
+        reject_change(index, hidden, "unreachable pages", check_navigation, root)
+        probe(index, hidden, "Missing index entry: how-to/visibility.md")
+    index.write_text(saved + '\n[`Visible` ](how-to/visibility.md "Current")\n')
+    check_navigation(root)
+    check("visible code label")
+    index.write_text(saved)
+    page.unlink()
     probe(index, "---\nstatus: draft\n", "unterminated frontmatter")
 
     first, middle, last = [vault / f"decisions/2026-01-01-{name}.md" for name in ("a", "b", "c")]
@@ -619,6 +646,7 @@ def exercise(root, kind):
     probe(index, titled, None)
     probe(index, titled.replace("[`Access`]", "[`Access` ]"), None)
     probe(index, titled.replace("[`Access`]", "[]"), "Open bugs")
+    probe(index, titled.replace("[`Access`]", "\n    [`Access` ]"), "Open bugs")
     probe(index, old_index.replace("### Open bugs", "  ### Open bugs ###") + "\n[Access](bugs/access.md)\n",
           "Open bugs")
     probe(report, "---\nstatus: open\nstatus: fixed\n---\n", "duplicate bug status")
