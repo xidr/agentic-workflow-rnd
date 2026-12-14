@@ -185,10 +185,11 @@ def prose(document, first_line):
     document = re.sub(r"<!--.*?(?:-->|\Z)", lambda comment: "\n" * comment[0].count("\n"), document, flags=re.S)
     fence = None
     margins = [0]
-    blank = True
+    paragraph = False
     for number, line in enumerate(document.splitlines(), first_line):
         marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
         if marker:
+            paragraph = False
             margins = [0]
             ticks, tail = marker.groups()
             if fence is None:
@@ -199,27 +200,32 @@ def prose(document, first_line):
         if fence is not None:
             continue
         if not line.strip():
-            blank = True
+            paragraph = False
             continue
 
-        # Four spaces start code relative to the containing list item's content.
-        # Keep child items across blank lines and wrapped parent descriptions.
+        # Indented code starts a block. It cannot interrupt a paragraph.
         expanded = line.expandtabs(4)
         content = expanded.lstrip(" ")
         indent = len(expanded) - len(content)
         item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +)", content)
-        divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}", content)
-        if blank or item or divider or content.startswith(("#", "|", ">")):
+        divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}|=+ *", content)
+        boundary = divider or content.startswith(("#", "|", ">"))
+        if not paragraph or item or boundary:
             while indent < margins[-1]:
                 margins.pop()
-        blank = False
         if indent >= margins[-1] + 4:
-            continue
-        if item and not divider:
+            if not paragraph:
+                continue
+        elif item and not divider:
+            # Five or more spaces after a bullet start code inside the item.
             if len(item[1]) > 4:
                 margins.append(indent + item.start(1) + 1)
+                paragraph = False
                 continue
             margins.append(indent + item.end())
+            paragraph = bool(content[item.end():]) and not content[item.end():].startswith(("#", "|", ">"))
+        else:
+            paragraph = not boundary
         yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", visible_label, line)
 
 def field_value(raw):

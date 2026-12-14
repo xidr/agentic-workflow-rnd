@@ -466,10 +466,13 @@ def exercise(root, kind):
 
     def check_list_links(document, marker, link, diagnostic):
         for prefix in ("    ", "\t", "* * *\n\t\n    ", "- - -\n    \n\t",
-                       "- Notes\n\n      ", "- Notes\n\t\n      - "):
+                       "- Notes\n\n      ", "- Notes\n\t\n      - ",
+                       "- Notes\n\n      example\nOther examples\n\t\n    ",
+                       "- Notes\n\n  - See\n\n        ", "- Notes\n\n  - See\n\t\n        "):
             probe(index, document.replace(marker, prefix + link), diagnostic)
         for prefix in ("- Notes\n    - ", "- Notes\n\n    - ", "- Notes\n  and examples\n    - ",
-                       "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. "):
+                       "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. ",
+                       "- Notes\n\n  - See\n        ", "- Notes\n  more\n  - See\n        "):
             probe(index, document.replace(marker, prefix + link), None)
 
     check_list_links(without_topic + "\n\n@link@", "@link@", '[`Topic` ](templates/topic.md "Example")',
