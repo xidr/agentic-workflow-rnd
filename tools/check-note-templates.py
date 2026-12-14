@@ -154,19 +154,27 @@ def navigation_text(path):
     return re.sub(span, "CODE", prose, flags=re.S)
 
 
+# Match the standalone authoring check. The stage also checks headings and non-note files.
+inline_link = re.compile(
+    r'(\\*)(!?)\[((?:[^\[\]\\]|\\.|\[[^\[\]]*\])*)\]\([ \t]*'
+    r'(<[^<>]+>|(?:[^<>()\s\\]|\\.|\([^()]*\))+)'
+    r"""(?:[ \t]+(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\((?:[^()\\]|\\.)*\)))?[ \t]*\)"""
+)
+
 def links(path, text):
-    """Read the inline links used in the shipped Markdown, including angle-bracket paths."""
-    pattern = r"(\\*)(!?)\[([^\[\]\n]*)\]\((<[^>\n]+>|[^()\s]+)\)"
-    if "](" in re.sub(pattern, "", text):
-        raise AssertionError(f"{path}: unsupported inline link, check syntax and URL encoding")
-    for escapes, image, label, target in re.findall(pattern, text):
-        if (len(label) - len(label.rstrip("\\"))) % 2:
-            continue  # An escaped closing bracket cannot end a link label.
-        if len(escapes) % 2:
-            if not image:
-                continue  # An escaped opening bracket is literal text.
-            image = ""  # An escaped exclamation mark leaves an ordinary link.
-        yield target.strip("<>"), "" if image else label.strip()
+    """Read single-line links with plain or angle-bracketed paths and optional titles."""
+    for line in text.splitlines():
+        if "](" not in line:
+            continue
+        # A literal escaped closing bracket cannot end a link label.
+        if re.search(r"(?<!\\)(?:\\\\)*\]\(", inline_link.sub("", line)):
+            raise AssertionError(f"{path}: unsupported inline link, check syntax and URL encoding")
+        for escapes, image, label, target in inline_link.findall(line):
+            if len(escapes) % 2:
+                if not image:
+                    continue  # An escaped opening bracket is literal text.
+                image = ""  # An escaped exclamation mark leaves an ordinary link.
+            yield target.strip("<>"), "" if image else label.strip()
 
 
 def require_link(source, target, label=None):
@@ -309,7 +317,9 @@ def exercise_navigation():
                       f"{index}: unreachable pages", check_navigation, root)
         for literal in ("`[One](one/_overview.md)`", r"\[One](one/_overview.md)", r"[One\](one/_overview.md)"):
             reject_change(index, back + literal, "unreachable pages", check_navigation, root)
-        for link in (r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)"):
+        for link in (r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)",
+                     '[One [B7]](one/_overview.md "Title")', "[One](<one/_overview.md> 'Title')",
+                     "[One](one/_overview.md (Title))"):
             index.write_text(back + link)
             check_navigation(root)
 
@@ -431,6 +441,15 @@ def exercise(root, kind):
         path.write_text(original)
 
     check("fresh package")
+    # Run both checks on the same fresh catalog before adding project records.
+    catalog = vault / "principles/_overview.md"
+    original = catalog.read_text()
+    for link in ('[Player-facing localization](<languages.md> "Locales")',
+                 r"[Players \| GMs](languages.md)", "[`Language` ](languages.md)"):
+        catalog.write_text(original.replace("[Player-facing localization](languages.md)", link))
+        check_navigation(root)
+        check("catalog " + link)
+    catalog.write_text(original)
     if "\n## Fix\n" not in (vault / "templates/bug.md").read_text():
         raise AssertionError(f"{kind}: check links to templates/bug.md#fix")
     probe(vault / "templates/feature.md", "", "empty note template")
@@ -538,9 +557,12 @@ def exercise(root, kind):
                       '<../how-to/local.md>', '../how-to/local.md "Current (local)"',
                       "<../how-to/local.md> 'Owner'", "../how-to/local.md (Owner)"):
         probe(rule, current.replace("../how-to/local.md", successor), None)
-    probe(catalog, catalog.read_text().replace("(languages.md)", '(<languages.md> "Locales")'), None)
     probe(catalog, catalog.read_text().replace("[Player-facing localization](languages.md)", "[](languages.md)"),
           "expected principle")
+    probe(rule, current.replace("[Local guidance]", "[`Local` ]"), None)
+    for padding in (" ", "   "):
+        probe(rule, current + padding + '**Replacement** [Advice](../gotchas.md "Example")\n',
+              "link the replacement guidance")
     topic = vault / "topics/local.md"
     topic.write_text("---\nstatus: draft\n---\n# Local topic\n")
     with index.open("a") as out:
@@ -576,6 +598,8 @@ def exercise(root, kind):
           "link the replacement guidance")
 
     probe(procedure, "# Legacy local procedure\n", None)
+    for header in ("---\nstatus : draft", "---  \nstatus: draft", "---\nstatus:\tactive\nstatus : draft"):
+        probe(procedure, header + "\n---\n# Local guidance\n", "link the replacement guidance")
     for extra in ('[Warning](../gotchas.md "Unclosed)', '[Draft](../topics/local.md "Working copy")'):
         probe(rule, current.rstrip() + " " + extra + "\n", "link the replacement guidance")
     for status in ("draft", '"draft " # pending'):
@@ -593,6 +617,7 @@ def exercise(root, kind):
     check("open report")
     titled = index.read_text().replace("[Access](bugs/access.md)", '[`Access`](bugs/access.md "Investigate")')
     probe(index, titled, None)
+    probe(index, titled.replace("[`Access`]", "[`Access` ]"), None)
     probe(index, titled.replace("[`Access`]", "[]"), "Open bugs")
     probe(index, old_index.replace("### Open bugs", "  ### Open bugs ###") + "\n[Access](bugs/access.md)\n",
           "Open bugs")

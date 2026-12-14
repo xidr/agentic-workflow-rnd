@@ -174,6 +174,12 @@ has_open_section = False
 indexed = set()
 errors = []
 
+def visible_label(span):
+    # A code label may have padding before the closing bracket.
+    if span[0].strip("` \t") and span.string[span.end():].lstrip(" \t").startswith("]("):
+        return "code"
+    return ""
+
 def prose(document, first_line):
     document = re.sub(r"<!--.*?(?:-->|\Z)", lambda comment: "\n" * comment[0].count("\n"), document, flags=re.S)
     fence = None
@@ -187,9 +193,7 @@ def prose(document, first_line):
                 fence = None
             continue
         if fence is None:
-            # Keep a visible label when the link text itself is code.
-            yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)",
-                                  lambda m: "code" if line.startswith("](", m.end()) else "", line)
+            yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", visible_label, line)
 
 def field_value(raw):
     # Match the entire quoted scalar before discarding a trailing YAML comment.
@@ -225,15 +229,15 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     location = src.relative_to(repo)
     header = ""
     first_line = 1
-    if body.startswith("---\n"):
-        block = re.match(r"---\n(.*?)^---[ \t]*(?:\n|\Z)", body, re.M | re.S)
+    if re.match(r"---[ \t]*\n", body):
+        block = re.match(r"---[ \t]*\n(.*?)^---[ \t]*(?:\n|\Z)", body, re.M | re.S)
         if not block:
             errors.append(f"{location}: unterminated frontmatter")
             continue
         header = block[1]
         first_line = block[0].count("\n") + 1
         body = body[block.end():]
-    metadata = re.findall(r"^([a-z_]+):[ \t]*(.*)$", header, re.M)
+    metadata = re.findall(r"^([a-z_]+)[ \t]*:[ \t]*(.*)$", header, re.M)
     fields = {key: field_value(value) for key, value in metadata}
     status = fields.get("status", "")
     duplicate_status = sum(key == "status" for key, _ in metadata) > 1
@@ -258,7 +262,8 @@ for src in sorted(notes | {repo / name for name in entry_files}):
             if heading and heading[2].casefold() == "open bugs":
                 has_open_section = True
                 open_level = len(heading[1])
-        retiring = principles in src.parents and status == "outdated" and line.startswith("**Replacement**")
+        retiring = (principles in src.parents and status == "outdated"
+                    and re.match(r" {0,3}\*\*Replacement\*\*", line))
         targets = []
         for markup, raw, path, navigable in note_links(line):
             target = (src.parent / path).resolve() if path else None
@@ -286,7 +291,7 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     if src == catalog:
         for number, line in lines:
             row = re.fullmatch(
-                r"\|\s*([^|]+?)\s*\|\s*[^|\s][^|]*\|\s*(\w+)\s*\|"
+                r"\|\s*((?:[^|\\]|\\.)+?)\s*\|\s*[^|\s][^|]*\|\s*(\w+)\s*\|"
                 r"(?:\s*(template|local)\s*\|)?", line.strip())
             if not row or (number, row[1]) not in catalog_links:
                 if line.lstrip().startswith("|") and "](" in line:
