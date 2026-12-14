@@ -516,7 +516,9 @@ def exercise(root, kind):
     probe(last, decision().replace('"accepted"', "draft"), "invalid decision status")
     probe(last, decision(first), "cycle")
     probe(last, decision().replace('"accepted"', "proposed"), "proposed")
-    probe(first, decision(middle, " "), "replaced_part")
+    for scope in ('" "', "null", "~", "NULL # unknown"):
+        probe(first, decision(middle, "Writes").replace('"Writes"', scope), "replaced_part")
+    probe(first, decision(middle, "The null label changed. Read access survives."), None)
     probe(first, decision(middle), "expected dated user approval")
     probe(rule, rule.read_text().replace(f"decisions/{first.name}\n", "user 2026-01-01\n"), None)
 
@@ -532,8 +534,26 @@ def exercise(root, kind):
 
     # Warnings may support an approved replacement, but cannot carry the obligation.
     current = rule.read_text()
-    for successor in ("../../AGENTS.md#hard-rules", "languages.md#checks", f"../decisions/{last.name}"):
+    for successor in ("../../AGENTS.md#hard-rules", "languages.md#checks", f"../decisions/{last.name}",
+                      '<../how-to/local.md>', '../how-to/local.md "Current (local)"',
+                      "<../how-to/local.md> 'Owner'", "../how-to/local.md (Owner)"):
         probe(rule, current.replace("../how-to/local.md", successor), None)
+    probe(catalog, catalog.read_text().replace("(languages.md)", '(<languages.md> "Locales")'), None)
+    probe(catalog, catalog.read_text().replace("[Player-facing localization](languages.md)", "[](languages.md)"),
+          "expected principle")
+    topic = vault / "topics/local.md"
+    topic.write_text("---\nstatus: draft\n---\n# Local topic\n")
+    with index.open("a") as out:
+        out.write('\n[Local topic](<topics/local.md> "Draft")\n')
+    check("titled draft registration")
+    for draft in ("../topics/local.md", "../architecture/state-and-authority.md",
+                  "../how-to/architecture/work-as-an-architect.md#steps"):
+        probe(rule, current.replace("../how-to/local.md", draft), "link the replacement guidance")
+        link = f'[Draft](<{draft}> "Example")'
+        probe(rule, current + "\n" + link + "\n", None)
+        probe(rule, current.rstrip() + " " + link + "\n", "link the replacement guidance")
+    probe(rule, current + '**Replacement** [Draft](../topics/local.md "Second")\n',
+          "link the replacement guidance")
     warnings = ["gotchas.md"]
     if kind != "generalized":
         warnings.append(f"topics/{kind}/gotchas.md")
@@ -543,6 +563,9 @@ def exercise(root, kind):
         link = f"[Example](../{relative})"
         probe(rule, current + "\n" + link + "\n", None)
         probe(rule, current.rstrip() + " " + link + "\n", "link the replacement guidance")
+        titled = f'[Warning](../{relative}#example "Warning")'
+        probe(rule, current.rstrip() + " " + titled + "\n", "link the replacement guidance")
+        probe(rule, current + "\n" + titled + "\n", None)
         for status in ("active", "draft"):
             warning.write_text(original_page.replace("status: active", f"status: {status}"))
             replacement = current.replace("../how-to/local.md", "../" + relative)
@@ -553,11 +576,11 @@ def exercise(root, kind):
           "link the replacement guidance")
 
     probe(procedure, "# Legacy local procedure\n", None)
+    for extra in ('[Warning](../gotchas.md "Unclosed)', '[Draft](../topics/local.md "Working copy")'):
+        probe(rule, current.rstrip() + " " + extra + "\n", "link the replacement guidance")
     for status in ("draft", '"draft " # pending'):
         probe(procedure, f"---\nstatus: {status}\n---\n# Local guidance\n",
               "link the replacement guidance")
-    nested = "../how-to/architecture/work-as-an-architect.md#steps"
-    probe(rule, rule.read_text().replace("../how-to/local.md", nested), "link the replacement guidance")
     probe(procedure, '---\nstatus: "outdated " # old\n---\n# Local guidance\n',
           "link the replacement guidance")
     probe(procedure, "---\nstatus: outdated\nstatus: active\n---\n# Local guidance\n",
@@ -568,6 +591,9 @@ def exercise(root, kind):
     old_index = index.read_text()
     index.write_text(old_index.replace("### Open bugs", "### Open bugs\n\n[Access](bugs/access.md)"))
     check("open report")
+    titled = index.read_text().replace("[Access](bugs/access.md)", '[`Access`](bugs/access.md "Investigate")')
+    probe(index, titled, None)
+    probe(index, titled.replace("[`Access`]", "[]"), "Open bugs")
     probe(index, old_index.replace("### Open bugs", "  ### Open bugs ###") + "\n[Access](bugs/access.md)\n",
           "Open bugs")
     probe(report, "---\nstatus: open\nstatus: fixed\n---\n", "duplicate bug status")
@@ -590,6 +616,20 @@ def exercise(root, kind):
     probe(closed, closed.read_text().replace("wontfix", "outdated"), None)
     probe(closed, closed.read_text().replace("wontfix", "investigating"), "Open bugs")
     probe(index, under_open, "Open bugs")
+
+    # Closing a report changes both the path to it and the base of its own links.
+    feature = vault / "features/access.md"
+    feature.write_text('# Access\n\n[Issue [B7]](../bugs/fixed/access.md#fix "Reproduction")\n')
+    closed.write_text('---\nstatus: fixed\n---\n# Access\n\n## Fix\n\n[Case](<../../features/access.md> "Case")\n')
+    with index.open("a") as out:
+        out.write("\n[Access feature](features/access.md 'Case')\n")
+    check("titled links after moving a report")
+    probe(feature, feature.read_text().replace("bugs/fixed/", "bugs/"), "invalid Markdown target ../bugs/access.md")
+    probe(closed, closed.read_text().replace("../../features/", "../features/"),
+          "invalid Markdown target <../features/access.md>")
+    examples = '[Old path](../bugs/access.md "Moved")'
+    probe(feature, feature.read_text() + f'\n`{examples}`\n<!-- {examples} -->\n~~~md\n{examples}\n~~~\n', None)
+
     print(f"{kind}: note checks passed")
 
 

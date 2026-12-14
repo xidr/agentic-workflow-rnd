@@ -118,9 +118,11 @@ TODO: unverified in this project. Record the checked revision, outcome and remai
 
 Run this check from the project root with Python 3. A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
 
-A retired principle cannot name a draft procedure or an advisory gotchas page as replacement guidance. Link examples on a separate line below `**Replacement**`. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review other local paths by hand. Confirm that the user approved the replacement and that it covers the old obligations. For a legacy procedure without a status, check this directly before relying on it.
+The checker reads single-line Markdown links with plain or angle-bracketed destinations and optional titles. After moving a report, check both the links to it and the relative links inside it. In decision fields, unquoted `null` and `~` count as missing values. Confirm the surviving scope of a partial replacement with the owner.
 
-The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. In particular, review the surviving scope of partially replaced decisions. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
+For a retired principle, put only links to current local guidance on each `**Replacement**` line. The checker examines every successor. Draft notes and advisory gotchas cannot carry the obligation. Ordinary references to drafts are fine. Put examples on a separate line. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review renamed warnings by hand. Confirm approval and coverage for every replacement, including a legacy procedure without a status.
+
+The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples and inline code.
 
 ```bash
 python3 - <<'CHECK'
@@ -151,7 +153,9 @@ template_hashes = {
     "saved-data-compatibility.md": "144d9c8b63d1d2ba8f13009ac6f35ec4c0407d8376037283f07e7772ee3a7055",
 }
 registrations = {}
+catalog_links = {}
 rules = {}
+replacement_links = {}
 # Only the three supplied paths are known to be advisory. Review local names separately.
 invalid_replacements = {
     vault / "gotchas.md",
@@ -183,7 +187,9 @@ def prose(document, first_line):
                 fence = None
             continue
         if fence is None:
-            yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", "", line)
+            # Keep a visible label when the link text itself is code.
+            yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)",
+                                  lambda m: "code" if line.startswith("](", m.end()) else "", line)
 
 def field_value(raw):
     # Match the entire quoted scalar before discarding a trailing YAML comment.
@@ -191,7 +197,28 @@ def field_value(raw):
     quoted = re.fullmatch(r"""(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)')(?:\s+#.*)?""", text)
     if quoted:
         return quoted[1] or quoted[2] or ""
-    return re.split(r"(?:^|\s)#", text, maxsplit=1)[0].strip()
+    plain = re.split(r"(?:^|\s)#", text, maxsplit=1)[0].strip()
+    return "" if plain.lower() in {"null", "~"} else plain
+
+# Share the single-line link format across references, registrations and retirements.
+inline_link = re.compile(
+    r'(\\*)(!?)\[((?:[^\[\]\\]|\\.|\[[^\[\]]*\])*)\]\([ \t]*'
+    r'(<[^<>]+>|(?:[^<>()\s\\]|\\.|\([^()]*\))+)'
+    r"""(?:[ \t]+(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\((?:[^()\\]|\\.)*\)))?[ \t]*\)"""
+)
+
+def note_links(line):
+    if "](" not in line:
+        return
+    for link in inline_link.finditer(line):
+        escapes, image, label, raw = link.groups()
+        if len(escapes) % 2 and not image:
+            continue
+        url = urlsplit(raw.strip("<>"))
+        path = unquote(url.path)
+        local = not url.scheme and not url.netloc and path.endswith(".md")
+        navigable = bool(label.strip()) and (not image or len(escapes) % 2 == 1)
+        yield link[0], raw, path if local else None, navigable
 
 for src in sorted(notes | {repo / name for name in entry_files}):
     document = body = src.read_text(encoding="utf-8")
@@ -210,8 +237,7 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     fields = {key: field_value(value) for key, value in metadata}
     status = fields.get("status", "")
     duplicate_status = sum(key == "status" for key, _ in metadata) > 1
-    draft_procedure = (vault / "how-to") in src.parents and status.strip() == "draft"
-    if duplicate_status or draft_procedure or status.strip() in {"outdated", "replaced"}:
+    if duplicate_status or status.strip() in {"draft", "outdated", "replaced"}:
         invalid_replacements.add(src)
     if src.parent in {vault / "bugs", vault / "bugs/fixed"}:
         if duplicate_status:
@@ -232,34 +258,44 @@ for src in sorted(notes | {repo / name for name in entry_files}):
             if heading and heading[2].casefold() == "open bugs":
                 has_open_section = True
                 open_level = len(heading[1])
-        for raw in re.findall(r"\]\((<[^>]+>|[^()\s]+)\)", line):
-            url = urlsplit(raw.strip("<>"))
-            if url.scheme or url.netloc or not url.path.endswith(".md"):
+        retiring = principles in src.parents and status == "outdated" and line.startswith("**Replacement**")
+        targets = []
+        for markup, raw, path, navigable in note_links(line):
+            target = (src.parent / path).resolve() if path else None
+            if retiring:
+                targets.append((number, raw, target if navigable else None))
+            if target is None:
                 continue
-            target = (src.parent / unquote(url.path)).resolve()
-            if url.path.startswith("/") or not target.is_file():
+            if path.startswith("/") or not target.is_file():
                 errors.append(f"{location}:{number}: invalid Markdown target {raw}")
-            elif indexing:
+            elif indexing and navigable:
                 indexed.add(target)
+                if src == catalog:
+                    catalog_links[number, markup] = target
                 if src == index:
                     main_links.add(target)
                     if open_level:
                         open_reports.add(target)
+        if retiring:
+            if not targets or "](" in inline_link.sub("", line):
+                errors.append(f"{location}:{number}: link the replacement guidance with inline Markdown links")
+            replacement_links.setdefault(src, []).extend(targets)
         if re.search(r"(?<!\\)\[\[(?!\s*\d+d\d)[^\[\]]+\]\]", line):
             errors.append(f"{location}:{number}: use a relative Markdown link")
 
     if src == catalog:
         for number, line in lines:
             row = re.fullmatch(
-                r"\|\s*\[[^]]+\]\(([^()\s]+)\)\s*\|\s*[^|\s][^|]*\|\s*(\w+)\s*\|"
+                r"\|\s*([^|]+?)\s*\|\s*[^|\s][^|]*\|\s*(\w+)\s*\|"
                 r"(?:\s*(template|local)\s*\|)?", line.strip())
-            if not row:
+            if not row or (number, row[1]) not in catalog_links:
                 if line.lstrip().startswith("|") and "](" in line:
                     errors.append(f"{location}:{number}: expected principle, applicability, status and optional origin")
                 continue
-            target = (principles / unquote(row[1])).resolve()
-            if principles not in target.parents or target == catalog or target not in notes:
+            target = catalog_links[number, row[1]]
+            if target not in notes or principles not in target.parents or target == catalog:
                 errors.append(f"{location}:{number}: expected a local principle")
+                continue
             if target in registrations:
                 errors.append(f"{location}:{number}: duplicate principle")
             # Older catalogs predate inheritance. Their entries stay local.
@@ -344,15 +380,12 @@ for src, (fields, lines) in rules.items():
     if registrations.get(src) != (status, origin):
         errors.append(f"{location}: missing or mismatched principles catalog status or origin")
     if status == "outdated":
-        targets = set()
-        for _, line in lines:
-            if line.startswith("**Replacement**"):
-                for raw in re.findall(r"\]\(([^()\s]+)\)", line):
-                    url = urlsplit(raw)
-                    if not url.scheme and not url.netloc:
-                        targets.add((src.parent / unquote(url.path)).resolve())
-        if not targets or not all(replacement(t) for t in targets):
+        targets = replacement_links.get(src, [])
+        if not targets:
             errors.append(f"{location}: link the replacement guidance")
+        for number, raw, target in targets:
+            if target is None or not replacement(target):
+                errors.append(f"{location}:{number}: link the replacement guidance to a current local note, check {raw}")
     else:
         expected = ["Rule", "Rationale", "Scope", "Checks", "References"]
         sections = []
