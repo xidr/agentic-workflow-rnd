@@ -190,6 +190,14 @@ def prose(document, first_line):
     paragraph = False
     for number, marked in enumerate(document.splitlines(), first_line):
         before, comment, _ = marked.partition("\0")
+        # A comment that opens a block ends the paragraph and owns the whole line.
+        if comment and not before.strip() and fence is None:
+            start = len(before.expandtabs(4))
+            while start < margins[-1]:
+                margins.pop()
+            if start < margins[-1] + 4:
+                empty_item = paragraph = False
+                continue
         line = marked.replace("\0", "")
         expanded = line.expandtabs(4)
         content = expanded.lstrip(" ")

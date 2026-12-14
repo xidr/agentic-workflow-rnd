@@ -475,7 +475,8 @@ def exercise(root, kind):
                        "Notes\n\n*  \n      ", "- <!-- local -->  \n\n      ",
                        "- <!-- local -->\t\n\n      ", "1. <!-- local -->  \n\n       ",
                        "Notes\n- <!-- local -->  \n\n      ", "Notes\n-<!-- local -->  \n\n      ",
-                       "Notes\n-<!-- local -->\t\n\n    "):
+                       "Notes\n-<!-- local -->\t\n\n    ", "Notes\n<!-- local -->--\n      ",
+                       "- Notes\n<!-- local -->--\n    "):
             probe(index, document.replace(marker, prefix + link), diagnostic)
         for prefix in ("- Notes\n    - ", "- Notes\n\n    - ", "- Notes\n  and examples\n    - ",
                        "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. ",
@@ -485,6 +486,7 @@ def exercise(root, kind):
                        "-\n  <!-- local -->\n    ", "-  <!-- local -->\n      ",
                        "-  <!-- local -->  \n\n      ", "Notes\n-  <!-- local -->  \n\n      ",
                        "Notes\n-<!-- local -->  \n      ", "Notes\n-<!-- local -->\t\n    ",
+                       "Notes\n<!-- local -->--\n   ",
                        "Notes\n*  \n      ", "Notes\n+  \n      ", "Notes\n1.  \n       "):
             probe(index, document.replace(marker, prefix + link), None)
         probe(index, document.replace(marker, f"-\n  <!-- {link} -->"), diagnostic)
@@ -501,8 +503,10 @@ def exercise(root, kind):
         probe(index, index.read_text() + f'\n\n{prefix}[Old](bugs/moved.md "Report")\n',
               "invalid Markdown target bugs/moved.md")
 
-    for prefix in ("- <!-- local -->  ", "Notes\n-<!-- local -->  "):
+    for prefix in ("- <!-- local -->  ", "Notes\n-<!-- local -->  ", "Notes\n<!-- local -->--"):
         probe(index, index.read_text() + f'\n\n{prefix}\n\n      [Old](bugs/moved.md "Report")\n', None)
+
+    probe(index, index.read_text() + '\n\nNotes\n<!-- local -->--\n      [Old](bugs/moved.md "Report")\n', None)
 
     # A new page with only one incoming link must be visible to both checkers.
     page = vault / "how-to/visibility.md"
