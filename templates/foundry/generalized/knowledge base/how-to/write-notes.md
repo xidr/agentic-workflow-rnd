@@ -182,19 +182,22 @@ def visible_label(span):
     return ""
 
 def prose(document, first_line):
-    document = re.sub(r"<!--.*?(?:-->|\Z)", lambda comment: "\n" * comment[0].count("\n"), document, flags=re.S)
+    # Keep the position of a comment while deciding whether a list item is empty.
+    document = re.sub(r"<!--.*?(?:-->|\Z)", lambda m: "\0" + "\n" * m[0].count("\n"), document, flags=re.S)
     fence = None
     margins = [0]
     empty_item = False
     paragraph = False
-    for number, line in enumerate(document.splitlines(), first_line):
+    for number, marked in enumerate(document.splitlines(), first_line):
+        before, comment, _ = marked.partition("\0")
+        line = marked.replace("\0", "")
         expanded = line.expandtabs(4)
         content = expanded.lstrip(" ")
         indent = len(expanded) - len(content)
         if not content:
-            if empty_item:
+            if empty_item and (not comment or len(before.expandtabs(4)) < margins[-1]):
                 margins.pop()
-                empty_item = False
+            empty_item = False
             paragraph = False
             continue
         empty_item = False
@@ -208,6 +211,10 @@ def prose(document, first_line):
 
         # A heading requires whitespace after its hashes. An issue number is prose.
         item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +|$)", content)
+        # A bare marker cannot interrupt a paragraph at the same margin.
+        bare = item and item.end() == len(content) and not comment
+        if bare and paragraph and indent >= margins[-1]:
+            item = None
         divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}", content)
         # A lone dash can underline a paragraph only within its current list item.
         underline = paragraph and re.fullmatch(r"(?:-+|=+) *", content)
@@ -223,7 +230,7 @@ def prose(document, first_line):
                 continue
         else:
             if item and not divider and not underline:
-                empty_item = item.end() == len(content)
+                empty_item = bare
                 spaces = 1 if empty_item else len(item[1])
                 margins.append(indent + item.start(1) + (spaces if 1 <= spaces <= 4 else 1))
                 if spaces > 4:
