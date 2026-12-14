@@ -8,7 +8,7 @@ status: draft
 
 # Check a Foundry system in its test world
 
-If the change can migrate saved data, follow the [migration checks](verify-a-data-migration.md#steps) before launching the world. Preserve an untouched baseline and confirm the approved disposable world and installed build with the operator. If the baseline, world or build is uncertain, stop and mark the case Pending.
+Before launching the world, check whether the installed build could migrate the world’s saved data. If migration is possible, follow the [migration checks](verify-a-data-migration.md#steps) first. Preserve an untouched baseline and confirm the approved disposable world and installed build with the operator. If the migration risk, baseline, world or build is uncertain, stop and mark the case Pending.
 
 Choose a system-owned workflow from the [system guide](../topics/system/_overview.md). Use [Run live Foundry checks](run-live-foundry-checks/run-live-foundry-checks.md) for session setup, permissions and reporting.
 

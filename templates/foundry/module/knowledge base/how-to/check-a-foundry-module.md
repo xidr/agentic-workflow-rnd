@@ -8,9 +8,9 @@ status: draft
 
 # Check an enabled Foundry module
 
-If the change can migrate saved data, follow the [migration checks](verify-a-data-migration.md#steps) before launching the world or enabling the module. Preserve an untouched baseline and confirm the approved disposable world and installed build with the operator. If the baseline, world or build is uncertain, stop and mark the case Pending.
+Before launching the world or enabling the module, check whether either action could migrate the world’s saved data. If migration is possible, follow the [migration checks](verify-a-data-migration.md#steps) first. Preserve an untouched baseline and confirm the approved disposable world and installed build with the operator. If the migration risk, baseline, world or build is uncertain, stop and mark the case Pending.
 
-Before changing the test configuration, record its initial state and confirm with the operator who may change it and who will restore it. Have the authorized person restore the original settings after the check or any interruption. Mark untested cases Pending with a reason and report any cleanup still needed.
+Before changing the test configuration, confirm permissions with the operator. Record the initial settings, the role authorized to change them and the role responsible for restoring them. Have the authorized person restore the original settings after the check or any interruption. Mark untested cases Pending with a reason and report any cleanup still needed.
 
 Choose the contribution described in the receiving module’s own package guide. Use [Run live Foundry checks](run-live-foundry-checks/run-live-foundry-checks.md) for session setup, permissions and reporting.
 
