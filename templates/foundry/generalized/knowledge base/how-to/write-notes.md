@@ -187,45 +187,46 @@ def prose(document, first_line):
     margins = [0]
     paragraph = False
     for number, line in enumerate(document.splitlines(), first_line):
-        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
-        if marker:
-            paragraph = False
-            margins = [0]
-            ticks, tail = marker.groups()
-            if fence is None:
-                fence = ticks
-            elif ticks.startswith(fence) and not tail.strip():
-                fence = None
-            continue
-        if fence is not None:
-            continue
-        if not line.strip():
-            paragraph = False
-            continue
-
-        # Indented code starts a block. It cannot interrupt a paragraph.
         expanded = line.expandtabs(4)
         content = expanded.lstrip(" ")
         indent = len(expanded) - len(content)
-        item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +)", content)
-        divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}|=+ *", content)
-        boundary = divider or content.startswith(("#", "|", ">"))
-        if not paragraph or item or boundary:
+        if not content:
+            paragraph = False
+            continue
+        if fence is not None:
+            # A fence inside a list ends with its item or a matching closing fence.
+            if indent >= margins[-1]:
+                if indent < margins[-1] + 4 and content.startswith(fence) and not content.rstrip().strip(fence[0]):
+                    fence = None
+                continue
+            fence = None
+
+        # A heading requires whitespace after its hashes. An issue number is prose.
+        item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +|$)", content)
+        divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}", content)
+        underline = paragraph and re.fullmatch(r"(?:-+|=+) *", content)
+        if not paragraph or item or divider or underline or re.match(r"#{1,6}(?: |$)|[|>]|`{3}|~{3}", content):
             while indent < margins[-1]:
                 margins.pop()
+
+        # Indented code starts a block. It cannot interrupt a paragraph.
         if indent >= margins[-1] + 4:
             if not paragraph:
                 continue
-        elif item and not divider:
-            # Five or more spaces after a bullet start code inside the item.
-            if len(item[1]) > 4:
-                margins.append(indent + item.start(1) + 1)
+        else:
+            if item and not divider and not underline:
+                spaces = len(item[1])
+                margins.append(indent + item.start(1) + (spaces if 1 <= spaces <= 4 else 1))
+                if spaces > 4:
+                    paragraph = False
+                    continue
+                content = content[item.end():]
+            marker = re.match(r"(`{3,}|~{3,})(.*)", content)
+            if marker and (marker[1][0] != "`" or "`" not in marker[2]):
+                fence = marker[1]
                 paragraph = False
                 continue
-            margins.append(indent + item.end())
-            paragraph = bool(content[item.end():]) and not content[item.end():].startswith(("#", "|", ">"))
-        else:
-            paragraph = not boundary
+            paragraph = bool(content) and not (divider or underline or re.match(r"#{1,6}(?: |$)|[|>]", content))
         yield number, re.sub(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)", visible_label, line)
 
 def field_value(raw):

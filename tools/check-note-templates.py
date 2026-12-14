@@ -468,12 +468,19 @@ def exercise(root, kind):
         for prefix in ("    ", "\t", "* * *\n\t\n    ", "- - -\n    \n\t",
                        "- Notes\n\n      ", "- Notes\n\t\n      - ",
                        "- Notes\n\n      example\nOther examples\n\t\n    ",
-                       "- Notes\n\n  - See\n\n        ", "- Notes\n\n  - See\n\t\n        "):
+                       "- Notes\n\n  - See\n\n        ", "- Notes\n\n  - See\n\t\n        ",
+                       "-\n      ", "Notes\n--\n    ", "Notes\n-\n    ", "Notes\n==\n    ",
+                       "- # Heading\n      "):
             probe(index, document.replace(marker, prefix + link), diagnostic)
         for prefix in ("- Notes\n    - ", "- Notes\n\n    - ", "- Notes\n  and examples\n    - ",
                        "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. ",
-                       "- Notes\n\n  - See\n        ", "- Notes\n  more\n  - See\n        "):
+                       "- Notes\n\n  - See\n        ", "- Notes\n  more\n  - See\n        ",
+                       "- #123 Login fails\nMore details\n\n    - ", "-\n    - "):
             probe(index, document.replace(marker, prefix + link), None)
+        for fence in ("~~~", "```"):
+            example = f"- Notes\n\n    {fence}md\n        {link}\n    {fence}"
+            probe(index, document.replace(marker, example), diagnostic)
+            probe(index, document.replace(marker, example + "\n    - " + link), None)
 
     check_list_links(without_topic + "\n\n@link@", "@link@", '[`Topic` ](templates/topic.md "Example")',
                      "templates/topic.md")
