@@ -161,17 +161,18 @@ def page_body(path):
 def navigation_text(path):
     # Shipped notes reserve four-space indentation for code. Keep code-formatted
     # link labels visible, but never follow a link demonstrated inside a code span.
-    prose = re.sub(r"^ {4}.*", "", page_body(path), flags=re.M)
+    indented = r"^ {4}[^\n]*"
     span = r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)"
 
-    def label(match):
+    def visible(match):
         if match[1] is None:
-            return "\t"
+            return "\t" if match[0].startswith("<!--") else ""
         width = len(match[1])
         return "CODE" if match[0][width:-width].strip() else " "
 
-    # Whichever opens first owns the text inside it, including literal delimiters.
-    return re.sub(span + "|" + inline_comment, label, prose, flags=re.S)
+    # Read in order. A comment can end on an indented line, and a code example
+    # can contain a literal comment opener.
+    return re.sub("|".join((indented, span, inline_comment)), visible, page_body(path), flags=re.M | re.S)
 
 
 # Match the standalone authoring check. The stage also checks headings and non-note files.
@@ -339,6 +340,10 @@ def exercise_navigation():
                 prefix = start + f"\n{example}\n\n{block}\n"
                 reject_change(entry, prefix + "[Probe](#missing)", "missing heading", check_navigation, root)
                 reject_change(entry, prefix + "[Old](moved.md)", "missing target", check_navigation, root)
+        for indent in ("    ", "\t"):
+            prefix = start + f"\nSee <!-- hidden\n{indent}-->\n\n"
+            reject_change(entry, prefix + "[Probe](#missing)", "missing heading", check_navigation, root)
+            reject_change(entry, prefix + "[Old](moved.md)", "missing target", check_navigation, root)
         reject_change(index, "# Notes\n[One](one/_overview.md)\n",
                       f"{index}: unreachable pages", check_navigation, root)
         for opening, closing in (("---  ", "---"), ("---", "---\t"), ("--- ", "---  ")):
