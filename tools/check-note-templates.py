@@ -472,7 +472,8 @@ def exercise(root, kind):
                        "-\n      ", "Notes\n--\n    ", "Notes\n-\n    ", "Notes\n==\n    ",
                        "- # Heading\n      ", "-\n\n    ", "-  \n      ", "-  \n\t\n    ",
                        "- Notes\n-\n\n    ", "1.\n\n    ", "-\n<!-- outside -->\n    ",
-                       "Notes\n\n*  \n      "):
+                       "Notes\n\n*  \n      ", "- <!-- local -->  \n\n      ",
+                       "- <!-- local -->\t\n\n      ", "1. <!-- local -->  \n\n       "):
             probe(index, document.replace(marker, prefix + link), diagnostic)
         for prefix in ("- Notes\n    - ", "- Notes\n\n    - ", "- Notes\n  and examples\n    - ",
                        "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. ",
@@ -480,6 +481,7 @@ def exercise(root, kind):
                        "- #123 Login fails\nMore details\n\n    - ", "-\n    - ",
                        "- Notes\n-\n    ", "- Notes\n-  \n    ", "1. Notes\n2.\n    ",
                        "-\n  <!-- local -->\n    ", "-  <!-- local -->\n      ",
+                       "-  <!-- local -->  \n\n      ",
                        "Notes\n*  \n      ", "Notes\n+  \n      ", "Notes\n1.  \n       "):
             probe(index, document.replace(marker, prefix + link), None)
         probe(index, document.replace(marker, f"-\n  <!-- {link} -->"), diagnostic)
@@ -494,6 +496,8 @@ def exercise(root, kind):
     for prefix in ("- Notes\n-\n    ", "-\n  <!-- local -->\n    ", "Notes\n*  \n      "):
         probe(index, index.read_text() + f'\n\n{prefix}[Old](bugs/moved.md "Report")\n',
               "invalid Markdown target bugs/moved.md")
+
+    probe(index, index.read_text() + '\n\n- <!-- local -->  \n\n      [Old](bugs/moved.md "Report")\n', None)
 
     # A new page with only one incoming link must be visible to both checkers.
     page = vault / "how-to/visibility.md"

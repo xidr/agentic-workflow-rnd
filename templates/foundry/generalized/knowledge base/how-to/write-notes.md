@@ -232,6 +232,11 @@ def prose(document, first_line):
             if item and not divider and not underline:
                 empty_item = bare
                 spaces = 1 if empty_item else len(item[1])
+                # Spaces after a comment do not contribute to the marker's padding.
+                if comment:
+                    column = len(before.expandtabs(4)) - indent
+                    if item.start(1) < column < item.end():
+                        spaces = column - item.start(1)
                 margins.append(indent + item.start(1) + (spaces if 1 <= spaces <= 4 else 1))
                 if spaces > 4:
                     paragraph = False
