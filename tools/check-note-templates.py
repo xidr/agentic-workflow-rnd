@@ -160,6 +160,8 @@ def links(path, text):
     if "](" in re.sub(pattern, "", text):
         raise AssertionError(f"{path}: unsupported inline link, check syntax and URL encoding")
     for escapes, image, label, target in re.findall(pattern, text):
+        if (len(label) - len(label.rstrip("\\"))) % 2:
+            continue  # An escaped closing bracket cannot end a link label.
         if len(escapes) % 2:
             if not image:
                 continue  # An escaped opening bracket is literal text.
@@ -305,10 +307,11 @@ def exercise_navigation():
             reject_change(entry, start + f"<!-- sample --> [Probe]({link})", diagnostic, check_navigation, root)
         reject_change(index, "# Notes\n[One](one/_overview.md)\n",
                       f"{index}: unreachable pages", check_navigation, root)
-        for literal in ("`[One](one/_overview.md)`", r"\[One](one/_overview.md)"):
+        for literal in ("`[One](one/_overview.md)`", r"\[One](one/_overview.md)", r"[One\](one/_overview.md)"):
             reject_change(index, back + literal, "unreachable pages", check_navigation, root)
-        index.write_text(back + r"\\[One](one/_overview.md)")
-        check_navigation(root)
+        for link in (r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)"):
+            index.write_text(back + link)
+            check_navigation(root)
 
 
 def exercise_smoke(vault, kind):
@@ -319,8 +322,9 @@ def exercise_smoke(vault, kind):
     hidden = overview.read_text().replace(route, "../../gotchas.md") + f"\n`[Example]({route})`"
     reject_change(overview, hidden, f"expected direct link to {route}", check_smoke, vault, kind)
     label = f"[{kind} smoke checklist]"
-    escaped = overview.read_text().replace(label, "\\" + label)
-    reject_change(overview, escaped, f"expected direct link to {route}", check_smoke, vault, kind)
+    for literal in ("\\" + label, label[:-1] + r"\]"):
+        escaped = overview.read_text().replace(label, literal)
+        reject_change(overview, escaped, f"expected direct link to {route}", check_smoke, vault, kind)
     content = checklist.read_text()
     live = "run-live-foundry-checks/run-live-foundry-checks.md"
     swapped = content.replace(live + "#check-it-worked)", live + "#steps)").replace(
