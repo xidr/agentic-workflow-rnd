@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
+FOUNDRY_CONFIG = ROOT / "templates/foundry/generalized/.codex"
 MODEL = "gpt-6.3-astra"
 COMPACTION = "model_auto_compact_token_limit"
 MAIN_CHAT_LIMIT = 192000
@@ -24,6 +25,7 @@ DELEGATED = {
     "reviewer-difficult": "xhigh",
 }
 CHAT_ROLES = ("planner", "architect")
+RETIRED_ROLES = ("builder", "reviewer")
 BRIEF = "Check the assigned batch.\nReport findings."
 
 
@@ -53,7 +55,11 @@ def profile(path, effort, limit, upgrade):
 
 def launch(script, role):
     with patch.object(sys, "argv", [str(script), role, BRIEF]), patch("os.execvp") as execute:
-        runpy.run_path(str(script), run_name="__main__")
+        try:
+            runpy.run_path(str(script), run_name="__main__")
+        except SystemExit:
+            execute.assert_not_called()
+            raise
         execute.assert_called_once()
         executable, argv = execute.call_args.args
         expect(f"{script} executable", executable, "codex")
@@ -70,7 +76,7 @@ def expect_rejection(script, role):
             raise SystemExit(f"{script} accepted {role}")
 
 
-def check_compaction(launcher):
+def check_compaction(launcher, maintainer):
     # Vary just the compaction fields in memory so read-only reviewers can run this check.
     load = tomllib.load
 
@@ -87,6 +93,9 @@ def check_compaction(launcher):
     role = "reviewer-routine"
     with patch("tomllib.load", settings):
         for override in (None, 160000):
+            if override is None and not maintainer:
+                expect_rejection(launcher, role)  # Foundry profiles have no shared fallback.
+                continue
             argv = launch(launcher, role)
             limits = [arg for arg in argv if arg.startswith(f"{COMPACTION}=")]
             expect(f"{role} compaction", limits, [f"{COMPACTION}={override or 96000}"])
@@ -120,7 +129,7 @@ def check(root, upgrade=False):
         raise SystemExit("--upgrade requires a Foundry package checkout")
     if not maintainer:
         # Only the supplied launcher is known to dispatch solely through os.execvp.
-        supported = ROOT / "templates/foundry/generalized/.codex/run-role.py"
+        supported = FOUNDRY_CONFIG / "run-role.py"
         if launcher.read_text(encoding="utf-8") != supported.read_text(encoding="utf-8"):
             raise SystemExit(f"{launcher}: unsupported launcher, compare with {supported} before checking")
     project = profile(config / "config.toml", "high", MAIN_CHAT_LIMIT, upgrade)
@@ -128,7 +137,7 @@ def check(root, upgrade=False):
     if registrations:
         raise SystemExit(f"{config}/config.toml: native agent registrations: {registrations}")
     cli_roles = DELEGATED.copy()
-    rejected = ["builder", "reviewer", *CHAT_ROLES]
+    rejected = RETIRED_ROLES + CHAT_ROLES
     if maintainer:
         defaults = config / "role-defaults.toml"
         role_limit = tomllib.loads(defaults.read_text(encoding="utf-8")).get(COMPACTION)
@@ -138,6 +147,12 @@ def check(root, upgrade=False):
             role = path.name.removesuffix(".config.toml")
             if role in CHAT_ROLES:
                 raise SystemExit(f"{path}: chat-only role, reconcile local settings before retiring the profile")
+            if role in RETIRED_ROLES:
+                raise SystemExit(
+                    f"{path}: retired untiered role {role!r}. Preserve local instructions and migrate "
+                    f"callers to a tiered {role} before retiring the profile. "
+                    "See templates/foundry/generalized/SETUP.md#update-workflows-and-roles"
+                )
             if role not in cli_roles:
                 print(f"Check local role {role}")
                 cli_roles[role] = None
@@ -158,6 +173,11 @@ def check(root, upgrade=False):
         instructions = cli.get("developer_instructions", "")
         if not isinstance(instructions, str) or not instructions.strip():
             raise SystemExit(f"{path}: missing instructions")
+        if upgrade and role in DELEGATED:
+            supplied = FOUNDRY_CONFIG / "roles" / path.name
+            template_profile = tomllib.loads(supplied.read_text(encoding="utf-8"))
+            if instructions != template_profile["developer_instructions"]:
+                print(f"Check local instructions {path}: developer_instructions differ from the template")
         brief = instructions + "\n" + BRIEF
         sandbox = cli.get("sandbox_mode")
         if role in DELEGATED or role.startswith("reviewer-"):
@@ -175,8 +195,7 @@ def check(root, upgrade=False):
     check_reviewer_sandbox(launcher)
     for role in rejected:
         expect_rejection(launcher, role)
-    if maintainer:
-        check_compaction(launcher)
+    check_compaction(launcher, maintainer)
     print(f"PASS {root}: {len(cli_roles)} CLI roles, no native agents, "
           f"rejected CLI names: {', '.join(rejected)}")
 
@@ -185,7 +204,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roots", nargs="*", type=Path, help="Trusted checkout or installation roots")
     parser.add_argument("--upgrade", action="store_true",
-                        help="Check an upgraded Foundry package and report local roles and settings")
+                        help="Check an upgraded Foundry package and report local roles, settings and instructions")
     args = parser.parse_args()
     if args.upgrade and not args.roots:
         parser.error("--upgrade requires a trusted Foundry package path")

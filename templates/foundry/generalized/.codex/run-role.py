@@ -29,9 +29,14 @@ if args.role.startswith("reviewer-") and sandbox != "read-only":
 if args.role in {"builder-routine", "builder-standard", "builder-difficult"} and sandbox != "workspace-write":
     parser.error(f"{args.role} requires a workspace-write sandbox")
 
+key = "model_auto_compact_token_limit"
+limit = profile.get(key)
+if type(limit) is not int or limit <= 0:
+    parser.error(f"{args.role} requires {key} to be a positive integer")
+
 brief = instructions + "\n" + args.brief
 command = ["codex", "exec", "-s", sandbox, "-C", str(config_dir.parent), "-m", profile["model"],
            "-c", f"model_reasoning_effort={profile['model_reasoning_effort']}",
-           "-c", f"model_auto_compact_token_limit={profile['model_auto_compact_token_limit']}",
+           "-c", f"{key}={limit}",
            "--", brief]
 os.execvp("codex", command)
