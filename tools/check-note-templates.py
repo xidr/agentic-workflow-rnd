@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 FOUNDRY = Path(__file__).resolve().parents[1] / "templates" / "foundry"
 
@@ -139,22 +139,200 @@ Check the fixture.
     guide.unlink()
 
 
+def page_body(path):
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"\A---\n.*?^---\n", "", text, count=1, flags=re.M | re.S)
+    # Resolve tab indentation before visible_prose uses tabs as comment markers.
+    return visible_prose(path, text.expandtabs(4))
+
+
+def navigation_text(path):
+    # Shipped notes reserve four-space indentation for code. Keep code-formatted
+    # link labels visible, but never follow a link demonstrated inside a code span.
+    prose = re.sub(r"^ {4}.*", "", page_body(path), flags=re.M)
+    span = r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)"
+    return re.sub(span, "CODE", prose, flags=re.S)
+
+
+def links(path, text):
+    """Read the inline links used in the shipped Markdown, including angle-bracket paths."""
+    pattern = r"(!?)\[([^\[\]\n]*)\]\((<[^>\n]+>|[^()\s]+)\)"
+    if "](" in re.sub(pattern, "", text):
+        raise AssertionError(f"{path}: unsupported inline link, check syntax and URL encoding")
+    for image, label, target in re.findall(pattern, text):
+        yield target.strip("<>"), bool(label.strip() and not image)
+
+
+def require_link(source, target):
+    destinations = {raw for raw, visible in links(source, navigation_text(source)) if visible}
+    if target not in destinations or not (source.parent / unquote(urlsplit(target).path)).is_file():
+        raise AssertionError(f"{source}: expected direct link to {target}")
+
+
+def heading_offsets(text):
+    """Map each supplied ATX fragment to the end of its heading, including duplicate titles."""
+    offsets = {}
+    for heading in re.finditer(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$", text, re.M):
+        base = re.sub(r"[^\w -]", "", heading[1].strip().lower()).replace(" ", "-")
+        anchor = base
+        suffix = 0
+        while anchor in offsets:
+            suffix += 1
+            anchor = f"{base}-{suffix}"
+        offsets[anchor] = heading.end()
+    return offsets
+
+
+def check_navigation(root):
+    """Check shipped destinations and walk the graph separately from each entry point."""
+    root = root.resolve()
+    pages = {p: navigation_text(p) for p in sorted(root.rglob("*.md"))}
+    headings = {p: heading_offsets(text) for p, text in pages.items()}
+    edges = {p: set() for p in pages}
+    for path, text in pages.items():
+        for raw, visible in links(path, text):
+            url = urlsplit(raw)
+            if url.scheme or url.netloc:
+                continue
+            relative = unquote(url.path)
+            target = (path.parent / relative).resolve() if relative else path
+            if relative.startswith("/") or not target.is_relative_to(root):
+                raise AssertionError(f"{path}: link outside stage {raw}")
+            exists = target.is_dir() if relative.endswith("/") else target.is_file()
+            if not exists or (target.suffix.lower() == ".md" and target not in pages):
+                raise AssertionError(f"{path}: missing target {raw}")
+            if url.fragment and unquote(url.fragment) not in headings.get(target, ()):
+                raise AssertionError(f"{path}: missing heading {raw}")
+            if visible and target in pages:
+                edges[path].add(target)
+
+    for entry in (root / "AGENTS.md", root / "knowledge base/INDEX.md"):
+        if entry not in pages:
+            raise AssertionError(f"missing entry point {entry}")
+        reached = {entry}
+        pending = [entry]
+        while pending:
+            new = edges[pending.pop()] - reached
+            reached.update(new)
+            pending.extend(new)
+        missing = sorted(str(p.relative_to(root)) for p in pages.keys() - reached)
+        if missing:
+            raise AssertionError(f"{entry}: unreachable pages {missing}")
+
+
+def check_smoke(vault, kind):
+    overview = vault / "topics" / kind / "_overview.md"
+    checklist = vault / "how-to" / f"check-a-foundry-{kind}.md"
+    require_link(overview, f"../../how-to/{checklist.name}")
+    if not re.search(r"^1\. +\S", navigation_text(checklist), re.M):
+        raise AssertionError(f"{checklist}: expected a smoke test step")
+    live = "run-live-foundry-checks/run-live-foundry-checks.md"
+    require_link(checklist, live + "#check-it-worked")
+    guide = checklist.parent / live
+    text = navigation_text(guide)
+    start = heading_offsets(text).get("check-it-worked")
+    if start is None:
+        raise AssertionError(f"{guide}: missing heading #check-it-worked")
+    section = re.split(r"^ {0,3}#{1,2}[ \t]+", text[start:], maxsplit=1, flags=re.M)[0]
+    table = (r"^\| Role and action \| Expected \| Observed \| Result \|\n"
+             r"\|(?: *-{3,} *\|){4}\n\|(?:[^|\n]+\|){4}$")
+    if not re.search(table, section, re.M):
+        raise AssertionError(f"{guide}: expected the live result table under Check it worked")
+
+
+def check_starters(vault):
+    defaults = {"bug": "open", "decision": "proposed", "feature": "proposed", "how-to": "draft",
+                "principle": "draft", "reference": "draft", "topic": "draft"}
+    for name, default in defaults.items():
+        path = vault / f"templates/{name}.md"
+        header = re.match(r"\A---\n(.*?)^---\n", path.read_text(encoding="utf-8"), re.M | re.S)
+        fields = header[1] if header else ""
+        statuses = re.findall(r"^status:[ \t]*(.*)$", fields, re.M)
+        if (len(statuses) != 1 or procedure_field("status", statuses[0]) != default
+                or re.search(r"^verified:", fields, re.M)):
+            raise AssertionError(f"{path}: expected status {default} without verified")
+
+
+def reject_change(path, text, expected, check, *args):
+    """Change one file in a disposable copy and require the intended diagnostic."""
+    original = path.read_bytes()
+    try:
+        if text is None:
+            path.unlink()
+        else:
+            path.write_text(text, encoding="utf-8")
+        check(*args)
+    except AssertionError as error:
+        if expected not in str(error):
+            raise
+    else:
+        raise AssertionError(f"{path}: expected rejection for {expected}")
+    finally:
+        path.write_bytes(original)
+
+
+def exercise_navigation():
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp) / "stage"
+        vault = root / "knowledge base"
+        vault.mkdir(parents=True)
+        entry = root / "AGENTS.md"
+        index = vault / "INDEX.md"
+        (root.parent / "outside.md").write_text("# Sibling\n")
+        for area, other in (("one", "two"), ("two", "one")):
+            (vault / area).mkdir()
+            (vault / area / "_overview.md").write_text(f"[Other](../{other}/_overview.md)\n")
+        start = "# Start here\n[Self](#start-here)\n[Notes](knowledge%20base/INDEX.md#notes)\n"
+        examples = ("    [Skip](missing.md)\n\n`\n[Skip](missing.md)\n`\n"
+                    "`[Skip](missing.md)`\n<!-- [Skip](missing.md) -->\n"
+                    "~~~md\n[Skip](missing.md)\n~~~\n")
+        entry.write_text(start + "\n" + examples)
+        back = "# Notes\n[Start](../AGENTS.md)\n"
+        index.write_text(back + "[One](one/_overview.md)\n")
+        check_navigation(root)
+        for link, diagnostic in (("../outside.md", "outside stage"), ("#missing", "missing heading"),
+                                 ("knowledge%20base/Index.md", "missing target"),
+                                 ("knowledge%2520base/INDEX.md", "missing target"),
+                                 ("knowledge%20base/INDEX.md#missing", "missing heading")):
+            reject_change(entry, start + f"<!-- sample --> [Probe]({link})", diagnostic, check_navigation, root)
+        reject_change(index, "# Notes\n[One](one/_overview.md)\n",
+                      f"{index}: unreachable pages", check_navigation, root)
+        reject_change(index, back + "`[One](one/_overview.md)`", "unreachable pages", check_navigation, root)
+
+
+def exercise_smoke(vault, kind):
+    check_smoke(vault, kind)
+    checklist = vault / "how-to" / f"check-a-foundry-{kind}.md"
+    overview = vault / "topics" / kind / "_overview.md"
+    route = f"../../how-to/{checklist.name}"
+    hidden = overview.read_text().replace(route, "../../gotchas.md") + f"\n`[Example]({route})`"
+    reject_change(overview, hidden, f"expected direct link to {route}", check_smoke, vault, kind)
+    content = checklist.read_text()
+    for change, expected in ((None, "expected direct link"), ("", "expected a smoke test step"),
+                             (content.replace("#check-it-worked", "#absent"), "expected direct link"),
+                             (content.replace("#check-it-worked", "#steps"), "expected direct link")):
+        reject_change(checklist, change, expected, check_smoke, vault, kind)
+    guide = checklist.parent / "run-live-foundry-checks/run-live-foundry-checks.md"
+    text = guide.read_text()
+    moved = text.replace("| Role and action |", "  ## Elsewhere\n\n| Role and action |")
+    duplicate = text.replace("## Steps", "### Check it worked\n\n## Steps")
+    for change in (moved, duplicate):
+        reject_change(guide, change, "expected the live result table", check_smoke, vault, kind)
+
+
+def exercise_starters(vault):
+    check_starters(vault)
+    for name, wrong in (("feature", "done"), ("bug", "fixed")):
+        path = vault / f"templates/{name}.md"
+        changed = re.sub(r"^status:.*", f"status: {wrong}", path.read_text(), count=1, flags=re.M)
+        reject_change(path, changed, f"{path}: expected status", check_starters, vault)
+
+
 def check_gotchas(vault, kind):
     """Check only the supplied pages, before any project-specific notes are added."""
-    def body(path):
-        text = path.read_text(encoding="utf-8")
-        text = re.sub(r"\A---\n.*?^---\n", "", text, count=1, flags=re.M | re.S)
-        return visible_prose(path, text)
-
-    def route(source, target):
-        text = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", body(source))
-        links = re.findall(r"(?<!!)\[(?=[^\]\n]*[^\]\s])[^\]\n]+\]\(([^()\s]+)\)", text)
-        if target not in links or not (source.parent / unquote(target)).is_file():
-            raise AssertionError(f"{source}: expected direct link to {target}")
-
     def entries(path):
         count = 0
-        for line in body(path).splitlines():
+        for line in page_body(path).splitlines():
             if not line.strip():
                 continue
             if not count and not re.match(r"\s*(?:[-+*]|\d+[.)])", line):
@@ -166,16 +344,16 @@ def check_gotchas(vault, kind):
         if not count:
             raise AssertionError(f"{path}: missing gotchas")
 
-    route(vault.parent / "AGENTS.md", "knowledge%20base/INDEX.md")
-    route(vault / "INDEX.md", "gotchas.md")
+    require_link(vault.parent / "AGENTS.md", "knowledge%20base/INDEX.md")
+    require_link(vault / "INDEX.md", "gotchas.md")
     entries(vault / "gotchas.md")
     if kind != "generalized":
         area = vault / "topics" / kind
-        route(vault / "INDEX.md", f"topics/{kind}/_overview.md")
-        route(area / "_overview.md", "gotchas.md")
-        route(area / "_overview.md", "../../gotchas.md")
+        require_link(vault / "INDEX.md", f"topics/{kind}/_overview.md")
+        require_link(area / "_overview.md", "gotchas.md")
+        require_link(area / "_overview.md", "../../gotchas.md")
         entries(area / "gotchas.md")
-        route(area / "gotchas.md", "../../gotchas.md")
+        require_link(area / "gotchas.md", "../../gotchas.md")
 
 
 def exercise_gotchas(vault, kind):
@@ -185,17 +363,7 @@ def exercise_gotchas(vault, kind):
     owner = area / ("INDEX.md" if kind == "generalized" else "_overview.md")
 
     def reject(path, text, expected):
-        original = path.read_text()
-        try:
-            path.write_text(text)
-            check_gotchas(vault, kind)
-        except AssertionError as error:
-            if expected not in str(error) or str(path) not in str(error):
-                raise
-        else:
-            raise AssertionError(f"{path}: accepted malformed gotchas or navigation")
-        finally:
-            path.write_text(original)
+        reject_change(path, text, f"{path}: {expected}", check_gotchas, vault, kind)
 
     example = "- **Stale value.** Reload the record."
     for hidden in ("", f"<!-- {example} -->", f"```md\n{example}\n```"):
@@ -218,6 +386,10 @@ def exercise(root, kind):
         with index.open("a") as out:
             out.write(f"\n## Package guide\n\n[Guide](topics/{kind}/_overview.md)\n")
 
+    check_navigation(root)
+    if kind != "generalized":
+        exercise_smoke(vault, kind)
+    exercise_starters(vault)
     exercise_gotchas(vault, kind)
     guide = (vault / "how-to/write-notes.md").read_text()
     script = guide.split("python3 - <<'CHECK'\n")[1].split("\nCHECK\n")[0]
@@ -236,11 +408,6 @@ def exercise(root, kind):
         path.write_text(original)
 
     check("fresh package")
-    for name in ("decision", "how-to", "principle", "reference", "topic"):
-        header = (vault / f"templates/{name}.md").read_text().split("---\n")[1]
-        default = "proposed" if name == "decision" else "draft"
-        if not re.search(rf"^status: {default}(?: +#.*)?$", header, re.M) or re.search(r"^verified:", header, re.M):
-            raise AssertionError(f"{kind}: check {name} defaults")
     if "\n## Fix\n" not in (vault / "templates/bug.md").read_text():
         raise AssertionError(f"{kind}: check links to templates/bug.md#fix")
     probe(vault / "templates/feature.md", "", "empty note template")
@@ -404,6 +571,7 @@ def exercise(root, kind):
 
 
 if __name__ == "__main__":
+    exercise_navigation()
     with tempfile.TemporaryDirectory() as temp:
         for variant in ("generalized", "system", "module"):
             exercise(Path(temp) / variant, variant)
