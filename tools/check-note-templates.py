@@ -25,8 +25,8 @@ def procedure_field(key, raw):
     return "" if plain.lower() in {"null", "~"} else plain
 
 
-def visible_prose(name, body):
-    """Exclude hidden comments and examples from headings and evidence."""
+def without_blocks(name, body):
+    """Exclude fenced examples and HTML comment blocks before scanning inline markup."""
     lines = []
     fence = None
     block_comment = False
@@ -47,8 +47,15 @@ def visible_prose(name, body):
             lines.append(line)
     if fence:
         raise AssertionError(f"{name}: unterminated code fence")
+    return "\n".join(lines)
+
+
+inline_comment = r"<!--.*?(?:-->|\Z)"
+
+
+def visible_prose(text):
     # Tabs are blank for content checks but cannot supply a literal space in a heading or marker.
-    return re.sub(r"<!--.*?(?:-->|\Z)", "\t", "\n".join(lines), flags=re.S)
+    return re.sub(inline_comment, "\t", text, flags=re.S)
 
 
 def check_shared_procedures(vault):
@@ -84,7 +91,7 @@ def check_shared_procedures(vault):
                 except ValueError:
                     raise AssertionError(f"{name}: expected YYYY-MM-DD for {field}") from None
 
-        body = visible_prose(name, text[header.end():])
+        body = visible_prose(without_blocks(name, text[header.end():]))
         if re.findall(r"^# (.+)$", body, re.M) != [fields["title"]]:
             raise AssertionError(f"{name}: title must match the one action heading")
         parts = re.split(r"^## (.+)$", body, flags=re.M)
@@ -148,8 +155,7 @@ Check the fixture.
 def page_body(path):
     text = path.read_text(encoding="utf-8")
     text = re.sub(r"\A---[ \t]*\n.*?^---[ \t]*(?:\n|\Z)", "", text, count=1, flags=re.M | re.S)
-    # Resolve tab indentation before visible_prose uses tabs as comment markers.
-    return visible_prose(path, text.expandtabs(4))
+    return without_blocks(path, text.expandtabs(4))
 
 
 def navigation_text(path):
@@ -159,10 +165,13 @@ def navigation_text(path):
     span = r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)"
 
     def label(match):
+        if match[1] is None:
+            return "\t"
         width = len(match[1])
         return "CODE" if match[0][width:-width].strip() else " "
 
-    return re.sub(span, label, prose, flags=re.S)
+    # Whichever opens first owns the text inside it, including literal delimiters.
+    return re.sub(span + "|" + inline_comment, label, prose, flags=re.S)
 
 
 # Match the standalone authoring check. The stage also checks headings and non-note files.
@@ -324,6 +333,12 @@ def exercise_navigation():
                                  ("knowledge%2520base/INDEX.md", "missing target"),
                                  ("knowledge%20base/INDEX.md#missing", "missing heading")):
             reject_change(entry, start + f"See <!-- sample --> [Probe]({link})", diagnostic, check_navigation, root)
+        # A literal comment opener in code must not hide a later real link.
+        for example in ("    <!--", "Use `<!--` here.", "~~~md\n<!--\n~~~"):
+            for block in ("<!-- local -->", "<!-- local\n-->"):
+                prefix = start + f"\n{example}\n\n{block}\n"
+                reject_change(entry, prefix + "[Probe](#missing)", "missing heading", check_navigation, root)
+                reject_change(entry, prefix + "[Old](moved.md)", "missing target", check_navigation, root)
         reject_change(index, "# Notes\n[One](one/_overview.md)\n",
                       f"{index}: unreachable pages", check_navigation, root)
         for opening, closing in (("---  ", "---"), ("---", "---\t"), ("--- ", "---  ")):
@@ -379,7 +394,7 @@ def check_gotchas(vault, kind):
     """Check only the supplied pages, before any project-specific notes are added."""
     def entries(path):
         count = 0
-        for line in page_body(path).splitlines():
+        for line in visible_prose(page_body(path)).splitlines():
             if not line.strip():
                 continue
             if not count and not re.match(r"\s*(?:[-+*]|\d+[.)])", line):
