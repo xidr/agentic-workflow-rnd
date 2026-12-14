@@ -220,8 +220,8 @@ def prose(document, first_line):
             item = None
         divider = re.fullmatch(r"(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,}", content)
         # A lone dash can underline a paragraph only within its current list item.
-        underline = paragraph and re.fullmatch(r"(?:-+|=+) *", content)
-        if item and (comment or indent < margins[-1]):
+        underline = paragraph and not comment and re.fullmatch(r"(?:-+|=+) *", content)
+        if item and indent < margins[-1]:
             underline = False
         if not paragraph or item or divider or underline or re.match(r"#{1,6}(?: |$)|[|>]|`{3}|~{3}", content):
             while indent < margins[-1]:

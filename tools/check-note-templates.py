@@ -484,6 +484,7 @@ def exercise(root, kind):
                        "- Notes\n-\n    ", "- Notes\n-  \n    ", "1. Notes\n2.\n    ",
                        "-\n  <!-- local -->\n    ", "-  <!-- local -->\n      ",
                        "-  <!-- local -->  \n\n      ", "Notes\n-  <!-- local -->  \n\n      ",
+                       "Notes\n-<!-- local -->  \n      ", "Notes\n-<!-- local -->\t\n    ",
                        "Notes\n*  \n      ", "Notes\n+  \n      ", "Notes\n1.  \n       "):
             probe(index, document.replace(marker, prefix + link), None)
         probe(index, document.replace(marker, f"-\n  <!-- {link} -->"), diagnostic)
@@ -496,7 +497,7 @@ def exercise(root, kind):
                      "templates/topic.md")
 
     for prefix in ("- Notes\n-\n    ", "-\n  <!-- local -->\n    ", "Notes\n*  \n      ",
-                   "Notes\n-  <!-- local -->  \n\n      "):
+                   "Notes\n-  <!-- local -->  \n\n      ", "Notes\n-<!-- local -->  \n      "):
         probe(index, index.read_text() + f'\n\n{prefix}[Old](bugs/moved.md "Report")\n',
               "invalid Markdown target bugs/moved.md")
 
