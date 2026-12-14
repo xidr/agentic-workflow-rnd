@@ -474,7 +474,8 @@ def exercise(root, kind):
                        "- Notes\n-\n\n    ", "1.\n\n    ", "-\n<!-- outside -->\n    ",
                        "Notes\n\n*  \n      ", "- <!-- local -->  \n\n      ",
                        "- <!-- local -->\t\n\n      ", "1. <!-- local -->  \n\n       ",
-                       "Notes\n- <!-- local -->  \n\n      "):
+                       "Notes\n- <!-- local -->  \n\n      ", "Notes\n-<!-- local -->  \n\n      ",
+                       "Notes\n-<!-- local -->\t\n\n    "):
             probe(index, document.replace(marker, prefix + link), diagnostic)
         for prefix in ("- Notes\n    - ", "- Notes\n\n    - ", "- Notes\n  and examples\n    - ",
                        "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. ",
@@ -499,7 +500,8 @@ def exercise(root, kind):
         probe(index, index.read_text() + f'\n\n{prefix}[Old](bugs/moved.md "Report")\n',
               "invalid Markdown target bugs/moved.md")
 
-    probe(index, index.read_text() + '\n\n- <!-- local -->  \n\n      [Old](bugs/moved.md "Report")\n', None)
+    for prefix in ("- <!-- local -->  ", "Notes\n-<!-- local -->  "):
+        probe(index, index.read_text() + f'\n\n{prefix}\n\n      [Old](bugs/moved.md "Report")\n', None)
 
     # A new page with only one incoming link must be visible to both checkers.
     page = vault / "how-to/visibility.md"

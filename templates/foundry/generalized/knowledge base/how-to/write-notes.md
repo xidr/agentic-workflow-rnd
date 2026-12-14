@@ -209,8 +209,11 @@ def prose(document, first_line):
                 continue
             fence = None
 
-        # A heading requires whitespace after its hashes. An issue number is prose.
+        # Removing a comment must not create whitespace after a list marker.
         item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +|$)", content)
+        column = len(before.expandtabs(4)) - indent if comment else None
+        if item and column == item.start(1):
+            item = None
         # A bare marker cannot interrupt a paragraph at the same margin.
         bare = item and item.end() == len(content) and not comment
         if bare and paragraph and indent >= margins[-1]:
@@ -233,10 +236,8 @@ def prose(document, first_line):
                 empty_item = bare
                 spaces = 1 if empty_item else len(item[1])
                 # Spaces after a comment do not contribute to the marker's padding.
-                if comment:
-                    column = len(before.expandtabs(4)) - indent
-                    if item.start(1) < column < item.end():
-                        spaces = column - item.start(1)
+                if column is not None and item.start(1) < column < item.end():
+                    spaces = column - item.start(1)
                 margins.append(indent + item.start(1) + (spaces if 1 <= spaces <= 4 else 1))
                 if spaces > 4:
                     paragraph = False
