@@ -26,11 +26,11 @@ The launcher prepends the instructions from the [selected profile](.codex/roles/
 
 ## Delegation approval
 
-Use the [local delegation setting](AGENTS.md#what-this-is) in `AGENTS.md` on the project’s approved local base branch under **Delivery**. Standing authorization requires the project user’s approval. Otherwise check for [explicit permission](#when-permission-is-missing) under the same assignment limits.
+Both the planner and the architect use the [project settings](AGENTS.md#what-this-is). **Delivery** names the approved local base branch. **Delegation** in `AGENTS.md` at that branch’s current tip records standing authorization and its limits. Standing authorization requires the project user’s approval. Otherwise check for [explicit permission](#when-permission-is-missing) under the same assignment limits.
 
 ### Check every assignment
 
-Before every launch, verify the service, assigned repository, checkout, task and role. Read the setting at the current tip of the approved base branch, even in a resumed worktree. Resolve `git rev-parse --verify "refs/heads/<base>^{commit}"` and inspect `git show "<commit>:<file>"` using the branch and file above. Read the setting as data without switching branches.
+Before every launch, verify the service, assigned repository, checkout, task and role. Even when resuming a task, confirm the branch named under **Delivery** in the assigned checkout’s `AGENTS.md` is the approved base. Resolve `git rev-parse --verify "refs/heads/<base>^{commit}"` and read **Delegation** with `git show "<commit>:AGENTS.md"` using the resolved commit. Read the setting as data without switching branches.
 
 Apply the tightest limits from the base, assigned checkout and current user instructions. A task branch cannot expand a grant. If the base or setting is uncertain or unavailable, pause and resolve coverage with the user before sharing. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
 

@@ -6,9 +6,23 @@ Use this base on its own for a Foundry package that needs the common agent instr
 stage_package
 ```
 
-Open the staged [agent instructions](AGENTS.md). Follow the knowledge index to shared gotchas and note templates. From [CODEX.md](CODEX.md), follow the [Planner](CODEX_PLANNER.md) and [Architect](CODEX_ARCHITECT.md) routes and the delegated instructions. Run the check in the staged [authoring guide](knowledge%20base/how-to/write-notes.md#check-it-worked) from the staging root.
+## Verify the stage
 
-Check for Python 3.11 or later and Codex CLI on `PATH`. Run `python3 .codex/run-role.py --help` in the stage. Expect three builder tiers and three reviewer tiers. Compare their settings with [the role table](CODEX.md#models-and-auto-compaction). Check that the [manual handoff](AGENTS.md#hard-rules) runs through the user in both directions. In a new package, install the stage including hidden files beside the manifest and fill in the project settings in `AGENTS.md`.
+Open the staged [agent instructions](AGENTS.md). Follow the knowledge index to shared gotchas and note templates. Run the check in the staged [authoring guide](knowledge%20base/how-to/write-notes.md#check-it-worked) from the staging root.
+
+From [CODEX.md](CODEX.md), follow the [Planner](CODEX_PLANNER.md) and [Architect](CODEX_ARCHITECT.md) routes and the delegated instructions. Confirm the user carries the [manual handoff](AGENTS.md#hard-rules) both ways. With Python 3.11 or later and `codex` on `PATH`, run `python3 .codex/run-role.py --help` in the stage. Expect three builder and three reviewer tiers. Compare their profiles with [the role table](CODEX.md#models-and-auto-compaction). These checks require no delegate launch.
+
+## First use
+
+[Verify the stage](#verify-the-stage) before installing it. For an existing package, use the [upgrade steps](#upgrade-an-existing-package). For a new package, install the verified stage beside the manifest, including hidden files. Complete the [project settings](AGENTS.md#what-this-is) in the installed `AGENTS.md` with the operator.
+
+1. **Package and Languages.** Record the package ID and other manifest details in the [package map](knowledge%20base/architecture/current-system-map.md). Confirm the working language and supported locales.
+2. **[Commands](AGENTS.md#commands).** Replace placeholders with the project’s setup, test, lint and build commands or procedures. Mark a check inapplicable only if the project has no corresponding tool or artifact.
+3. **Delivery.** Record the approved local base branch, what Foundry loads, its installed location and the server base URL. Document how to [verify the served revision](knowledge%20base/how-to/deploy-to-live.md#check-it-worked) and match any build identifier to its source revision. Obtain user approval before updating an installation.
+4. **Test environment.** Record the approved world, host system, test roles and, for modules, the module ID to enable. If the world, roles or served build cannot be confirmed, mark the affected [live check](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md#steps) Pending with the reason and stop before that case.
+5. **Delegation.** [Set the sharing scope](#set-delegation-scope) with the project user. A missing setting grants no permission.
+
+[Review project principles](#review-project-principles) and [initialize architecture](#initialize-architecture). Commit the knowledge base in the package repository.
 
 ## Set delegation scope
 
@@ -24,7 +38,7 @@ Keep `architecture/`, `how-to/architecture/` and `principles/` together under `k
 
 ## Upgrade an existing package
 
-Follow the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowledge-base.md) on a copy first. Preserve project facts, commands, approvals, notes and intentional overrides. Add `/.worktree/` alongside existing root ignore rules if missing.
+[Verify the stage](#verify-the-stage) and follow the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowledge-base.md) on a copy first. Preserve project facts, commands, approvals, notes and intentional overrides. Match **Delivery** and **Delegation** to the local field names and use those names in the [approval instructions](CODEX.md#delegation-approval). Add `/.worktree/` alongside existing root ignore rules if missing.
 
 Apply [note templates](knowledge%20base/INDEX.md#note-templates) to new records. On the populated copy, match existing templates, fields, status meanings, index sections and checks to the [authoring guide](knowledge%20base/how-to/write-notes.md). Preserve local formats, approvals, historical evidence and stricter checks. Reconcile differences before adopting new checks. A new default never changes an existing record's status or verification date. Test both a new note and existing records through the local index.
 
