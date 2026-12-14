@@ -1,22 +1,14 @@
-"""Check native maintainer agents and capture Foundry CLI arguments offline."""
+"""Check native Codex agent profiles offline, without starting agents or running project code."""
 
 import argparse
-from contextlib import redirect_stderr
-from io import StringIO
-from itertools import pairwise
 from pathlib import Path
-import runpy
-import sys
 import tomllib
-from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FOUNDRY_CONFIG = ROOT / "templates/foundry/generalized/.codex"
+FOUNDRY = ROOT / "templates/foundry/generalized"
 MODEL = "gpt-6.3-astra"
 COMPACTION = "model_auto_compact_token_limit"
-MAIN_CHAT_LIMIT = 192000
-DELEGATED_CLI_LIMIT = 128000
 DELEGATED = {
     "builder-routine": "low",
     "builder-standard": "medium",
@@ -25,220 +17,155 @@ DELEGATED = {
     "reviewer-standard": "medium",
     "reviewer-difficult": "xhigh",
 }
-CHAT_ROLES = ("planner", "architect")
-RETIRED_ROLES = ("builder", "reviewer")
-BRIEF = "Check the assigned batch.\nReport findings."
+RESERVED = {"planner", "architect", "builder", "reviewer"}
+GUIDANCE = ("description", "developer_instructions")
+MAIN_DEFAULTS = {"model": MODEL, "model_reasoning_effort": "high", COMPACTION: 192000}
+AGENT_FIELDS = {"name", *GUIDANCE, "model", "model_reasoning_effort"}
+LOCAL_FIELDS = {"model_reasoning_summary", "model_verbosity", "features", "skills"}
+DISABLE_ONLY = {"shell_tool", "apps", "plugins", "memories", "request_permissions_tool"}
 
 
-def expect(label, actual, expected):
-    if actual != expected:
-        raise SystemExit(f"{label}: expected {expected!r}, got {actual!r}")
+def read(path):
+    try:
+        with path.open("rb") as stream:
+            return tomllib.load(stream)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"{path}: {error}") from None
 
 
-def profile(path, effort, limit, upgrade):
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
-    for key, default in (("model", MODEL), ("model_reasoning_effort", effort), (COMPACTION, limit)):
-        value = data.get(key)
+def table(path, data, key):
+    value = data.get(key, {})
+    if not isinstance(value, dict):
+        raise SystemExit(f"{path}: expected a {key} table")
+    return value
+
+
+def required_text(path, data, key):
+    value = data.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise SystemExit(f"{path}: expected nonempty {key}")
+    return value
+
+
+def check_settings(path, data, defaults, upgrade):
+    for key, default in defaults.items():
         if key == COMPACTION:
+            value = data.get(key)
             if type(value) is not int or value <= 0:
                 raise SystemExit(f"{path}: {key} must be a positive integer")
-        elif not isinstance(value, str) or not value.strip():
-            raise SystemExit(f"{path}: missing {key}")
-        if upgrade:
-            if value != default:
-                print(f"Check local setting {path.name}: {key} = {value!r}")
         else:
-            expect(f"{path} {key}", value, default)
-    return data
+            value = required_text(path, data, key)
+        if value != default:
+            if not upgrade:
+                raise SystemExit(f"{path}: expected {key} = {default!r}, got {value!r}")
+            print(f"Check local setting {path}: {key} = {value!r}")
 
 
-def launch(script, role):
-    with patch.object(sys, "argv", [str(script), role, BRIEF]), patch("os.execvp") as execute:
-        try:
-            runpy.run_path(str(script), run_name="__main__")
-        except SystemExit:
-            execute.assert_not_called()
-            raise
-        execute.assert_called_once()
-        executable, argv = execute.call_args.args
-        expect(f"{script} executable", executable, "codex")
-        return argv
+def check_project(config, upgrade):
+    path = config / "config.toml"
+    project = read(path)
+    features = table(path, project, "features")
+    agents = table(path, project, "agents")
+    if features.get("multi_agent", True) is not True or agents.get("enabled", True) is not True:
+        raise SystemExit(f"{path}: native agents disabled, check features.multi_agent and agents.enabled")
+    registrations = [name for name, value in agents.items() if isinstance(value, dict)]
+    if registrations:
+        raise SystemExit(f"{path}: reconcile legacy agent registrations {registrations}")
+    check_settings(path, project, MAIN_DEFAULTS, upgrade)
 
-
-def expect_rejection(script, role):
-    with redirect_stderr(StringIO()):
-        try:
-            launch(script, role)
-        except SystemExit as error:
-            expect(f"{script} rejected {role}", error.code, 2)
-        else:
-            raise SystemExit(f"{script} accepted {role}")
-
-
-def check_compaction(launcher):
-    # Keep a setting example in the synthetic brief to catch accidental option parsing.
-    instructions = f"{COMPACTION}=112000\nCheck the local threshold."
-    load = tomllib.load
-
-    def settings(stream):
-        data = load(stream)
-        data["developer_instructions"] = instructions
-        if override is None:
-            data.pop(COMPACTION, None)
-        else:
-            data[COMPACTION] = override
-        return data
-
-    role = "reviewer-routine"
-    with patch("tomllib.load", settings):
-        override = 160000
-        argv = launch(launcher, role)
-        expect(f"{role} brief", argv[-2:], ["--", instructions + "\n" + BRIEF])
-        limits = [value for flag, value in pairwise(argv[:-2])
-                  if flag == "-c" and value.startswith(f"{COMPACTION}=")]
-        expect(f"{role} compaction", limits, [f"{COMPACTION}={override}"])
-        for override in (None, 0, -1, True, "160000"):
-            expect_rejection(launcher, role)
-
-
-def check_reviewer_sandbox(launcher):
-    # A missing or misconfigured review sandbox must never start a writable session.
-    load = tomllib.load
-
-    def settings(stream):
-        data = load(stream)
-        if Path(stream.name).name == "reviewer-routine.config.toml":
-            if mode is None:
-                data.pop("sandbox_mode", None)
-            else:
-                data["sandbox_mode"] = mode
-        return data
-
-    with patch("tomllib.load", settings):
-        for mode in (None, "workspace-write"):
-            expect_rejection(launcher, "reviewer-routine")
-
-
-def check_maintainer(config, project):
-    if project.get("features", {}).get("multi_agent", True) is not True:
-        raise SystemExit(f"{config}/config.toml: features.multi_agent must not disable native agents")
-    if project.get("agents", {}).get("enabled", True) is not True:
-        raise SystemExit(f"{config}/config.toml: native agents disabled")
     for path in (config / "run-role.py", config / "role-defaults.toml"):
         if path.exists() or path.is_symlink():
-            raise SystemExit(f"{path}: retired maintainer CLI file")
-    roles = config / "roles"
-    expect(roles, list(roles.glob("*.toml")), [])
-
-    agents = config / "agents"
-    expect(agents, {p.name for p in agents.glob("*.toml")}, {f"{role}.toml" for role in DELEGATED})
-    seen = {"description": {}, "developer_instructions": {}}
-    for role, effort in DELEGATED.items():
-        path = agents / f"{role}.toml"
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
-        expect(f"{path} fields", set(data), {"name", "model", "model_reasoning_effort", *seen})
-        expect(f"{path} name", data["name"], role)
-        expect(f"{path} model", data["model"], MODEL)
-        expect(f"{path} model_reasoning_effort", data["model_reasoning_effort"], effort)
-        for key, owners in seen.items():
-            value = data[key]
-            if not isinstance(value, str) or not value.strip():
-                raise SystemExit(f"{path}: missing {key}")
-            text = " ".join(value.split()).casefold()
-            if text in owners:
-                raise SystemExit(f"{path}: {key} duplicates {owners[text]}")
-            owners[text] = role
-    print(f"PASS {ROOT}: {len(DELEGATED)} native maintainer agents, no CLI roles")
+            raise SystemExit(f"{path}: reconcile retired CLI file and its callers")
+    legacy_names = RESERVED | DELEGATED.keys() | {"role-defaults"}
+    for path in sorted((config / "roles").glob("*.toml")):
+        if not upgrade or path.name.endswith(".config.toml") or path.stem in legacy_names:
+            raise SystemExit(f"{path}: reconcile legacy role and preserve local restrictions")
 
 
-def check_foundry(root, upgrade):
-    config = root / ".codex"
-    launcher = config / "run-role.py"
-    # Only the supplied launcher is known to dispatch solely through os.execvp.
-    supported = FOUNDRY_CONFIG / "run-role.py"
-    if launcher.read_text(encoding="utf-8") != supported.read_text(encoding="utf-8"):
-        raise SystemExit(f"{launcher}: unsupported launcher, compare with {supported} before checking")
-    cli_roles = DELEGATED.copy()
-    rejected = RETIRED_ROLES + CHAT_ROLES
+def check_local_fields(path, data):
+    for key, value in table(path, data, "features").items():
+        if key not in DISABLE_ONLY or value is not False:
+            raise SystemExit(f"{path}: reconcile unsupported local features.{key}")
+    skills = table(path, data, "skills")
+    bundled = table(path, skills, "bundled")
+    if (skills.keys() - {"config", "bundled", "include_instructions"}
+            or skills.get("include_instructions", False) is not False
+            or bundled.keys() - {"enabled"} or bundled.get("enabled", False) is not False):
+        raise SystemExit(f"{path}: reconcile local skills settings, only reductions are supported")
+    entries = skills.get("config", [])
+    if not isinstance(entries, list):
+        raise SystemExit(f"{path}: expected a skills.config array")
+    for item in entries:
+        if not isinstance(item, dict) or item.get("enabled") is not False:
+            raise SystemExit(f"{path}: each skills.config entry must disable a skill")
+    for key in sorted(LOCAL_FIELDS.intersection(data)):
+        if key not in ("features", "skills"):
+            required_text(path, data, key)
+        print(f"Check local setting {path}: {key}")
+
+
+def check_agent(path, seen, upgrade):
+    if path.name.endswith(".config.toml") or path.stem.casefold() in RESERVED:
+        raise SystemExit(f"{path}: reconcile retired profile and migrate its callers")
+    data = read(path)
+    for key, owners in seen.items():
+        value = " ".join(required_text(path, data, key).split()).casefold()
+        if value in owners and (key == "name" or not upgrade):
+            raise SystemExit(f"{path}: {key} duplicates {owners[value]}")
+        owners[value] = path.name
+
+    role = data["name"]
+    if role.strip().casefold() in RESERVED:
+        raise SystemExit(f"{path}: {role!r} is a chat-only or retired untiered role")
+    extra = data.keys() - AGENT_FIELDS
     if upgrade:
-        for path in sorted((config / "roles").glob("*.config.toml")):
-            role = path.name.removesuffix(".config.toml")
-            if role in CHAT_ROLES:
-                raise SystemExit(f"{path}: chat-only role, reconcile local settings before retiring the profile")
-            if role in RETIRED_ROLES:
-                raise SystemExit(
-                    f"{path}: retired untiered role {role!r}. Preserve local instructions and migrate "
-                    f"callers to a tiered {role} before retiring the profile. "
-                    "See templates/foundry/generalized/SETUP.md#update-workflows-and-roles"
-                )
-            if role not in cli_roles:
-                print(f"Check local role {role}")
-                cli_roles[role] = None
+        extra -= LOCAL_FIELDS
+        check_local_fields(path, data)
+    if extra:
+        raise SystemExit(f"{path}: reconcile unsupported agent fields {sorted(extra)}")
 
-    for folder, names in [
-        ("roles", {f"{role}.config.toml" for role in cli_roles}),
-        ("agents", set()),
-    ]:
-        directory = config / folder
-        pattern = "*.config.toml" if upgrade and folder == "roles" else "*.toml"
-        expect(directory, {p.name for p in directory.glob(pattern)}, names)
-
-    for role, effort in cli_roles.items():
-        path = config / "roles" / f"{role}.config.toml"
-        cli = profile(path, effort, DELEGATED_CLI_LIMIT, upgrade)
-        limit = cli[COMPACTION]
-
-        instructions = cli.get("developer_instructions", "")
-        if not isinstance(instructions, str) or not instructions.strip():
-            raise SystemExit(f"{path}: missing instructions")
-        if upgrade and role in DELEGATED:
-            supplied = FOUNDRY_CONFIG / "roles" / path.name
-            template_profile = tomllib.loads(supplied.read_text(encoding="utf-8"))
-            if instructions != template_profile["developer_instructions"]:
-                print(f"Check local instructions {path}: developer_instructions differ from the template")
-        brief = instructions + "\n" + BRIEF
-        sandbox = cli.get("sandbox_mode")
-        if role in DELEGATED or role.startswith("reviewer-"):
-            expected = "read-only" if role.startswith("reviewer-") else "workspace-write"
-            expect(f"{path} sandbox", sandbox, expected)
-        elif sandbox not in ("read-only", "workspace-write"):
-            raise SystemExit(f"{path}: missing or unsupported sandbox")
-        else:
-            print(f"Check local permissions {role}: {sandbox}")
-        command = ["codex", "exec", "-s", sandbox, "-C", str(root), "-m", cli["model"],
-                   "-c", f"model_reasoning_effort={cli['model_reasoning_effort']}",
-                   "-c", f"{COMPACTION}={limit}", "--", brief]
-        expect(f"{launcher} {role}", launch(launcher, role), command)
-
-    check_reviewer_sandbox(launcher)
-    for role in rejected:
-        expect_rejection(launcher, role)
-    check_compaction(launcher)
-    print(f"PASS {root}: {len(cli_roles)} CLI roles, no native agents, "
-          f"rejected CLI names: {', '.join(rejected)}")
+    if path.stem in DELEGATED:
+        if path.stem != role:
+            raise SystemExit(f"{path}: name {role!r} must match the supplied profile filename")
+        check_settings(path, data, {"model": MODEL, "model_reasoning_effort": DELEGATED[role]}, upgrade)
+        if upgrade:
+            template = read(FOUNDRY / ".codex/agents" / path.name)
+            for key in GUIDANCE:
+                if data[key] != template.get(key):
+                    print(f"Check local guidance {path}: {key} differs from the template")
+    elif upgrade:
+        print(f"Check local agent {path}: {role}")
+        for key in ("model", "model_reasoning_effort"):
+            if key in data:
+                print(f"Check local setting {path}: {key} = {required_text(path, data, key)!r}")
+    else:
+        raise SystemExit(f"{path}: unexpected native agent")
 
 
 def check(root, upgrade=False):
     if root == ROOT and upgrade:
         raise SystemExit("--upgrade requires a Foundry package checkout")
     config = root / ".codex"
-    project = profile(config / "config.toml", "high", MAIN_CHAT_LIMIT, upgrade)
-    registrations = [name for name, value in project.get("agents", {}).items() if isinstance(value, dict)]
-    if registrations:
-        raise SystemExit(f"{config}/config.toml: native agent registrations: {registrations}")
-    if root == ROOT:
-        check_maintainer(config, project)
-    else:
-        check_foundry(root, upgrade)
+    check_project(config, upgrade)
+    agents = config / "agents"
+    paths = sorted(agents.glob("*.toml"))
+    missing = {f"{role}.toml" for role in DELEGATED} - {path.name for path in paths}
+    if missing:
+        raise SystemExit(f"{agents}: missing native profiles {sorted(missing)}")
+
+    seen = {key: {} for key in ("name", *GUIDANCE)}
+    for path in paths:
+        check_agent(path, seen, upgrade)
+    print(f"PASS {root}: {len(paths)} native agent profiles, no CLI roles")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("roots", nargs="*", type=Path, help="Trusted checkout or installation roots")
+    parser.add_argument("roots", nargs="*", type=Path, help="Checkout or installation roots")
     parser.add_argument("--upgrade", action="store_true",
-                        help="Check an upgraded Foundry package and report local roles, settings and instructions")
+                        help="Check an upgraded Foundry package and report local agents, settings and guidance")
     args = parser.parse_args()
     if args.upgrade and not args.roots:
-        parser.error("--upgrade requires a trusted Foundry package path")
-    for project in args.roots or [ROOT, ROOT / "templates/foundry/generalized"]:
+        parser.error("--upgrade requires a Foundry package path")
+    for project in args.roots or [ROOT, FOUNDRY]:
         check(project.resolve(), args.upgrade)

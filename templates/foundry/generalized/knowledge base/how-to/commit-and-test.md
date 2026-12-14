@@ -1,6 +1,6 @@
 ---
 title: "Check and commit a package change"
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [procedure, git, testing, workflow]
 status: draft
 source: Foundry generalized template, AGENTS.md commands and CODEX.md delegated work at the installed revision
@@ -29,7 +29,7 @@ In the assigned package checkout, use the commands listed in its `AGENTS.md`. Ap
 | Pack sources, builders or translations | Run the project's build and validation steps for the affected content. [Check the emitted pack](build-and-verify-compendium-packs.md) or inspect translated entries in the promised locales. |
 | Saved formats, meanings or identities | [Verify a data migration](verify-a-data-migration.md) with older inputs and current readers. |
 | Markdown | Run the knowledge checks in the [authoring guide](write-notes.md#check-it-worked) and follow changed routes from its agent entry point. Include planner-assigned architecture notes in the feature batch checks. When the architect [delegates a documentation build](../../CODEX.md#delegated-work), the architect runs these checks after registering the builder’s pages. |
-| Codex role settings | Parse the changed TOML profiles and check the effective model, effort and compaction settings. When a CLI launcher is configured, exercise its argument forwarding. |
+| Codex role settings | Parse the changed TOML files. Compare [native profiles](../../CODEX.md#native-subagents) with the intended names, instructions, tier settings and local restrictions. Check [chat defaults](../../CODEX.md#models-and-auto-compaction) separately. Report actual agent sessions separately from configuration checks. |
 | Behavior observable only in Foundry | Use the [live procedure](run-live-foundry-checks/run-live-foundry-checks.md) on the authorized build and record the role, action and result. |
 
 After a rebase or deployment, reuse a result only when its files, dependencies and execution environment are equivalent. Rerun affected checks and identify any behavior that still requires the installed build.

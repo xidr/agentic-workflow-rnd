@@ -80,6 +80,6 @@ These principles guide people and agents maintaining this repository. Follow the
 
 **Rule** — Check what you may execute, change and share. Establish trust in code before running it, verify effective permissions and limit distributed material to the intended audience. Keep secrets and unrelated private or machine-specific details out of shared artifacts.
 
-**Rationale** — A [role check](how-to/verify-a-knowledge-base-change.md#check-codex-roles) executes code from the checkout. A snapshot can carry private details beyond the project that needs them.
+**Rationale** — A [role check](how-to/verify-a-knowledge-base-change.md#check-codex-roles) runs the maintainer’s checker and reads the candidate’s configuration. A snapshot can carry private details beyond the project that needs them.
 
 **Check** — Before running a tool, identify whose code will run and what it can change. Before sharing, inspect the files and contents against the agreed scope and record any snapshot exclusions.

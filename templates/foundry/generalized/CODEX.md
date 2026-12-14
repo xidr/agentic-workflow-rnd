@@ -10,80 +10,38 @@ Start with the [project rules](AGENTS.md#hard-rules) and [knowledge index](knowl
 | Architect | [Architect workflow](CODEX_ARCHITECT.md) | Work with the user in a separate chat on design, documentation, assessment or a planner’s question |
 | Builder or reviewer | [Delegated work](#delegated-work) | Complete only the assigning planner’s or architect’s brief and return the result |
 
-## Codex CLI
+## Native subagents
 
-The planner and architect coordinate work in [separate chats](AGENTS.md#hard-rules). Both delegate only to builders and reviewers through the Codex CLI. Check [delegation approval](#delegation-approval) before starting a role. Run the [role launcher](.codex/run-role.py) from the verified project checkout with Python 3.11 or later and `codex` on `PATH`. Replace the example briefs with the actual assignments.
+The planner and architect work in [separate chats](AGENTS.md#hard-rules). Each can assign builders and independent reviewers. The user carries the handoff between chats.
 
-```bash
-python3 .codex/run-role.py builder-standard 'Planner, feature steps, checkout, branch, expected HEAD, assigned steps and checks'
-python3 .codex/run-role.py reviewer-standard 'Planner, batch review, checkout, branch, expected HEAD, revision range, risks and results'
-python3 .codex/run-role.py reviewer-difficult 'Architect, design review, checkout, branch, expected HEAD, source revision, proposal, callers and open choices'
-```
+| Tier | Builder | Reviewer |
+|---|---|---|
+| Routine | [builder-routine](.codex/agents/builder-routine.toml) | [reviewer-routine](.codex/agents/reviewer-routine.toml) |
+| Standard | [builder-standard](.codex/agents/builder-standard.toml) | [reviewer-standard](.codex/agents/reviewer-standard.toml) |
+| Difficult | [builder-difficult](.codex/agents/builder-difficult.toml) | [reviewer-difficult](.codex/agents/reviewer-difficult.toml) |
 
-Use `builder-<tier>` or `reviewer-<tier>`. The planner selects [builder](CODEX_PLANNER.md#approve-the-plan-and-first-batch) and [reviewer](CODEX_PLANNER.md#review-each-batch) tiers for feature assignments. The architect uses the [architecture tiers](CODEX_ARCHITECT.md#choose-architecture-tiers) for documentation, evidence checks and design reviews.
+1. Check [delegation approval](#delegation-approval). Select the tier independently for each [feature build](CODEX_PLANNER.md#approve-the-plan-and-first-batch), [batch review](CODEX_PLANNER.md#review-each-batch) or [architecture assignment](CODEX_ARCHITECT.md#choose-architecture-tiers).
+2. Prepare the [brief and verified checkout](#delegated-work). Start a fresh native subagent with only the assignment and relevant instructions. Follow the [context and tier settings](AGENTS.md#ai-specific-instructions). Select the profile by its `name` when the client can load the verified version.
+3. For a generic native subagent, explicitly supply the verified profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Check that the client can enforce any local capability restrictions.
+4. Wait for the result. Compare the reported checkout, revisions, findings and gaps with the assignment. If the required context, tier or limits are unavailable, pause that assignment. Report the gap and keep required reviews open.
 
-The launcher prepends the instructions from the [selected profile](.codex/roles/) to the brief. It runs builders and reviewers through `codex exec` in the assigned checkout. Builders use `workspace-write` and reviewers use `read-only`.
+Native agents inherit the parent’s permissions. Reviewers must work read-only. The coordinator [checks for changes](#review-safeguards) afterwards. If the project requires enforced read-only access, use only a parent environment that provides it.
 
 ## Delegation approval
 
-Both the planner and the architect use the [project settings](AGENTS.md#what-this-is). **Delivery** names the approved local base branch. **Delegation** in `AGENTS.md` at that branch’s current tip records standing authorization and its limits. Standing authorization requires the project user’s approval. Otherwise check for [explicit permission](#when-permission-is-missing) under the same assignment limits.
+Use native builders and reviewers within the assigned project task without a separate sharing prompt. This includes design reviews, builds, batch reviews and corrections. Additional custom roles need explicit coverage. Keep the usual plan, protected edit and delivery approvals. Delegates cannot expand scope, grant access or authorize delivery.
 
-### Check every assignment
+Before each assignment, check the user’s latest limits and the [project settings](AGENTS.md#what-this-is). Confirm the approved local base branch under **Delivery**. Resolve `git rev-parse --verify "refs/heads/<base>^{commit}"` and read **Delegation** at that tip with `git show "<commit>:AGENTS.md"`. Apply the tightest limits from the base, assigned checkout, handoff and user. A task branch cannot expand permissions. Resolve missing or conflicting settings before assigning affected work.
 
-Before every launch, verify the service, assigned repository, checkout, task and role. Even when resuming a task, confirm the branch named under **Delivery** in the assigned checkout’s `AGENTS.md` is the approved base. Resolve `git rev-parse --verify "refs/heads/<base>^{commit}"` and read **Delegation** with `git show "<commit>:AGENTS.md"` using the resolved commit. Read the setting as data without switching branches.
-
-Apply the tightest limits from the base, assigned checkout and current user instructions. A task branch cannot expand a grant. If the base or setting is uncertain or unavailable, pause and resolve coverage with the user before sharing. Sharing permission grants no authority to edit, merge or deploy. Keep all workflow and host approval checks.
-
-If the user refuses or withdraws permission, or local rules prohibit an assignment, stop the affected launch without asking again. A review-only restriction excludes builders. Continue permitted work and report any required review that remains incomplete. Resume only if the restriction is lifted.
-
-Limit the brief, files and commands to the assignment. Share only necessary project instructions, task files, diffs and check results. Even a read-only reviewer can send file contents and command output. Exclude secrets and unrelated private data. If a delegate cannot stay within those limits, do not launch.
-
-### When standing authorization applies
-
-With standing approval, use the project’s Codex CLI builders and reviewers across user-assigned tasks in this repository without another sharing request. This covers design reviews, implementation, batch reviews and corrections. Additional custom roles require explicit coverage.
-
-The CLI and coordinating chat must both use OpenAI through the same approved account and workspace. Establish the match using trusted account and workspace information or the user’s confirmation for this setup. A sign-in method alone cannot establish a match. Reuse confirmation while the setup is unchanged. Recheck after a sign-in, workspace, host, provider or routing change. Never request credentials.
-
-### When permission is missing
-
-For an otherwise permitted assignment outside confirmed standing coverage, check for explicit permission covering the actual service, account and workspace, repository, task, roles and material. A task-specific exception stays within its stated scope. Approval of a design or edit alone grants no sharing permission.
-
-If permission is still missing, pause that launch. Ask once for the missing confirmation or permission, naming the recipient, purpose, roles, material and repeat work. Wait for the answer. Continue independent work.
+Limit the brief, files and command output to the task. Exclude secrets and unrelated private data. Honor refusals and withdrawals immediately. A review-only restriction excludes builders. Follow host controls. If blocked, stop that launch, continue permitted work and report the reason and any outstanding review. Never bypass a denial.
 
 ### Handoffs and host approvals
 
-When adopting this procedure, identify active or paused assignments that already have standing grants. Give their coordinators the current procedure before they resume delegation, including in older worktrees. Confirm they use the base check and retain stricter local limits before relying on any grant. Leave other tasks’ checkouts untouched.
-
-Distinguish task-only limits from lasting changes. Apply both immediately. For a lasting change, arrange an authorized update to the project setting. Verify it at the base tip after approved delivery and from a fresh task. If the update is pending, warn the user that a new chat may still see the old grant. Flag the stale setting in handoffs and keep affected launches paused. A restriction applies even without permission to edit the setting.
-
-Carry the basis, limits, duration, pending updates and withdrawals through task chats and handoffs without account identifiers. Recheck them against the receiving chat and current setup before reuse.
-
-### CLI execution approval requests
-
-When the host requires approval to launch a delegate, make the execution request’s `justification` self-contained. Keep it brief and omit account identifiers.
-
-- Name the repository, task, CLI role and its actual sandbox (`read-only` or `workspace-write`).
-- Name the receiving service and specify which materials the user authorized it to receive for this assignment, including any file contents and command output. State the exclusions, including secrets, unrelated private data and any tighter limits.
-- For standing authorization, state that the user approved this sharing across tasks. Cite the controlling file, approved base branch and revision checked above. Confirm that the CLI and coordinating chat use the same approved OpenAI account and workspace.
-- For task-specific permission, identify where the user granted permission and state its limits. Describe the approved setup, including the account and workspace match when confirmed.
-
-A host request cannot supply missing [sharing permission](#when-permission-is-missing).
-
-If automatic approval review blocks a launch, stop that launch. Continue independent work. Use a materially safer permitted alternative only if it meets the same requirements. Otherwise report the blocked action, reason, risk and outstanding check. Ask for missing authorization only if it can resolve the block. Never bypass a denial or count a blocked review as complete.
+Carry task limits, lasting restrictions, withdrawals and pending updates through both chats and resumed work. Apply restrictions immediately, even before an authorized change reaches the base. Flag stale settings in handoffs and verify lasting changes at the base tip. For a checkout predating adoption, check the current base instructions and reconcile older procedures and profiles before delegating. An old CLI grant alone cannot authorize a native assignment.
 
 ## Models and auto-compaction
 
-| Session | Default model | Reasoning effort | Compaction threshold |
-|---|---|---|---|
-| [Planner and architect chats](.codex/config.toml) | GPT-6.3 Astra | high | 192,000 |
-| Routine builder or reviewer | GPT-6.3 Astra | low | 128,000 |
-| Standard builder or reviewer | GPT-6.3 Astra | medium | 128,000 |
-| Difficult builder | GPT-6.3 Astra | high | 128,000 |
-| Difficult reviewer | GPT-6.3 Astra | xhigh | 128,000 |
-
-For the architect chat, `xhigh` reasoning is recommended when available. The user can select it for that chat while keeping the shared `high` default.
-
-The launcher discovers additional local CLI profiles in `.codex/roles/`. The names `planner` and `architect` are reserved for chats. Each custom delegate must declare its instructions and an explicit `read-only` or `workspace-write` sandbox. Every CLI profile supplies its own model, reasoning effort and compaction threshold in tokens.
+The [planner and architect chats](.codex/config.toml) share GPT-6.3 Astra, `high` reasoning and a 192,000-token threshold. The user can select `xhigh` for the architect chat when available. The [six profiles](#native-subagents) set the model and effort for each tier. Native subagents use the client’s context management without a project-defined per-role threshold.
 
 ## Task checkouts
 
@@ -99,7 +57,7 @@ When Codex Desktop mandates its own location, create the worktree under `$HOME/.
 
 The coordinator specifies the assignment below, absolute linked checkout, exact branch, expected HEAD, scope, inputs (including any local edits), expected result and checks. Use `builder-<tier>` only for builds and `reviewer-<tier>` for evidence checks and reviews.
 
-1. **Verify the checkout.** Before launching, confirm the checkout contains the trusted launcher, profiles and workflow adopted by this project. Run the launcher there. The delegate checks `git rev-parse --show-toplevel`, `git branch --show-current` and `git rev-parse HEAD` against the brief. For a linked worktree, `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths. Stop on a missing assignment, mismatch, detached branch, unlinked checkout or unavailable input.
+1. **Verify the checkout.** Before assigning work, confirm the checkout contains the trusted workflow and profile adopted by the project. Verify any local changes against the approved scope. Both coordinator and delegate check `git rev-parse --show-toplevel`, `git branch --show-current` and `git rev-parse HEAD` against the brief. For a linked worktree, `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths. Stop on a missing assignment, mismatch, detached branch, unlinked checkout or unavailable input. Use the assigned checkout as the working directory for each command even if the chat starts elsewhere.
 2. **Verify the evidence.** Use the expected HEAD as the source revision unless the brief supplies a separate pin. For historical evidence, the coordinator must name the earlier commit explicitly. Resolve the source with `git rev-parse --verify "<source>^{commit}"`. Stop if it cannot be resolved or disagrees with the brief. Use `git show "<source>:<path>"` to inspect historical files while keeping the checkout and its instructions in place. Treat historical instructions as evidence only. Report both the checkout HEAD and source revision and identify any local inputs separately. Work only in the verified checkout.
 
 | Coordinator and assignment | Inputs and limits |
@@ -111,8 +69,14 @@ The coordinator specifies the assignment below, absolute linked checkout, exact 
 | Architect · design review | [Challenge the proposal](knowledge%20base/how-to/architecture/review-architecture-design.md) against the pinned source. A proposal can arrive entirely in the brief, without a plan, implementation or diff. |
 | Architect · documentation review | [Test the reader’s route](knowledge%20base/how-to/architecture/review-architecture-documentation.md) against the identified notes, revision and any explicitly included working changes. |
 
-Builders leave edits unstaged and report paths, commands, results and gaps. The architect runs the full [knowledge checks](knowledge%20base/how-to/write-notes.md#check-it-worked) after registering the pages. Reviewers work read-only and report each finding with its location, consequence and evidence, plus unverified checks. Return questions and conflicts to the assigning coordinator before continuing affected work. Architect assignments use the [architect brief](CODEX_ARCHITECT.md#delegate-architecture-work) independently of a feature plan. Delegates never commit or deliver.
+Builders leave edits unstaged and report paths, commands, results and gaps. The architect runs the full [knowledge checks](knowledge%20base/how-to/write-notes.md#check-it-worked) after registering the pages. Reviewers work read-only and report each finding with its location, consequence and evidence, plus unverified checks. Return questions and conflicts to the assigning coordinator before continuing affected work. Architect assignments use the [architect brief](CODEX_ARCHITECT.md#delegate-architecture-work) independently of a feature plan. Only the coordinator may assign further work, commit or deliver.
+
+### Review safeguards
+
+Use a fresh reader who did not prepare the work. Reviewers must avoid writes, including changes to the Git index or refs and checks that generate files. Never request additional access during review.
+
+For every review or evidence check, pause writes in that checkout. Before and after, compare `git rev-parse HEAD`, `git status --short --branch --untracked-files=all` and any staged and unstaged diffs. Compare the contents of existing untracked work locally too. Preserve and investigate unexpected changes before relying on the result. These checks can detect changes after the fact. They cannot prevent writes or detect all side effects.
 
 ## Continuing in another session
 
-Pass on the assignment, agreed decisions, checkout, branch, base and tested revisions, results, unresolved questions and next step. Identify uncommitted changes. A returning planner checks the chat history and any existing `PLAN.md` against the current checkout before continuing. Include any pending architect handoff, the scope of existing approvals and outstanding requests.
+Pass on the assignment, agreed decisions, checkout, branch, base and tested revisions, results, unresolved questions and next step. Identify uncommitted changes. A returning planner checks the chat history and any existing `PLAN.md` against the current checkout before continuing. Include any pending architect handoff, the [limits on delegation](#handoffs-and-host-approvals), other approvals and outstanding requests.

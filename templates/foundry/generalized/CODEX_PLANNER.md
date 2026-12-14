@@ -31,14 +31,14 @@ Use Markdown checkboxes (`- [ ]`) for every batch and actionable step. Keep step
 
 ## Build and verify a batch
 
-1. **Assign.** Start a fresh [CLI builder](CODEX.md#codex-cli) for each build or fix. Supply the absolute checkout, exact task branch, expected HEAD, assigned steps, affected callers, expected behavior and applicable checks. Obtain [required knowledge approvals](AGENTS.md#knowledge-base) before assigning edits to protected areas.
-2. **Verify.** Inspect the builder’s unstaged changes, paths and evidence against the plan. Follow [Commit and test](knowledge%20base/how-to/commit-and-test.md#codex-checks) and the [project commands](AGENTS.md#commands). Apply every matching category, including targeted checks, the configured full suite before batch review, lint, generated data, Markdown and CLI checks as applicable. For fixes, require the [before-and-after checks](knowledge%20base/how-to/commit-and-test.md#verify-a-fix).
+1. **Assign.** Start a fresh [native builder](CODEX.md#native-subagents) for each build or fix. Supply the absolute checkout, exact task branch, expected HEAD, assigned steps, affected callers, expected behavior and applicable checks. Obtain [required knowledge approvals](AGENTS.md#knowledge-base) before assigning edits to protected areas.
+2. **Verify.** Inspect the builder’s unstaged changes, paths and evidence against the plan. Follow [Commit and test](knowledge%20base/how-to/commit-and-test.md#codex-checks) and the [project commands](AGENTS.md#commands). Apply every matching category, including targeted checks, the configured full suite before batch review, lint, generated data, Markdown and Codex role checks as applicable. For fixes, require the [before-and-after checks](knowledge%20base/how-to/commit-and-test.md#verify-a-fix).
 3. **Check live behavior.** When acceptance depends on Foundry, ask the user about [live checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md). Record the deployed revision, environment, role, action, expected and observed results, and reasons for pending checks.
 4. **Commit.** Stage only approved changes and compare the staged diff with the tested edits. Commit the verified batch. Record its immediate parent, tested commit, commands, results and remaining gaps.
 
 ## Review each batch
 
-Read the committed diff and check results. Select a fresh [CLI reviewer](CODEX.md#codex-cli) by the most consequential failure the batch could cause, independently of builder tier and diff size. Record the tier and a one-sentence reason with the tested commit in `PLAN.md`. Apply any locally documented review exception for Markdown-only batches.
+Read the committed diff and check results. Select a fresh [native reviewer](CODEX.md#native-subagents) by the most consequential failure the batch could cause, independently of builder tier and diff size. Record the tier and a one-sentence reason with the tested commit in `PLAN.md`. Apply any locally documented review exception for Markdown-only batches.
 
 | Reviewer tier | What could break? |
 |---|---|
@@ -46,7 +46,7 @@ Read the committed diff and check results. Select a fresh [CLI reviewer](CODEX.m
 | Standard | Agreement between callers or components within an established contract |
 | Difficult | Shared contracts, event ordering, cancellation, compatibility, migration or recovery from partial failure |
 
-Supply the absolute checkout, branch, expected HEAD, revision immediately before the batch, tested commit, steps, acceptance criteria, risk, affected callers and check results. If the risk broadens, reassess the tier and assign a fresh reviewer.
+Supply the absolute checkout, branch, expected HEAD, revision immediately before the batch, tested commit, steps, acceptance criteria, risk, affected callers and check results. Pause checkout writes and apply the [review safeguards](CODEX.md#review-safeguards) for every review. If the risk broadens, reassess the tier and assign a fresh reviewer.
 
 Present findings to the user. Record accepted fixes in `PLAN.md`. Repeat the build, verification, commit and review cycle with a fresh builder and reviewer for each corrective batch. Record how each finding was resolved.
 

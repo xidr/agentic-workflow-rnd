@@ -34,7 +34,7 @@ The [main chat](.codex/config.toml) keeps its 192,000-token threshold. Native ag
 
 Use native builders and reviewers within the user’s assigned maintainer task without a separate sharing prompt. Before assigning work, check the user’s latest limits and the repository rules. Apply the stricter limits across handoffs and resumed checkouts. Respect refusals and withdrawals immediately. A delegate cannot expand the scope, grant access or authorize delivery.
 
-Share only the relevant brief, repository files and evidence. Exclude secrets and unrelated private data. Follow host controls. If an assignment is blocked, stop that launch, continue independent work and report the reason and any outstanding check. Never bypass a denial. The [Foundry CLI procedure](templates/foundry/generalized/CODEX.md#delegation-approval) applies only to receiving projects.
+Share only the relevant brief, repository files and evidence. Exclude secrets and unrelated private data. Follow host controls. If an assignment is blocked, stop that launch, continue independent work and report the reason and any outstanding check. Never bypass a denial. Receiving projects follow their own [Foundry delegation rules](templates/foundry/generalized/CODEX.md#delegation-approval).
 
 ## Continuing in another session
 

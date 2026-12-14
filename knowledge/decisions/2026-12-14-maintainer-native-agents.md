@@ -12,7 +12,7 @@ At `9fad5c2` each maintainer review required a separate CLI launch. The [standin
 
 ## Decision
 
-On 2026-12-14 the user approved native builders and reviewers here first. The planner starts a fresh native subagent with a bounded brief and the [independently selected tier](2026-12-11-independent-builder-and-reviewer-tiers.md). This retires the [maintainer CLI launcher](2026-12-13-maintainer-cli-roles.md), its [delegated compaction default](2026-12-13-main-chat-compaction.md) and the maintainer CLI sharing procedure. The main chat keeps its threshold. [Foundry packages](2026-12-12-foundry-cli-workflows.md) retain their CLI workflows and local approvals.
+On 2026-12-14 the user approved native builders and reviewers here first. The planner starts a fresh native subagent with a bounded brief and the [independently selected tier](2026-12-11-independent-builder-and-reviewer-tiers.md). This retires the [maintainer CLI launcher](2026-12-13-maintainer-cli-roles.md), its [delegated compaction default](2026-12-13-main-chat-compaction.md) and the maintainer CLI sharing procedure. The main chat keeps its threshold. The pilot left [Foundry packages](2026-12-12-foundry-cli-workflows.md) unchanged. [Native Foundry delegation](2026-12-14-foundry-native-agents.md) subsequently extends this approach to the template.
 
 ## Alternatives considered
 

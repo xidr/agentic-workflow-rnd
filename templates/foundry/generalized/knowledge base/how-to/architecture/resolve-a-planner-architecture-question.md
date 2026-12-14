@@ -1,7 +1,7 @@
 ---
 title: Resolve a planner’s architecture question
 created: 2026-12-07
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [procedure, architecture, planning, handoff]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -41,7 +41,7 @@ Use this procedure in the architect session when the user brings a question from
 >
 > **Record:** <source revision, user agreement and existing or updated note, section, checkout and revision or unstaged changes. For pending edits, give the exact wording, intended location and responsible planner>
 >
-> **Delegation approval** — <standing, task-specific or none. Include the service, confirmed setup or uncertainty, allowed roles, material, repeat work, task-only or lasting restrictions, revocations, pending setting updates and requests. Omit account identifiers.>
+> **Delegation approval** — <allowed native roles and scope, project or task restrictions, withdrawals, pending updates and unresolved requests. Omit secrets and unrelated private data.>
 >
 > Continue planning with this decision.
 

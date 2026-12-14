@@ -16,6 +16,8 @@ On 2026-12-12 the user approved the revised architecture proposal after independ
 
 Use the existing architecture subjects where applicable. Give each workflow one place to track discovery and documentation coverage. Keep the four views available and use component diagrams selectively when a caller’s guarantee warrants explanation. Separate the reader’s route through the notes from evidence about the running package.
 
+[Native Foundry delegation](2026-12-14-foundry-native-agents.md) uses the same architecture assignments and independent review triggers with native profiles.
+
 ## Alternatives considered
 
 A second feature planner would compete for the same plan and commits. Mandatory diagrams at every level would burden a content-only module. Repeating coverage and test results across indexes would make updates easy to miss.

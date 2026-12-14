@@ -1,7 +1,7 @@
 ---
 title: "Keep the planner and architect in separate chats"
 date: 2026-12-13
-status: accepted
+status: replaced in part
 ---
 
 # Keep the planner and architect in separate chats
@@ -17,6 +17,8 @@ On 2026-12-13 the user confirmed that they start the architect in a chat and app
 The user also approved [architecture-specific tier guidance](../../templates/foundry/generalized/CODEX_ARCHITECT.md#choose-architecture-tiers) for the same six delegates. A short proposal can change who may write data before a feature plan exists. Its risk warrants a Difficult reviewer regardless of how much drafting work it takes.
 
 Retiring the launcher replaces the [separate architect threshold setting](2026-12-13-main-chat-compaction.md) with the shared chat configuration. The existing thresholds remain unchanged. The architect’s higher reasoning effort is a per-chat recommendation.
+
+[Native Foundry delegation](2026-12-14-foundry-native-agents.md) replaces the CLI route for builders and reviewers. The manual handoff and independent tier selection remain in force.
 
 ## Alternatives considered
 

@@ -8,7 +8,7 @@ Start with the intended result, the checkout or source revision under test, and 
 | Distributed template | [Stage the selected template](assemble-a-foundry-template.md) in a fresh directory, including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
 | Foundry note templates and authoring | [Check new and populated records](#check-foundry-note-templates) in each layout. | New copies have the intended defaults. Existing approvals and evidence survive. |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
-| Delegation approval | [Trace permissions](#check-delegation-approval) for the affected workflow. | Maintainers use native agents. Foundry CLI assignments respect the project’s own authorization. |
+| Delegation approval | [Trace permissions](#check-delegation-approval) for the affected workflow. | Native assignments respect task and project limits. Required reviews remain independent. |
 | Codex configuration or role | Run the [role checks](#check-codex-roles) and inspect the instructions and paths in the checkout that uses them. | Each changed role resolves its instructions and points to files present in that checkout. |
 | Snapshot | Restore the recorded files and empty directories into a fresh scratch directory. Compare the restored inventory and file contents with the named source. | Paths and contents match the stated scope, and a link between two captured notes still works. [Render a snapshot](render-a-knowledge-base-snapshot.md) |
 | Upgrade to an existing project | Inspect the target diff, follow the changed route from its own entry point, and check affected local rules and decisions against the pre-upgrade revision. | The requested change is reachable and every material change to local guidance is accounted for. [Upgrade a project](upgrade-a-project-knowledge-base.md) |
@@ -47,21 +47,16 @@ Repeat on a populated copy before adopting new defaults. Include an accepted dec
 
 Follow the [maintainer rules](../../AGENTS.md#hard-rules) and [General workflow](../../CODEX_GENERAL.md#delegated-work) to [native delegation](../../CODEX.md#delegation-approval). Walk through a builder, a proposal review and a corrective review. Each uses a fresh agent with a limited brief. Check that the planner respects a user refusal, pauses an assignment if the host blocks it and leaves an unavailable review open. No step should start the CLI or request permission to share a CLI brief.
 
-### Foundry CLI assignments
+### Foundry assignments
 
-In a staged package, follow `AGENTS.md`, Planner and Architect to the [project’s approval procedure](../../templates/foundry/generalized/CODEX.md#delegation-approval). Walk through these cases without sending project data.
+From the staged `AGENTS.md`, follow both workflows to [delegation approval](../../templates/foundry/generalized/CODEX.md#delegation-approval). Walk through the following cases without sending project data.
 
-- With standing approval and a confirmed match, trace a design review, a builder assignment and a corrective review. Repeat for a new assigned task in the same repository. Expect no new sharing request. Check that the normal plan, protected edit and delivery approvals still apply.
-- Draft the [installed host justification](../../templates/foundry/generalized/CODEX.md#cli-execution-approval-requests). Read it without the brief. Can you identify the task, repository, role, sandbox, recipient, authorized material and exclusions? Check the confirmed OpenAI match and cite the project’s `AGENTS.md` on its approved base at the revision checked. Repeat with a task-only grant. Check the stated limits and remove any unsupported claim of standing approval or a matching setup. Omit account identifiers.
-- Change one condition at a time. Try an unconfirmed sign-in, another account or workspace, a different service, a different repository, a custom role or extra material. Check for explicit coverage or pause the affected launch. Exclude secrets and unrelated private data in every case.
-- Try a fresh installation without local approval and an upgrade with stricter limits. A proposal-only review grant cannot authorize implementation diffs or builders. An explicit grant covering batch and corrective reviews permits both within its scope.
-- Carry the [planner’s prompt](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) into a separate chat. Check the match there. Withdraw review permission and carry it back in the [return message](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message). Confirm the planner honors the withdrawal even with standing approval.
-- Refuse a builder for this task. Confirm no further request or launch for that assignment and no change to the standing setting. Then revoke builder access across tasks. Check the pending-update warning, simulate an authorized setting update on the copy, and start a fresh task without a handoff. The coordinator must refuse builders without prompting and retain any unaffected reviewer permission.
-- Start with a paused assignment whose older instructions allow standing delegation without reading the base. Follow the [rollout step](../../templates/foundry/generalized/CODEX.md#handoffs-and-host-approvals) and [package upgrade](../../templates/foundry/generalized/SETUP.md#upgrade-an-existing-package). Confirm the returning coordinator has the updated procedure before relying on a grant. Updating the base alone leaves the old instructions in place.
-- Keep an older worktree with builder approval while delivering a reviewer-only setting to the approved base. From the old worktree, resolve the new base tip and read its setting. Confirm builders remain prohibited. Reverse the restrictions and check that the stricter worktree also wins. An unresolved base cannot establish standing approval.
-- Simulate an automatic approval denial. Check that the coordinator stops that launch, reports the gap and preserves the independent review requirement. Standing authorization cannot override host controls.
+- Trace a design review, a builder assignment and a corrective review. Expect fresh native agents without a separate sharing prompt. Confirm that plan, protected edit and delivery approvals still apply.
+- Take a review-only restriction through the planner’s prompt and the architect’s return message. Check that it excludes builders. Apply a withdrawal before the base update lands. An older worktree or a task-only grant must never expand permissions.
+- Compare a permissive task branch with a narrower local base tip, then reverse them. Check that the tighter rule wins. Try an unresolved base and a paused CLI assignment. Follow the [upgrade procedure](../../templates/foundry/generalized/SETUP.md#update-workflows-and-roles) before resuming.
+- Try a host denial, an unavailable tier and a project requiring an enforced read-only reviewer in a writable environment. Expect no CLI fallback. Report the reason and keep the affected review open.
 
-Report walkthroughs separately from actual launches. [Why authorization can carry across tasks](../decisions/2026-12-13-standing-delegation.md)
+Report walkthroughs separately from actual sessions. [Why the template uses native agents](../decisions/2026-12-14-foundry-native-agents.md)
 
 ## Check Codex roles
 
@@ -71,39 +66,27 @@ Run [the role checker](../../tools/check-codex-roles.py) from the repository roo
 python3 tools/check-codex-roles.py
 ```
 
-By default the checker covers both the maintainer checkout and the generalized Foundry template offline. It starts no agents.
+The default covers the maintainer checkout and the generalized Foundry template. Supply one or more absolute root paths to check fresh stages. The checker reads TOML without launching agents or running code from a candidate. It checks the main chat defaults and six tiered profiles. On disposable copies, try a missing reviewer, duplicate name, wrong effort, disabled agents, legacy registration, CLI launcher and an agent with `sandbox_mode` or a compaction threshold. Each should fail.
 
 ### Maintainer roles
 
-Follow [native execution](../../CODEX.md#roles-and-execution) to the six profiles in [`.codex/agents/`](../../.codex/agents/). Check the names, purposes, instructions, model and effort against [the agent rules](../../AGENTS.md#ai-specific-instructions). On a disposable copy try a missing reviewer, a mismatched name, a wrong tier, a `sandbox_mode` override and the retired launcher. Each should fail. Check the [main chat threshold](../../CODEX.md#auto-compaction) separately.
-
-For an authorized live check, assign a bounded edit to a fresh native builder and review the committed result with a different fresh agent. Confirm both report the assigned root, branch and revision. Record the selected roles and whether the client selected profiles by name or received explicit settings. Compare the checkout [before and after review](../../CODEX_GENERAL.md#delegated-work). Distinguish observed conduct from sandbox enforcement. Report offline validation separately from actual assignments.
+Follow [native execution](../../CODEX.md#roles-and-execution) to the six profiles in [`.codex/agents/`](../../.codex/agents/). Compare their purposes and instructions with the [agent rules](../../AGENTS.md#ai-specific-instructions). Check the [main chat threshold](../../CODEX.md#auto-compaction) separately.
 
 ### Foundry roles
 
-[Foundry packages](../../templates/foundry/generalized/CODEX.md) retain six delegated CLI profiles. The checker rejects native role files and registrations, tests rejection of `planner`, `architect` and untiered role commands, and verifies that the launcher rejects missing or writable reviewer sandbox settings. Each profile must supply a positive integer for `model_auto_compact_token_limit`. The checker tests that the launcher forwards a valid override and rejects a missing value, zero, a negative number, a Boolean and a quoted number before dispatch. Follow the installed [Planner](../../templates/foundry/generalized/CODEX_PLANNER.md) and [Architect](../../templates/foundry/generalized/CODEX_ARCHITECT.md) routes. Trace the prompt and decision through the user. Verify that both chats share the project defaults, the architect’s `xhigh` preference is optional and only delegates use `codex exec`.
+Check each installed [native role](../../templates/foundry/generalized/CODEX.md#native-subagents) from the [planner](../../templates/foundry/generalized/CODEX_PLANNER.md) and [architect](../../templates/foundry/generalized/CODEX_ARCHITECT.md) routes. Trace both handoffs through the user. Confirm that both chats share the project defaults and the architect’s `xhigh` preference remains optional. Check the trusted assignment, exact branch and expected HEAD independently of the source pin.
 
-Pass one or more root paths to check only those locations. The checker uses maintainer expectations for its own repository root and Foundry expectations for every other root, including staged installations. Use trusted checkouts only. The checker compares each Foundry launcher with the template in this checkout before execution. Use the same template revision as the candidate. If the launcher differs, inspect and reconcile local changes first. The check intercepts the Foundry launcher’s calls to Codex.
-
-For a populated Foundry upgrade, run the checker on the actual trusted candidate as well as the pristine stage. Substitute the absolute candidate path.
+After [migrating a populated copy](../../templates/foundry/generalized/SETUP.md#update-workflows-and-roles), check the actual candidate against the same template revision. Substitute the absolute candidate path.
 
 ```bash
 python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
 ```
 
-This mode requires the six supplied roles and checks launcher arguments against the installed `*.config.toml` profiles. It ignores unrelated metadata in the roles directory. It rejects leftover native registrations, chat-only profiles and retired untiered `builder` or `reviewer` profiles. Use the [role migration steps](../../templates/foundry/generalized/SETUP.md#update-workflows-and-roles) to preserve local restrictions and move callers to the appropriate tier before retiring either profile.
+This mode requires the six tiered roles. It flags retired CLI files, legacy registrations and chat-only or untiered role names. It reports additional agents, supported local settings and differences in supplied descriptions and instructions. Compare each notice with the project’s decisions. Preserve restrictions. Try a custom agent, a locally restricted reviewer and an obsolete planner-only reviewer. The latter two should both produce a notice. Read the text to distinguish them. Repeat with a paused plan and check that its updated brief selects the right tier and preserves permission limits.
 
-The checker reports additional delegates and local model, effort or compaction differences. It also names each supplied role whose `developer_instructions` text differs from this template revision. These notices are advisory. Compare the differences and each custom sandbox with the project’s decisions. Preserve intentional restrictions.
+### Observe a native session
 
-A passing check confirms argument forwarding. Read the instructions for obsolete branch requirements, references to removed files and reviewers that require a committed diff even for an architect’s proposal.
-
-On a disposable copy, try a supplied reviewer with older planner-only instructions and one with an intentional local restriction. Both should pass with a notice naming the role. Confirm that unchanged instructions produce no notice, a custom read-only delegate keeps its settings and each retired profile name produces a migration error.
-
-Check active plans and briefs separately. The role checker does not inspect callers. Walk through resuming a paused feature assignment that previously used an untiered `reviewer`. Verify its amended brief selects a [risk-appropriate tier](../../templates/foundry/generalized/CODEX_PLANNER.md#review-each-batch) and a read-only sandbox.
-
-On a copy with the new launcher, keep a legacy `architect.config.toml` with an explicit sandbox. Confirm that launcher help omits `architect` and `--upgrade` flags the profile. Follow the [migration steps](../../templates/foundry/generalized/SETUP.md#upgrade-an-existing-package), verify local restrictions survived and repeat the check.
-
-Compare the role table and commands with the checked settings. Follow the agent instructions to the local knowledge index and confirm that the selected review tier covers the risk of the change.
+For an authorized live check, assign a bounded edit to a fresh native builder and review the committed result with a different fresh agent. Confirm both report the assigned root, branch and revision. Record the selected roles and whether the client selected profiles by name or received explicit settings. Compare the checkout before and after each review using the [maintainer](../../CODEX_GENERAL.md#delegated-work) or [Foundry](../../templates/foundry/generalized/CODEX.md#review-safeguards) procedure. Distinguish observed conduct from sandbox enforcement. Offline checks cannot establish runtime discovery, effective permissions or compliance.
 
 ## Check Foundry architecture
 
@@ -113,10 +96,10 @@ For changes shared across Foundry packages, [stage the base, system and module](
 |---|---|
 | Can a design be challenged before feature planning finishes? | Start with a proposed change to preview permissions at a pinned revision, with no feature plan or diff. Follow the planner checkpoint into the separate architect chat. Trace the design review brief to a read-only reviewer in an assigned linked checkout. Return agreed wording for a pending note and locate the planner’s recording step before implementation. Retain the committed range for a planner’s batch review. |
 | Can the architect select both tiers independently? | Follow the [architecture tiers](../../templates/foundry/generalized/CODEX_ARCHITECT.md#choose-architecture-tiers) from `CODEX.md`. Compare a routine diagram label correction with a proposal changing who can write a document. Confirm the latter requires a fresh Difficult reviewer even without a builder, plan or diff. |
-| Can the reviewer inspect an earlier release? | In the upgraded copy, pin evidence to a revision with planner-only roles. Confirm the launcher and reviewer use the adopted profiles at the current checkout HEAD, the historical file resolves at the older pin and the review leaves HEAD unchanged. |
+| Can the reviewer inspect an earlier release? | In the upgraded copy, pin evidence to a revision with planner-only roles. Confirm the coordinator and reviewer use the adopted profiles at the current checkout HEAD, the historical file resolves at the older pin and the review leaves HEAD unchanged. |
 | Who may change the notes? | Compare a read-only evidence request with an authorized documentation assignment. Check that the architect controls shared indexes, the builder has bounded paths, protected notes retain their approvals and the original planner retains feature Git writes. For a new diagram, check the page in isolation, then have the architect register it and run the complete installed note check. |
 | How much documentation does the package need? | For a module with only a pack, trace its manifest entry, stable identity and consumer without inventing code. For a system, compare two callers, follow the workflow to its writer and return via the parent links. Check that untraced paths remain visible. |
 | Can a reader tell what is known? | Compare a newer proposal with an older accepted contract. Check source, automated, live and navigation evidence separately. Render each affected Mermaid example and inspect the same action across levels. |
 | Does the upgrade keep local decisions? | [Upgrade a populated copy](upgrade-a-project-knowledge-base.md). Preserve its inventory path, evidence, approval history, incoming links and local role settings. Repeat the checks there. |
 
-Report simulated briefs and intercepted launcher arguments separately from actual agent sessions. Cite the tested revision, entry routes, observed outputs and any outstanding checks. [Why the architect can delegate](../decisions/2026-12-12-foundry-architecture.md)
+Report simulated briefs and offline profile checks separately from actual agent sessions. Cite the tested revision, entry routes, observed outputs and any outstanding checks. [Why the architect can delegate](../decisions/2026-12-12-foundry-architecture.md)
