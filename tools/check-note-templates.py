@@ -156,17 +156,24 @@ def navigation_text(path):
 
 def links(path, text):
     """Read the inline links used in the shipped Markdown, including angle-bracket paths."""
-    pattern = r"(!?)\[([^\[\]\n]*)\]\((<[^>\n]+>|[^()\s]+)\)"
+    pattern = r"(\\*)(!?)\[([^\[\]\n]*)\]\((<[^>\n]+>|[^()\s]+)\)"
     if "](" in re.sub(pattern, "", text):
         raise AssertionError(f"{path}: unsupported inline link, check syntax and URL encoding")
-    for image, label, target in re.findall(pattern, text):
-        yield target.strip("<>"), bool(label.strip() and not image)
+    for escapes, image, label, target in re.findall(pattern, text):
+        if len(escapes) % 2:
+            if not image:
+                continue  # An escaped opening bracket is literal text.
+            image = ""  # An escaped exclamation mark leaves an ordinary link.
+        yield target.strip("<>"), "" if image else label.strip()
 
 
-def require_link(source, target):
-    destinations = {raw for raw, visible in links(source, navigation_text(source)) if visible}
-    if target not in destinations or not (source.parent / unquote(urlsplit(target).path)).is_file():
-        raise AssertionError(f"{source}: expected direct link to {target}")
+def require_link(source, target, label=None):
+    destinations = {raw for raw, title in links(source, navigation_text(source))
+                    if title and (label is None or title == label)}
+    if target not in destinations or (label and destinations != {target}):
+        raise AssertionError(f"{source}: expected direct link to {target} for {label or 'navigation'}")
+    if not (source.parent / unquote(urlsplit(target).path)).is_file():
+        raise AssertionError(f"{source}: expected direct link to {target}, missing file")
 
 
 def heading_offsets(text):
@@ -190,7 +197,7 @@ def check_navigation(root):
     headings = {p: heading_offsets(text) for p, text in pages.items()}
     edges = {p: set() for p in pages}
     for path, text in pages.items():
-        for raw, visible in links(path, text):
+        for raw, label in links(path, text):
             url = urlsplit(raw)
             if url.scheme or url.netloc:
                 continue
@@ -203,7 +210,7 @@ def check_navigation(root):
                 raise AssertionError(f"{path}: missing target {raw}")
             if url.fragment and unquote(url.fragment) not in headings.get(target, ()):
                 raise AssertionError(f"{path}: missing heading {raw}")
-            if visible and target in pages:
+            if label and target in pages:
                 edges[path].add(target)
 
     for entry in (root / "AGENTS.md", root / "knowledge base/INDEX.md"):
@@ -227,7 +234,7 @@ def check_smoke(vault, kind):
     if not re.search(r"^1\. +\S", navigation_text(checklist), re.M):
         raise AssertionError(f"{checklist}: expected a smoke test step")
     live = "run-live-foundry-checks/run-live-foundry-checks.md"
-    require_link(checklist, live + "#check-it-worked")
+    require_link(checklist, live + "#check-it-worked", label="live-check result table")
     guide = checklist.parent / live
     text = navigation_text(guide)
     start = heading_offsets(text).get("check-it-worked")
@@ -247,8 +254,9 @@ def check_starters(vault):
         path = vault / f"templates/{name}.md"
         header = re.match(r"\A---\n(.*?)^---\n", path.read_text(encoding="utf-8"), re.M | re.S)
         fields = header[1] if header else ""
-        statuses = re.findall(r"^status:[ \t]*(.*)$", fields, re.M)
-        if (len(statuses) != 1 or procedure_field("status", statuses[0]) != default
+        statuses = re.findall(r"^status:(.*)$", fields, re.M)
+        if (len(statuses) != 1 or not statuses[0].startswith((" ", "\t"))
+                or procedure_field("status", statuses[0]) != default
                 or re.search(r"^verified:", fields, re.M)):
             raise AssertionError(f"{path}: expected status {default} without verified")
 
@@ -297,7 +305,10 @@ def exercise_navigation():
             reject_change(entry, start + f"<!-- sample --> [Probe]({link})", diagnostic, check_navigation, root)
         reject_change(index, "# Notes\n[One](one/_overview.md)\n",
                       f"{index}: unreachable pages", check_navigation, root)
-        reject_change(index, back + "`[One](one/_overview.md)`", "unreachable pages", check_navigation, root)
+        for literal in ("`[One](one/_overview.md)`", r"\[One](one/_overview.md)"):
+            reject_change(index, back + literal, "unreachable pages", check_navigation, root)
+        index.write_text(back + r"\\[One](one/_overview.md)")
+        check_navigation(root)
 
 
 def exercise_smoke(vault, kind):
@@ -307,12 +318,19 @@ def exercise_smoke(vault, kind):
     route = f"../../how-to/{checklist.name}"
     hidden = overview.read_text().replace(route, "../../gotchas.md") + f"\n`[Example]({route})`"
     reject_change(overview, hidden, f"expected direct link to {route}", check_smoke, vault, kind)
+    label = f"[{kind} smoke checklist]"
+    escaped = overview.read_text().replace(label, "\\" + label)
+    reject_change(overview, escaped, f"expected direct link to {route}", check_smoke, vault, kind)
     content = checklist.read_text()
+    live = "run-live-foundry-checks/run-live-foundry-checks.md"
+    swapped = content.replace(live + "#check-it-worked)", live + "#steps)").replace(
+        live + ")", live + "#check-it-worked)")
     for change, expected in ((None, "expected direct link"), ("", "expected a smoke test step"),
                              (content.replace("#check-it-worked", "#absent"), "expected direct link"),
-                             (content.replace("#check-it-worked", "#steps"), "expected direct link")):
+                             (content.replace("#check-it-worked", "#steps"), "expected direct link"),
+                             (swapped, "expected direct link")):
         reject_change(checklist, change, expected, check_smoke, vault, kind)
-    guide = checklist.parent / "run-live-foundry-checks/run-live-foundry-checks.md"
+    guide = checklist.parent / live
     text = guide.read_text()
     moved = text.replace("| Role and action |", "  ## Elsewhere\n\n| Role and action |")
     duplicate = text.replace("## Steps", "### Check it worked\n\n## Steps")
@@ -322,9 +340,10 @@ def exercise_smoke(vault, kind):
 
 def exercise_starters(vault):
     check_starters(vault)
-    for name, wrong in (("feature", "done"), ("bug", "fixed")):
+    for name, status in (("feature", "status: done"), ("bug", "status: fixed"),
+                         ("decision", "status:proposed")):
         path = vault / f"templates/{name}.md"
-        changed = re.sub(r"^status:.*", f"status: {wrong}", path.read_text(), count=1, flags=re.M)
+        changed = re.sub(r"^status:.*", status, path.read_text(), count=1, flags=re.M)
         reject_change(path, changed, f"{path}: expected status", check_starters, vault)
 
 
