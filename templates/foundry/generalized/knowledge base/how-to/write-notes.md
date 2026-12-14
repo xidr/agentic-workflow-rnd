@@ -182,22 +182,46 @@ def visible_label(span):
     return ""
 
 def prose(document, first_line):
-    # Keep the position of a comment while deciding whether a list item is empty.
-    document = re.sub(r"<!--.*?(?:-->|\Z)", lambda m: "\0" + "\n" * m[0].count("\n"), document, flags=re.S)
     fence = None
     margins = [0]
-    empty_item = False
-    paragraph = False
-    for number, marked in enumerate(document.splitlines(), first_line):
-        before, comment, _ = marked.partition("\0")
-        # A comment that opens a block ends the paragraph and owns the whole line.
-        if comment and not before.strip() and fence is None:
-            start = len(before.expandtabs(4))
+    empty_item = paragraph = False
+    block_comment = inline_comment = False
+    for number, raw in enumerate(document.splitlines(), first_line):
+        # A block owns its entire closing line, even when it spans several lines.
+        if block_comment:
+            block_comment = "-->" not in raw
+            continue
+        if fence is not None:
+            # A fence inside a list ends with its item or a matching closing fence.
+            expanded = raw.expandtabs(4)
+            content = expanded.lstrip(" ")
+            indent = len(expanded) - len(content)
+            if not content or indent >= margins[-1]:
+                if indent < margins[-1] + 4 and content.startswith(fence) and not content.rstrip().strip(fence[0]):
+                    fence = None
+                continue
+            fence = None
+
+        if inline_comment:
+            _, closed, raw = raw.partition("-->")
+            if not closed:
+                continue
+            inline_comment = False
+        elif raw.lstrip(" \t").startswith("<!--"):
+            start = len(raw.partition("<!--")[0].expandtabs(4))
             while start < margins[-1]:
                 margins.pop()
             if start < margins[-1] + 4:
+                block_comment = "-->" not in raw
                 empty_item = paragraph = False
                 continue
+
+        # Preserve text after an inline comment and the original list marker padding.
+        marked = re.sub(r"<!--.*?-->", "\0", raw)
+        if "<!--" in marked:
+            marked = marked.partition("<!--")[0] + "\0"
+            inline_comment = True
+        before, comment, _ = marked.partition("\0")
         line = marked.replace("\0", "")
         expanded = line.expandtabs(4)
         content = expanded.lstrip(" ")
@@ -209,13 +233,6 @@ def prose(document, first_line):
             paragraph = False
             continue
         empty_item = False
-        if fence is not None:
-            # A fence inside a list ends with its item or a matching closing fence.
-            if indent >= margins[-1]:
-                if indent < margins[-1] + 4 and content.startswith(fence) and not content.rstrip().strip(fence[0]):
-                    fence = None
-                continue
-            fence = None
 
         # Removing a comment must not create whitespace after a list marker.
         item = re.match(r"(?:[-+*]|\d{1,9}[.)])( +|$)", content)

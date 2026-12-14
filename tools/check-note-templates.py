@@ -29,7 +29,13 @@ def visible_prose(name, body):
     """Exclude hidden comments and examples from headings and evidence."""
     lines = []
     fence = None
+    block_comment = False
     for line in body.splitlines():
+        # A line-leading HTML comment hides the rest of its closing line as well.
+        if block_comment or (not fence and re.match(r" {0,3}<!--", line)):
+            block_comment = "-->" not in line
+            lines.append("")
+            continue
         if fence:
             if re.fullmatch(r" {0,3}" + fence + r"+[ \t]*", line):
                 fence = None
@@ -317,7 +323,7 @@ def exercise_navigation():
                                  ("knowledge%20base/Index.md", "missing target"),
                                  ("knowledge%2520base/INDEX.md", "missing target"),
                                  ("knowledge%20base/INDEX.md#missing", "missing heading")):
-            reject_change(entry, start + f"<!-- sample --> [Probe]({link})", diagnostic, check_navigation, root)
+            reject_change(entry, start + f"See <!-- sample --> [Probe]({link})", diagnostic, check_navigation, root)
         reject_change(index, "# Notes\n[One](one/_overview.md)\n",
                       f"{index}: unreachable pages", check_navigation, root)
         for opening, closing in (("---  ", "---"), ("---", "---\t"), ("--- ", "---  ")):
@@ -476,7 +482,8 @@ def exercise(root, kind):
                        "- <!-- local -->\t\n\n      ", "1. <!-- local -->  \n\n       ",
                        "Notes\n- <!-- local -->  \n\n      ", "Notes\n-<!-- local -->  \n\n      ",
                        "Notes\n-<!-- local -->\t\n\n    ", "Notes\n<!-- local -->--\n      ",
-                       "- Notes\n<!-- local -->--\n    "):
+                       "- Notes\n<!-- local -->--\n    ", "Notes\n<!-- local\n-->--\n      ",
+                       "<!-- local -->", "  <!-- local\n-->"):
             probe(index, document.replace(marker, prefix + link), diagnostic)
         for prefix in ("- Notes\n    - ", "- Notes\n\n    - ", "- Notes\n  and examples\n    - ",
                        "- Notes\nmore details\n    - ", "1. Notes\n\t\n\t2. ",
@@ -486,7 +493,8 @@ def exercise(root, kind):
                        "-\n  <!-- local -->\n    ", "-  <!-- local -->\n      ",
                        "-  <!-- local -->  \n\n      ", "Notes\n-  <!-- local -->  \n\n      ",
                        "Notes\n-<!-- local -->  \n      ", "Notes\n-<!-- local -->\t\n    ",
-                       "Notes\n<!-- local -->--\n   ",
+                       "Notes\n<!-- local -->--\n   ", "Notes\n<!-- local\n-->--\n   ",
+                       "See <!-- local\n--> ",
                        "Notes\n*  \n      ", "Notes\n+  \n      ", "Notes\n1.  \n       "):
             probe(index, document.replace(marker, prefix + link), None)
         probe(index, document.replace(marker, f"-\n  <!-- {link} -->"), diagnostic)
@@ -506,12 +514,22 @@ def exercise(root, kind):
     for prefix in ("- <!-- local -->  ", "Notes\n-<!-- local -->  ", "Notes\n<!-- local -->--"):
         probe(index, index.read_text() + f'\n\n{prefix}\n\n      [Old](bugs/moved.md "Report")\n', None)
 
-    probe(index, index.read_text() + '\n\nNotes\n<!-- local -->--\n      [Old](bugs/moved.md "Report")\n', None)
+    for comment in ("<!-- local -->", "<!-- local\n-->"):
+        probe(index, index.read_text() + f'\n\nNotes\n{comment}--\n      [Old](bugs/moved.md "Report")\n', None)
 
     # A new page with only one incoming link must be visible to both checkers.
     page = vault / "how-to/visibility.md"
     page.write_text("# Visibility\n")
     saved = index.read_text()
+    for comment in ("<!-- local -->", "<!-- local\n-->"):
+        hidden = saved + f'\n{comment}[Hidden](how-to/visibility.md "Example")\n'
+        reject_change(index, hidden, "unreachable pages", check_navigation, root)
+        probe(index, hidden, "Missing index entry: how-to/visibility.md")
+        index.write_text(saved + f'\n{comment}[Old](bugs/moved.md "Report")\n'
+                         + f'\nSee {comment} [Visible](how-to/visibility.md "Current")\n')
+        check_navigation(root)
+        check("hidden stale link and visible inline link")
+        index.write_text(saved)
     for label in ("` ` ", "`` \t ``", " "):
         hidden = saved + f'\n[{label}](how-to/visibility.md "Current")\n'
         reject_change(index, hidden, "unreachable pages", check_navigation, root)
@@ -627,6 +645,10 @@ def exercise(root, kind):
     probe(catalog, catalog.read_text().replace("[Player-facing localization](languages.md)", "[](languages.md)"),
           "expected principle")
     probe(rule, current.replace("[Local guidance]", "[`Local` ]"), None)
+    for comment in ("<!-- local -->", "<!-- local\n-->"):
+        hidden = current.replace("**Replacement**", comment + "**Replacement**")
+        probe(rule, hidden, "link the replacement guidance")
+        probe(rule, current.replace("**Replacement**", comment + "\n**Replacement**"), None)
     for padding in (" ", "   "):
         probe(rule, current + padding + '**Replacement** [Advice](../gotchas.md "Example")\n',
               "link the replacement guidance")
