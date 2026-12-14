@@ -102,7 +102,10 @@ def check_local_fields(path, data):
             required_text(path, item, "name")
         elif set(item) == {"enabled", "path"}:
             target = required_text(path, item, "path")
-            if not any(p.is_absolute() and p.name == "SKILL.md" for p in (Path(target), PureWindowsPath(target))):
+            # pathlib drops trailing directory markers such as "/.".
+            paths = (Path(target), PureWindowsPath(target))
+            if ("\0" in target or not target.endswith("SKILL.md")
+                    or not any(p.is_absolute() and p.name == "SKILL.md" for p in paths)):
                 raise SystemExit(f"{path}: skills.config requires an absolute path to SKILL.md")
         else:
             raise SystemExit(f"{path}: each skills.config entry needs exactly one name or path")
