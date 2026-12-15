@@ -116,6 +116,8 @@ Recheck limits on return and before using results. Apply withdrawals immediately
 
 ### Where state lives
 
+The [proposed execution state model](2026-12-16-foundry-execution-state.md) details the working record, private operation history and an [interrupted review](2026-12-16-foundry-execution-state.md#example-after-a-mid-batch-interruption).
+
 Keep one owner for each fact. Use stable initiative, phase, batch and step identifiers across renames and reordering. A short “Resume here” section in the active plan or working stage gives the current owner, last reconciled state, open obligations and next eligible action with links. The roadmap points to the bounded record by task and branch while it exists. Avoid permanent links to a file that disappears at delivery.
 
 | Record | Owns | Lifetime |
