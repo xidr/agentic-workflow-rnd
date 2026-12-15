@@ -11,6 +11,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Why might a routine edit need a difficult review? | [Choose builder and reviewer tiers independently](2026-12-11-independent-builder-and-reviewer-tiers.md) |
 | Why does `AGENTS.md` lead to `CODEX.md` and a separate workflow file? | [Separate repository rules, tool instructions and workflows](2026-12-12-agent-and-workflow-instructions.md) |
 | Who handles design questions here and why does Foundry still have an architect? | [Keep design decisions with the maintainer planner](2026-12-13-maintainer-planner.md) |
+| How could an approved Foundry initiative resume after context loss? | [Persistent execution for Foundry workflows](2026-12-16-persistent-foundry-workflows.md) (proposed) |
 | How do Foundry planners and architects delegate work? | [Native Codex subagents](2026-12-14-foundry-native-agents.md) replace the [Foundry CLI](2026-12-12-foundry-cli-workflows.md). |
 | Who can request an original Foundry design proposal? | [Give the architect a read-only designer](2026-12-15-foundry-architecture-designer.md) |
 | How does a question reach the Foundry architect? | [Keep the planner and architect in separate chats](2026-12-13-architect-chat.md) |
