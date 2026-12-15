@@ -18,7 +18,9 @@ The user also approved [architecture-specific tier guidance](../../templates/fou
 
 Retiring the launcher replaces the [separate architect threshold setting](2026-12-13-main-chat-compaction.md) with the shared chat configuration. The existing thresholds remain unchanged. The architect’s higher reasoning effort is a per-chat recommendation.
 
-[Native Foundry delegation](2026-12-14-foundry-native-agents.md) replaces the CLI route for builders and reviewers. The manual handoff and independent tier selection remain in force.
+[Native Foundry delegation](2026-12-14-foundry-native-agents.md) replaces the CLI route for builders and reviewers. That change retained the manual handoff and independent tier selection.
+
+For the planned template revision, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) remove the mandatory user relay for technical questions within the assignment. The standalone Architect chat, independent tier selection and shared chat settings remain.
 
 ## Alternatives considered
 

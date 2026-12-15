@@ -1,7 +1,7 @@
 ---
 title: "Review Foundry architecture before implementation"
 date: 2026-12-12
-status: accepted
+status: replaced in part
 ---
 
 # Review Foundry architecture before implementation
@@ -17,6 +17,8 @@ On 2026-12-12 the user approved the revised architecture proposal after independ
 Use the existing architecture subjects where applicable. Give each workflow one place to track discovery and documentation coverage. Keep the four views available and use component diagrams selectively when a caller’s guarantee warrants explanation. Separate the reader’s route through the notes from evidence about the running package.
 
 [Native Foundry delegation](2026-12-14-foundry-native-agents.md) uses the same architecture assignments and independent review triggers with native profiles.
+
+For the planned template revision, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) let either coordinator adopt technical designs within delegated authority after the required challenge. This replaces mandatory user adoption for those choices. Independent review, explicit contract history, verification and the planner’s delivery responsibility remain.
 
 ## Alternatives considered
 

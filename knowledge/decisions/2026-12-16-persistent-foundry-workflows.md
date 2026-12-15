@@ -1,16 +1,16 @@
 ---
 title: "Persistent execution for Foundry workflows"
 date: 2026-12-16
-status: proposed
+status: accepted
 ---
 
 # Persistent execution for Foundry workflows
 
-**Proposal for the generalized Foundry template.** Give one coordinator responsibility for an approved outcome across investigation, design, implementation and verification. Let it resolve technical questions with independent challenge, including during a build. On recovery it must be able to explain what it may do next and what evidence justifies that step.
+**Four defaults accepted for the generalized Foundry template.** An authorized coordinator can settle technical questions and progress to the agreed stopping point. Durable records support recovery. Merge and deployment still need explicit approval.
 
-This record changes no instructions or permissions. [Current Foundry rules](../../templates/foundry/generalized/AGENTS.md#hard-rules) remain in force. The [maintainer General workflow](../../CODEX_GENERAL.md) keeps its planner and six roles. Adopting a template default, upgrading a project and authorizing an initiative are separate decisions.
+**Implementation is pending.** The [current Foundry rules](../../templates/foundry/generalized/AGENTS.md#hard-rules) remain in force until the instructions change. The [maintainer General workflow](../../CODEX_GENERAL.md) keeps its planner and six roles. This decision grants no authority to implement, upgrade a project, start an initiative or deliver changes.
 
-[Choices for adoption](#choices-for-adoption) · [Authority](#who-can-decide) · [Architecture](#resolve-architecture-in-the-current-assignment) · [Records](#where-state-lives) · [Refresh](#when-to-refresh) · [Recovery](#recover-before-continuing) · [Delivery](#finish-without-changing-the-approved-candidate) · [Rollout](#implementation-and-upgrade-order) · [Acceptance tests](#acceptance-tests)
+[Accepted defaults](#choices-for-adoption) · [Authority](#who-can-decide) · [Architecture](#resolve-architecture-in-the-current-assignment) · [Records](#where-state-lives) · [Refresh](#when-to-refresh) · [Recovery](#recover-before-continuing) · [Delivery](#finish-without-changing-the-approved-candidate) · [Rollout](#implementation-and-upgrade-order) · [Acceptance tests](#acceptance-tests)
 
 ## Context
 
@@ -35,14 +35,29 @@ The following observations use the tracked [Rogue Trader](../topics/references.m
 
 ### Choices for adoption
 
-The following recommendations need a maintainer decision before changing the template. They can be considered separately.
+On 2026-12-16 the user explicitly adopted all four defaults in the maintainer chat after reviewing the choices from `6c333c8`. Acceptance covers the following policies for the generalized template. Each receiving project retains its own agreements and restrictions until it adopts a change.
 
-| Choice | Recommended default | What remains under user control |
+| Choice | Accepted default | What remains under user control |
 |---|---|---|
-| Technical adoption | Both coordinators can adopt reviewed technical decisions within an evidenced grant. Both can request original designs. | Product commitments, existing user agreements, principles, permissions and exceptions. |
-| Planning and progression | Authorization to execute an agreed outcome covers planning, the first batch and later eligible work through the agreed stopping point. Show the plan before editing. | A request for a plan alone ends with the plan. Explicit checkpoints and excluded phases remain binding. |
-| Recovery support | Require a portable record for sustained work and a known place to reconcile effects. Offer an approved private record for operational details. | Where private state may be kept, which clients may access it and whether an operation requiring it is permitted. |
-| Delivery | Keep exact candidate and destination approval. Prefer an isolated test build for live pilots. | Merge, installation, service control, restore and push stay subject to their existing controls. |
+| Technical decision authority | Within the approved mandate, the Architect and the implementation coordinator can each settle Levels 1–4, subsystem ownership, internal contracts, implementation choices and technical decision records. Both may request original proposals from `architecture-designer` and arrange independent review. Required independent challenge still precedes adoption. | Product intent, scope, explicit agreements, principles, permissions and exceptions. |
+| Planning and autonomous progression | Show the plan before editing. Authorization to execute an agreed outcome covers planning, the first batch and later eligible phases through the agreed stopping point without routine approval prompts. | A planning request alone ends with the plan. Explicit checkpoints and excluded phases remain binding. |
+| Durable recovery records | Keep portable project and execution records for substantial assignments. Use an approved private record when operational details such as paths, delegate identifiers or receipts require it. | Storage location, client access and permission for the associated operations. |
+| Delivery and operational authority | Obtain explicit approval for the exact candidate and destination before merging or deploying. Include a directly served update in merge approval. Prefer an authorized isolated installation for live tests. | The user controls service operations, restoration and pushes. |
+
+For in-scope technical questions these defaults replace the mandatory [user handoff](2026-12-13-architect-chat.md) retained in [native delegation](2026-12-14-foundry-native-agents.md), the [Architect-only designer restriction](2026-12-15-foundry-architecture-designer.md) and [user adoption of every consequential design](2026-12-12-foundry-architecture.md). Keep the standalone Architect, native profiles, independent review and project permission checks. Existing grants do not expand automatically.
+
+## Alternatives considered
+
+- **Keep the manual handoff.** It gives the user a visible decision point but couples routine technical progress to another chat. Preserve the harder boundary at changes of intent or permission and use independent challenge for technical risk.
+- **Rename every Planner file now.** Orchestrator describes execution better, but renaming can break local links, profiles and interrupted plans. Start with the responsibility change. Keep `CODEX_PLANNER.md` and existing heading routes until a separate rename can preserve callers and resolve custom role collisions.
+- **Use one permanent plan or a second roadmap for every project.** A permanent plan accumulates checkout details. Duplicate roadmaps drift. Keep only the durable outcomes in their existing owner and use the smallest working record that supports recovery.
+- **Run every phase on one initiative branch.** This can reduce live updates. It also delays integration feedback and complicates policy checks. Use it only with an agreed integration destination, regular base comparisons and a feasible pilot environment.
+
+## Consequences
+
+The design transfers more technical judgment to one coordinator. It adds record keeping at transitions and still depends on access to current authority, independent reviewers and observable operation results. An unobservable operation may require human reconciliation even when the technical choice was delegated.
+
+**Proposed implementation.** The procedures, role name, record formats, rollout and tests below describe one way to implement the four defaults. They remain open for design and validation.
 
 ### Two coordinators, one assignment owner
 
@@ -160,24 +175,13 @@ The route to any private record must be discoverable through approved setup or a
 4. **Freeze the candidate.** Transfer lasting information, review substantive note changes and remove the temporary plan. Inspect the final diff and reachable task history for private material. Deletion leaves earlier plan versions in history. After base reconciliation, repeat affected checks and review changed risks. Reuse evidence only for demonstrably equivalent files, dependencies and environment. Verify final coverage and record the precise commit, base tip, destination and artifact where applicable.
 5. **Deliver only as authorized.** Follow the existing [merge](../../templates/foundry/generalized/knowledge%20base/how-to/merge-a-task-branch.md#steps) and [installation](../../templates/foundry/generalized/knowledge%20base/how-to/deploy-to-live.md#steps) procedures. Include a directly served update in approval. Recheck the approved base immediately before the fast-forward. Reconcile any movement and renew approval for a changed base, candidate or destination. Record actual installation before runtime checks in an authorized report outside the frozen candidate. Report merge, installation, served files and runtime observations separately. Any later repository evidence edit is a separate authorized change. The user controls the service and pushes.
 
-## Alternatives considered
-
-- **Keep the manual handoff.** It gives the user a visible decision point but couples routine technical progress to another chat. Preserve the harder boundary at changes of intent or permission and use independent challenge for technical risk.
-- **Rename every Planner file now.** Orchestrator describes execution better, but renaming can break local links, profiles and interrupted plans. Start with the responsibility change. Keep `CODEX_PLANNER.md` and existing heading routes until a separate rename can preserve callers and resolve custom role collisions.
-- **Use one permanent plan or a second roadmap for every project.** A permanent plan accumulates checkout details. Duplicate roadmaps drift. Keep only the durable outcomes in their existing owner and use the smallest working record that supports recovery.
-- **Run every phase on one initiative branch.** This can reduce live updates. It also delays integration feedback and complicates policy checks. Use it only with an agreed integration destination, regular base comparisons and a feasible pilot environment.
-
-## Consequences
-
-The design transfers more technical judgment to one coordinator. It adds record keeping at transitions and still depends on access to current authority, independent reviewers and observable operation results. An unobservable operation may require human reconciliation even when the technical choice was delegated.
-
 ### Implementation and upgrade order
 
 The following stages describe future work. Assemble a coherent candidate before exposing any changed permissions to a receiving project.
 
 | Order | Files and procedures to address |
 |---|---|
-| 1. Settle authority | Record the accepted scope and successors for the [architecture decision](2026-12-12-foundry-architecture.md), [chat handoff](2026-12-13-architect-chat.md), [native roles](2026-12-14-foundry-native-agents.md) and [designer decision](2026-12-15-foundry-architecture-designer.md). Replace only the affected handoff, initiator and adoption clauses. Retain independent review, native execution and local restrictions. |
+| 1. Map the approved scope | Trace the [four defaults](#choices-for-adoption) to the changed routes and permission checks. Identify local agreements that must remain in force. |
 | 2. Establish shared procedures | Under `templates/foundry/generalized/`, use `AGENTS.md` for the hard rule and approval boundaries, `CODEX.md` for client execution, and `knowledge base/how-to/` for `coordinate-an-assignment.md`, `refresh-and-recover.md` and `manage-a-roadmap.md`. Define private-state discovery in setup. |
 | 3. Connect records | Update the knowledge index, `architecture/_overview.md`, `architecture/refactor-plan.md`, `how-to/write-notes.md`, decision template and principle adoption checks. Add `roadmaps/_overview.md` and `templates/roadmap.md`. Register roadmaps as ordinary project records with protected decisions still governed at their source. |
 | 4. Align both routes | Update `CODEX_PLANNER.md`, `CODEX_ARCHITECT.md`, `work-as-a-planner.md`, the architecture guides and all seven `.codex/agents/*.toml` briefs. Reuse the planning checkpoint and existing question and return paths for shared design and optional consultation. Preserve incoming headings. Check `.codex/config.toml` against adopted settings. |
@@ -206,7 +210,7 @@ For a fresh-session trial give the coordinator only the assigned checkout, task 
 | Correction, changed dependency during rebase and lost served merge reply | Recheck affected inputs and review coverage. No plan in the final tree, no private history, no change to the approved commit and no duplicate installation or automatic restore. |
 | Upgrade with older roles and a small pack-only module | An existing local handoff rule survives until its replacement is approved. A separately authorized upgrade works from both entry routes. A small change requires no new roadmap or invented API. |
 
-Run structural checks for references, unique step IDs, missing or cyclic dependencies, approval evidence fields, contradictory completion states and candidate coverage. Independently inspect authority, behavior and the quality of evidence. A simulated restart exercises the procedure. Claim actual compaction recovery only after observing it in the target client. Record unavailable tests as gaps. These are proposed acceptance criteria. No receiving project has been upgraded or validated by this proposal.
+Run structural checks for references, unique step IDs, missing or cyclic dependencies, approval evidence fields, contradictory completion states and candidate coverage. Independently inspect authority, behavior and the quality of evidence. A simulated restart exercises the procedure. Claim actual compaction recovery only after observing it in the target client. Record unavailable tests as gaps. These are proposed acceptance criteria. This decision records no implementation, upgrade or runtime validation.
 
 ## Related knowledge
 
