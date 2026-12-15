@@ -1,7 +1,7 @@
 ---
 title: Work as an architect
 created: 2026-12-07
-updated: 2026-12-13
+updated: 2026-12-15
 tags: [procedure, architecture]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -26,6 +26,8 @@ Start here when acting as the project architect. The architect establishes who o
 | A decision about ownership or a shared contract raised at a feature checkpoint | [Resolve a planner’s architecture question](resolve-a-planner-architecture-question.md) |
 
 ### Workflow
+
+In Codex, the main architect may [delegate a design](../../../CODEX_ARCHITECT.md#delegate-a-design) to a fresh, read-only `architecture-designer`. The architect reconciles proposals, obtains independent review where required and settles choices with the user.
 
 1. Identify the assignment, its scope, and the decision or artifact the user needs. Record the source revision when the work makes claims about existing behavior.
 2. Read the [architecture overview](../../architecture/_overview.md) and the [active principles](../../principles/_overview.md) relevant to the assignment. Follow existing entries to their owners, callers, and evidence.

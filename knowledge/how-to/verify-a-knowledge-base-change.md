@@ -51,8 +51,8 @@ Follow the [maintainer rules](../../AGENTS.md#hard-rules) and [General workflow]
 
 From the staged `AGENTS.md`, follow both workflows to [delegation approval](../../templates/foundry/generalized/CODEX.md#delegation-approval). Walk through the following cases without sending project data.
 
-- Trace a design review, a builder assignment and a corrective review. Expect fresh native agents without a separate sharing prompt. Confirm that plan, protected edit and delivery approvals still apply.
-- Take a review-only restriction through the planner’s prompt and the architect’s return message. Check that it excludes builders. Apply a withdrawal before the base update lands. An older worktree or a task-only grant must never expand permissions.
+- Trace a design proposal, a separate design review, a builder assignment and a corrective review. Expect fresh native agents without a separate sharing prompt. Confirm that plan, protected edit and delivery approvals still apply.
+- Take a review-only restriction through the planner’s prompt and the architect’s return message. Check that it excludes builders and designers. Apply a withdrawal before the base update lands. An older worktree or a task-only grant must never expand permissions.
 - Compare a permissive task branch with a narrower local base tip, then reverse them. Check that the tighter rule wins. Try an unresolved base and a paused CLI assignment. Follow the [upgrade procedure](../../templates/foundry/generalized/SETUP.md#update-workflows-and-roles) before resuming.
 - Try a host denial, an unavailable tier and a project requiring an enforced read-only reviewer in a writable environment. Check that the coordinator verifies capability limits before launch, even with a generic client. Expect no CLI fallback. Report the reason and keep the affected review open.
 
@@ -66,7 +66,7 @@ Run [the role checker](../../tools/check-codex-roles.py) from the repository roo
 python3 tools/check-codex-roles.py
 ```
 
-The default covers the maintainer checkout and the generalized Foundry template. Supply one or more absolute root paths to check fresh stages. The checker reads TOML without launching agents or running code from a candidate. It checks the main chat defaults and six tiered profiles. On disposable copies, try a missing reviewer, duplicate name, wrong effort, disabled agents, legacy registration, CLI launcher and an agent with `sandbox_mode` or a compaction threshold. Each should fail.
+The default covers the maintainer checkout and the generalized Foundry template. Supply one or more absolute root paths to check fresh stages. The checker reads TOML without launching agents or running code from a candidate. It checks the main chat defaults and six tiered profiles here. All other roots are Foundry packages and must also supply [architecture-designer](../decisions/2026-12-15-foundry-architecture-designer.md). On disposable copies, try a missing reviewer, duplicate name, wrong effort, disabled agents, legacy registration, CLI launcher and an agent with `sandbox_mode` or a compaction threshold. Each should fail. Remove the designer from a Foundry copy, then try it at `high` instead of `xhigh`. Both fresh checks should fail. The maintainer checkout must continue to pass with only six profiles.
 
 ### Maintainer roles
 
@@ -82,7 +82,7 @@ After [migrating a populated copy](../../templates/foundry/generalized/SETUP.md#
 python3 tools/check-codex-roles.py --upgrade /path/to/updated-package
 ```
 
-This mode requires the six tiered roles. It flags retired CLI files, legacy registrations and chat-only or untiered role names. It reports additional agents, supported local settings and differences in supplied descriptions and instructions. Compare each notice with the project’s decisions. Preserve restrictions. Try a custom agent, a locally restricted reviewer and an obsolete planner-only reviewer. The latter two should both produce a notice. Read the text to distinguish them. Repeat with a paused plan and check that its updated brief selects the right tier and preserves permission limits.
+This mode requires all seven Foundry profiles. A missing designer fails the check. Local model and effort differences produce notices for review. It flags retired CLI files, legacy registrations and chat-only or untiered role names. It reports additional agents, supported local settings and differences in supplied descriptions and instructions. Compare each notice with the project’s decisions. Preserve restrictions. Try a custom agent, a locally restricted reviewer and an obsolete planner-only reviewer. The latter two should both produce a notice. Read the text to distinguish them. Repeat with a paused plan and check that its updated brief selects the right tier and preserves permission limits.
 
 On an upgrade copy, add a `[[skills.config]]` entry with `enabled = false`. Check each [supported selector](https://learn.chatgpt.com/docs/config-file/config-reference) separately. A nonempty `name` or an absolute `path` to `SKILL.md` should produce a local settings notice. Missing, conflicting or malformed selectors should fail. Verify that the selector matches the intended skill in the receiving environment.
 
@@ -96,6 +96,7 @@ For changes shared across Foundry packages, [stage the base, system and module](
 
 | Question | What to check |
 |---|---|
+| Who may propose an original design? | Ask the architect to explore one workflow without an existing proposal. Follow the [designer brief and report](../../templates/foundry/generalized/CODEX_ARCHITECT.md#delegate-a-design) to the profile, evidence and proposed alternatives. Check that the architect integrates the result and a fresh Difficult reviewer challenges a permissions change. Reject a planner launch, self-review and any designer edits. Repeat with a base allowing only builders and reviewers. Design delegation must stay paused even if the task checkout has the new profile. |
 | Can a design be challenged before feature planning finishes? | Start with a proposed change to preview permissions at a pinned revision, with no feature plan or diff. Follow the planner checkpoint into the separate architect chat. Trace the design review brief to a read-only reviewer in an assigned linked checkout. Return agreed wording for a pending note and locate the planner’s recording step before implementation. Retain the committed range for a planner’s batch review. |
 | Can the architect select both tiers independently? | Follow the [architecture tiers](../../templates/foundry/generalized/CODEX_ARCHITECT.md#choose-architecture-tiers) from `CODEX.md`. Compare a routine diagram label correction with a proposal changing who can write a document. Confirm the latter requires a fresh Difficult reviewer even without a builder, plan or diff. |
 | Can the reviewer inspect an earlier release? | In the upgraded copy, pin evidence to a revision with planner-only roles. Confirm the coordinator and reviewer use the adopted profiles at the current checkout HEAD, the historical file resolves at the older pin and the review leaves HEAD unchanged. |

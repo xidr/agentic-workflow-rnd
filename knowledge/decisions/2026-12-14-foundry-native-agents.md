@@ -1,7 +1,7 @@
 ---
 title: Use native Codex subagents for Foundry packages
 date: 2026-12-14
-status: accepted
+status: replaced in part
 ---
 
 # Use native Codex subagents for Foundry packages
@@ -15,6 +15,8 @@ At `0c017de` the [maintainer workflow](2026-12-14-maintainer-native-agents.md) u
 On 2026-12-14 the user requested the same native approach for the generalized Foundry template. Replace [CLI delegation](2026-12-12-foundry-cli-workflows.md), the [CLI approval procedure](2026-12-12-delegation-approval.md) and [per-role compaction thresholds](2026-12-13-main-chat-compaction.md) with six tiered native profiles. Keep the shared chat settings, assigned linked checkout, independent reviews and local limits.
 
 The user still carries decisions between [separate coordinator chats](2026-12-13-architect-chat.md). The architect can request an [independent design review](2026-12-12-foundry-architecture.md) before a feature checkout exists. The planner owns feature changes and delivery.
+
+The [architecture designer](2026-12-15-foundry-architecture-designer.md) expands the Foundry role set from six to seven. The original builders, reviewers, handoff and permission checks still apply.
 
 ## Alternatives considered
 

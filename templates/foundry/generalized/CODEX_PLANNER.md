@@ -11,7 +11,7 @@ Follow the [planning checkpoint](knowledge%20base/how-to/architecture/run-the-ar
 - If the contract covers the change, wait for the user to say to continue.
 - If a decision is needed, provide the completed [architect prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt). Pause the affected work while the user takes it to a [separate architect chat](CODEX_ARCHITECT.md). When the user returns with the decision and asks to continue, [verify the record and resume](knowledge%20base/how-to/architecture/run-the-architect.md#resume-planning). Include pending architecture edits in the plan. Incorporate the agreed wording and verify the owning note and index in the feature checkout before dependent implementation.
 
-Reopen this checkpoint if a builder uncovers a shared contract or ownership conflict. Revise affected steps and checks with the user before resuming them.
+Only the main architect may assign [architecture-designer](CODEX_ARCHITECT.md#delegate-a-design). A designer’s proposal cannot replace the user’s handoff or the approved decision. Reopen this checkpoint if a builder uncovers a shared contract or ownership conflict. Revise affected steps and checks with the user before resuming them.
 
 ## Approve the plan and first batch
 

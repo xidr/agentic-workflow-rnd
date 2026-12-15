@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FOUNDRY = ROOT / "templates/foundry/generalized"
 MODEL = "gpt-6.3-astra"
 COMPACTION = "model_auto_compact_token_limit"
-DELEGATED = {
+TIERED = {
     "builder-routine": "low",
     "builder-standard": "medium",
     "builder-difficult": "high",
@@ -17,6 +17,7 @@ DELEGATED = {
     "reviewer-standard": "medium",
     "reviewer-difficult": "xhigh",
 }
+FOUNDRY_ROLES = {**TIERED, "architecture-designer": "xhigh"}
 RESERVED = {"planner", "architect", "builder", "reviewer"}
 GUIDANCE = ("description", "developer_instructions")
 MAIN_DEFAULTS = {"model": MODEL, "model_reasoning_effort": "high", COMPACTION: 192000}
@@ -76,7 +77,7 @@ def check_project(config, upgrade):
     for path in (config / "run-role.py", config / "role-defaults.toml"):
         if path.exists() or path.is_symlink():
             raise SystemExit(f"{path}: reconcile retired CLI file and its callers")
-    legacy_names = RESERVED | DELEGATED.keys() | {"role-defaults"}
+    legacy_names = RESERVED | FOUNDRY_ROLES.keys() | {"role-defaults"}
     for path in sorted((config / "roles").glob("*.toml")):
         if not upgrade or path.name.endswith(".config.toml") or path.stem in legacy_names:
             raise SystemExit(f"{path}: reconcile legacy role and preserve local restrictions")
@@ -115,7 +116,7 @@ def check_local_fields(path, data):
         print(f"Check local setting {path}: {key}")
 
 
-def check_agent(path, seen, upgrade):
+def check_agent(path, seen, roles, upgrade):
     if path.name.endswith(".config.toml") or path.stem.casefold() in RESERVED:
         raise SystemExit(f"{path}: reconcile retired profile and migrate its callers")
     data = read(path)
@@ -135,10 +136,10 @@ def check_agent(path, seen, upgrade):
     if extra:
         raise SystemExit(f"{path}: reconcile unsupported agent fields {sorted(extra)}")
 
-    if path.stem in DELEGATED:
+    if path.stem in roles:
         if path.stem != role:
             raise SystemExit(f"{path}: name {role!r} must match the supplied profile filename")
-        check_settings(path, data, {"model": MODEL, "model_reasoning_effort": DELEGATED[role]}, upgrade)
+        check_settings(path, data, {"model": MODEL, "model_reasoning_effort": roles[role]}, upgrade)
         if upgrade:
             template = read(FOUNDRY / ".codex/agents" / path.name)
             for key in GUIDANCE:
@@ -156,23 +157,24 @@ def check_agent(path, seen, upgrade):
 def check(root, upgrade=False):
     if root == ROOT and upgrade:
         raise SystemExit("--upgrade requires a Foundry package checkout")
+    roles = TIERED if root == ROOT else FOUNDRY_ROLES
     config = root / ".codex"
     check_project(config, upgrade)
     agents = config / "agents"
     paths = sorted(agents.glob("*.toml"))
-    missing = {f"{role}.toml" for role in DELEGATED} - {path.name for path in paths}
+    missing = {f"{role}.toml" for role in roles} - {path.name for path in paths}
     if missing:
         raise SystemExit(f"{agents}: missing native profiles {sorted(missing)}")
 
     seen = {key: {} for key in ("name", *GUIDANCE)}
     for path in paths:
-        check_agent(path, seen, upgrade)
+        check_agent(path, seen, roles, upgrade)
     print(f"PASS {root}: {len(paths)} native agent profiles, no CLI roles")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("roots", nargs="*", type=Path, help="Checkout or installation roots")
+    parser.add_argument("roots", nargs="*", type=Path, help="This maintainer checkout or Foundry installation roots")
     parser.add_argument("--upgrade", action="store_true",
                         help="Check an upgraded Foundry package and report local agents, settings and guidance")
     args = parser.parse_args()
