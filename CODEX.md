@@ -8,7 +8,13 @@ Use the [General workflow](CODEX_GENERAL.md) for all maintainer tasks. If you re
 
 ## Desktop worktrees
 
-Reuse the worktree assigned to the chat. When Codex Desktop requires its own [worktree location and assignment procedure](knowledge/decisions/2026-12-12-worktree-requirements.md) for a new task in this repository, use `git worktree add` under `$HOME/.codex/worktrees/<name>/<repo>`. Attach the checkout to the chat with `attach_worktree` and confirm the assignment. Otherwise follow the [repository default](AGENTS.md#hard-rules).
+Reuse the worktree assigned to the chat. For new maintainer tasks, follow the [repository default](AGENTS.md#hard-rules). When Desktop [requires an external checkout](knowledge/decisions/2026-12-12-worktree-requirements.md), use `git worktree add` under `$HOME/.codex/worktrees/<name>/<repo>`. Attach the real checkout with `attach_worktree` and confirm the assignment.
+
+For a new external checkout, the planner makes it [visible in the IDE](knowledge/decisions/2026-12-15-worktree-symlinks.md) before editing or delegating.
+
+1. Use `git worktree list` to identify the main checkout and the assigned worktree. Verify the assigned root and branch there. Set `root` to its absolute path and `name` to the single task directory name (Desktop’s `<name>`). In the main checkout, confirm `.worktree` is a real directory and `git check-ignore -- ".worktree/$name"` lists the intended path.
+2. Set `link=".worktree/$name"` in the main checkout. If the entry is absent, create it with `ln -sT -- "$root" "$link"` (GNU `ln`). Leave any existing entry in place, including a dangling link.
+3. Require `test -L "$link" && test "$link" -ef "$root"`. Reuse a matching symlink. Stop and report conflicts or failed checks without replacing anything. Keep the link local and [remove it when retiring the checkout](knowledge/how-to/merge-a-task-branch.md#release-a-worktree).
 
 ## Roles and execution
 
