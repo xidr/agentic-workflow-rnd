@@ -14,7 +14,7 @@ Check [delegation approval](CODEX.md#delegation-approval) even when a feature pl
 
 ### Delegate a design
 
-Only the main architect may assign a fresh [architecture-designer](.codex/agents/architecture-designer.toml) using GPT-6.3 Astra at `xhigh`. Use the same profile across domains. Start without the parent conversation and follow the [assignment checks](CODEX.md#delegated-work). The designer works read-only and returns advice to the architect.
+Only the main architect may assign a fresh [architecture-designer](.codex/agents/architecture-designer.toml) using the [project’s model and effort settings](AGENTS.md#ai-specific-instructions). Use the same profile across domains. Start without the parent conversation and follow the [assignment checks](CODEX.md#delegated-work). The designer works read-only and returns advice to the architect.
 
 **Brief.** Ask one design question. Specify the [level of detail](knowledge%20base/how-to/architecture/author-architecture-notes.md#choose-a-diagram-level), goals, agreed decisions, callers, fixed boundaries, evidence and checks. Identify local inputs alongside the checkout and source revisions. A new design can start without a feature plan, diff or existing proposal.
 

@@ -20,7 +20,7 @@ The planner and architect work in [separate chats](AGENTS.md#hard-rules). Each c
 | Standard | [builder-standard](.codex/agents/builder-standard.toml) | [reviewer-standard](.codex/agents/reviewer-standard.toml) |
 | Difficult | [builder-difficult](.codex/agents/builder-difficult.toml) | [reviewer-difficult](.codex/agents/reviewer-difficult.toml) |
 
-Only the main architect can assign [architecture-designer](.codex/agents/architecture-designer.toml) at `xhigh` to [propose a design](CODEX_ARCHITECT.md#delegate-a-design). The architect integrates proposals and arranges independent review. The user settles design choices.
+Only the main architect can assign [architecture-designer](.codex/agents/architecture-designer.toml) to [propose a design](CODEX_ARCHITECT.md#delegate-a-design). The architect integrates proposals and arranges independent review. The user settles design choices.
 
 1. Check [delegation approval](#delegation-approval) and choose the role. Select builder and reviewer tiers independently for [feature builds](CODEX_PLANNER.md#approve-the-plan-and-first-batch), [batch reviews](CODEX_PLANNER.md#review-each-batch) and [architecture work](CODEX_ARCHITECT.md#choose-architecture-tiers).
 2. Prepare the [brief and verified checkout](#delegated-work). **Before launch**, confirm the client can supply the [fresh context and model settings](AGENTS.md#ai-specific-instructions) and enforce all required restrictions, including local capability limits and any required isolation. If it cannot, pause the assignment, report the gap and keep required reviews open.
