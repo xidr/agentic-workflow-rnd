@@ -12,13 +12,15 @@ Open the staged [agent instructions](AGENTS.md). Follow the knowledge index to s
 
 From [CODEX.md](CODEX.md), follow the [Planner](CODEX_PLANNER.md) and [Architect](CODEX_ARCHITECT.md) routes and the delegated instructions. Confirm the user carries the [manual handoff](AGENTS.md#hard-rules) both ways. Follow the [native role table](CODEX.md#native-subagents) to six profiles in `.codex/agents/`. Check each assignment against the installed workflow and [chat defaults](CODEX.md#models-and-auto-compaction). From the template checkout, run `python3 tools/check-codex-roles.py "$stage"` with Python 3.11 or later. This offline check requires no delegate launch.
 
+Follow [task checkouts](CODEX.md#task-checkouts) from both workflows. Check that the stage includes `/.worktree/` in `.gitignore`. On a disposable copy, verify a new external link, reuse of a matching link, refusal to overwrite a conflict and [cleanup after release](knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree).
+
 ## First use
 
 [Verify the stage](#verify-the-stage) before installing it. For an existing package, use the [upgrade steps](#upgrade-an-existing-package). For a new package, install the verified stage beside the manifest, including hidden files. Complete the [project settings](AGENTS.md#what-this-is) in the installed `AGENTS.md` with the operator.
 
 1. **Package and Languages.** Record the package ID and other manifest details in the [package map](knowledge%20base/architecture/current-system-map.md). Confirm the working language and supported locales.
 2. **[Commands](AGENTS.md#commands).** Replace placeholders with the project’s setup, test, lint and build commands or procedures. Mark a check inapplicable only if the project has no corresponding tool or artifact.
-3. **Delivery.** Record the approved local base branch, what Foundry loads, its installed location and the server base URL. Document how to [verify the served revision](knowledge%20base/how-to/deploy-to-live.md#check-it-worked) and match any build identifier to its source revision. Obtain user approval before updating an installation.
+3. **Delivery.** Record the approved local base branch, what Foundry loads, its installed location and the server base URL. Confirm the local worktree directory and its links stay out of served content and release packages. Document how to [verify the served revision](knowledge%20base/how-to/deploy-to-live.md#check-it-worked) and match any build identifier to its source revision. Obtain user approval before updating an installation.
 4. **Test environment.** Record the approved world, host system, test roles and, for modules, the module ID to enable. If the world, roles or served build cannot be confirmed, mark the affected [live check](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md#steps) Pending with the reason and stop before that case.
 5. **Delegation.** [Check the native workflow](#set-delegation-scope) and record local restrictions.
 
@@ -38,7 +40,9 @@ Keep `architecture/`, `how-to/architecture/` and `principles/` together under `k
 
 ## Upgrade an existing package
 
-[Verify the stage](#verify-the-stage) and follow the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowledge-base.md) on a copy first. Preserve project facts, commands, approvals, notes and intentional overrides. Match **Delivery** and **Delegation** to the local field names and use those names in the [approval instructions](CODEX.md#delegation-approval). Add `/.worktree/` alongside existing root ignore rules if missing.
+[Verify the stage](#verify-the-stage) and follow the [upgrade procedure](../../../knowledge/how-to/upgrade-a-project-knowledge-base.md) on a copy first. Preserve project facts, commands, approvals, notes and intentional overrides. Match **Delivery** and **Delegation** to the local field names and use those names in the [approval instructions](CODEX.md#delegation-approval).
+
+Adopt the [worktree rule](AGENTS.md#hard-rules), [link setup](CODEX.md#link-an-external-worktree) and [cleanup](knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree) together. Preserve the project’s local worktree directory and branch rules. Match the directory in the instructions, root ignore rules, serving exclusions and packaging exclusions. Add `/.worktree/` alongside existing ignore rules for the default directory if missing. Leave existing checkouts and links untouched unless the user requests a backfill.
 
 Apply [note templates](knowledge%20base/INDEX.md#note-templates) to new records. On the populated copy, match existing templates, fields, status meanings, index sections and checks to the [authoring guide](knowledge%20base/how-to/write-notes.md). Preserve local formats, approvals, historical evidence and stricter checks. Reconcile differences before adopting new checks. A new default never changes an existing record's status or verification date. Test both a new note and existing records through the local index.
 

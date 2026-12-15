@@ -45,13 +45,25 @@ The [planner and architect chats](.codex/config.toml) share GPT-6.3 Astra, `high
 
 ## Task checkouts
 
-For edits, inspect the chat’s assignment and `git worktree list`. Reuse the assigned worktree at its current path. If detached, verify its base revision and create the agreed task branch there. For a new task, follow the [worktree rules](AGENTS.md#hard-rules). For the project default, set `task_name` and `base_branch` to the agreed values and run this command from the main checkout.
+The planner or architect checks the chat’s assignment and `git worktree list` before edits or delegation. Reuse the assigned worktree at its current path. If setup is outside the assignment, use an authorized checkout or report the gap before any writes. Builders and reviewers leave checkout setup to the coordinator.
+
+For an assigned detached checkout, verify its base revision and create the agreed task branch there. For a new worktree, follow the [worktree rules](AGENTS.md#hard-rules). For the project default, set `task_name` and `base_branch` to the agreed values and run this command from the main checkout.
 
 ```bash
 git worktree add -b "task/${task_name}" ".worktree/${task_name}/" "${base_branch}"
 ```
 
-When Codex Desktop mandates its own location, create the worktree under `$HOME/.codex/worktrees/<name>/<repo>`, attach it to the chat with `attach_worktree` and confirm the assignment. Verify the absolute root, exact branch, base revision and local changes. The assignment determines the branch, regardless of prefix.
+When Codex Desktop mandates its own location, create the worktree under `$HOME/.codex/worktrees/<name>/<repo>`, attach the real checkout to the chat with `attach_worktree` and confirm the assignment. Verify the absolute root, exact branch, base revision and local changes. The assignment determines the branch, regardless of prefix.
+
+### Link an external worktree
+
+The coordinator creates the IDE link for each new external worktree, including a separate architecture review checkout. Run these steps from the main checkout.
+
+1. Identify the main checkout and assigned worktree in `git worktree list`. Set `root` to the verified absolute task root and `name` to the single task directory name (Desktop’s `<name>`). Confirm `.worktree` is excluded from served content and release packages. Git ignore rules alone do not ensure this.
+2. If `.worktree` is absent, create it with `mkdir -- .worktree`. Require a real directory, never a symlink. Set `link=".worktree/$name"` and confirm `git check-ignore -- "$link"` lists the intended path.
+3. If the entry is absent, use `ln -sT -- "$root" "$link"` (GNU `ln`). Leave existing entries in place, including dangling links. Require `test -L "$link" && test "$link" -ef "$root"`. Reuse a matching link. Stop and report conflicts or failed checks without replacing anything.
+
+Keep the link local until the [worktree is released](knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree).
 
 ## Delegated work
 

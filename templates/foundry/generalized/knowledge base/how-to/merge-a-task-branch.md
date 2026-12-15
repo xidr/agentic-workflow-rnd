@@ -1,6 +1,6 @@
 ---
 title: "Merge a task branch"
-updated: 2026-12-13
+updated: 2026-12-15
 tags: [procedure, git, deploy, workflow]
 status: draft
 source: Foundry generalized template, AGENTS.md delivery rules at the installed revision
@@ -27,7 +27,15 @@ TODO: unverified in this project. Record the checked revision, outcome and remai
 
 Compare `git rev-parse HEAD` in the base checkout with the verified commit. For a directly served checkout, continue at [verify the installation](deploy-to-live.md#check-it-worked). For a separate installation, [deploy](deploy-to-live.md) only with its own approval. Report merge, installation and live results separately.
 
-Release only this task’s merged branch and clean worktree after confirming the path, branch and that the chat has moved away. Leave the push to the user.
+Leave the push to the user. Keep the worktree and its local link while the chat still uses them.
+
+### Release a worktree
+
+Release only this task’s merged branch and clean worktree after the chat has moved away. A merge alone never retires a link. From the main checkout, follow these steps.
+
+1. Confirm the real task path (`root`) in `git worktree list` and verify the branch and clean status with `git -C "$root" status --short --branch`.
+2. For an external checkout with a [local link](../../CODEX.md#link-an-external-worktree), verify the parent directory and the link against `root` before release. Record its path (`link`) and exact `readlink -- "$link"` value. Stop and report any conflict. Skip link handling for a local checkout or an absent entry.
+3. Follow the host’s release procedure or use `git worktree remove "$root"` for a Git-managed checkout. Only after successful removal, use `unlink -- "$link"` on the recorded link if `.worktree` is still a real directory, the entry is still a symlink with the same target and the checkout path is gone. On failure or mismatch, leave the entry alone and report it.
 
 ## If it goes wrong
 

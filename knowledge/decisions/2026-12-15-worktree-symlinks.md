@@ -14,6 +14,8 @@ The [project-local default](2026-12-07-project-local-worktrees.md) lets maintain
 
 On 2026-12-15 the user approved [local symlinks](../../AGENTS.md#hard-rules) for new external worktrees in this repository and a one-time backfill of the 18 missing links. The [environment requirements](2026-12-12-worktree-requirements.md) still govern the real checkout and its assignment.
 
+The user also requested this rule for the [generalized Foundry template](../../templates/foundry/generalized/AGENTS.md#hard-rules) on 2026-12-15. Either coordinator can prepare a checkout there. The [setup guide](../../templates/foundry/generalized/SETUP.md#upgrade-an-existing-package) asks maintainers to preserve local paths and exclude links from served content and releases. The backfill applies only to the maintainer repository.
+
 ## Alternatives considered
 
 Moving the checkout would break Desktop’s location requirement. Relying on occasional manual links left most tasks out of the project tree.
