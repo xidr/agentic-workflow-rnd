@@ -33,7 +33,7 @@ Leave the push to the user. Keep the worktree and its local link while the chat 
 
 Release only this task’s merged branch and clean worktree after the chat has moved away. A merge alone never retires a link. From the main checkout, follow these steps.
 
-1. Confirm the real task path (`root`) in `git worktree list`. Verify the branch and check for local work with `git -C "$root" status --short --branch --ignored`. Inspect ignored entries (`!!`), including directory contents, for local settings or evidence. Release only when the checkout is clean and all ignored content is disposable. Stop if anything needs preservation or its purpose is unclear.
+1. Confirm the real task path (`root`) in `git worktree list`. Verify the branch and check for local work with `git -C "$root" status --short --branch --ignored --untracked-files=normal`. Inspect ignored entries (`!!`), including directory contents, for local settings or evidence. Release only when the checkout is clean and all ignored content is disposable. Stop if anything needs preservation or its purpose is unclear.
 2. For an external checkout with a [local link](../../CODEX.md#link-an-external-worktree), verify the parent directory and the link against `root` before release. Record its path (`link`) and exact `readlink -- "$link"` value. Stop and report any conflict. Skip link handling for a local checkout or an absent entry.
 3. Follow the host’s release procedure or use `git worktree remove "$root"` for a Git-managed checkout. Only after successful removal, use `unlink -- "$link"` on the recorded link if `.worktree` is still a real directory, the entry is still a symlink with the same target and the checkout path is gone. On failure or mismatch, leave the entry alone and report it.
 

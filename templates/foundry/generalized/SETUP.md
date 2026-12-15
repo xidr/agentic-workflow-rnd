@@ -12,7 +12,7 @@ Open the staged [agent instructions](AGENTS.md). Follow the knowledge index to s
 
 From [CODEX.md](CODEX.md), follow the [Planner](CODEX_PLANNER.md) and [Architect](CODEX_ARCHITECT.md) routes and the delegated instructions. Confirm the user carries the [manual handoff](AGENTS.md#hard-rules) both ways. Follow the [native role table](CODEX.md#native-subagents) to six profiles in `.codex/agents/`. Check each assignment against the installed workflow and [chat defaults](CODEX.md#models-and-auto-compaction). From the template checkout, run `python3 tools/check-codex-roles.py "$stage"` with Python 3.11 or later. This offline check requires no delegate launch.
 
-Follow [task checkouts](CODEX.md#task-checkouts) from both workflows. Check that the stage includes `/.worktree/` in `.gitignore`. On a disposable copy, verify a new external link, reuse of a matching link, refusal to overwrite a conflict, detection of ignored local evidence and [cleanup after release](knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree).
+Follow [task checkouts](CODEX.md#task-checkouts) from both workflows. Check that the stage includes `/.worktree/` in `.gitignore`. On a disposable copy, verify a new external link, reuse of a matching link, refusal to overwrite a conflict and [cleanup after release](knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree). Set `status.showUntrackedFiles=no` on the copy and confirm the release check still shows an ignored file and an ignored directory containing local evidence.
 
 ## First use
 
