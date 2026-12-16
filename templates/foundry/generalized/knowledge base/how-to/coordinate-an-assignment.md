@@ -17,7 +17,13 @@ Use this route from either [project workflow](../../AGENTS.md#available-workflow
 
 ### Establish the mandate
 
-1. [Refresh and recover](refresh-and-recover.md). Identify the one accountable coordinator. The Architect leads investigation, audits, design, documentation and refactoring strategy. The Orchestrator (Planner) owns implementation, including design discoveries, documentation, verification and authorized delivery. Neither delegates to the other.
+1. [Refresh and recover](refresh-and-recover.md). Identify the one accountable coordinator. The Architect leads investigation, audits, design, documentation and refactoring strategy. The Orchestrator (Planner) owns implementation, including design discoveries, documentation, verification and authorized delivery. Neither delegates to the other. For exchanges between chats, verify the user’s direction and permission for the channel, content and recipient. Recheck before sending or releasing a queued message, on receipt and before use. If contact or authority is uncertain, hold affected transfers and dependencies.
+
+   - **Advice.** Reproduce the fact from permitted primary evidence and retain contrary evidence. Advice alone cannot satisfy a required review.
+   - **Separate consultation.** When requested by the user or required locally, the Orchestrator gives the user the [question](architecture/run-the-architect.md#architect-prompt) to take to the Architect. The user brings the [answer](architecture/resolve-a-planner-architecture-question.md#return-message) and any changed limits back. The Orchestrator keeps the feature plan, checkout and implementation. [Recheck both exchanges](architecture/run-the-architect.md#resume-planning) against the current mandate and evidence.
+   - **Separate work.** The user assigns each owner an outcome, authority, resources, permitted exchange and stopping point. Each owner directs and reconciles its own delegates and obtains its own required reviews.
+   - **Succession.** One verified successor [recovers the assignment](refresh-and-recover.md#recover-the-assignment) across all runs. Confirm exclusive ownership and reconcile earlier effects before proceeding.
+
 2. Identify the user request or approved source, who granted what and when, amendments, exclusions, stops and expiry. Distinguish authority to investigate, document, implement, run checks, access a world and deliver. Record the intended outcome, callers, success criteria and priorities in the [smallest useful record](manage-a-roadmap.md#choose-the-smallest-useful-record). A coordinator's summary cannot extend a grant.
 3. Before editing, show a concise plan with the target, changes, bounded steps, verification and destination. Respect explicit checkpoints. Within an authorized outcome proceed through the first batch and later eligible phases without asking again. Keep [delivery approval](merge-a-task-branch.md) separate.
 
@@ -40,7 +46,12 @@ At intake, on return and immediately before each dependent transition (including
 
 1. **Authority.** Does this grant cover the action, target, phase and actual effects? Confirm ownership, review pauses and outstanding attempts. Observe explicit order and stopping points.
 2. **Inputs.** For each prerequisite verify the producer's result, caller, tested inputs, environment, evidence and required review. A phase exit is required when the dependency says so. A later compatibility check need not prevent an earlier bounded pilot.
+
+   For a required duty assigned elsewhere, derive the expected checks from your mandate and callers. Use a permitted source independent of the other owner’s selection. Confirm it covers every relevant launch route, owner, run, child, rerun, cancellation, withdrawal and late effect up to the point of use. If coverage is incomplete, hold that dependency and continue only independent eligible work.
+
 3. **Risk.** Resolve blocking findings and relevant unknowns. A newer failure reopens the affected checks and their dependents even across closed phases. Retain the old evidence as history. Reuse an unaffected pass only with demonstrated equivalent inputs.
+
+   For example, another team’s signed pass at H can omit a failed child or a later failed rerun at H. A local pass cannot clear that finding. Once the responsible owner or verified successor has resolved it with the required fresh review, recheck the complete evidence and your own dependencies.
 
 Take the first eligible action. Record the missing condition for any blocked step. For example, an approved pilot can proceed to two named callers after the required evidence passes. A third caller outside that scope needs a decision. A completed design phase alone cannot start the pilot.
 
