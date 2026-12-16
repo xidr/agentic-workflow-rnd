@@ -8,7 +8,7 @@
 
 - **Owner and inputs** — One maintainer planner in the existing `codex/delegation-execution` worktree. The preparation baseline is `ea5a0684d14ca6687012f77c7f3a4d4c9d6530ba`, the closed DI-01 checkpoint. The [reviewed findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03` use `e040df5` for the template and rules, unchanged from local `main` at `fd7da6f`. Keep evidence revisions separate from the current checkout.
 - **Mandate** — On 2026-12-16 the user requested this plan, fresh Difficult challenge and a handover to one new chat. The current mandate covers preparation only. The design run requires a separate user launch. DI-01 is closed. No earlier trial, observer or operating grant carries forward.
-- **Current position** — The seven phases are drafted. Verification and independent review of the plan remain open. No design phase has started.
+- **Current position** — Fresh Difficult review of `302e896` found gaps in evidence retention and recovery. The checkout comparison matched. Verification and independent review of the correction remain open. No design phase has started.
 - **Next** — Complete [preparation](#preparing-di-02) and stop for the [manual handover](#handover-for-di-02). Only the user-appointed successor may begin [P1.1](#phase-1-operating-contract) after reconciliation.
 
 ## Goals and completion criteria
@@ -76,7 +76,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 - [ ] P4 Show what information must survive context loss and how to resume exactly once when possible.
   - [ ] P4.1 Compare a bounded brief, isolated research, a shared checkpoint and larger context on the same task. Evaluate what to retain, summarize, reread or discard. Separate client settings, effective capacity, model choice, total cost and quality. State what evidence could justify changing defaults.
   - [ ] P4.2 Specify the smallest durable record and its reader. Reconcile intent, owner, authority, actual revision, reviewed range, outstanding delegates, effects, holds and next step against independent evidence. Cover a write pause that prevents saving the latest update.
-  - [ ] P4.3 Walk through compaction, interrupted checkpointing, operator handover and a stale instruction to commit work already committed. Show readback, handling of conflicts and late effects, recovery from missing evidence and limits on automatic restart. Keep private details out of portable records.
+  - [ ] P4.3 Walk through compaction, interrupted checkpointing, operator handover and a stale instruction to commit work already committed. Show readback, late effects and limits on automatic restart. Keep private details out of portable records.
+  - [ ] P4.4 Revisit the [V8 wait case](knowledge/decisions/2026-12-16-delegation-findings.md#v8-what-actually-resumed). An answer can arrive before the wait begins or after authority changes. Show how to recover a missed answer, verify its source and recheck later events. A current answer advances eligible work once. Duplicates, superseded replies and withdrawals cannot authorize another action.
 
 ### Phase 5. Template specification
 
@@ -111,7 +112,11 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 **Receiving planner.** Begin read-only. Verify the user's appointment, prior release, exclusive owner and current authority. Match the physical worktree, branch and initial HEAD to the supplied receipt. Check [current maintainer instructions](CODEX.md#continuing-in-another-session), history, local changes, pending operations, reviews, delegate status and effects against [Resume here](#resume-here). If the transfer, current limits or outstanding effects cannot be reconciled, stay read-only, launch nothing and report the gap. A clean checkout alone cannot establish release.
 
-After successful reconciliation update the mandate, record the starting revision and begin [P1.1](#phase-1-operating-contract). On later recovery compare the latest checkpoint with actual progress since that revision. Recompute the first eligible action. Preserve completed work and never repeat the launch, a commit or a delegation on a stale instruction. At closure report the verified final revision, review outcome, gaps and release without creating a further commit. Keep `PLAN.md` out of delivery.
+On first launch, once reconciled and free to write, update the mandate, record the starting revision and begin [P1.1](#phase-1-operating-contract).
+
+**After any interruption, compaction or wait**, begin read-only and repeat the intake checks against the latest verified state. Keep the original receipt as the starting point. Reconcile later progress, ownership, current authority, withdrawals, pending decisions, attempts, effects and reader pauses even if HEAD is unchanged. Apply the same holds on uncertainty. Honor any write pause through the last required comparison. Recompute the first eligible action and take it once. Never repeat a launch, commit or delegation on a stale instruction.
+
+**Closure and retention.** Obtain independent review of the local closure commit, resolve any findings and compare the checkout. Report the verified final revision, review outcome, gaps and release in the response. Keep `PLAN.md` on this branch and out of delivery. Before any future removal, transfer remaining obligations and evidence to an approved surviving record and verify that readers can reach it. DI-02 authorizes neither removal nor delivery.
 
 ## Closed DI-01 record
 
