@@ -8,8 +8,8 @@
 
 - **Owner and inputs** — The user appointed this maintainer planner as sole successor on `codex/delegation-execution`. Implementation starts at reviewed `096e42cc073ce6155a33751b8668b040a904698d`. The [DI-02 proposal](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) matches `e25800f`. Starting rules, profiles, checks and templates match local `main` at `fd7da6f`.
 - **Mandate** — On 2026-12-16 the user authorized DOC1–DOC3 in order through verified local implementation, including this plan, offline checks and local commits. Use a fresh independent Difficult reviewer for every commit, including corrections and progress. Resolve all findings before advancing. Stop locally after review or report a blocker requiring the user. Keep [scope and exclusions](#implementation-scope) in force.
-- **Current position** — DOC1.1–DOC1.3 are ready for final verification on `096e42c`. Both coordinator routes lead to the writer check. The walkthrough distinguishes an unsent write from a queued effect, denied access from denied disclosure and a returned verdict from release of the shared pause.
-- **Next** — Complete DOC1.4. Compare the tested files with the index and committed tree. Verify the committed layouts and independently review the actual range. Reconcile any active review and its comparisons before writing. DOC2 waits for resolution.
+- **Current position** — DOC1 passed at `3bd9f0d`. [Implementation evidence](#implementation-evidence) records the verified range, checks and review. DOC2 and DOC3 remain open.
+- **Next** — Verify and independently review this progress update. Check history and reconcile any review pause before editing. Once clear, continue with [DOC2](#batch-2-recovery-and-late-answers) under the existing mandate.
 
 ## Intended outcome
 
@@ -41,11 +41,11 @@ DOC1, DOC2 and DOC3 are the authorized maintainer batches. B1 and B2 below refer
 
 ### Batch 1. Dispatch and supervision
 
-- [ ] DOC1 Make current restrictions visible at each assignment decision (A3, A4). Start only after the [scope checks](#implementation-scope).
+- [x] DOC1 Make current restrictions visible at each assignment decision (A3, A4). Start only after the [scope checks](#implementation-scope).
   - [x] DOC1.1 In [CODEX.md](templates/foundry/generalized/CODEX.md#native-subagents) step 2 distinguish permission to read from permission to return cached material. In [Review safeguards](templates/foundry/generalized/CODEX.md#review-safeguards) explain the shared write pause from before the first baseline until all readers, including optional ones, are accounted for and every comparison is resolved.
   - [x] DOC1.2 At [Architect assignment](templates/foundry/generalized/CODEX_ARCHITECT.md#assign-and-verify-work) steps 2–3 and [Orchestrator assignment](templates/foundry/generalized/CODEX_PLANNER.md#build-and-verify-a-batch) step 2 link directly to the [dispatch condition](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#before-a-consequential-action) and [per-write check](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#check-before-each-write). Cover first, corrective and finish assignments. Preserve direct authorized Architect drafting, separate launch and edit intent, exclusive builder writes and fresh independent review.
   - [x] DOC1.3 Add and walk the paired [writer and reader cases](knowledge/decisions/2026-12-16-persistent-mode-design.md#the-second-write). A working route with unchanged authority permits one eligible action. An absent route blocks dispatch. Loss of access or withdrawal before the next check blocks the next affected write. Account separately for an already queued effect. Reject a restricted fetch or cached return. One missing reader keeps even progress and corrections paused despite a clean diff. Release only after the last reconciliation.
-  - [ ] DOC1.4 Complete [batch verification and review](#batch-verification-and-review). Reject implied permission or a promise of enforcement. Reverse the three dispatch edits and their paired checks together if needed.
+  - [x] DOC1.4 Complete [batch verification and review](#batch-verification-and-review). Reject implied permission or a promise of enforcement. Reverse the three dispatch edits and their paired checks together if needed.
 
 ### Batch 2. Recovery and late answers
 
@@ -77,6 +77,12 @@ Apply this checklist at the final step of **each** authorized batch and to every
 | Review | Record the parent, tested commit, checks by layout, findings and gaps. Follow [delegated work](CODEX_GENERAL.md#delegated-work). Pause checkout writes during review through the final comparison. Resolve findings, recheck affected paths and obtain a new review for each corrective commit. Reopen dependent steps after material changes. A missing check or unresolved blocker keeps the batch open. |
 
 Check off steps as completed and each batch only after verification, commit and review. Independently review progress-only commits here too. Before reversing shared edits account for later dependencies, preserve evidence and unrelated work, and verify and review the revised result. At the authorized local stop report what passed, remaining holds and the exact reviewed revision. No switch to a receiving project follows. Keep `PLAN.md` on this branch and out of delivery. Before any future removal transfer remaining duties and evidence to an approved surviving record and verify access.
+
+## Implementation evidence
+
+Checks below are offline with Git 2.47.3 and Python 3.13.5. For each content change compare the working files, staged diff and committed tree. Check both coordinator routes from installed `AGENTS.md` and the knowledge index, the role profiles, approvals, applicable architecture questions and refusal cases. Use the [batch checks](#batch-verification-and-review) in fresh generalized, system and module layouts. Record the last progress review and checkout comparison in the final report.
+
+**DOC1 · `096e42c` → `3bd9f0d`.** The tested diff and committed files matched. Role checks (six maintainer, seven Foundry), role regressions and note suites passed. Each working and committed layout passed inventory including hidden files, navigation, authoring, plan and three invalid-plan checks. Both workflows withheld dispatch without current limits. The cases distinguished a queued effect from the next write, separate fetch and return rights and a missing optional reader from a settled review. A fresh Difficult reviewer followed both routes before the diff and reported no findings. The checkout comparison matched. No working builder route or runtime control was established.
 
 ## DI-02 design record
 
