@@ -6,7 +6,7 @@ status: proposed
 
 # Which delegation can survive interruption?
 
-**Keep one responsible coordinator and fresh native agents for eligible work.** A reviewer can finish and still be wrong. A replacement can duplicate work even when Git is clean. The decisive evidence is whether the next owner can identify every attempt, stop its effects and verify the answer.
+**Keep one responsible coordinator and fresh native agents for eligible work.** A reviewer can finish and still be wrong. A replacement can duplicate work even when Git is clean. The decisive evidence is whether the next owner can identify every attempt, stop its effects and verify the answer. See the [ten proposed Foundry adjustments](#proposed-foundry-adjustments).
 
 | Goal | Recommendation | Remaining test |
 |---|---|---|
@@ -23,6 +23,25 @@ This is a design recommendation for the [investigation](2026-12-16-delegation-in
 Inputs on 2026-12-16 were `e040df588b970be352ecb6dc3a23d3fa22e4b7db` on `codex/delegation-execution` and its unchanged template and rules from `fd7da6f`. Preparation ended at `1a0990b`. Public documentation describes available designs. An installed client, account or project can differ.
 
 ## Decision
+
+### Proposed Foundry adjustments
+
+**Keep the current native workflow. Start by making supervision easier to verify.** These ten proposals apply to the shared Foundry template. Priorities reflect the consequence of a mistake. Each proposal needs a decision on whether the current instructions already suffice, a clarification would help or a capability is missing. The [N1 results](#n1-observed-results) support the readers' interpretation of supplied histories. They leave enforcement, speed and recovery by another owner open.
+
+| Proposal | Priority | What to improve and how to judge it |
+|---|---|---|
+| A1 · Supervision | Critical | Give both coordinators one worked example of [tracking an operation](#minimal-supervision-contract) from verified intent through launch, stop, actual effects and release. A successor must distinguish a new attempt from a duplicate of the original. |
+| A2 · Delegate reports | High | Use a [short report with matching structured fields](#what-a-result-must-tell-the-next-reader). Distinguish process state, evidence, verdict, findings and remaining obligations. A completed review with a blocking finding must hold the caller. |
+| A3 · Builder safeguards | Critical | Surface the [current restrictions check](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#check-before-each-write) at assignment time. Identify how the sole writer learns of withdrawals between edits. Withhold dispatch if that route is unavailable. Written guidance alone cannot supply it. |
+| A4 · Parallel readers | High | Explain when independent evidence questions can share a stable snapshot and [one write pause](../../templates/foundry/generalized/CODEX.md#review-safeguards). Check every reader before release. Leave concurrency optional while its benefit is uncertain. |
+| A5 · Separate chats | High | Add a [choice between a native reader, consultation and independent assignment](#d3--when-would-another-chat-earn-its-cost). Specify the outcome, owner, allowed exchange and stop. Preserve user-mediated consultations and require explicit user direction for new chats. |
+| A6 · Teams of agents | High | Define the [evidence each coordinator owes](#matched-comparison) when both have delegates. Each owns its own team. The receiving coordinator must catch a missing or failed child behind a passing summary before using the result. |
+| A7 · Persistent recovery | Critical | Show how to use the [existing checkpoint](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#resume-here) to recover open attempts, holds, partial edits and the next eligible action. Keep private receipts in approved channels outside the checkout. Avoid a second progress log. |
+| A8 · Context management | Medium | Explain when an independent investigation merits its own context. Measure repeated reading, lost obligations and handoff costs. Evaluate [compaction settings](#independent-context-recommendation) separately. |
+| A9 · Simpler instructions | High | Trace one ordinary assignment and one failed review from both coordinator entry points. Keep each shared rule in [one home](../principles.md#give-each-subject-one-authoritative-home) and link it from the role guides. Check that the shorter routes still surface every approval and stop. |
+| A10 · Verification | High | Extend the [existing checks](../how-to/verify-a-knowledge-base-change.md#check-persistent-coordination) with repeatable success and failure cases for handoffs, interruption and upgrades. Preserve local restrictions and unresolved attempts through rollback. |
+
+**Defaults to retain.** Keep the Architect and Orchestrator, seven native Foundry profiles, existing tiers, fresh independent review of batches and corrections, current approval boundaries, the 192,000-token main threshold and client-managed delegate context. Retain the maintainer's six-role workflow separately. Reconsider a CLI launcher, hybrid or service only for a demonstrated gap that it can close. Adoption requires a separate decision.
 
 ### D1 · Which execution routes qualify?
 

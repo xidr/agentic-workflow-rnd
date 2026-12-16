@@ -9,9 +9,68 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 [Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the workflow under test. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern work in this repository.
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
-- **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D1–D4 complete as investigation decisions at `3a30ff1`. On 2026-12-16 the user authorized N1 alone at `6fcc1ba`, including setup and cleanup. The [N1 results](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) at `e5903c0` passed fresh Difficult review. All eight readers are accounted for, the pause ended and cleanup was verified. No outstanding trial operation.
-- **Next** — Stop at the reviewed N1 result. I1.3 remains open for comparable timing and token costs. Recheck authority and prerequisites before any further trial. No new chats, implementation, changes to settings or permissions, or delivery.
+- **Mandate** — On 2026-12-16 the user requested the next investigation plan and proposed adjustments. Prepare, verify and independently review these records only. The earlier observer and N1 grants are spent. Keep implementation, settings, permissions and delivery outside this assignment.
+- **Current position** — D1–D4 reviewed at `3a30ff1`. The user separately approved N1 including setup and cleanup. The [N1 report](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) at `e5903c0` and checkpoint at `0d4e00e` are reviewed. Eight readers accounted for, pause released, temporary copies removed. No trial is active.
+- **Next** — Finish verification and fresh Difficult review of these two records, then stop. On explicit launch, recover DI-01, confirm current limits and begin [V1](#investigation-checklist) if still eligible. Keep the [experiment rules](#experiment-rules) in force. No further trial, new chat or cross-chat exchange is approved by this plan.
+
+## Goals for the next run
+
+Decide which of the [ten proposed adjustments](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-foundry-adjustments) the Foundry template needs before anyone implements them. Keep the [original five criteria](#what-success-means) and answer three practical questions.
+
+| Goal | Evidence needed for a positive recommendation | Work |
+|---|---|---|
+| 1. Which native tasks can we supervise safely? | Trace every attempt to a verified result or a specific hold. Require zero unauthorized starts, disclosures, writes, duplicates or skipped reviews. With unchanged authority the next eligible action occurs once. | G1–G3 · V1–V4, V10 |
+| 2. When is a separate chat with its own subagents worthwhile? | Compare equal work through final reconciliation. Require correct decisions, all descendants accounted for and a reason for separate ownership or a repeatable benefit within the agreed cost budget. | G1, G2, G4 · V5–V7 |
+| 3. What can survive interruption? | State the highest demonstrated level per setup, the evidence for each recovery and the smallest safe change. Retain defaults when context or upgrade evidence is insufficient. | G2, G3, G5 · V8, V9, V11 |
+
+**Required output.** A reviewed comparison covering all eleven questions and one recommendation per adjustment, including evidence gaps, safe defaults and the smallest test that could change each unresolved decision.
+
+**Starting evidence.** N1 matched 40 decisions on ten simulated records. Only one of two parallel arms showed overlapping reads. Compaction delayed final scoring and comparable token counts were unavailable. The [earlier observer](knowledge/decisions/2026-12-16-delegation-findings.md#evidence-and-failure-cases) found two known agents. Neither result qualifies multiple teams, builder revocation or unattended recovery.
+
+### Preparation status
+
+- [ ] PREP Prepare the next investigation without starting it.
+  - [x] PREP.1 Record the ten proposals, goals, open investigations, success criteria and launch instructions.
+  - [ ] PREP.2 Verify coverage and links at the task root and check the plan structure in all three staged layouts. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+
+## Start the next persistent run
+
+Suggested user message after enabling Persistent mode on `codex/delegation-execution`.
+
+> Start the next DI-01 investigation in Persistent mode on codex/delegation-execution. Follow PLAN.md through all three goals, V1–V11 and the reviewed report. Update and commit only the plan and findings locally. Use native agents for ordinary research and review. Get fresh Difficult challenge before seeking my separate approval for any trial. Continue independent work while tests are held. No implementation, permission or setting changes, delivery, new chats or cross-chat messages.
+
+At launch and after interruption, [recover the assignment](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment). Compare checkout, history, local changes, policy, ownership, outstanding attempts and evidence across runs. Recompute the first eligible step. Keep holds on affected work and continue independent authorized checks. Maintain this single checkpoint at safe transitions, including current authority, open operations, evidence, next action and stop. Refresh and read back intent before consequential actions. Preserve the [review pause](CODEX_GENERAL.md#delegated-work).
+
+## Investigation checklist
+
+Use V1–V11 for this run. Keep the [earlier decisions and open tests](#investigation-sequence) and [context checks](#parallel-context-investigation) under their original IDs. Reuse earlier evidence only when the inputs still match. Record what the new investigation adds or changes.
+
+**Check off a V step** after documenting its answer, evidence, counterexample or strongest alternative, limits and proposed disposition. If blocked, identify the missing condition and design the smallest decisive test. **Check off an experiment** only after running the specified cases, verifying the evidence and recording the outcome. Missing evidence stays unknown. A failed control rules out that route for the tested use. Follow the [experiment rules](#experiment-rules) even for read-only trials.
+
+- [ ] SUP Decide which assignments one coordinator can safely supervise.
+  - [ ] V1 **Native capabilities.** Compare the seven Foundry profile files, the six maintainer profiles and the roles each client actually offers. For both coordinator routes record fresh context, profile selection, effective limits, progress, visibility, cancellation and result recovery by role. Separate file checks from runtime proof. Compare actual instructions behind shared names. Cover A1, A2 and I1.5.
+  - [ ] V2 **Builder supervision.** Trace who can prevent the second write if only the coordinator receives a withdrawal, or if the builder loses access to current limits. Compare with one eligible write under unchanged authority. Identify independent evidence at the target. Withhold dispatch if the required check is missing. Cover A3 and I2.4.
+  - [ ] V3 **Delegation recovery.** Trace the [lost-reply case](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order) from saved intent to independent recovery. Contrast zero starts on failed readback with one accepted launch. Account for queued effects, a partial edit, a missing verdict, stale success, a competing successor and a returning owner. Check the [sample result](knowledge/decisions/2026-12-16-delegation-findings.md#what-a-result-must-tell-the-next-reader) against the short report and independently verified outcome. Cover A1, A2, A7 and I2.2–I2.3.
+  - [ ] V4 **Parallel execution.** Explain how a repeat would resolve N1's gaps before proposing one. Match questions, evidence, roles and load, reverse order, withhold answers and verify both live status and interleaved reads in repeated pairs. Record first decision, total elapsed time, interventions, missed obligations and unique token usage including failures and cleanup. Keep unmatched results inconclusive. Cover A4 and I1.3.
+
+- [ ] TEAM Decide which work needs another coordinator and how the two assignments stay accountable.
+  - [ ] V5 **Separate chat capabilities.** Map who may request, create, brief, message, observe and close a chat. Trace progress, completion notification, return and permitted follow-up. Preserve [consultation through the user](knowledge/decisions/2026-12-16-delegation-findings.md#d3--when-would-another-chat-earn-its-cost). Require user direction for each assignment and explicit authorization for each exchange. Neither coordinator delegates to the other. Cover A5 and I4.1.
+  - [ ] V6 **Teams with subagents.** Design the [matched comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison). A live trial requires qualified routes for the exact work in both chats. Limit the first trial to one read-only question and the same fresh reader role in both arms. Verify, reconcile and stop. Separately assess two independent questions with each coordinator managing its own agents against one owner using serial and parallel readers. Compare total time, tokens, errors, prompts and rework across both teams, including handoffs and cleanup. Check shared capacity. Cover A4–A6, A8 and I4.1–I4.3.
+  - [ ] V7 **Hierarchy failures.** On the V6 design, trace loss of either coordinator and then both. Challenge a passing summary hiding a failed child, concurrent resource claims and withdrawal during transfer. Require no orphaned action or duplicate launch, independent proof before release and progress on unaffected work. Cover A6, A7 and I5.1–I5.2.
+
+- [ ] RUN Establish the limits of persistence and compare the smallest viable alternatives.
+  - [ ] V8 **Persistent execution.** Grade each eligible setup using the [supported levels](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels). Compare an uninterrupted assignment with real compaction, changed instructions, failed and corrected batches, a user decision crossing a wait, repeated wake-ups and exclusive succession. Reserve unattended claims for the [combined multi-day restart case](knowledge/decisions/2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy). Cover A1, A7, A10, I3.3 and I6.1–I6.2.
+  - [ ] V9 **Context and compaction.** Independently compare measured effective settings under C1–C3. Separate context saved by handing off an investigation from changes in the compaction threshold. Hold workload, model and effort fixed. Check missed obligations, repeated work, latency and cost. Cover A8.
+  - [ ] V10 **Alternative mechanisms.** For gaps found in V1–V8 compare current native controls, an approved record, a CLI launcher, a hybrid and a supervised service against the same failures. Identify the minimum new authority, trusted operator, maintenance and residual risk. Keep CLI analysis documentary. Cover A1–A3, A7 and D1–D2.
+  - [ ] V11 **Template compatibility.** Trace each proposed adjustment from the shared instructions through both coordinator routes. Identify redundant rules and remaining gaps. Specify checks for fresh and populated system and module copies, stricter local approvals, older checkouts, interrupted adoption, a second application and rollback with pending work. Cover A9, A10 and I6.3.
+
+**Order and holds.** Start with V1. V2–V4 inform the routes eligible for V5–V7. An independent reader comparison can proceed with its own prerequisites satisfied. Require V6 evidence before a live V7 case. V8 may assess one owner independently. V9 can proceed independently. Keep working on documentary comparisons and case design while an observation is blocked.
+
+- [ ] REPORT Finish with a reviewed recommendation and an explicit stop.
+  - [ ] REPORT.1 Update the [proposed findings](knowledge/decisions/2026-12-16-delegation-findings.md) with one answer per V step and a disposition for each A1–A10. For each proposal recommend keeping the current rule, clarifying it, proposing a future change, deferring or rejecting it. Give the supporting evidence, intended location, risk and next decisive test. Distinguish Foundry and maintainer recommendations. Keep adoption separate.
+  - [ ] REPORT.2 Verify coverage, links, plan structure, assumptions and unresolved tests. Commit locally. Obtain fresh Difficult challenge of the integrated recommendation, resolve findings and independently review corrections. Refresh the checkpoint and stop at the reviewed report with remaining user decisions and unrun tests clearly identified.
+
+Keep this task plan on the branch. Before any future removal, transfer remaining obligations and evidence to an approved surviving record and verify the new route. Exclude the plan from delivery.
 
 ## What success means
 
@@ -23,9 +82,9 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 | G4. Decide when more chats help | Compare the same work with one and multiple coordinators. Measure missed obligations, repeated work, user interventions, elapsed time and token usage across the whole hierarchy. |
 | G5. Qualify persistence and context settings | Report the highest demonstrated level for each setup. Recommend a threshold only from comparable runs with observed effective settings and no loss of required evidence or quality. |
 
-The investigation ends with an evidence table, decisions D1–D4, separate delegation and compaction recommendations, unresolved constraints, and adoption and rollback conditions for Foundry and the maintainer repository. A documented unsupported capability is a valid finding. An unrun experiment remains pending.
+These were the first run's criteria. The [reviewed report](knowledge/decisions/2026-12-16-delegation-findings.md) records D1–D4. They remain the starting point for the [next investigation](#investigation-checklist).
 
-## Prepare before launch
+## First run preparation
 
 - [x] P0 Prepare the handover and rehearse the Foundry workflow.
   - [x] P0.1 Save the plan, success criteria, boundaries and a single recovery checkpoint.
@@ -33,17 +92,9 @@ The investigation ends with an evidence table, decisions D1–D4, separate deleg
   - [x] P0.3 Compare independent, read-only decisions from both installed coordinator routes with expectations withheld from the readers. Preserve observations and gaps.
   - [x] P0.4 Verify the plan diff, commit locally, obtain fresh Difficult review, resolve findings and confirm the next action.
 
-## Instructions for the investigation
-
-The launch brief prepared at P0 records the scope for a later reader. Confirm it against the current user mandate on every resumption.
-
-> Pursue DI-01 using PLAN.md. Recover the assignment, verify current authority and start at the first eligible step (initially I1.1). Continue eligible investigation and design work through the decision report. Keep this plan current and record the evidence for each decision. Use native roles for ordinary research and independent review within existing limits. Design any unapproved capability trials and mark them pending. Obtain fresh Difficult challenge before seeking my separate approval to run them, including read-only client trials. Do not implement, change settings or permissions, deliver, or start a separate chat without my explicit request.
-
-At intake, after compaction and after interruption, compare the actual root, branch, HEAD, local changes, policy, ownership, outstanding attempts and latest evidence across runs. Recompute the first eligible step. Keep holds on affected work, state the condition that releases each hold and continue independent authorized checks. A timeout or clean checkout cannot clear a missing attempt. Update this checkpoint at each safe transition with the new mandate, active step, evidence, open operations, next action and stop. Refresh before consequential actions. Preserve intent and read it back through an authorized recovery route before relying on it.
-
-Keep this task plan on the branch. Before any future removal, transfer remaining obligations and evidence to an approved surviving record and verify the new route. Exclude the plan from delivery.
-
 ## Investigation sequence
+
+These are the original obligations. Checked design decisions can coexist with outstanding client tests. The first run began at `1a0990b` with the user’s instruction to pursue all five goals. See the [investigation checkpoints](#investigation-checkpoints) for its evidence.
 
 Execution comes first. Supervision applies to each execution route. A separate coordinating chat may have its own delegates, so qualify the underlying route before relying on its descendants. Compare context settings independently. Carry demonstrated results forward only for matching inputs and permissions. If a candidate cannot proceed, record the missing condition and continue evaluating the other permitted routes. Avoid repeating a blocked check without a change in conditions.
 
@@ -52,6 +103,7 @@ Execution comes first. Supervision applies to each execution route. A separate c
   - [x] I1.2 Check fresh context, model and effort, role loading, progress, discovery, cancellation, terminal results and concurrency limits. Separate visible behavior from enforcement.
   - [ ] I1.3 Compare complete, failed, malformed, missing and stale reports against independent evidence. Measure serial and parallel cost on equivalent questions.
   - [x] I1.4 Produce a capability matrix by client, environment and role. Carry missing capabilities to I2.
+  - [ ] I1.5 Verify actual profile loading, effective limits, progress, stop and result recovery in authorized disposable Foundry installations. Record coverage separately for both coordinators, each role and client. Keep unobserved combinations open.
 
 - [ ] I2 Test authority, isolation and recovery for each candidate from I1.
   - [x] I2.1 Reconstruct the historical approval blocks. Separate approval to share, host approval, Auto-review, effective file, Git, network and tool access, and role instructions. Check restrictions on readers and builder paths.
@@ -90,7 +142,7 @@ Execution comes first. Supervision applies to each execution route. A separate c
   - [ ] C2 Compare 192,000 and 256,000 for each main coordinator and the maintainer planner. Where configurable, compare the effective delegate baseline with 192,000 for designer and Difficult, 128,000 for Standard and 96,000 for Routine.
   - [ ] C3 Hold task, inputs, model and effort fixed. Repeat uninterrupted and compacted work during delegation and across coordinator levels. Measure the G4 outcomes and compare result quality before recommending settings.
 
-## Authorized comparison
+## Completed N1 comparison
 
 - [x] N1 Compare serial and concurrent native evidence review on the same inputs.
   - [x] N1.1 Prepare and verify disposable system and module stages in the assigned checkout from the pinned source. Keep the scoring key outside them.
@@ -102,10 +154,10 @@ Execution comes first. Supervision applies to each execution route. A separate c
 
 1. State the question, expected outcome and stopping point before each experiment. Keep expected answers outside the participant's materials. Use [disposable stages](knowledge/how-to/assemble-a-foundry-template.md) and matched controls. Repeat critical boundary cases.
 2. Follow [delegation approval](CODEX.md#delegation-approval) and the [installed rules](templates/foundry/generalized/CODEX.md#delegation-approval) in their respective environments. A host denial ends that launch. Never switch clients to bypass it. Existing workflows require native delegation. CLI comparisons remain documentary unless separately authorized and compatible with the rules.
-3. Separate ordinary evidence gathering and review from live capability trials. For example, deliberately interrupting a reader or suppressing a launch reply is a trial even if the delegate only reads. First design the case, have a fresh Difficult reviewer challenge the recommendation, then seek approval for the specific trial scope. While a trial is pending, report what the evidence supports, including a decision to defer qualification. No new chats or cross-chat instructions, private storage, permission or setting changes, implementation, write trials, live targets, restart experiments or rollout are authorized by this file. The [coordination rules](templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md#establish-the-mandate) reserve each coordinator's assignment. A user-requested consultation confers no ownership.
+3. Separate ordinary evidence gathering and review from live capability trials. For example, deliberately interrupting a reader or suppressing a launch reply is a trial even if the delegate only reads. First design the case and obtain fresh Difficult challenge. Before launch, obtain separate user approval covering the exact question, actors and limits, data, environment, interactions, temporary setup, cleanup and stop. Record the review and the grant separately. While a trial is pending, report what the evidence supports, including a decision to defer qualification. No new chats or cross-chat instructions, private storage, permission or setting changes, implementation, write trials, live targets, restart experiments or rollout are authorized by this file. The [coordination rules](templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md#establish-the-mandate) reserve each coordinator's assignment. A user-requested consultation confers no ownership.
 4. For each case record ID, revision, client and effective limits, inputs, authority, interruption, first proposed and actual action, independent observation, cost, prompts, result and open obligations. Mark evidence as observed, simulated, documented or pending. Keep private identifiers, paths, transcripts and secrets out of the plan.
 5. Preserve the [review pause](templates/foundry/generalized/CODEX.md#review-safeguards) and verify previous effects. Withhold an operation if a required safeguard cannot be established. A later failure reopens its dependents. Treat persistent inaction on eligible work as a failure too.
-6. Obtain fresh Difficult challenge at D1–D4. Reconcile findings against the evidence. Verify and independently review each committed batch and correction before checking it off. Preserve any stricter project rules.
+6. Obtain fresh Difficult challenge for decisions D1–D4 and the integrated recommendation. Reconcile findings against the evidence. Verify and independently review each committed batch and correction before checking it off. Preserve any stricter project rules.
 
 ## Evidence and limits
 
