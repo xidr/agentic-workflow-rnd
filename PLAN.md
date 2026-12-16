@@ -8,8 +8,8 @@
 
 - **Owner and inputs** — One maintainer planner in the existing `codex/delegation-execution` worktree. The preparation baseline is `ea5a0684d14ca6687012f77c7f3a4d4c9d6530ba`, the closed DI-01 checkpoint. The [reviewed findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03` use `e040df5` for the template and rules, unchanged from local `main` at `fd7da6f`. Keep evidence revisions separate from the current checkout.
 - **Mandate** — On 2026-12-16 the user requested this plan, fresh Difficult challenge and a handover to one new chat. The current mandate covers preparation only. The design run requires a separate user launch. DI-01 is closed. No earlier trial, observer or operating grant carries forward.
-- **Current position** — Fresh Difficult review of `302e896` found gaps in evidence retention and recovery. The checkout comparison matched. Verification and independent review of the correction remain open. No design phase has started.
-- **Next** — Complete [preparation](#preparing-di-02) and stop for the [manual handover](#handover-for-di-02). Only the user-appointed successor may begin [P1.1](#phase-1-operating-contract) after reconciliation.
+- **Current position** — DI-02 [preparation](#preparing-di-02) is complete. All seven phases and 25 design steps remain open. No design work, trial or implementation has started.
+- **Next** — Stop for the [manual handover](#handover-for-di-02). The user must receive the final review and release, then appoint one new chat. Only that successor may begin [P1.1](#phase-1-operating-contract) after reconciliation.
 
 ## Goals and completion criteria
 
@@ -25,9 +25,11 @@ Design the smallest set of changes that lets one coordinator progress safely acr
 
 ### Preparing DI-02
 
-- [ ] PREP2 Prepare the new assignment and stop before its launch.
+- [x] PREP2 Prepare the new assignment and stop before its launch.
   - [x] PREP2.1 Preserve the [closed DI-01 record](#closed-di-01-record), define goals, decisions, checks and handover.
-  - [ ] PREP2.2 Verify coverage, links, plan structure, evidence and scope. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+  - [x] PREP2.2 Verify coverage, links, plan structure, evidence and scope. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+
+Fresh Difficult review of `302e896` found gaps in evidence retention and recovery. `80307c3` restored the transfer safeguard, made recovery checks explicit and added the missed-answer case. A different fresh Difficult reviewer confirmed both fixes. The checkout comparisons matched. Offline checks covered 89 unique IDs, 85 local plan links, all 54 completed DI-01 items and the unchanged findings. All three layouts accepted the plan and rejected three invalid variants. The final closure review and release belong in the handover response.
 
 ## Design boundaries
 
