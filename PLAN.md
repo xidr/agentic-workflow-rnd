@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D1–D4 complete as investigation decisions. [The reviewed report](knowledge/decisions/2026-12-16-delegation-findings.md) at `3a30ff1` addresses all five goals. No implementation, delivery, setting or permission changes. The [checkpoints](#investigation-checkpoints) distinguish verified comparisons from held experiments. No trial started during these reviews.
-- **Next** — Stop at the reviewed design unless the user separately authorizes [N1](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order). Recheck the latest grant first. Keep other live trials open. If N1 is authorized, preserve the fixed questions and withheld answers, observe overlap, verify and reconcile all attempts before cleanup and review the result.
+- **Current position** — D1–D4 complete as investigation decisions at `3a30ff1`. The user authorized N1 only on 2026-12-16 at `6fcc1ba`, including setup and cleanup. All eight readers are accounted for. The checkout pause ended after matching comparisons. Both temporary copies were removed and cleanup verified. The [observations](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) await independent review.
+- **Next** — Verify the report and checkpoint, commit locally and obtain fresh Difficult review of N1. Resolve any findings and verify the stop. No more trials, new chats, implementation, changes to settings or permissions, or delivery.
 
 ## What success means
 
@@ -90,6 +90,14 @@ Execution comes first. Supervision applies to each execution route. A separate c
   - [ ] C2 Compare 192,000 and 256,000 for each main coordinator and the maintainer planner. Where configurable, compare the effective delegate baseline with 192,000 for designer and Difficult, 128,000 for Standard and 96,000 for Routine.
   - [ ] C3 Hold task, inputs, model and effort fixed. Repeat uninterrupted and compacted work during delegation and across coordinator levels. Measure the G4 outcomes and compare result quality before recommending settings.
 
+## Authorized comparison
+
+- [ ] N1 Compare serial and concurrent native evidence review on the same inputs.
+  - [x] N1.1 Prepare and verify disposable system and module stages in the assigned checkout from the pinned source. Keep the scoring key outside them.
+  - [x] N1.2 Run up to eight fresh Standard readers, at most two at a time, across serial, parallel, parallel and serial arms. Reverse the layout order for the second pair. Score five independent cases per reader. Require observed overlap for a timing comparison.
+  - [x] N1.3 Account for all attempts, verify all baselines and remove only unchanged temporary copies after the pause.
+  - [ ] N1.4 Compare accuracy, timing, costs and gaps. Verify, commit locally and independently review the investigation record.
+
 ## Experiment rules
 
 1. State the question, expected outcome and stopping point before each experiment. Keep expected answers outside the participant's materials. Use [disposable stages](knowledge/how-to/assemble-a-foundry-template.md) and matched controls. Repeat critical boundary cases.
@@ -136,3 +144,5 @@ Checked analysis steps record a completed comparison or decision within the stat
 **D3 · 2026-12-16.** Fresh Difficult challenge of `c4393ea` identified omission of a required user-mediated consultation, early termination of cost measurement and a capacity assumption. `833303c` resolved all three. A new Difficult reviewer confirmed the correction. Both baselines matched. The [matched comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) is a design analysis. No second coordinating team was launched. Actual whole-team costs, interruptions and recovery remain unmeasured.
 
 **D4 · 2026-12-16.** Fresh Difficult challenge of `0ebc261` identified a split restart test, unverified concurrency, incomplete fixture scope and a confounded threshold comparison. `3a30ff1` combines the restart faults, requires observed overlap, scopes temporary writes and separates natural compaction from controlled interruption. A new Difficult reviewer confirmed the correction and supported requesting N1 separately. Both review baselines matched. Both project configurations and all 13 profile files were checked. [Threshold arithmetic](knowledge/decisions/2026-12-16-delegation-findings.md#independent-context-recommendation) is conditional. Effective settings, installation qualification, real recovery controls and costs remain open. No unrun test is checked off.
+
+**N1 · 2026-12-16.** The [bounded comparison](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) used one planner and eight fresh Standard readers at `6fcc1ba` with staged inputs from `e040df5`. All 40 decisions on ten simulated records matched, including citations and pause handling. Only one parallel arm showed interleaved reads. Compaction delayed the last serial reconciliation after the final reply. All baselines matched and the planner removed the 154 verified temporary files. I1.3 stays open for comparable timing and token costs. No live fault or separate team was tested.
