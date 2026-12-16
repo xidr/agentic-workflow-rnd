@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — P0 complete. During I1 the same planner recovered after a context compaction, checked the root, rules, unchanged inputs and the sole local checkpoint edit, then continued. [D1 evidence](knowledge/decisions/2026-12-16-delegation-findings.md#evidence-and-failure-cases) distinguishes prior observations from simulations. The withdrawal path and lost reply remain unproved. No live trial granted.
-- **Next** — Verify and commit the D1 proposal, then pause writes for a fresh Difficult challenge of that range and conclusions. Resolve findings before I3. Keep unrun trials open. Stop at the reviewed report or when no eligible work remains.
+- **Current position** — D1 challenge at `7f3ff2d` identified a withdrawn pass, a stronger supervised CLI alternative and a distinction between installed profiles and runtime selection. The review baseline matched. The revised [D1 analysis](knowledge/decisions/2026-12-16-delegation-findings.md#decision) addresses all three. No live trial granted.
+- **Next** — Check and commit the D1 correction and have a new Difficult reader review it before relying on D1. Keep unrun trials open. Continue to I3 after resolution.
 
 ## What success means
 
