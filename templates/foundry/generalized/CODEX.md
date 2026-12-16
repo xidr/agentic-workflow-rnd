@@ -105,6 +105,8 @@ git --no-optional-locks -c diff.autoRefreshIndex=false diff --no-ext-diff --no-t
 
 Compare the contents of existing untracked work locally too. Preserve and investigate unexpected changes before relying on a result. For **each reader**, establish either that it never started and cannot start later, or that it and its descendants stopped and all effects are settled. Release the pause only after accounting for the last reader, completing every final comparison and resolving discrepancies. A cancellation request, timeout or clean diff cannot establish release. These checks cannot prevent writes or detect all side effects.
 
+[Follow a review through interruption](knowledge%20base/how-to/refresh-and-recover.md#follow-a-review-through-interruption) to distinguish a missing reply, a verified pass and a blocking finding.
+
 ## Continuing in another session
 
 Start with [recovery](knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) and [current restrictions](#handoffs-and-host-approvals). Verify the assigned root even when the chat starts elsewhere. History, attachments and delegate status can help locate evidence. None proves current authority, exclusive ownership, completion or absence of pending effects. Resume only [eligible work](knowledge%20base/how-to/coordinate-an-assignment.md#choose-the-next-action).

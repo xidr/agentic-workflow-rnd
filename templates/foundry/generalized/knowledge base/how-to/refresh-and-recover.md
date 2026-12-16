@@ -72,6 +72,51 @@ Before [delegation](../../CODEX.md#delegation-approval), record and read back la
 
 Before **every separately issued write**, including a builder's next edit, verify the preceding effect. Compare current authority, ownership, attempts, rules including overrides and linked procedures, actual inputs and target with the last pass. A static brief can miss a withdrawal. HEAD can stay fixed while local instructions change. If unchanged and no trigger intervened, continue under the same intent. Otherwise hold the write and refresh. Recover if uncertain. Keep safeguards against concurrent changes.
 
+### Follow a review through interruption
+
+Suppose a sheet and a summary must both prefer a current quantity of zero over a legacy value of 3. Letters stand for revision and evidence references. T28 is a separate assignment from T17 above. Creating T17’s plan cannot satisfy T28’s S1. Here is an excerpt from the root plan just before the review pause.
+
+~~~md
+## Resume here
+
+**Assignment** T28
+[Recover before acting](knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment)
+
+Orchestrator, run 1, phase 1, task/quantity from B. Grant G permits
+the local compatibility fix through review. No installation.
+Check policy M and amendments. Keep both quantity readers.
+Evidence E at source S identifies the callers. Checks C passed
+at H on separate legacy and current records. Parent P.
+Review P → H still due. No open writer.
+R7 is reserved for that review. Check the approved attempt source
+even if this plan has not changed. Preserve any pause.
+Resolve R7 and check both callers. Hold expansion. Stop locally.
+
+- [ ] B1 Keep current zero when reading legacy data
+  - [x] S1 Check both readers offline
+  - [ ] S2 Resolve review and verify both callers
+~~~
+
+**Prepare.** Confirm current authority, an independent Difficult reviewer and the approved external evidence route. Under [review safeguards](../../CODEX.md#review-safeguards), pause all checkout writes before capturing the full baseline at launch HEAD J. Verify that J adds only [eligible progress](coordinate-an-assignment.md#run-a-batch) to H and changes no tested input. The reviewer works at J and checks P → H.
+
+Save and reopen the external launch intent for T28, run 1, S2, grant G, attempt R7. Include the fresh reviewer’s role, checkout at J, baseline, range P → H, source S, evidence E and C, and the expected verdict for both callers including the mixed record. Confirm the recovery route finds this intent by R7. Recheck limits before sending. If readback fails, send nothing.
+
+**Normal return.** The reviewer reports a pass. Match R7 to admission, execution and stop. Recheck permission, independence, inputs, caller evidence and later results before relying on it. Account for all readers, compare every baseline and resolve discrepancies before writing. A verified pass clears only this review. Missing pilot evidence still blocks expansion.
+
+**No reply after compaction.** The plan still says “review due”. [Recover the assignment](#recover-the-assignment) read-only. Keep the pause and look up the original R7 and its effects across runs. A missing entry or closed launch window cannot rule out an earlier start. Never replace an unaccounted reader. For each reader prove either no start and no possible late start, or verified termination including descendants and settled effects. Complete every final comparison and resolve discrepancies before release. If no verdict can be verified, keep S2 open and obtain a fresh independent review of the outstanding range under new intent and a new pause.
+
+**A blocker instead of a pass.** The reviewer says, “Finished P → H. With current zero and legacy 3 the sheet shows zero, but the summary shows 3. F7 blocks.” Preserve F7 through the approved external route while writes are paused. The Orchestrator confirms, “I reconciled R7 and the other readers, completed the comparisons and verified F7. After release I reopened S1. S2 remains open.”
+
+[Resolve F7](coordinate-an-assignment.md#resolve-findings) against the failing case at H. Apply the [builder checks](../../CODEX_PLANNER.md#build-and-verify-a-batch) again. Withhold dispatch without access to current restrictions. When eligible, use a fresh builder, verify termination and actual edits, repeat the failing case and all affected checks, and commit correction K. Keep P → H and F7 visible.
+
+For R8 use fresh intent, a new pause and a different independent reviewer. Check K against its immediate parent (J if unchanged), F7 and the combined behavior of both callers. Close S1 again only on passing checks. A failed R8 still blocks S2. Resolve the finding and independently review each correction. S2 requires verified caller and review evidence after the last reconciliation.
+
+**Architect variation.** Use the authorized stage and its relative recovery link. Substitute a committed note and reader question for the feature. Apply the same pause and recovery rules. For a [combined reader and batch review](coordinate-an-assignment.md#verify-the-committed-record), verify committed registration and capture the route and answer from the index **before** showing the diff. Record both results separately. A route that depends on an untracked note fails. After authorized correction, repeat both checks with a fresh independent reader.
+
+**An answer crosses the wait.** Suppose the user must decide whether to include a third caller. Preserve the exact pending question, scope, decision source and last trusted position 17 through the approved route outside the paused checkout. An answer at 18 can arrive before the wait starts. Reconcile the history from 17 across the wait, including on resumption. A person may need to resume the check. A notification alone can miss the answer.
+
+Verify the sender’s authority, assignment, wording, limits, expiry and later decisions through use. A withdrawal at 19 overrides a delayed 18. An unreadable interval keeps the dependent action on hold. Recover the original operation, prior use and pending effects even on a duplicate wake after a crash. With a current approval, refresh affected obligations. Match the action to the original operation or save and reopen distinct intent for changed inputs or purpose. After the pause and other holds clear, take the first eligible action once. A duplicate causes no repeat. Record the disposition and last trusted position without skipping unresolved events.
+
 ## Check it worked
 
 TODO: unverified in this project. Record the revision, environment, observed actions, results and gaps.

@@ -46,7 +46,7 @@ Read the committed diff and results. Preserve stricter local rules and keep any 
 | Standard | Agreement between callers or components within an established contract |
 | Difficult | Shared contracts, event ordering, cancellation, compatibility, migration or recovery from partial failure |
 
-Follow [batch review](knowledge%20base/how-to/coordinate-an-assignment.md#run-a-batch) and [review safeguards](CODEX.md#review-safeguards). Pause all checkout writes including progress before capturing the baseline. Maintain the pause through final comparison. Give the reviewer the exact range, steps, criteria, risks, callers and check results. Reassess the tier and repeat with a fresh reviewer if risk broadens.
+Follow [batch review](knowledge%20base/how-to/coordinate-an-assignment.md#run-a-batch) and [review safeguards](CODEX.md#review-safeguards). Pause all checkout writes including progress before capturing the baseline. Maintain the pause through final comparison. Give the reviewer the exact range, steps, criteria, risks, callers and check results. Reassess the tier and repeat with a fresh reviewer if risk broadens. [Follow a review through interruption](knowledge%20base/how-to/refresh-and-recover.md#follow-a-review-through-interruption) when the launch revision differs from the tested commit or a reply goes missing.
 
 [Resolve findings](knowledge%20base/how-to/coordinate-an-assignment.md#resolve-findings) against the criteria and preserve each disposition. Verify, commit and review each correction with a fresh builder and independent reviewer. Close the batch only after required work, checks, commit, review and resolution. [Recompute what can proceed](knowledge%20base/how-to/coordinate-an-assignment.md#choose-the-next-action) even within a phase.
 
