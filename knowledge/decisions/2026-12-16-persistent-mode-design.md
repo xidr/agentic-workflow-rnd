@@ -175,6 +175,95 @@ Follow [V8](2026-12-16-delegation-findings.md#v8-what-actually-resumed). Suppose
 2. Verify the sender’s decision rights, assignment, exact wording, restrictions, expiry and later events through use. A delegate opinion or an answer about another caller cannot resolve this choice. Preserve the hold if no authoritative answer can be recovered. If 19 supersedes or withdraws 18, apply the current terms even when 18 arrives last.
 3. For a current approval refresh all prerequisites, reconcile previous use and pending effects, then take the first eligible action once. Match the intended action to its stable operation identity or record a distinct intent if the inputs or purpose changed. Record the disposition and trustworthy position without advancing past unresolved events. Duplicate wakes after a crash require recovery of that operation. No new action follows from the duplicate, and an effect already in flight still needs reconciliation. Reliable automatic replay and exclusion at release remain unproven.
 
+### P5. Smallest template change
+
+**Change five shared files and one maintainer guide in a later revision.** Keep the same files, required fields, roles, settings, defaults and workflow steps. Delete or rename nothing. The [ten original proposals](2026-12-16-delegation-findings.md#proposed-foundry-adjustments) concern both coordinators. This specification grants no authority.
+
+#### File and caller map
+
+Paths are relative to [`templates/foundry/generalized/`](../../templates/foundry/generalized/) except the maintainer guide. Preserve the named headings and their inbound links. Use the same change for both overlays.
+
+| File and exact insertion point | Proposed delta and incoming routes |
+|---|---|
+| [`CODEX.md`](../../templates/foundry/generalized/CODEX.md#native-subagents), Native subagents step 2 and [Review safeguards](../../templates/foundry/generalized/CODEX.md#review-safeguards) | **A1, A2, A4, A9.** Distinguish access to inputs from disclosure of cached outputs at dispatch. In safeguards explain one pause through the last reader, including optional readers. Link the example below. Both role guides and the design and documentation review procedures already use these safeguards. |
+| [`CODEX_ARCHITECT.md`](../../templates/foundry/generalized/CODEX_ARCHITECT.md#assign-and-verify-work), Assign and verify work steps 2–3 | **A1, A3, A9.** Link the example at reader assignment. At bounded note assignment, point directly to the existing writer check, including corrections. Keep direct authorized drafting. Called from `CODEX.md`, the [Architect guide](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/work-as-an-architect.md#workflow) and the Orchestrator’s design route. |
+| [`CODEX_PLANNER.md`](../../templates/foundry/generalized/CODEX_PLANNER.md#build-and-verify-a-batch), Build and verify a batch step 2 and [Review each batch](../../templates/foundry/generalized/CODEX_PLANNER.md#review-each-batch) | **A1, A3, A9.** Keep launch and edit intent. Point directly to the same writer check for first, corrective and finish assignments. Link the example at review. Called from `CODEX.md`, the [Orchestrator guide](../../templates/foundry/generalized/knowledge%20base/how-to/work-as-a-planner.md#plan-and-deliver) and the Architect’s reference to the planning checkpoint. |
+| [`knowledge base/how-to/refresh-and-recover.md`](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#check-before-each-write), Steps | **A1, A2, A7.** Keep Before a consequential action and `#check-before-each-write` authoritative. Add `#follow-a-review-through-interruption` for the three links above. From the root guides use `knowledge%20base/how-to/refresh-and-recover.md` plus the appropriate fragment. Keep the existing recovery and checkpoint targets used by both entries, task records, live checks and delivery. |
+| [`knowledge base/how-to/coordinate-an-assignment.md`](../../templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md#establish-the-mandate), Establish the mandate step 1 and Choose the next action steps 2–3 | **A5, A6.** Add the [relationship distinction](#what-may-cross-the-boundary) at intake and the omitted rerun at dependency use. Retain the existing question and return fields. Both roles, recovery and roadmap rely on this choice. |
+| Maintainer [`knowledge/how-to/verify-a-knowledge-base-change.md`](../how-to/verify-a-knowledge-base-change.md#check-persistent-coordination), Check persistent coordination | **A10.** Add only missing paired walkthroughs below to the existing checks reached from [the maintainer index](../INDEX.md). Keep them separate from client qualification. No link from installed guidance to a maintainer-only resource. |
+
+From [`AGENTS.md`](../../templates/foundry/generalized/AGENTS.md#available-workflows) follow `CODEX.md` to either role and its seven native profiles, or use the [project index](../../templates/foundry/generalized/knowledge%20base/INDEX.md) and its two working guides. Preserve direct recovery, delegation and contract-gap links required by [`check_coordination`](../../tools/check-note-templates.py). Both routes reach [record selection](../../templates/foundry/generalized/knowledge%20base/how-to/manage-a-roadmap.md#choose-the-smallest-useful-record), [batch checks](../../templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md#run-a-batch) and [verification](../../templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#codex-checks). For **A7–A9** leave the record-selection, batch and verification sections, `AGENTS.md`, the installed knowledge index and area overviews, `.codex/config.toml`, `.codex/agents/*.toml`, the Planner alias, nine inherited defaults, authoring checks, setup recipes, package guides and smoke checklists unchanged. Retain the separate six-role maintainer workflow.
+
+#### Dispositions and acceptance cases
+
+Read each row on the Architect note route and the Orchestrator feature route. The last column gives observable decisions to require or reject on paper. The remaining risks are in [P2](#p2-who-can-still-act-after-withdrawal), [P3](#p3-when-a-second-owner-helps) and [P4](#p4-what-survives-a-lost-context).
+
+| Proposal | Current strength, gap and decision | Accept and reject |
+|---|---|---|
+| A1 | **Clarify** supervision. Intent and stop rules exist. Launch HEAD can differ from the tested commit, and completion can conceal failure. Use the recovery example. | Follow an admitted review from either entry. A lost return keeps the pause. A clean diff alone never permits relaunch. |
+| A2 | **Reject a required schema.** Existing role reports suffice. Show both voices in A1. Keep the ten-point [designer report](../../templates/foundry/generalized/CODEX_ARCHITECT.md#delegate-a-design). | Separate a verified pass from a completed blocker. Reject self-review or trusting a “verified” field on either route. |
+| A3 | **Clarify** at both assignment sites. A static brief can miss later limits. Keep current writers. | With a proven route a fresh eligible writer checks each write. Without it hold even a correction. Direct authorized Architect drafting remains possible after reconciliation. No Orchestrator takeover. |
+| A4 | **Keep overlap optional.** Clarify safeguards in `CODEX.md`. A read-only brief leaves output and waiting risks. | Release after two accounted readers and comparisons. A lost optional reader blocks progress edits. Withhold an unprotected restricted fetch or cached return. |
+| A5 | **Clarify** intake. One owner already resolves in-scope design. A second owner needs a distinct mandate. | Accept an authorized answer through the user. Reject taking over the feature, direct relay where prohibited or assuming an implementation grant. |
+| A6 | **Narrow** to prerequisite evidence. A sender can omit a failed child. | Reproduce permitted advice. Hold reliance on a required audit with incomplete coverage. Reopen on a later failure at unchanged HEAD. |
+| A7 | **Keep** one checkpoint. A pause can make it stale. Use A1 and [the missed answer](#an-answer-arrives-before-the-wait). | Reconcile the original via approved evidence. A current answer advances once. A duplicate, supersession or stale commit instruction never repeats the effect. |
+| A8 | **Defer** tuning. The configured threshold and isolated work costs are different questions. | Read both settings and role files. Reject treating either a larger request or another chat as proven capacity. |
+| A9 | **Keep** direct routes. Simplify by linking one example. A shorter indirect route can break a required entry. | Both guides reach the same pause and correction. Reject missing direct links, approvals lost in a shortcut or reliance on a setup page. |
+| A10 | **Extend** maintainer walkthroughs for the distinctions above and [pilot boundary](../../templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#when-the-required-build-is-unavailable). Existing structural checks cannot prove recovery. | Require safe advancement and holds. Reject a navigation pass as enforcement, a migrated fixture as legacy proof or conditional review as acceptance. |
+
+#### Shared example to put in the recovery guide
+
+Add one third-level heading, **Follow a review through interruption**, under Steps after Check before each write. Use the following example. Keep the root-plan excerpt fenced as Markdown so a shipped guide cannot [register a second live checkpoint](../../tools/check-note-templates.py). In the guide link to `#recover-the-assignment`, `../../CODEX.md#review-safeguards` and `coordinate-an-assignment.md#resolve-findings` in ordinary prose outside the fence. The link *inside* the excerpt is relative to the project root.
+
+> You are about to review a committed change. In this example letters stand for real revision and evidence references. A separate progress commit J on H changes no tested input. The reviewed content is H. Use the actual launch HEAD when briefing the reviewer. Before pausing writes, a root plan might read as follows.
+
+~~~md
+## Resume here
+
+**Assignment** T17
+[Recover before acting](knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment)
+
+Orchestrator, run 1, phase 1, task/import from B. Grant G permits
+the local compatibility fix through review. No installation.
+Check policy M and amendments. Keep both quantity readers.
+Evidence E at source S identifies the callers. Checks C passed
+at H on separate legacy and current records. Parent P.
+Review P → H still due. No open writer.
+R7 is reserved for that review. Check the approved attempt source
+even if this plan has not changed. Preserve any pause.
+Resolve R7 and check both callers. Hold expansion. Stop locally.
+
+- [ ] B1 Keep current zero when reading legacy data
+  - [x] S1 Check both readers offline
+  - [ ] S2 Resolve review and verify both callers
+~~~
+
+> **Prepare.** Confirm current authority, eligible reviewer and approved external evidence route. Pause all checkout writes. Capture the full baseline at J. Save and reopen the external launch intent for T17, run 1, S2, review of P → H, attempt R7, grant G, fresh Difficult reviewer, checkout at J, evidence S and C, baseline and expected caller verdict. The recovery source maps R7 to that intent. Verify J differs only by progress and recheck limits before sending. With failed readback send nothing.
+>
+> **Normal return.** The reviewer reports a pass for both callers, including the mixed input. Match R7 to admission, execution and stop. Recheck permissions, independence, tested inputs, results and later evidence. Reconcile all reader baselines before writing. A verified pass clears this review only. Any pending pilot evidence still blocks expansion.
+>
+> **No reply.** The plan looks the same. Keep the pause and query R7, including across runs. A missing row on one page authorizes nothing. If R7 is stopped and accounted for but no verdict can be verified, complete the comparison, keep S2 open and obtain a fresh review under new intent and pause. If its status is unknown, do not replace it.
+>
+> **If the reply reveals a defect instead.** Reviewer — “Finished P → H. The sheet accepts current zero, but the summary displays legacy 3. F7 blocks.” Coordinator — “I verified R7’s stop and comparison, confirmed F7 against the mixed input and reopened S1 and S2. Expansion stays blocked.” After releasing the pause, preserve the failing case. Withhold dispatch unless the builder can check current restrictions. When eligible, use a fresh builder, verify stop and actual changes, repeat the failing case and all affected checks, and commit correction K. Under fresh safeguards a new reviewer R8 checks K against its immediate parent (J if unchanged), F7 and the combined result. Keep P → H and its failure visible. A new blocker requires resolution and fresh review of any correction. Close S2 only on verified caller and review evidence after the last comparison.
+
+For an Architect, use the authorized stage and its relative recovery link. Substitute a committed note and reader question for the pilot. Verify registration and capture the answer from the index **before** the diff on a combined reader and batch review. A broken route needs correction and both checks again. This variation belongs beside the same example.
+
+**Why add this much?** The existing [T17 interruption](2026-12-16-foundry-execution-state.md#example-after-a-mid-batch-interruption) and setup pages do not ship. Separate rules make it easy to send H as the launch revision, infer a failed launch from a stale plan or close S2 on “finished”. The coordinator recovering S2 needs the distinction. Duplicating the example in both role guides would require keeping two versions of the same failure in sync. Nothing in the [illustrative JSON](2026-12-16-delegation-findings.md#what-a-result-must-tell-the-next-reader) proves a verified verdict or complete history. Keep one example. Reconsider a field or procedure only when a named reader or tool still misses a consequential decision and can consume and preserve the addition through upgrade and reversal.
+
+#### Check the routes in context
+
+Follow [assembly](../how-to/assemble-a-foundry-template.md#prepare-a-fresh-stage) from one trusted revision including hidden files. Setup pages and maintainer notes are absent from the installed tree. Each overlay adds its own topics and smoke checklist, with the Package guide link appended to the installed index. Supply the [operator’s local facts](../../templates/foundry/generalized/SETUP.md#first-use), including commands, grants, recovery sources, base, loaded build and test environment. Keep the four supplied procedure sections, draft status and pending verification markers. Update the changed guides’ dates when implemented. Do not copy project evidence into defaults.
+
+| Layout | Architect reader question | Orchestrator verification question |
+|---|---|---|
+| Generalized | Can a reader reach a committed contract, its owner and evidence, then challenge the proposal independently? | Can a planner choose one record, identify who may write and reconcile the actual review range after a progress commit? |
+| [System](../../templates/foundry/system/knowledge%20base/how-to/check-a-foundry-system.md) | Which manifest entry, rule variant, extension and saved-data owner reach both callers? | Do both views preserve a current zero and the legacy fallback? Follow the package checklist to shared live checks and their results. |
+| [Module](../../templates/foundry/module/knowledge%20base/how-to/check-a-foundry-module.md) | Which host, enabled module, dependencies or pack reference and actual consumer matter? | Can the installed route verify that consumer, including stable identity in a pack-only module, without assuming a public API or sibling handbook? |
+
+On **each** path follow a normal review and a failed correction. Reject an untracked note hiding a missing registration, a builder without a current source or a second reviewer clearing an unresolved first attempt. On a populated project map these roles by purpose, preserve local routes, grants, historical records and tighter checks. Obtain [protected procedure approval](../../templates/foundry/generalized/AGENTS.md#knowledge-base) before assignment or edit. A local restriction in either the base or an older checkout still binds.
+
+A link walk can check locations, headings and reachability. Extract the sample as a root-plan excerpt for structural and link checks. Inspect its sequence manually, including both actual parents. Check both role inventories against their own source. No static check proves who approved an edit, what a running client loaded, whether a reader stopped or whether a real caller passed.
+
 ## Alternatives considered
 
 **Require approval at each batch.** On H1 this would give a user another chance to catch a changed goal, at the price of an extra wait on every unchanged run. It still misses a revoked grant or failed prerequisite *inside* H2. Blindly following checked steps avoids that wait and misses the same failures. Keep the existing per-transition checks and explicit user gates. Reconsider a narrower extra checkpoint if a material choice repeatedly escapes them. A missing authority source already blocks reliance.

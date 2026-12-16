@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P3 closed at reviewed `1e1fe18`. No open attempt or effect. P4 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P5. Stop after [reviewed closure](#handover-for-di-02).
+- **Position** — P4 closed at reviewed `ca686a3`. No open attempt or effect. P5 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P6. Stop after [reviewed closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -75,11 +75,11 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 ### Phase 4. Context and recovery
 
-- [ ] P4 Show what information must survive context loss and how to resume exactly once when possible.
-  - [ ] P4.1 Compare a bounded brief, isolated research, a shared checkpoint and larger context on the same task. Evaluate what to retain, summarize, reread or discard. Separate client settings, effective capacity, model choice, total cost and quality. State what evidence could justify changing defaults.
-  - [ ] P4.2 Specify the smallest durable record and its reader. Reconcile intent, owner, authority, actual revision, reviewed range, outstanding delegates, effects, holds and next step against independent evidence. Cover a write pause that prevents saving the latest update.
-  - [ ] P4.3 Walk through compaction, interrupted checkpointing, operator handover and a stale instruction to commit work already committed. Show readback, late effects and limits on automatic restart. Keep private details out of portable records.
-  - [ ] P4.4 Revisit the [V8 wait case](knowledge/decisions/2026-12-16-delegation-findings.md#v8-what-actually-resumed). An answer can arrive before the wait begins or after authority changes. Show how to recover a missed answer, verify its source and recheck later events. A current answer advances eligible work once. Duplicates, superseded replies and withdrawals cannot authorize another action.
+- [x] P4 Show what information must survive context loss and how to resume exactly once when possible.
+  - [x] P4.1 Compare a bounded brief, isolated research, a shared checkpoint and larger context on the same task. Evaluate what to retain, summarize, reread or discard. Separate client settings, effective capacity, model choice, total cost and quality. State what evidence could justify changing defaults.
+  - [x] P4.2 Specify the smallest durable record and its reader. Reconcile intent, owner, authority, actual revision, reviewed range, outstanding delegates, effects, holds and next step against independent evidence. Cover a write pause that prevents saving the latest update.
+  - [x] P4.3 Walk through compaction, interrupted checkpointing, operator handover and a stale instruction to commit work already committed. Show readback, late effects and limits on automatic restart. Keep private details out of portable records.
+  - [x] P4.4 Revisit the [V8 wait case](knowledge/decisions/2026-12-16-delegation-findings.md#v8-what-actually-resumed). An answer can arrive before the wait begins or after authority changes. Show how to recover a missed answer, verify its source and recheck later events. A current answer advances eligible work once. Duplicates, superseded replies and withdrawals cannot authorize another action.
 
 ### Phase 5. Template specification
 
@@ -117,6 +117,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 **P3 review.** Traced both user relays, resource claims, a missing rerun at H and the cost endpoint through V5–V7. Q3 reviewed `2391bf5 → 3b9ec23`. P3.2 and P3.3 passed. The checkout comparison matched. Q3 challenged the direct lookup cost claim in P3.1. It omits a required independent check, and even its own total usage is unknown. Removed the unsupported comparison.
 
 **P3 closed.** Rechecked the direct case against the same required outcome. Q3b reviewed `3b9ec23 → 1e1fe18`, confirmed the correction and passed all three P3 decisions. The checkout comparison matched. Whole-team cost, recovery across teams and proof of comprehensive coverage remain open.
+
+**P4 closed.** Compared the current profiles and requested threshold with V9 and checked the conditional cap calculation. Traced compaction during a pause, stale commit, handover and the answer at 18 through V8, including supersession and duplicate wake. Q4 reviewed `1e1fe18 → ca686a3` and passed all four decisions. The checkout comparison matched. Effective settings, complete replay and exclusive recovery remain unverified.
 
 ## Handover for DI-02
 
