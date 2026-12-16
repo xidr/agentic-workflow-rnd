@@ -8,8 +8,8 @@
 
 - **Owner and inputs** — Maintainer planner in the assigned `codex/delegation-execution` checkout. Start at `5b2562164f5455c1e21405f2216aa859a70d199e`. The [DI-02 proposal](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) is unchanged from `e25800f`. Use the template and rules at the starting revision. They match local `main` at `fd7da6f`.
 - **Mandate** — On 2026-12-16 the user requested an implementation plan and a fresh Difficult challenge. Only `PLAN.md` may change now, including verified local commits and reviews. DI-02 ended with a proposed design. No previous grants carry forward.
-- **Current position** — Fresh Difficult review of `67c37b2` found ambiguous release evidence and two stale historical links. The checkout comparison matched. Verification and independent review of the correction remain open. No implementation has started.
-- **Next** — Complete [plan preparation](#plan-preparation), then stop. The three documentation batches require a later user instruction to implement them.
+- **Current position** — DOC-01 [plan preparation](#plan-preparation) is complete. All three batches and 13 implementation steps remain open. No template or maintainer guide has changed.
+- **Next** — Stop at the reviewed local plan. The response records the independent closure review and final checkout comparison. Start DOC1 only on a later user instruction covering implementation and verification, after reconciling the current assignment.
 
 ## Intended outcome
 
@@ -19,9 +19,11 @@ The installed Architect and Orchestrator guides should let a reader decide when 
 
 ### Plan preparation
 
-- [ ] DOC0 Prepare the three batches without beginning them.
+- [x] DOC0 Prepare the three batches without beginning them.
   - [x] DOC0.1 Identify the files, dependencies, refinements, verification, review and reversal for each batch.
-  - [ ] DOC0.2 Verify the plan, preserve both investigations, commit locally, obtain a fresh Difficult challenge and resolve findings before stopping.
+  - [x] DOC0.2 Verify the plan, preserve both investigations, commit locally, obtain a fresh Difficult challenge and resolve findings before stopping.
+
+Fresh Difficult review of `67c37b2` found a gap in the proof needed to release a missing reader’s pause and two stale historical links. A different fresh Difficult reviewer confirmed both corrections at `46d2b39`. The checkout comparisons matched. Offline checks verified 108 unique IDs, 118 local links, all 89 prior checklist items and the plan-only scope. The three unchanged layouts accepted the plan and rejected three invalid variants. No runtime behavior was tested.
 
 ## Scope of later work
 
