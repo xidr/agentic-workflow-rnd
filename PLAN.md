@@ -1,4 +1,4 @@
-# Plan the Persistent mode documentation changes
+# Implement the Persistent mode documentation changes
 
 ## Resume here
 
@@ -6,10 +6,10 @@
 
 [Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is a Foundry example under review. The [maintainer rules](AGENTS.md), [General workflow](CODEX_GENERAL.md) and [accepted principles](knowledge/principles.md) govern this task.
 
-- **Owner and inputs** — Maintainer planner in the assigned `codex/delegation-execution` checkout. Start at `5b2562164f5455c1e21405f2216aa859a70d199e`. The [DI-02 proposal](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) is unchanged from `e25800f`. Use the template and rules at the starting revision. They match local `main` at `fd7da6f`.
-- **Mandate** — On 2026-12-16 the user requested an implementation plan and a fresh Difficult challenge. Only `PLAN.md` may change now, including verified local commits and reviews. DI-02 ended with a proposed design. No previous grants carry forward.
-- **Current position** — DOC-01 [plan preparation](#plan-preparation) is complete. All three batches and 13 implementation steps remain open. No template or maintainer guide has changed.
-- **Next** — Stop at the reviewed local plan. The response records the independent closure review and final checkout comparison. Start DOC1 only on a later user instruction covering implementation and verification, after reconciling the current assignment.
+- **Owner and inputs** — The user appointed this maintainer planner as sole successor on `codex/delegation-execution`. Implementation starts at reviewed `096e42cc073ce6155a33751b8668b040a904698d`. The [DI-02 proposal](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) matches `e25800f`. Starting rules, profiles, checks and templates match local `main` at `fd7da6f`.
+- **Mandate** — On 2026-12-16 the user authorized DOC1–DOC3 in order through verified local implementation, including this plan, offline checks and local commits. Use a fresh independent Difficult reviewer for every commit, including corrections and progress. Resolve all findings before advancing. Stop locally after review or report a blocker requiring the user. Keep [scope and exclusions](#implementation-scope) in force.
+- **Current position** — DOC1.1–DOC1.3 are ready for final verification on `096e42c`. Both coordinator routes lead to the writer check. The walkthrough distinguishes an unsent write from a queued effect, denied access from denied disclosure and a returned verdict from release of the shared pause.
+- **Next** — Complete DOC1.4. Compare the tested files with the index and committed tree. Verify the committed layouts and independently review the actual range. Reconcile any active review and its comparisons before writing. DOC2 waits for resolution.
 
 ## Intended outcome
 
@@ -25,24 +25,26 @@ The installed Architect and Orchestrator guides should let a reader decide when 
 
 Fresh Difficult review of `67c37b2` found a gap in the proof needed to release a missing reader’s pause and two stale historical links. A different fresh Difficult reviewer confirmed both corrections at `46d2b39`. The checkout comparisons matched. Offline checks verified 108 unique IDs, 118 local links, all 89 prior checklist items and the plan-only scope. The three unchanged layouts accepted the plan and rejected three invalid variants. No runtime behavior was tested.
 
-## Scope of later work
+The 2026-12-16 handover confirmed completion of preparation reviews through `096e42c`, the former planner’s release and no outstanding operations or effects. The successor verified the assigned root, link, branch, revision, clean checkout and absence of an active review pause.
 
-The proposed change covers **five shared files** under [the generalized template](templates/foundry/generalized/) and **one maintainer guide**, [Check persistent coordination](knowledge/how-to/verify-a-knowledge-base-change.md#check-persistent-coordination). Each batch extends only the missing cases there (A10). Keep installed guidance self-contained. Use installed paths in the shared files. Retain the current procedure structure, draft status and pending verification markers, and update the changed procedures’ dates when edited.
+## Implementation scope
+
+Implementation covers **five shared files** under [the generalized template](templates/foundry/generalized/) and **one maintainer guide**, [Check persistent coordination](knowledge/how-to/verify-a-knowledge-base-change.md#check-persistent-coordination). Each batch extends only the missing cases there (A10). Keep installed guidance self-contained. Use installed paths in the shared files. Retain the current procedure structure, draft status and pending verification markers, and update the changed procedures’ dates when edited.
 
 No changes to roles, permissions, settings, context thresholds (A8), approvals, policy, record formats, tooling, overlays or existing decision records. No live testing, client experiments, new chats, cross-chat messages, project changes, delivery or deployment. Offline document checks and written scenarios supply no runtime qualification. Keep [unverified capabilities](knowledge/decisions/2026-12-16-persistent-mode-design.md#evidence-still-needed) separate.
 
-Before a later start confirm the user’s scope, responsible owner, checkout, branch, revision, current instructions, local edits, unfinished work, outstanding delegates and effects. Reconcile any earlier review pause. Show the plan and resolve material changes before editing. Record the new mandate and actual starting revision here. After interruption or a wait repeat those checks, including withdrawals and later results even at unchanged HEAD. Preserve completed work. If ownership or effects are unclear, stay read-only and resolve the uncertainty before writing or launching anything.
+After interruption or a wait confirm the user’s scope, responsible owner, checkout, branch, revision, current instructions, local edits, unfinished work, outstanding delegates and effects. Check withdrawals and later results even at unchanged HEAD. Reconcile any review pause. Resolve material changes with the user before editing. Preserve completed work. If ownership or effects are unclear, stay read-only and resolve the uncertainty before writing or launching anything.
 
 ## Implementation checklist
 
-All steps below are **pending separate authorization**. DOC1, DOC2 and DOC3 are maintainer batches. B1 and B2 below refer only to the hypothetical feature in [the two-caller walkthrough](knowledge/decisions/2026-12-16-persistent-mode-design.md#p6-two-callers-under-combined-failure).
+DOC1, DOC2 and DOC3 are the authorized maintainer batches. B1 and B2 below refer only to the hypothetical feature in [the two-caller walkthrough](knowledge/decisions/2026-12-16-persistent-mode-design.md#p6-two-callers-under-combined-failure).
 
 ### Batch 1. Dispatch and supervision
 
-- [ ] DOC1 Make current restrictions visible at each assignment decision (A3, A4). Start only after the [scope checks](#scope-of-later-work).
-  - [ ] DOC1.1 In [CODEX.md](templates/foundry/generalized/CODEX.md#native-subagents) step 2 distinguish permission to read from permission to return cached material. In [Review safeguards](templates/foundry/generalized/CODEX.md#review-safeguards) explain the shared write pause from before the first baseline until all readers, including optional ones, are accounted for and every comparison is resolved.
-  - [ ] DOC1.2 At [Architect assignment](templates/foundry/generalized/CODEX_ARCHITECT.md#assign-and-verify-work) steps 2–3 and [Orchestrator assignment](templates/foundry/generalized/CODEX_PLANNER.md#build-and-verify-a-batch) step 2 link directly to the [dispatch condition](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#before-a-consequential-action) and [per-write check](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#check-before-each-write). Cover first, corrective and finish assignments. Preserve direct authorized Architect drafting, separate launch and edit intent, exclusive builder writes and fresh independent review.
-  - [ ] DOC1.3 Add and walk the paired [writer and reader cases](knowledge/decisions/2026-12-16-persistent-mode-design.md#the-second-write). A working route with unchanged authority permits one eligible action. An absent route blocks dispatch. Loss of access or withdrawal before the next check blocks the next affected write. Account separately for an already queued effect. Reject a restricted fetch or cached return. One missing reader keeps even progress and corrections paused despite a clean diff. Release only after the last reconciliation.
+- [ ] DOC1 Make current restrictions visible at each assignment decision (A3, A4). Start only after the [scope checks](#implementation-scope).
+  - [x] DOC1.1 In [CODEX.md](templates/foundry/generalized/CODEX.md#native-subagents) step 2 distinguish permission to read from permission to return cached material. In [Review safeguards](templates/foundry/generalized/CODEX.md#review-safeguards) explain the shared write pause from before the first baseline until all readers, including optional ones, are accounted for and every comparison is resolved.
+  - [x] DOC1.2 At [Architect assignment](templates/foundry/generalized/CODEX_ARCHITECT.md#assign-and-verify-work) steps 2–3 and [Orchestrator assignment](templates/foundry/generalized/CODEX_PLANNER.md#build-and-verify-a-batch) step 2 link directly to the [dispatch condition](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#before-a-consequential-action) and [per-write check](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#check-before-each-write). Cover first, corrective and finish assignments. Preserve direct authorized Architect drafting, separate launch and edit intent, exclusive builder writes and fresh independent review.
+  - [x] DOC1.3 Add and walk the paired [writer and reader cases](knowledge/decisions/2026-12-16-persistent-mode-design.md#the-second-write). A working route with unchanged authority permits one eligible action. An absent route blocks dispatch. Loss of access or withdrawal before the next check blocks the next affected write. Account separately for an already queued effect. Reject a restricted fetch or cached return. One missing reader keeps even progress and corrections paused despite a clean diff. Release only after the last reconciliation.
   - [ ] DOC1.4 Complete [batch verification and review](#batch-verification-and-review). Reject implied permission or a promise of enforcement. Reverse the three dispatch edits and their paired checks together if needed.
 
 ### Batch 2. Recovery and late answers

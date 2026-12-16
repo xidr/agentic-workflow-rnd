@@ -23,7 +23,7 @@ Start with [recovery](knowledge%20base/how-to/refresh-and-recover.md) and [share
 Either coordinator may assign [architecture-designer](.codex/agents/architecture-designer.toml) to [propose a design](CODEX_ARCHITECT.md#delegate-a-design). The coordinator integrates proposals and arranges [independent challenge before technical adoption](knowledge%20base/how-to/coordinate-an-assignment.md#resolve-a-contract-gap).
 
 1. Check [delegation approval](#delegation-approval) and choose the role. Select builder and reviewer tiers independently for [feature builds](CODEX_PLANNER.md#approve-the-plan-and-first-batch), [batch reviews](CODEX_PLANNER.md#review-each-batch) and [architecture work](CODEX_ARCHITECT.md#choose-architecture-tiers).
-2. Prepare the [brief and verified checkout](#delegated-work). **Before launch**, confirm the client can supply the [fresh context and model settings](AGENTS.md#ai-specific-instructions) and enforce all required restrictions, including local capability limits and any required isolation. If it cannot, pause the assignment, report the gap and keep required reviews open.
+2. Prepare the [brief and verified checkout](#delegated-work). Check permission to fetch each input separately from permission to return material to the intended audience. Recheck before each fetch or disclosure, including cached excerpts, tool output and queued replies. **Before launch**, confirm the client can supply the [fresh context and model settings](AGENTS.md#ai-specific-instructions) and enforce all required restrictions, including local capability limits and any required isolation. If permission or a required control is missing, withhold the assignment, report the gap and keep required reviews open.
 3. Confirm [intent readback and safeguards for this role](knowledge%20base/how-to/refresh-and-recover.md#before-a-consequential-action). Recheck limits immediately before dispatch. Start a fresh native subagent with only the assignment and relevant instructions. Select the profile by its `name` when the client can load the verified version. For a generic native subagent, explicitly supply the verified profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Written instructions cannot enforce a capability limit.
 4. Wait for the result. Refresh limits on return and before use. Verify checkout, revisions, actual effects and evidence. [Account for interrupted delegates](knowledge%20base/how-to/refresh-and-recover.md#if-it-goes-wrong) before replacing them. On withdrawal seek cancellation, preserve partial work and exclude restricted results.
 
@@ -92,7 +92,9 @@ Builders leave edits unstaged and report paths, commands, results and gaps. Only
 
 Use a fresh independent reviewer who did not prepare the work. Designers cannot review their own proposals. Designers and reviewers must avoid writes, including changes to the Git index or refs and checks that generate files. Neither may request additional access.
 
-For every delegated design proposal, review or evidence check, pause all writes in that checkout, including progress updates, through the final comparison. Record the baseline outside it through an approved channel. Before and after, compare HEAD, status and both diffs without refreshing the index. Use these commands for read-only inspection. Check local filters, monitors and other helpers for side effects before running them. If a safe comparison is unavailable, hold the assignment.
+For every delegated proposal, review or evidence check, pause **all checkout writes** before capturing the first baseline. This includes progress and corrections. Overlap only independent readers with stable inputs, available capacity and separate intents and baselines. They share one continuous pause. A missing optional reader holds it even when the required review has finished.
+
+Record each baseline outside the checkout through an approved channel. Before and after each assignment, compare HEAD, status and both diffs without refreshing the index. Use these commands for read-only inspection. Check local filters, monitors and other helpers for side effects before running them. If a safe comparison is unavailable, hold the assignment.
 
 ```bash
 git rev-parse HEAD
@@ -101,7 +103,7 @@ git --no-optional-locks -c diff.autoRefreshIndex=false diff --no-ext-diff --no-t
 git --no-optional-locks -c diff.autoRefreshIndex=false diff --no-ext-diff --no-textconv
 ```
 
-Compare the contents of existing untracked work locally too. Preserve and investigate unexpected changes before relying on the result. These checks can detect changes after the fact. They cannot prevent writes or detect all side effects.
+Compare the contents of existing untracked work locally too. Preserve and investigate unexpected changes before relying on a result. For **each reader**, establish either that it never started and cannot start later, or that it and its descendants stopped and all effects are settled. Release the pause only after accounting for the last reader, completing every final comparison and resolving discrepancies. A cancellation request, timeout or clean diff cannot establish release. These checks cannot prevent writes or detect all side effects.
 
 ## Continuing in another session
 

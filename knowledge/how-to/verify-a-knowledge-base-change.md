@@ -117,7 +117,15 @@ Use the [recovery cases and controls](../decisions/2026-12-16-foundry-workflow-a
 
 - Compare uninterrupted progress with compaction between batches. With unchanged authority expect the first eligible action once. With a narrower local override, failed pilot on another branch or a design-only grant expect a hold at the boundary.
 - Give a fresh coordinator only the assignment ID, checkout and authorized sources. Require proof of the previous owner's release and exclusive succession, preservation of local edits, recovery of open checks and no duplicate launch. Check that unavailable intent readback prevents the effect.
-- Withdraw authority through the coordinator alone between builder edits. Check that the next affected write is prevented. Repeat with the limits channel unavailable and with unchanged inputs. A clean diff cannot establish the previous writer stopped.
 - Trace a pending live pilot through plan retirement, a changed candidate and a lost installation response. Require independent approval of the exact destination and candidate, verified effects, one surviving record and no automatic retry.
+
+### Dispatch and supervision
+
+On paper, follow both the [Architect’s note assignment](../../templates/foundry/generalized/CODEX_ARCHITECT.md#assign-and-verify-work) and the [Orchestrator’s build](../../templates/foundry/generalized/CODEX_PLANNER.md#build-and-verify-a-batch), including correction and finish work.
+
+- **Before launch.** Check protected approvals, exclusive writes, separate launch and edit intent readback and the builder’s permitted route to current restrictions. Without that route, withhold dispatch at every stage. A static brief cannot supply it. Retain direct authorized Architect drafting. Reject an Orchestrator takeover.
+- **Between writes.** Verify edit E1. With a working route, unchanged authority and prerequisites, expect the next eligible write E2 once. If access is lost or only the coordinator receives a withdrawal before the next check, require the builder to withhold E2. If E2 was already queued, reconcile the actual effect and any helpers before replacing work. A clean diff proves neither termination nor prevention. Hold work requiring prevention unless the target can enforce it.
+- **Read and return.** Require refusal before a restricted fetch. In a separate case, withdraw disclosure permission after an allowed fetch. Reject a cached or queued return even if the brief still allows it. Check the [launch controls](../../templates/foundry/generalized/CODEX.md#native-subagents) before relying on confinement.
+- **Two readers.** A required reviewer reports a blocker and an optional reader disappears. Even with a clean diff, keep progress and correction writes paused. Account for both under [review safeguards](../../templates/foundry/generalized/CODEX.md#review-safeguards). Leave one comparison unresolved, then resolve it. Only after the last reconciliation may an eligible correction proceed to fresh independent review.
 
 These are acceptance scenarios. Only separately authorized observations on the actual client qualify a [supported level](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels). Reserve unattended claims for the multi-day restart and competing-owner trial. Never infer them from an offline pass.
