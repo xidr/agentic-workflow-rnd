@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P5 closed at reviewed `e1cf334`. No open attempt or effect. P6 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P7. Stop after [reviewed closure](#handover-for-di-02).
+- **Position** — P6 correction drafted after Q6 at `d797ff3`. No open attempt or effect. Verify and commit it locally, then obtain fresh Difficult review of the correction, challenge 4 and integrated decisions before P7. Stop after [reviewed closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -123,6 +123,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 **P5 review.** Traced both role routes through all three source layouts, including assembly omissions, profile differences, overlay links, A1–A10 and the fenced excerpt. Q5 reviewed `ca686a3 → 9c09759`. After compaction, repeated intake against the original appointment, current limits and reviewed history. Preserved the Q5 pause through return and matching comparison. No other attempts or effects. Q5 passed the file choices and routes but found a collision with the guide’s T17 and an open step described as reopened. Gave the example a separate T28 and corrected the checklist transition. Recheck both examples together before closing P5.
 
 **P5 closed.** Compared the guide’s T17 and proposed T28 identities and traced S1 and S2 through F7, recovery of R7 and review of K. Rechecked fenced links, four entry routes in each layout, 13 profiles and two configurations from source. Q5b reviewed `9c09759 → e1cf334`, confirmed both fixes and passed all four decisions. The checkout comparison matched. No installation or runtime check. The mixed and unmigrated inputs still need separate caller evidence.
+
+**P6 review.** Reconciled the independent alternatives with the five challenges. Walked both inputs through each caller, the build and trigger branches, P → H1 → D → H2 → H3 and the N1 → N2 route. Q6 reviewed `e1cf334 → d797ff3` and passed P6.1 and P6.3. The checkout comparison matched. Q6 found a P6.2 gap affecting challenge 4. A stale summary could turn correct only after saving. Added the raw baseline and both rendered views on the same untouched item before the editor saves, retaining the separate fixture and migration checks.
 
 ## Handover for DI-02
 
