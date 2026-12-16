@@ -17,7 +17,7 @@ Use this guide to find, create or update a knowledge note. For an inquiry, follo
 
 1. Check [edit permissions](../../AGENTS.md#knowledge-base) before changing a protected note. Search for the existing owner.
 2. Choose a [note template](../INDEX.md#note-templates) for a new record. Follow the [rules](#rules) and [guidance for the record type](#when-to-write-what).
-3. Register the note and verify the reader’s route. For a delegated architecture page, return the required links to the architect for registration.
+3. Register the note and verify the reader’s route. For a delegated architecture page, return the required links to the assigning coordinator for registration.
 
 ### Layout
 
@@ -134,18 +134,20 @@ Keep existing project formats, approval history and evidence on upgrade. Leave u
 
 ### Feature and bug evidence
 
-Keep lasting results in the record before removing `PLAN.md`. Cite the tested revision and distinguish automated outcomes from [live observations](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked). Use that table once per tested build when runtime behavior matters. Record a contradictory observation as Fail and an unavailable check as Pending with a reason.
+Keep known results and open checks in the [surviving record](manage-a-roadmap.md#retire-a-plan-without-losing-work) before removing `PLAN.md`. Cite the tested revision and distinguish automated outcomes from [live observations](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked). Use that table once per tested build when runtime behavior matters. Record a contradictory observation as Fail and an unavailable check as Pending with a reason.
+
+After candidate freeze, keep subsequent observations, review results and the next required action in the [surviving report](deploy-to-live.md#record-the-outcome) outside the candidate. Leave its status and contents unchanged. Updating a project note, changing a status or moving a report later needs a separately authorized and reviewed change.
 
 - **Features.** Start as `proposed`. Record the outcome of the request as `accepted` or `rejected`. Use `done` for the implemented scope. Report acceptance against each agreed criterion, merge, deployment and runtime results separately. If a required check fails or remains pending, identify the affected behavior as unverified.
-- **Fixes.** Preserve unsuccessful attempts under Tried and failed. Follow [Verify a fix](commit-and-test.md#verify-a-fix) and record both observations in Fix, including the live-only case. Keep the report open if required evidence is missing or the case still fails. Use `fixed` only after successful verification.
+- **Fixes.** Preserve unsuccessful attempts under Tried and failed. Follow [Verify a fix](commit-and-test.md#verify-a-fix) and record both observations in Fix or the surviving report after freeze, including the live-only case. Keep the report open if required evidence is missing or the case still fails. Use `fixed` only after successful verification.
 - **Other resolutions.** For `wontfix` or `outdated`, record the reason under Resolution and omit unused fix prompts.
-- **Closing a report.** Move it to `bugs/fixed/` and remove the open report’s index entry. Repair links from other notes and adjust links inside the moved report for the extra directory level. Retain historical references and record recurring lessons as gotchas.
+- **Closing a report.** [Transfer any active checkpoint](manage-a-roadmap.md#retire-a-plan-without-losing-work) first. Move it to `bugs/fixed/` and remove the open report’s index entry. Repair links from other notes and adjust links inside the moved report for the extra directory level. Retain historical references and record recurring lessons as gotchas.
 
 ### How to read
 
 - Read only the notes the task needs, starting at `INDEX.md` and an area's `_overview.md`.
 - Search before concluding that something isn't recorded: `rg -n -i "keyword" "knowledge base/"` (this covers `bugs/fixed/` and `archive/`).
-- Check which record owns the subject, its approval status and any explicit replacement before comparing dates. A newer proposal cannot override an accepted decision. Establish shipped behavior from evidence at the stated revision. If sources still conflict, show the user the discrepancy and resolve it before relying on the disputed claim.
+- Check which record owns the subject, its approval status and any explicit replacement before comparing dates. A newer proposal cannot override an accepted decision. Establish shipped behavior from evidence at the stated revision. If sources still conflict, [resolve findings](coordinate-an-assignment.md#resolve-findings) and hold the disputed claim. Escalate unresolved authority or intent with a recommendation.
 - Read `outdated` and `replaced` records for history. For `replaced in part`, use the successor for the affected part.
 - A note describes the state on its date: check a path, branch, version or setting before relying on it.
 
@@ -697,7 +699,7 @@ for changes in successors.values():
             seen.add(key)
             target = successors.get(target, {}).get("")
 for target, keys in incoming.items():
-    if len(keys) > 1 and "" in authorities.get(target, {}):
+    if len(keys) > 1 and not keys.issubset(authorities.get(target, {})):
         errors.append(f"{target.relative_to(repo)}: name all transferred clauses in {target.name}")
 
 # Follow full and partial replacements, including historical intermediate records.

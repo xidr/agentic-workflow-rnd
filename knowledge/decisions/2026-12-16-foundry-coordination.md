@@ -1,12 +1,12 @@
 ---
 title: "Coordinating Foundry work and resolving architecture during a build"
 date: 2026-12-16
-status: proposed
+status: accepted
 ---
 
 # Coordinating Foundry work and resolving architecture during a build
 
-**Proposed for the generalized Foundry template.** The [accepted defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) already allow both coordinators to settle technical questions within their mandate. This proposal describes how to do that when a builder discovers a gap. The [installed rules](../../templates/foundry/generalized/AGENTS.md#hard-rules) and the [maintainer workflow](../../CODEX_GENERAL.md) remain unchanged.
+**Accepted for the generalized Foundry template.** The [accepted defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) already allow both coordinators to settle technical questions within their mandate. Follow [shared coordination](../../templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md) when a builder discovers a gap. The [maintainer workflow](../../CODEX_GENERAL.md) remains separate.
 
 [Choices](#choices-for-discussion) · [Assignments](#choose-the-assignment) · [Discovery during a build](#resolve-a-contract-gap) · [Interrupted work](#account-for-every-delegate) · [Worked case](#who-created-the-skill) · [Trials](#tests-for-the-design)
 
@@ -24,6 +24,8 @@ At `b71c694` the [Planner checkpoint](../../templates/foundry/generalized/CODEX_
 
 ### Choices for discussion
 
+The user authorized implementing these choices in the template on 2026-12-16 following review at `57ef2dd`. The [implementation scope](2026-12-16-foundry-workflow-adoption.md#implementation-and-release-order) defers runtime experiments. Existing projects keep their own rules until adoption.
+
 1. Call the implementation coordinator **Orchestrator**. Keep Planner as an alias and preserve existing paths. Give each assignment one accountable coordinator.
 2. Share one coordination procedure and all seven native profiles. Choose by the work requested and check permission for that combination.
 3. Resolve technical gaps in the current assignment. Use the designer selectively and require independent challenge of consequential contracts before adoption.
@@ -35,7 +37,7 @@ At `b71c694` the [Planner checkpoint](../../templates/foundry/generalized/CODEX_
 
 The **Architect** leads intentional investigation, audit, design, architecture documentation and refactoring strategy. The **Orchestrator** leads an implementation through requirements, planning, design as needed, construction, documentation, verification and authorized delivery. Both can maintain a roadmap or plan. Neither launches the other. A user can still request a separate consultation.
 
-Route both entries to one proposed `how-to/coordinate-an-assignment.md` under the installed knowledge root. Start with [ownership and recovery](2026-12-16-foundry-execution-state.md#find-the-active-record). Use the same [eligibility check](2026-12-16-foundry-roadmaps-and-plans.md#choose-the-next-action) for both workflows, even without a roadmap. Determine what outcome is authorized and show the plan before editing. A planning request ends with the plan. A role change, an available profile or an approved design cannot extend the assignment.
+Route both entries to [Coordinate an assignment](../../templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md) under the installed knowledge root. Start with [ownership and recovery](2026-12-16-foundry-execution-state.md#find-the-active-record). Use the same [eligibility check](2026-12-16-foundry-roadmaps-and-plans.md#choose-the-next-action) for both workflows, even without a roadmap. Determine what outcome is authorized and show the plan before editing. A planning request ends with the plan. A role change, an available profile or an approved design cannot extend the assignment.
 
 | Work to assign | Fresh native role | What the coordinator can use |
 |---|---|---|

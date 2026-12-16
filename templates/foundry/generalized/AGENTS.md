@@ -8,7 +8,8 @@ During setup, fill in these project facts from the receiving package and its ope
 
 - **Package** — Describe its purpose here. Record its ID, version, supported Foundry versions and entry points in the [package map](knowledge%20base/architecture/current-system-map.md) using the package manifest (`system.json` or `module.json`).
 - **Languages** — Record the working language, promised player-facing locales and any fallback or translated-content conventions. Link the owning procedure when applicable.
-- **Delegation** — Use [native builders and reviewers](CODEX.md#delegation-approval) within user-assigned tasks. Only the main architect may also assign `architecture-designer` for read-only proposals. Record any tighter project limits here.
+- **Delegation** — Both main coordinators may assign [native builders, reviewers and the architecture designer](CODEX.md#delegation-approval) within the assigned task. Record any tighter limits by role, operation or coordinator here.
+- **Recovery** — Identify the approved source of assignments, current grants, withdrawals, ownership and any required private records. Confirm the authoritative local policy branch under **Delivery**. Record safe references and demonstrated [execution levels](knowledge%20base/how-to/refresh-and-recover.md#supported-levels). Keep private details outside the package.
 - **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision and any corresponding artifact.
 - **Test environment** — Record the approved test world, host system and test roles. For a module, identify which module to enable in that world. Keep credentials outside the repository.
 
@@ -16,34 +17,35 @@ During setup, fill in these project facts from the receiving package and its ope
 
 | Assignment | Use it for | Expected result |
 |---|---|---|
-| [Planner](knowledge%20base/how-to/work-as-a-planner.md) | Plan and deliver a feature or fix | An approved plan, verified batches and a delivery report |
-| [Architect](knowledge%20base/how-to/architecture/work-as-an-architect.md) | Design, document or review architecture, or resolve a planner’s question | A design, documentation, findings or a decision for the planner |
-| Read-only inquiry | Answer a question or compare existing behavior | An answer with evidence and remaining uncertainty |
+| [Orchestrator (Planner)](knowledge%20base/how-to/work-as-a-planner.md) | Investigate requirements and coordinate implementation, including design as needed | A plan or verified work through the authorized stopping point |
+| [Architect](knowledge%20base/how-to/architecture/work-as-an-architect.md) | Investigate, audit, document or design architecture and refactoring initiatives | Findings, reviewed designs, records or a roadmap |
+| Read-only inquiry | Answer a question or compare behavior | Evidence and remaining uncertainty |
 
-Answer inquiries directly. The user assigns the planner or architect role to a chat. If the assignment is unclear, ask before starting either workflow. For a standalone architecture task, start in the architect chat.
+Answer inquiries directly. Use one [coordinator](knowledge%20base/how-to/coordinate-an-assignment.md) per assignment. Keep Planner as an alias. If the requested outcome is unclear, stay at investigation and resolve the uncertainty.
 
 ## AI-specific instructions
 
 Codex users follow [CODEX.md](CODEX.md) to the assigned workflow. All subagents go directly to [delegated work](CODEX.md#delegated-work).
 
-The planner and architect use fresh native Codex subagents for [feature](CODEX_PLANNER.md#build-and-verify-a-batch) and [architecture](CODEX_ARCHITECT.md#delegate-architecture-work) assignments. Only these two coordinators delegate. Use a new independent reader for each required review, including corrections.
+The Orchestrator and Architect use fresh native Codex subagents for [feature](CODEX_PLANNER.md#build-and-verify-a-batch) and [architecture](CODEX_ARCHITECT.md#delegate-architecture-work) assignments. Only these two coordinators delegate. Use a new independent reader for each required review, including corrections.
 
 Start each [native assignment](CODEX.md#native-subagents) without the parent conversation (`fork_turns="none"` where available). Select `gpt-6.3-astra` and the matching [profile](.codex/agents/). Use `low` for Routine and `medium` for Standard. Use `high` for a Difficult builder and `xhigh` for a Difficult reviewer or `architecture-designer`.
 
 ## Hard rules
 
-- Stay within the agreed scope. Treat investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
-- Before editing, identify the target, planned changes and checks. Resolve uncertainties that affect scope, behavior, destination or verification with the user. Delegates follow the assigning planner’s or architect’s brief and return unresolved questions to that coordinator. A read-only assignment never authorizes edits.
-- Keep the planner and architect in separate chats. The user manually carries the [planner’s prompt](knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt) to the architect and brings the [decision](knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) back. Neither coordinator may launch the other or send the handoff directly.
+- [Refresh and recover](knowledge%20base/how-to/refresh-and-recover.md) at start, resume, compaction, phase and batch boundaries, research checkpoints, changed conditions and before consequential actions. Reread applicable agent instructions and recursively follow every reference governing the activity. Reconcile actual state and open obligations. Recheck current authority, ownership, rules and inputs before **every write**, including delegated writes. Recover whenever continuity is uncertain.
+- Stay within the agreed scope. Questions and investigations are read-only unless changes are requested. The user owns intent, scope, agreements, principles, permissions and exceptions. [Decide technical questions](knowledge%20base/how-to/coordinate-an-assignment.md#who-can-decide) within those limits. Respect cumulative impact and explicit stops.
+- Show the plan, target and checks before editing. A planning request ends with the plan. Authorization to execute covers [eligible batches and phases](knowledge%20base/how-to/coordinate-an-assignment.md#choose-the-next-action) through the agreed outcome. Maintain [one working record](knowledge%20base/how-to/manage-a-roadmap.md#choose-the-smallest-useful-record). Verify and independently review each committed [batch and correction](knowledge%20base/how-to/coordinate-an-assignment.md#run-a-batch).
+- [Resolve architectural gaps](knowledge%20base/how-to/coordinate-an-assignment.md#resolve-a-contract-gap) within this assignment. Keep a separate consultation optional unless required by the user or a stricter local rule. Neither coordinator launches the other. Delegates return conflicts to the coordinator.
 - Check [delegation approval](CODEX.md#delegation-approval) before every assignment. Honor user and project limits. Keep designers and reviewers read-only. Never use a CLI fallback.
 - Apply the [active project principles](knowledge%20base/principles/_overview.md) within their stated scope, including inherited defaults. Drafts impose no additional requirements.
 - For runtime changes, start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Complete the [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan.
 - Prepare changes in an isolated task worktree. Reuse an existing assignment at its current path. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
-- Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. For every new external worktree, the planner or architect preparing it must [create and verify a symlink](CODEX.md#link-an-external-worktree) at that local path before editing or delegating. Use the actual checkout path for Git and delegation.
+- Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. For every new external worktree, the coordinator preparing it must [create and verify a symlink](CODEX.md#link-an-external-worktree) at that local path before editing or delegating. Use the actual checkout path for Git and delegation.
 - Preserve existing work, including overlapping local edits. Resolve conflicts before replacing it. Keep unrelated changes out of commits and delivery.
-- Keep credentials, private browser artifacts and task-generated `PLAN.md` files out of the delivered tree.
+- Keep credentials, private operational records, browser artifacts and task-generated `PLAN.md` files out of the delivered tree.
 - Verify affected behavior through its normal entry points. For [live checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md), identify the deployed revision and test environment. Record role, action, expected result, observation and reasons for pending steps. Isolate sessions when comparing roles.
-- Obtain user authorization before merging or updating an installed package. If Foundry serves the destination checkout, include the live update in the merge approval. Follow the [delivery procedure](knowledge%20base/how-to/merge-a-task-branch.md) and verify each approved destination. The user controls the service and pushes changes.
+- Obtain explicit user approval for the exact candidate and destination before each merge or installation, including an isolated pilot. If Foundry serves the destination checkout, include the live update in the merge approval. Follow the [delivery procedure](knowledge%20base/how-to/merge-a-task-branch.md) and verify each approved destination. The user controls service operations, restoration and pushes.
 - Keep reports concise. Lead with the outcome, what was verified and where, and any remaining decisions or checks.
 
 ## Commands
@@ -76,11 +78,14 @@ decision, procedure, or symptom has never been recorded.
 | `knowledge base/how-to/` | Repeatable procedures and their verification steps | **Yes** |
 | `knowledge base/reference/` | Lookup material such as formats, paths, identifiers, and conventions | **Yes** |
 | `knowledge base/decisions/` | Dated choices, alternatives, and reasoning | No |
+| `knowledge base/roadmaps/` | [Initiative register](knowledge%20base/roadmaps/_overview.md), dependencies, scope and outcomes | No |
 | `knowledge base/features/` | The request, agreed behavior, implementation, and verification | No |
 | `knowledge base/bugs/` | Open reports, with resolved reports under `fixed/` | No |
 | `knowledge base/gotchas.md` | Foundry traps shared by systems and modules. The package guide links its specific gotchas when installed. | No |
 | `knowledge base/templates/` | Starting points for new notes | **Yes** |
 | `knowledge base/archive/` | Retired material retained for historical lookup | No |
+
+A location marked **No** still requires an authorized assignment. A change to a protected agreement needs its own authority wherever recorded.
 
 Follow [Write notes](knowledge%20base/how-to/write-notes.md). Update the note that owns
 the information and register it in the main index or its area overview. Use

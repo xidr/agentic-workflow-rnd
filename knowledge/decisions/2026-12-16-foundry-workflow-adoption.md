@@ -1,16 +1,16 @@
 ---
 title: "Adopting and validating persistent Foundry workflows"
 date: 2026-12-16
-status: proposed
+status: accepted
 ---
 
 # Adopting and validating persistent Foundry workflows
 
-**Proposal for the generalized Foundry template.** Ship one consistent set of instructions, records, profiles and checks. Let each project adopt it explicitly. Before trusting a resumed assignment, show that the coordinator can find the current limits, recover the actual work and make the right next move without the original chat.
+**Accepted for the generalized Foundry template.** Ship one consistent set of instructions, records, profiles and checks. Let each project adopt it explicitly. Before trusting a resumed assignment, show that the coordinator can find the current limits, recover the actual work and make the right next move without the original chat.
 
 [Choices](#choices-for-discussion) · [File ownership](#where-each-rule-belongs) · [Authority checks](#check-the-source-of-authority) · [Upgrade](#switch-an-existing-project) · [Execution levels](2026-12-16-foundry-execution-state.md#establish-the-supported-level) · [Trials](#prove-recovery-and-autonomy) · [Release order](#implementation-and-release-order)
 
-The [four defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [durable state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh choices](2026-12-16-foundry-context-refresh.md#accepted-choices) are accepted design inputs. [Coordination](2026-12-16-foundry-coordination.md#choices-for-discussion), [roadmaps](2026-12-16-foundry-roadmaps-and-plans.md#choices-for-discussion), [verification and delivery](2026-12-16-foundry-verification-and-delivery.md#choices-for-discussion) and this rollout remain proposed. No implementation, project upgrade, client configuration, live trial or delivery is authorized here.
+The [four defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [durable state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh choices](2026-12-16-foundry-context-refresh.md#accepted-choices) are accepted design inputs. [Coordination](2026-12-16-foundry-coordination.md#choices-for-discussion), [roadmaps](2026-12-16-foundry-roadmaps-and-plans.md#choices-for-discussion), [verification and delivery](2026-12-16-foundry-verification-and-delivery.md#choices-for-discussion) and this rollout guide implementation in the template. Project upgrades and client changes require separate authorization.
 
 ## Context
 
@@ -31,6 +31,8 @@ The existing [adoption procedure](../../templates/foundry/generalized/knowledge%
 ## Decision
 
 ### Choices for discussion
+
+The user authorized implementing these choices in the template on 2026-12-16 following review at `57ef2dd`. The [implementation scope](2026-12-16-foundry-workflow-adoption.md#implementation-and-release-order) defers runtime experiments. Existing projects keep their own rules until adoption.
 
 1. Preserve installed paths and headings. Let both coordinators use the same procedures, records and seven profiles through their established entry files.
 2. Distinguish technical adoption, user approval and rollout evidence. Trace each protected clause through successive replacements to its actual grant.
@@ -122,7 +124,9 @@ Record the source and candidate revisions, client and capability evidence, inter
 
 ### Implementation and release order
 
-Before selecting storage or designing around a particular client, test the required capabilities on an authorized disposable fixture. Identify how to find current grants, read back intent, recover a launch, exclude stale owners, deliver withdrawals and restart. Record unsupported operations and fallback limits. After the relevant design choices and implementation scope are agreed, work on one isolated candidate. Verify and independently review each batch. Keep incomplete intermediate revisions away from receiving projects.
+On 2026-12-16 the user authorized implementation in the isolated template worktree through final review, deferring separate disposable-project capability experiments. Run normal staging, compatibility and independent checks. No change to a receiving project, delivery, private storage selection, hook or service follows from this approval.
+
+Use [the installed recovery procedure](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md) for both workflows and [the controlled switch](../how-to/upgrade-a-project-knowledge-base.md#switch-coordinator-workflows) for adoption. Target continuous and manually initiated recovery. Require actual client evidence before claiming any execution level. A private intent channel, live restriction checks, automatic restart and exclusion of competing owners depend on the receiving environment. If safeguards are unavailable, withhold the affected operation. The trials below qualify those capabilities separately from implementation.
 
 1. **Establish the baseline and failure cases.** Pin the trusted source and [assemble](../how-to/assemble-a-foundry-template.md) all three layouts, including hidden files. Extend [note tests](../../tools/check-note-templates.py) with the observed failures, unchanged legacy cases, mixed authority and partial replacement. Test [role checks](../how-to/verify-a-knowledge-base-change.md#check-codex-roles) against stale briefs, stricter local profiles and missing roles. Retain the six-role maintainer control.
 2. **Connect the shared procedures and records.** Exercise both installed entry routes, stable anchors, the four [procedure sections](../../templates/foundry/generalized/knowledge%20base/how-to/write-notes.md#write-a-procedure) and the new starter in draft. Check new-format IDs, missing prerequisites, dependency cycles, duplicate resume sections and contradictory completion evidence. Inspect the meaning of dependencies and claims separately.
@@ -130,7 +134,7 @@ Before selecting storage or designing around a particular client, test the requi
 4. **Rehearse adoption and interruption.** Try a populated system copy, a standalone module clone and a paused older task. Run only trusted checks. Test both refusal and explicit adoption. Reapply the same upgrade to the copy and expect no new owners, duplicate registrations or changed permissions. Use a separately authorized isolated pilot for [native sessions](../how-to/verify-a-knowledge-base-change.md#observe-a-native-session), actual compaction and applicable live checks. Repeat critical cases immediately before and after the effect.
 5. **Decide readiness.** Record each result as passed, failed or pending with the exact environment and gaps. A simulated restart supports procedure review. Qualify only the levels observed in that environment. Require the multi-day restart trial with actual compaction, a failed delegate, a changed requirement and successful autonomous progression before recommending unattended use. Block rollout of a failed or unverified capability. Keep independent verified improvements available. Repeat affected trials after relevant changes. Each receiving project still controls adoption and delivery.
 
-The observations above cover the current template and synthetic test copies only. The proposed procedures, populated upgrade, client recovery and live behavior remain untested.
+The historical observations above cover the baseline and synthetic copies. Static checks do not qualify a project upgrade, client recovery or live behavior.
 
 ## Related knowledge
 

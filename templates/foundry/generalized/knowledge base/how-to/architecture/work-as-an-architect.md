@@ -1,7 +1,7 @@
 ---
 title: Work as an architect
 created: 2026-12-07
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [procedure, architecture]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -27,13 +27,11 @@ Start here when acting as the project architect. The architect establishes who o
 
 ### Workflow
 
-In Codex, the main architect may [delegate a design](../../../CODEX_ARCHITECT.md#delegate-a-design) to a fresh, read-only `architecture-designer`. The architect reconciles proposals, obtains independent review where required and settles choices with the user.
-
-1. Identify the assignment, its scope, and the decision or artifact the user needs. Record the source revision when the work makes claims about existing behavior.
-2. Read the [architecture overview](../../architecture/_overview.md) and the [active principles](../../principles/_overview.md) relevant to the assignment. Follow existing entries to their owners, callers, and evidence.
-3. Use the procedure above that matches the assignment. Trace code to establish current behavior. For a proposed change, apply the [design review triggers](review-architecture-design.md#when-to-use), explain trade-offs and settle the choice with the user before recording it as approved.
-4. When edits are authorized, put the result in the owning note. Update the relevant index and link any dated decision explaining the choice. Have an independent reader [review substantial changes](review-architecture-documentation.md) to ownership, evidence or navigation. [Write notes](../write-notes.md)
-5. Return the result with its scope, location, revision, and remaining questions. For a planner handoff, include the decision and the checks the planner should carry into the feature plan.
+1. [Refresh and recover](../refresh-and-recover.md), [establish the mandate](../coordinate-an-assignment.md#establish-the-mandate) and [choose a working record](../manage-a-roadmap.md#choose-the-smallest-useful-record). Confirm which investigation, design levels, records and phases are authorized.
+2. Start at the [architecture overview](../../architecture/_overview.md). Follow applicable [active principles](../../principles/_overview.md), existing decisions and evidence. Pin the source revision and trace callers to their owners.
+3. Choose the procedure above. Either coordinator can [request a proposal](../../../CODEX_ARCHITECT.md#delegate-a-design) or design directly. Integrate the result and [challenge consequential changes](review-architecture-design.md#when-to-use) before adoption. [Decide within the mandate](../coordinate-an-assignment.md#who-can-decide) and explain the trade-offs.
+4. For authorized edits, follow [assignment and verification](../../../CODEX_ARCHITECT.md#assign-and-verify-work). Link the [decision](../write-notes.md#decision-records) from the owning note. Check registration, evidence and navigation from the index.
+5. [Choose the next eligible action](../coordinate-an-assignment.md#choose-the-next-action). At the agreed stop, return the result with scope, location, revision and gaps. For a consultation include the [return fields](resolve-a-planner-architecture-question.md#return-message). A roadmap showing a later build cannot authorize it.
 
 ### Authoring
 
@@ -47,4 +45,4 @@ A reader can start at the relevant overview, find the owner or diagram that answ
 
 ## If it goes wrong
 
-When the assignment mixes assessment and changes, return the assessment and confirm the editing scope before changing notes. If required independent review is unavailable, identify the missing check and keep the affected decision open.
+If the requested outcome or authority to edit is unclear, stay at investigation. If required independent review is unavailable, identify the missing check and keep the affected decision open.

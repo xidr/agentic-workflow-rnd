@@ -33,11 +33,11 @@ Identify exclusions and deferred work.
 ## Implementation
 
 - **Change** — Files or pack entries, revision and related notes.
-- **Delivery** — Record merge and deployment separately when known. Identify the served build if deployed.
+- **Delivery** — Give a safe reference to the authorized report when available. Distinguish merge, installation, served build and runtime observations. Keep later receipts outside a frozen candidate.
 
 ## Verification
 
-Record the outcome for each criterion. Identify any missing evidence and explain why.
+For each criterion and caller, record Pass, Fail or Pending with the observation and evidence location. Explain any gap and name the next action and owner. Distinguish implemented scope from verified acceptance.
 
 - **Automated checks** — Tested revision, case or command, expected result and outcome.
 - **Live checks** — When required, use the [live results table](../how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) for each build. Otherwise explain why live checks do not apply.

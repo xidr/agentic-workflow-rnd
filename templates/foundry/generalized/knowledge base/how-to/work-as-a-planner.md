@@ -1,39 +1,39 @@
 ---
 title: Work as a planner
 created: 2026-12-08
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [procedure, planning]
 status: draft
-source: Foundry generalized template, AGENTS.md planner workflow and CODEX_PLANNER.md at the installed revision
+source: Foundry generalized template, AGENTS.md Orchestrator workflow and CODEX_PLANNER.md at the installed revision
 ---
 
 # Work as a planner
 
 ## When to use
 
-Use this guide when the user assigns you the planner role. Start with the requested outcome. Identify who should see the change, how they will reach it, and what would demonstrate that it works. Clarify any open choice that would change the scope or acceptance checks.
+The **Orchestrator** (also called Planner) coordinates a feature or fix. Start with [refresh and recovery](refresh-and-recover.md) and [establish the mandate](coordinate-an-assignment.md#establish-the-mandate). For a question, return evidence and gaps. For planning alone, return the plan.
 
 ## Steps
 
 ### Check the architecture
 
-Use the [knowledge index](../INDEX.md) to find existing decisions and the [active principles](../principles/_overview.md). Run the [architecture checkpoint](architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan. Trace the relevant entry points to the owner and check what each caller relies on.
+Identify who needs the change, how they reach it, what should remain unchanged and what they should observe. From the [index](../INDEX.md), find the applicable [principles](../principles/_overview.md), decisions and tests. At the [planning checkpoint](architecture/run-the-architect.md#planning-checkpoint), trace each caller to its owner. Cite an existing contract when it covers the change.
 
-- **The existing architecture covers the change.** Report the owner, callers, and reason. Wait for the user to ask you to continue.
-- **An architecture decision is needed.** Fill in the [architect prompt](architecture/run-the-architect.md#architect-prompt) and give it to the user. Pause the affected planning while the user takes the prompt to a separate architect chat. When the user brings the agreed decision back and asks you to continue, [resume planning](architecture/run-the-architect.md#resume-planning) from the recorded decision or the approved wording returned for a pending note. Verify the record before the affected implementation.
+If a guarantee is missing, [resolve the gap](coordinate-an-assignment.md#resolve-a-contract-gap) within this assignment. Keep any required local consultation. Reopen affected steps if the evidence changes. Bring [reserved decisions](coordinate-an-assignment.md#who-can-decide) to the user with a recommendation and the exact work blocked.
 
 ### Plan and deliver
 
-1. Present the agreed scope, implementation steps, first batch, and acceptance checks. Name the affected callers and give each a check that exercises its normal entry point. Include any compatibility or migration work the decision requires.
-2. Ask the user to approve the plan and first batch before implementation. If new evidence reopens an ownership or contract question during a batch, pause the affected work and repeat the checkpoint.
-3. Coordinate implementation, verification, and review using the project’s [agent instructions](../../AGENTS.md) and [planner workflow](../../CODEX_PLANNER.md). Report the tested revision, results, and remaining checks. Ask for merge approval before merging.
+1. [Show the plan](../../CODEX_PLANNER.md#approve-the-plan-and-first-batch) with one observable check per caller. Identify any pilot and the separate checks for remaining callers. Continue under the execution grant through eligible phases, respecting explicit stops.
+2. [Choose a working record](manage-a-roadmap.md#choose-the-smallest-useful-record). A small offline fix can use a stable checkpoint under the [small fix conditions](manage-a-roadmap.md#handle-a-small-fix). Preserve the original failure and check the same case after the change.
+3. [Build, verify and review](../../CODEX_PLANNER.md#build-and-verify-a-batch) each batch. For example, a sheet pilot can prove a calculation while a macro still needs its own permission check. Record the pilot result and leave caller coverage open. [Check eligibility](coordinate-an-assignment.md#choose-the-next-action) against current evidence before expanding.
+4. [Finish within scope](../../CODEX_PLANNER.md#finish-and-deliver). Keep lasting results and open obligations discoverable after plan removal. Obtain explicit approval for each exact merge or installation.
 
 ## Check it worked
 
 TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
-Match each agreed criterion to its caller, test result and revision or a pending check with a reason. Confirm the approved plan, review findings and lasting evidence are accounted for. Report the merge, installed build and live observations separately.
+Follow the assignment to one current [checkpoint](refresh-and-recover.md#resume-here). Match each criterion to its caller, result and revision or a pending check with a reason. Verify review coverage and finding resolutions. Report merge, installation, served files and live observations separately.
 
 ## If it goes wrong
 
-When the decision or evidence is incomplete, pause dependent work and tell the user which question remains open. If a batch fails review, follow the [correction process](../../CODEX_PLANNER.md#review-each-batch) before delivery.
+[Recover interrupted work](refresh-and-recover.md#recover-the-assignment) before replacing any attempt. Preserve partial edits and respect review pauses. For a failed batch follow the [correction process](../../CODEX_PLANNER.md#review-each-batch). If nothing is eligible, report the missing decision, permission or evidence.

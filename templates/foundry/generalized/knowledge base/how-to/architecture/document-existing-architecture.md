@@ -1,7 +1,7 @@
 ---
 title: Document an existing architecture
 created: 2026-12-07
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [procedure, architecture, documentation]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -11,11 +11,11 @@ source: Foundry generalized template, architecture task index and architect work
 
 ## When to use
 
-Use this procedure when a codebase, subsystem, or workflow exists and its architecture documentation is missing or incomplete. The output is a map of behavior that can be traced at a named revision.
+Use this procedure when a codebase, subsystem, or workflow exists and its architecture documentation is missing or incomplete. The output is a map of behavior that can be traced at a named revision. [Check the mandate](../coordinate-an-assignment.md#establish-the-mandate) first. For read-only work, return the trace, proposed entries and gaps in the report.
 
 ## Steps
 
-1. **Pin the baseline.** Record the repository revision and the scope of the work. Identify the package from `system.json` or `module.json` and record the Foundry and host-system versions relevant to the trace. Keep evidence with the trace. For a broad survey or migration, pin an [implementation baseline](../../architecture/migration-baseline.md).
+1. **Pin the baseline.** Pin the source revision, any local inputs, the checkout HEAD and the scope of the work. Identify the package from `system.json` or `module.json` and record the Foundry and host-system versions relevant to the trace. Keep evidence with the trace. For a broad survey or migration, pin an [implementation baseline](../../architecture/migration-baseline.md).
 
 2. **Inventory the entry points.** Find where users, Foundry, modules, or offline tools invoke the package. Begin with registrations, hooks, sheets, macros, public APIs, or tool commands as appropriate. Identify the package boundary and relevant subsystems. Add discovered actions to the [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory).
 
@@ -31,7 +31,7 @@ Use this procedure when a codebase, subsystem, or workflow exists and its archit
 
 TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
-Render any diagrams. Give a fresh reader the overview and a concrete question, such as “After reload, which component reads the saved result and decides whether the current user can see it?” Check whether they can find the workflow, identify the owner and stored value, reach the evidence, and navigate back. Record any broken route or unsupported claim. [Diagram levels](../../architecture/_overview.md#diagrams)
+Render any diagrams. Follow [documentation review](review-architecture-documentation.md) from the project index with a concrete question, such as “After reload, which component reads the saved result and decides whether the current user can see it?” Check whether a fresh reader can find the workflow, identify the owner and stored value, reach the evidence, and navigate back. Record any broken route or unsupported claim. [Diagram levels](../../architecture/_overview.md#diagrams)
 
 ## If it goes wrong
 

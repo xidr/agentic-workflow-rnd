@@ -1,6 +1,6 @@
 ---
 title: "Merge a task branch"
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [procedure, git, deploy, workflow]
 status: draft
 source: Foundry generalized template, AGENTS.md delivery rules at the installed revision
@@ -10,28 +10,39 @@ source: Foundry generalized template, AGENTS.md delivery rules at the installed 
 
 ## When to use
 
-Use this after the assigned coordinator has verified the delivery candidate. Read the base branch and deployment details in [project settings](../../AGENTS.md#what-this-is). The user authorizes the merge, controls the service and pushes changes.
+Use this for candidate preparation and approval, including an initiative branch, an installation without a merge or a [conditional pilot](commit-and-test.md#when-the-required-build-is-unavailable). Identify the base, destination and deployment method in [project settings](../../AGENTS.md#what-this-is). At intake establish which history the intended recipients already have.
 
 ## Steps
 
-1. From the task root, use `git worktree list` to locate the base checkout. Verify both roots and branches with `git rev-parse --show-toplevel` and `git status --short --branch`. Identify separately any installed clone or release artifact.
-2. In the task checkout, set `base` to the agreed local branch. Run `git merge-base --is-ancestor "$base" HEAD`. If the base has advanced beyond the candidate, reconcile it in the task checkout and preserve both sides of knowledge conflicts. Stop if the base cannot be resolved.
-3. Inspect `git diff "$base"...HEAD`. Check `git diff --name-status --no-renames "$base"...HEAD -- ':(top,glob)**/PLAN.md'` for changed plans at any depth. Exclude task-generated plans and preserve existing work.
-4. Run the [applicable checks](commit-and-test.md#codex-checks) on the final candidate. Confirm any required reviews cover it. Record `git rev-parse HEAD` as the verified commit.
-5. Obtain approval for the base and verified commit. When Foundry serves that checkout, include the live update and complete [deployment preparation](deploy-to-live.md#prepare-the-destination) before merging.
-6. In the base checkout, recheck the branch and local changes. Confirm its tip is still the base you checked. If the update can preserve local work, set `verified_commit` to the approved commit ID and run `git merge --ff-only "$verified_commit"`.
+1. **Reconcile the base.** From the task root, locate the base checkout with `git worktree list`. Verify roots, branches and changes with `git rev-parse --show-toplevel` and `git status --short --branch`. In the task checkout set `base` to the agreed local branch and record its full tip. Require `git merge-base --is-ancestor "$base" HEAD`. Resolve movement in the task checkout and [reconcile records](manage-a-roadmap.md#reconcile-work-across-branches) even after a clean merge.
+2. **Transfer open work.** If a temporary plan exists, [transfer its obligations and retire it](manage-a-roadmap.md#retire-a-plan-without-losing-work). Verify the surviving report without the plan. Inspect `git diff "$base"...HEAD` and `git diff --name-status --no-renames "$base"...HEAD -- ':(top,glob)**/PLAN.md'`. Check actual candidate and release contents at every depth for task-generated plans. Preserve unrelated work.
+3. **Freeze the candidate.** [Check distribution](#check-history-before-distribution). Confirm [applicable checks](commit-and-test.md#codex-checks) and review coverage on the final candidate. Only [conditional pilot cases](commit-and-test.md#when-the-required-build-is-unavailable) may remain pending for that exposure. [Reassess previous results](commit-and-test.md#reuse-a-result). Pin `git rev-parse HEAD` and any release's source revision and immutable artifact identity. Use a digest for reusable identifiers.
+4. **[Approve each operation](#approve-each-operation).** For a directly served checkout include the live update and finish [destination preparation](deploy-to-live.md#prepare-the-destination) before merging. For installation without a merge continue at [destination preparation](deploy-to-live.md#prepare-the-destination) and skip step 5.
+5. **Merge only when authorized.** In the base checkout [revalidate the operation](#approve-each-operation), including the exact approved base tip and ancestry. Set `verified_commit` to the approved full commit ID and run `git merge --ff-only "$verified_commit"`.
+
+### Check history before distribution
+
+At freeze and whenever the destination or audience changes, examine the tree, release and every newly reachable commit, including merged side branches and deleted plans. A private checkout path can survive deletion. If it occurs only in history already available to the same recipients, report it privately and preserve restrictions. That alone need not block an unrelated clean change for them.
+
+Hold delivery for private material in delivered files, new disclosure in history or uncertain recipients. Preserve originals and evidence under existing controls. Obtain authorization before preparing any sanitized successor. Map old commits to replacements and repeat affected checks, review and approval. Never rewrite history or discard paused work automatically.
+
+### Approve each operation
+
+Recommend a specific operation. Name the project and package, base and tip, frozen candidate, destination and current installed state where applicable. Include the artifact identity, pending cases, exposure, operator prerequisites and recovery. Obtain explicit user approval for each merge and installation at the named base tip, exact candidate and destination. Group known operations while distinguishing their grants, including [live cases](run-live-foundry-checks/run-live-foundry-checks.md#steps), migration and wider access. A directly served merge installs once. A separate clone or release needs its own installation approval.
+
+Immediately before **each effect**, [refresh and record intent](refresh-and-recover.md#before-a-consequential-action). Confirm exclusive use through verification and an authorized surviving [report](deploy-to-live.md#record-the-outcome). Recheck current grants, outstanding attempts, evidence, operator conditions, actual roots, branches, ancestry, destination contents and local edits. Stop if existing work or the target cannot be protected. Reconcile any movement. Renew approval for a changed base, candidate, artifact or destination. Reuse an existing explicit grant only within its verified limits.
 
 ## Check it worked
 
 TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
-Compare `git rev-parse HEAD` in the base checkout with the verified commit. For a directly served checkout, continue at [verify the installation](deploy-to-live.md#check-it-worked). For a separate installation, [deploy](deploy-to-live.md) only with its own approval. Report merge, installation and live results separately.
+Record the actual destination branch and compare `git rev-parse HEAD` there with the verified commit in the [surviving report](deploy-to-live.md#record-the-outcome). For a directly served checkout, continue at [verify the installation](deploy-to-live.md#check-it-worked). For a separate installation, [deploy](deploy-to-live.md) only with its own approval. Report merge, installation and live results separately.
 
 Leave the push to the user. Keep the worktree and its local link while the chat still uses them.
 
 ### Release a worktree
 
-Release only this task’s merged branch and clean worktree after the chat has moved away. A merge alone never retires a link. From the main checkout, follow these steps.
+Confirm the surviving record remains accessible and [check each operation](refresh-and-recover.md#before-a-consequential-action). Release only this task’s merged branch and clean worktree after the chat has moved away. A merge alone never retires a link. From the main checkout, follow these steps.
 
 1. Confirm the real task path (`root`) in `git worktree list`. Verify the branch and check for local work with `git -C "$root" status --short --branch --ignored --untracked-files=normal`. Inspect ignored entries (`!!`), including directory contents, for local settings or evidence. Release only when the checkout is clean and all ignored content is disposable. Stop if anything needs preservation or its purpose is unclear.
 2. For an external checkout with a [local link](../../CODEX.md#link-an-external-worktree), verify the parent directory and the link against `root` before release. Record its path (`link`) and exact `readlink -- "$link"` value. Stop and report any conflict. Skip link handling for a local checkout or an absent entry.
@@ -40,5 +51,5 @@ Release only this task’s merged branch and clean worktree after the chat has m
 ## If it goes wrong
 
 - Stop on a wrong branch, a changed base, overlapping edits, a failed fast-forward or an unexpected revision.
-- If an update was attempted in a served checkout, first inspect the installed revision and affected files. Follow [deployment recovery](deploy-to-live.md#if-it-goes-wrong) for partial or uncertain results. Report the actual state before any retry.
+- For a lost reply [reconcile the original attempt](refresh-and-recover.md#if-it-goes-wrong) against the destination history and files. A served merge may already have installed the build. Follow [deployment recovery](deploy-to-live.md#if-it-goes-wrong) for partial or uncertain results. Report the actual state before any retry.
 - Once the destination is accounted for, check both branch tips and resolve conflicts in the task checkout. Repeat affected checks and obtain approval for a changed candidate.

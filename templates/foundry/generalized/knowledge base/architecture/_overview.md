@@ -1,7 +1,7 @@
 ---
 title: "Architecture"
 created: 2026-12-07
-updated: 2026-12-12
+updated: 2026-12-16
 status: draft
 tags: [architecture, template]
 ---
@@ -24,6 +24,8 @@ Find the [owner of a task](#task-index), jump to [traced examples](#verified-sta
 | What was known at the start of a survey or migration? | [Baseline and evidence](migration-baseline.md) |
 | Which transitions are approved, and how will each caller be verified? | [Architecture delivery plan](refactor-plan.md) |
 
+Find the [initiative roadmap](../roadmaps/_overview.md) for phase dependencies and progress. [Choose a working record](../how-to/manage-a-roadmap.md#choose-the-smallest-useful-record) for the current assignment. Check the [mandate](../how-to/coordinate-an-assignment.md#establish-the-mandate) before starting a later stage.
+
 ## Diagrams
 
 [Choose a view](../how-to/architecture/author-architecture-notes.md#choose-a-diagram-level) or [follow one proposed preview](diagrams/01-system/_overview.md#example-diagram) through the examples.
@@ -32,7 +34,7 @@ Find the [owner of a task](#task-index), jump to [traced examples](#verified-sta
 
 ## Procedures
 
-[Start an architect assignment](../how-to/architecture/work-as-an-architect.md) · [Author architecture notes](../how-to/architecture/author-architecture-notes.md) · [Run the planner checkpoint](../how-to/architecture/run-the-architect.md) · [Design](../how-to/architecture/design-a-new-architecture.md) · [Trace existing code](../how-to/architecture/document-existing-architecture.md) · [Review a design](../how-to/architecture/review-architecture-design.md) · [Review documentation](../how-to/architecture/review-architecture-documentation.md) · [Resolve a planner question](../how-to/architecture/resolve-a-planner-architecture-question.md)
+[Start an architect assignment](../how-to/architecture/work-as-an-architect.md) · [Author architecture notes](../how-to/architecture/author-architecture-notes.md) · [Run the architecture checkpoint](../how-to/architecture/run-the-architect.md) · [Design](../how-to/architecture/design-a-new-architecture.md) · [Trace existing code](../how-to/architecture/document-existing-architecture.md) · [Review a design](../how-to/architecture/review-architecture-design.md) · [Review documentation](../how-to/architecture/review-architecture-documentation.md) · [Resolve a contract question](../how-to/architecture/resolve-a-planner-architecture-question.md)
 
 ## Verified starting points
 

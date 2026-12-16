@@ -44,10 +44,10 @@ Record each attempt and why it failed in one line.
 
 Identify the cause and change, including the commit or pull request. Name the regression test or explain why only a live check can reproduce the issue.
 
-- **Before** — Failing revision, inputs, action and observed result against the expectation above.
-- **After** — Changed revision, same case and observed result. Include any remaining failures or pending checks and reasons.
+- **Before** — Failing revision, inputs, role, action and observed result against the expectation above. Capture this baseline before changing behavior.
+- **After** — Changed revision, same case and observed result. Record Pass, Fail or Pending by caller with evidence, reasons for gaps and who will follow up.
 
-For live reproduction use the [live results table](../how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) for both builds. Keep the report open until the required evidence is complete.
+For live reproduction use the [live results table](../how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) for both builds. Keep the report open until required checks pass. Before moving a report that owns the checkpoint, [transfer the checkpoint](../how-to/manage-a-roadmap.md#handle-a-small-fix). Keep later receipts outside a frozen candidate.
 
 ## Resolution
 

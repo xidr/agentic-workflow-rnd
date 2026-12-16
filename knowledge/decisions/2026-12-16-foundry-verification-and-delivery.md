@@ -1,16 +1,16 @@
 ---
 title: "Verification, delivery and operational authority in Foundry projects"
 date: 2026-12-16
-status: proposed
+status: accepted
 ---
 
 # Verification, delivery and operational authority in Foundry projects
 
-**Proposal for the generalized Foundry template.** A coordinator can finish the work that is verifiable in the task checkout and identify exactly what still needs an installed build. Keep each outstanding check visible through review, installation and recovery. No check grants permission to put a build into service.
+**Accepted for the generalized Foundry template.** A coordinator can finish the work that is verifiable in the task checkout and identify exactly what still needs an installed build. Keep each outstanding check visible through review, installation and recovery. No check grants permission to put a build into service.
 
 [Choices](#choices-for-discussion) · [Evidence](#decide-what-the-evidence-proves) · [Live pilot](#when-the-required-build-is-unavailable) · [History](#check-history-before-distribution) · [Approval](#bind-approval-to-the-operation) · [Before a trigger](#check-for-effects-before-the-first-trigger) · [Recovery](#recover-an-interrupted-operation) · [Trials](#tests-for-the-design)
 
-This applies to both Foundry coordinators within the [four accepted defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [durable state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh requirements](2026-12-16-foundry-context-refresh.md#accepted-choices). The [coordination](2026-12-16-foundry-coordination.md) and [roadmap](2026-12-16-foundry-roadmaps-and-plans.md) proposals remain open. No implementation, installation, test access or change to the [maintainer workflow](../../CODEX_GENERAL.md) follows from this proposal.
+This applies to both Foundry coordinators within the [four accepted defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [durable state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh requirements](2026-12-16-foundry-context-refresh.md#accepted-choices). The [coordination](2026-12-16-foundry-coordination.md) and [roadmap](2026-12-16-foundry-roadmaps-and-plans.md) decisions govern work up to the [delivery check](../../templates/foundry/generalized/knowledge%20base/how-to/merge-a-task-branch.md). Installation and test access require their own authority.
 
 ## Context
 
@@ -27,6 +27,8 @@ The H1 pilot in `knowledge/architecture/refactor-plan.md` calls for a GM startup
 ## Decision
 
 ### Choices for discussion
+
+The user authorized implementing these choices in the template on 2026-12-16 following review at `57ef2dd`. The [implementation scope](2026-12-16-foundry-workflow-adoption.md#implementation-and-release-order) defers runtime experiments. Existing projects keep their own rules until adoption.
 
 1. Track evidence per criterion and caller. Confirm the latest result and reuse it only for demonstrated equivalent inputs.
 2. Allow independent review of a bounded candidate while checks requiring installation remain pending. Defer acceptance and block dependent expansion.

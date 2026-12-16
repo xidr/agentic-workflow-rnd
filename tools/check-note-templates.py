@@ -258,6 +258,22 @@ def check_navigation(root):
             raise AssertionError(f"{entry}: unreachable pages {missing}")
 
 
+def check_coordination(root):
+    """Require the short recovery, delegation and design routes in every fresh layout."""
+    for entry, targets in (
+        ("AGENTS.md", ("knowledge%20base/how-to/refresh-and-recover.md",
+                       "knowledge%20base/how-to/coordinate-an-assignment.md#resolve-a-contract-gap",
+                       "CODEX.md#delegation-approval")),
+        ("CODEX.md", ("CODEX_ARCHITECT.md", "CODEX_PLANNER.md", ".codex/agents/architecture-designer.toml")),
+        ("knowledge base/INDEX.md", ("how-to/refresh-and-recover.md",
+                                     "how-to/coordinate-an-assignment.md#choose-the-next-action",
+                                     "how-to/coordinate-an-assignment.md#resolve-a-contract-gap",
+                                     "how-to/work-as-a-planner.md", "how-to/architecture/work-as-an-architect.md")),
+    ):
+        for target in targets:
+            require_link(root / entry, target)
+
+
 def check_smoke(vault, kind):
     overview = vault / "topics" / kind / "_overview.md"
     checklist = vault / "how-to" / f"check-a-foundry-{kind}.md"
@@ -607,6 +623,25 @@ def exercise_adoptions(records, rule, decision, check, probe):
             marker + "current", marker + f"[Changed]({last.name})"))
     check("converging transfers name both successor clauses")
     probe(last, adopted("user"), "name all transferred clauses")
+    # Each branch can pass through its own single-scope intermediate before converging.
+    index = rule.parents[1] / "INDEX.md"
+    saved_index = index.read_text()
+    intermediates = []
+    for prior, key in ((first, "a"), (middle, "b")):
+        step = prior.with_name(f"2026-01-02-step-{key}.md")
+        step.write_text(adopted("user", decision(last)).replace("date: 2026-01-01", "date: 2026-01-02"))
+        intermediates.append(step)
+        with index.open("a") as out:
+            out.write(f"\n[Step {key}](decisions/{step.name})\n")
+        prior.write_text(prior.read_text().replace(last.name, step.name))
+    check("indirect convergence with both named grants")
+    probe(last, split.replace("clauses: a b", "clauses: a c").replace("### b", "### c"),
+          "name all transferred clauses")
+    for step in intermediates:
+        step.unlink()
+    index.write_text(saved_index)
+    first.write_text(adopted("user"))
+    middle.write_text(adopted("user"))
     registry = rule.parents[1] / "roadmaps/_overview.md"
     saved = registry.read_text()
     row = f"| R4 | [Access](../decisions/{last.name}) | Access transition |"
@@ -614,8 +649,6 @@ def exercise_adoptions(records, rule, decision, check, probe):
     rule.write_text(active.replace(reference, "decisions/" + last.name + "#b"))
     check("current named mixed-use source", warning="mixed-use page")
     rule.write_text(active.replace(reference, "decisions/" + last.name + "#progress"))
-    first.write_text(adopted("user"))
-    middle.write_text(adopted("user"))
     probe(last, adopted("user"), "expected dated user approval")
     rule.write_text(active.replace(reference, "decisions/" + last.name))
     probe(last, adopted("user"), "expected dated user approval")
@@ -647,6 +680,7 @@ def exercise(root, kind):
             out.write(f"\n## Package guide\n\n[Guide](topics/{kind}/_overview.md)\n")
 
     check_navigation(root)
+    check_coordination(root)
     if kind != "generalized":
         exercise_smoke(vault, kind)
     exercise_starters(vault)

@@ -1,16 +1,16 @@
 ---
 title: "Roadmaps, task plans and phase transitions in Foundry projects"
 date: 2026-12-16
-status: proposed
+status: accepted
 ---
 
 # Roadmaps, task plans and phase transitions in Foundry projects
 
-**Proposal for the generalized Foundry template.** Use a roadmap for commitments that outlive one bounded piece of work. Keep the current assignment small enough to resume. Advance when the next action is authorized and its dependencies are demonstrated where it will run.
+**Accepted for the generalized Foundry template.** Use a roadmap for commitments that outlive one bounded piece of work. Keep the current assignment small enough to resume. Advance when the next action is authorized and its dependencies are demonstrated where it will run.
 
 [Choices](#choices-for-discussion) · [Pick a record](#choose-the-smallest-useful-record) · [Plan a phase](#connect-the-roadmap-to-the-plan) · [Advance](#choose-the-next-action) · [Branches](#reconcile-work-across-branches) · [Retire a plan](#retire-a-plan-without-losing-work) · [After a pilot](#continue-after-a-frozen-pilot) · [Trials](#tests-for-the-design)
 
-This applies to both the Architect and the implementation coordinator. It builds on the accepted [authority defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [execution state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh choices](2026-12-16-foundry-context-refresh.md#accepted-choices). The [coordination design](2026-12-16-foundry-coordination.md) is still proposed. Installed rules and the [maintainer workflow](../../CODEX_GENERAL.md) remain unchanged.
+This applies to both the Architect and the implementation coordinator. It builds on the accepted [authority defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [execution state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh choices](2026-12-16-foundry-context-refresh.md#accepted-choices). Follow [Manage a roadmap](../../templates/foundry/generalized/knowledge%20base/how-to/manage-a-roadmap.md) in the template. The [maintainer workflow](../../CODEX_GENERAL.md) remains separate.
 
 ## Context
 
@@ -27,6 +27,8 @@ Paths below refer to [Rogue Trader](../topics/references.md#systems) at `7471975
 ## Decision
 
 ### Choices for discussion
+
+The user authorized implementing these choices in the template on 2026-12-16 following review at `57ef2dd`. The [implementation scope](2026-12-16-foundry-workflow-adoption.md#implementation-and-release-order) defers runtime experiments. Existing projects keep their own rules until adoption.
 
 1. Add a shared `roadmaps/` directory and register existing roadmaps in place. Keep one authoritative record per initiative.
 2. Use a temporary root `PLAN.md` for substantial implementation. Let a bounded stage or an isolated fix carry its own checkpoint.

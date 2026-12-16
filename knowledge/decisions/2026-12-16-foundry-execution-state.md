@@ -8,11 +8,11 @@ status: accepted
 
 **Six design choices accepted for the generalized Foundry template.** A new coordinator should be able to identify the last proven result, work still at risk and the next permitted action without the original chat. See the [accepted choices](#accepted-choices) and the [interrupted review example](#example-after-a-mid-batch-interruption).
 
-This refines the durable records policy in the [four defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption). Implementation is pending. This decision selects no storage mechanism or location, grants no access and changes no installed instructions.
+This refines the durable records policy in the [four defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption). The template supplies [the recovery guide](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md). This decision selects no storage mechanism or location, grants no access and changes no installed instructions.
 
 ## Context
 
-The [current Planner](../../templates/foundry/generalized/CODEX_PLANNER.md#record-the-plan) commits a task plan, records progress separately and removes the plan before delivery. [Continuation](../../templates/foundry/generalized/CODEX.md#continuing-in-another-session) also relies on conversation history. Neither source alone survives every transition.
+At `b71c694` the [Planner](../../templates/foundry/generalized/CODEX_PLANNER.md#record-the-plan) commits a task plan, records progress separately and removes the plan before delivery. [Continuation](../../templates/foundry/generalized/CODEX.md#continuing-in-another-session) also relies on conversation history. Neither source alone survives every transition.
 
 Two examples from [Rogue Trader](../topics/references.md#systems) at `7471975` show why the next action needs its own evidence.
 

@@ -1,7 +1,7 @@
 ---
 title: Author architecture notes
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [procedure, architecture, writing]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -11,7 +11,7 @@ source: Foundry generalized template, architecture task index and architect work
 
 ## When to use
 
-Use this guide to place a finding, an agreed design or a trace where the next reader will look. Choose the [architect assignment](work-as-an-architect.md#choose-the-assignment) first. Use [Write notes](../write-notes.md) for metadata, registration and decision history.
+Use this guide to place a finding, an agreed design or a trace where the next reader will look. Check the [mandate](../coordinate-an-assignment.md#establish-the-mandate) and obtain any [protected edit approvals](../../../AGENTS.md#knowledge-base) before assigning or making edits. Use [Write notes](../write-notes.md) for metadata, registration and decision history.
 
 ## Steps
 
@@ -33,13 +33,13 @@ For an existing package, pin the revision and trace a normal entry point. For a 
 | [State and authority](../../architecture/state-and-authority.md) | For stateful actions, record who requests, reads and writes which object, what persists and what happens on retry or reload. |
 | [Content and compatibility](../../architecture/content-and-compatibility.md) | For data or interfaces crossing versions or packages, identify stable identities, consumers, older shapes and fallback checks. |
 | [Implementation baseline](../../architecture/migration-baseline.md) | For a broad survey or migration, freeze its scope, revisions, evidence and known gaps. A single trace can keep its evidence on its own page. |
-| [Architecture delivery plan](../../architecture/refactor-plan.md) | For an approved transition needing sequencing, record dependencies, compatibility work, pilot and closure criteria. Keep feature assignments in the planner’s task plan. |
+| [Architecture delivery plan](../../architecture/refactor-plan.md) | For an approved transition needing sequencing, record dependencies, compatibility work, pilot and closure criteria. Link the [owning roadmap](../manage-a-roadmap.md#choose-the-smallest-useful-record) where applicable. |
 
 A content-only module can start with the package map and a trace in Content and compatibility. Follow the pack declaration to one entry and its stable ID. A system with multiple callers may need a workflow page per distinct outcome. Link shared rules and writers to their owning notes.
 
 ### Separate decisions from evidence
 
-- **Proposed** describes an option. State assumptions and open questions. **Approved target** describes the agreed contract. Link the user’s decision and applicable scope. Follow [decision history](../write-notes.md#decision-records) for replacements. Keep the current implementation visible until it actually changes.
+- **Proposed** describes an option. State assumptions and open questions. **Approved target** describes the agreed contract. Link the [decision](../write-notes.md#decision-records), its scope, authority and independent review where required. Distinguish technical adoption by the coordinator from user approval. Follow [replacement rules](../write-notes.md#follow-replacements-by-clause) for each affected clause. Keep the current implementation visible until it actually changes.
 - **Implemented** describes behavior traced at a named revision. Link the path and symbol or concrete manifest field. Where callers differ, identify which ones were traced. An approved target can have implemented and pending callers at the same time.
 - **Evidence** belongs with the claim it supports. Distinguish source inspection, automated checks and live observations. Give the relevant revision, scope, result and remaining checks. For live checks, identify the served build, role, action and observed result. A navigation check establishes what a reader could find at the documentation revision.
 
@@ -69,6 +69,8 @@ Render at the width readers use. Check labels, arrows and branch outcomes. If te
 
 ### Register the route
 
+Builders report needed entries and check their own pages. The coordinator handles shared registration and [verifies the committed record](../coordinate-an-assignment.md#verify-the-committed-record).
+
 1. Record each discovered workflow once in the [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory), even when it lacks a diagram. Reuse an established local inventory. Link to it from the level index.
 2. Keep the sequence on its workflow page or in a relevant subject section for a simple trace. Use [the level indexes](../../architecture/_overview.md#diagrams) for diagram pages. Link each page from its index and parent, with a way back. Use an owning note as parent when no wider diagram is needed.
 3. Give common tasks a shortcut in [Verified starting points](../../architecture/_overview.md#verified-starting-points) after tracing them. Link to evidence, dated decisions and planned transitions. Preserve existing records and their revisions.
@@ -81,4 +83,4 @@ Start at the overview with the reader’s question. Find the owner, caller, expe
 
 ## If it goes wrong
 
-If the same result needs updates in several tables, keep it with the original trace or test and replace the copies with links. If a design conflicts with shipped behavior, preserve both with their respective status and take the unresolved choice to the user.
+If the same result needs updates in several tables, keep it with the original trace or test and replace the copies with links. If a design conflicts with shipped behavior, preserve both with their respective status and [resolve the gap](../coordinate-an-assignment.md#resolve-a-contract-gap) before relying on the disputed guarantee.

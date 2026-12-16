@@ -20,9 +20,10 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 | Find an initiative or plan a phase | [Roadmap register](roadmaps/_overview.md) · [Manage a roadmap](how-to/manage-a-roadmap.md) |
 | Check for a recurring Foundry trap | [Shared Foundry gotchas](gotchas.md) |
 | Find a component owner, a caller, or a diagram | [Architecture task index](architecture/_overview.md#task-index) |
-| Plan a feature and define its acceptance checks | [Work as a planner](how-to/work-as-a-planner.md) |
-| Check a feature plan against the architecture | [Planner’s architecture checkpoint](how-to/architecture/run-the-architect.md#planning-checkpoint) |
-| Design, document, or review architecture, or answer a planner’s question | [Work as an architect](how-to/architecture/work-as-an-architect.md) |
+| Plan and coordinate implementation | [Work as an Orchestrator (Planner)](how-to/work-as-a-planner.md) |
+| Check a feature plan against the architecture | [Implementation architecture checkpoint](how-to/architecture/run-the-architect.md#planning-checkpoint) |
+| Investigate, design, document or audit architecture | [Work as an architect](how-to/architecture/work-as-an-architect.md) |
+| Resolve an implementation discovery without changing coordinators | [Resolve a contract gap](how-to/coordinate-an-assignment.md#resolve-a-contract-gap) |
 | Choose a note, diagram level or workflow record | [Author architecture notes](how-to/architecture/author-architecture-notes.md) |
 | Investigate a bug or verify its fix | [Investigate a bug](how-to/commit-and-test.md#investigate-a-bug) · [Verify a fix](how-to/commit-and-test.md#verify-a-fix) |
 | Check a changed pack and its saved references | [Build and verify compendium packs](how-to/build-and-verify-compendium-packs.md) |

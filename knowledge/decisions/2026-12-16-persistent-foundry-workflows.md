@@ -8,7 +8,7 @@ status: accepted
 
 **Four defaults accepted for the generalized Foundry template.** An authorized coordinator can settle technical questions and progress to the agreed stopping point. Durable records support recovery. Merge and deployment still need explicit approval.
 
-**Implementation is pending.** The [current Foundry rules](../../templates/foundry/generalized/AGENTS.md#hard-rules) remain in force until the instructions change. The [maintainer General workflow](../../CODEX_GENERAL.md) keeps its planner and six roles. This decision grants no authority to implement, upgrade a project, start an initiative or deliver changes.
+The [template entry](../../templates/foundry/generalized/AGENTS.md#hard-rules) implements the defaults within the [agreed scope](2026-12-16-foundry-workflow-adoption.md#implementation-and-release-order). The [maintainer General workflow](../../CODEX_GENERAL.md) keeps its planner and six roles. This decision grants no authority to implement, upgrade a project, start an initiative or deliver changes.
 
 [Accepted defaults](#choices-for-adoption) · [Authority](#who-can-decide) · [Architecture](#resolve-architecture-in-the-current-assignment) · [Records](#where-state-lives) · [Refresh](#when-to-refresh) · [Recovery](#recover-before-continuing) · [Delivery](#finish-without-changing-the-approved-candidate) · [Rollout](#implementation-and-upgrade-order) · [Acceptance tests](#acceptance-tests)
 
@@ -57,7 +57,7 @@ For in-scope technical questions these defaults replace the mandatory [user hand
 
 The design transfers more technical judgment to one coordinator. It adds record keeping at transitions and still depends on access to current authority, independent reviewers and observable operation results. An unobservable operation may require human reconciliation even when the technical choice was delegated.
 
-**Proposed implementation.** The procedures, role name, record formats, rollout and tests below describe one way to implement the four defaults. They remain open for design and validation. The integrated review at `b1bc067` exposed gaps in automatic restart, detection of stale results and continuation after an installed pilot. The revisions below and in the linked proposals address those cases without changing the accepted defaults.
+**Design history.** Follow the template procedures for the implemented rules. The integrated review at `b1bc067` exposed gaps in automatic restart, detection of stale results and continuation after an installed pilot. The revisions below and in the linked proposals address those cases without changing the accepted defaults.
 
 ### Two coordinators, one assignment owner
 
@@ -65,7 +65,7 @@ The [coordination proposal](2026-12-16-foundry-coordination.md#choices-for-discu
 
 **Architect** leads an intentional architecture assignment. It investigates existing systems, audits workflows, designs refactors, proposes principles, documents contracts and coordinates independent challenge. A documentation grant permits the agreed notes. It confers no runtime implementation authority.
 
-**Orchestrator** is the proposed name for the Planner. It owns requirements, implementation, in-scope architectural decisions, evidence, documentation and authorized delivery. It can resolve an architectural discovery without starting an Architect chat. Both coordinators may plan and maintain roadmaps. A direct inquiry remains read-only. An ambiguous request stays at investigation until the requested outcome is clear.
+**Orchestrator** is the display name for the Planner. It owns requirements, implementation, in-scope architectural decisions, evidence, documentation and authorized delivery. It can resolve an architectural discovery without starting an Architect chat. Both coordinators may plan and maintain roadmaps. A direct inquiry remains read-only. An ambiguous request stays at investigation until the requested outcome is clear.
 
 One main session owns a given assignment at a time. A transfer requires a known end or explicit handover of the previous writer's responsibility. The new owner reconciles outstanding operations first. Parallel initiatives need separate assignments and coordination before touching shared files. A separate Architect consultation remains possible at the user's request.
 

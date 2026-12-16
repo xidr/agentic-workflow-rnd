@@ -17,6 +17,6 @@ Use this table to sequence an approved transition or link the equivalent detail 
 
 Order the work by dependency. Before building a workflow, identify its shared contract and a check for each caller. [Choose the necessary diagram depth](../how-to/architecture/author-architecture-notes.md#choose-a-diagram-level). After the pilot, update any proposed diagram with the verified implementation and link the evidence. Choose a real caller for the pilot and agree what result justifies expansion. Record each in-scope caller's verification and any intentional differences. A small package may finish this work in a single workflow.
 
-[Design a new architecture](../how-to/architecture/design-a-new-architecture.md) · [Resolve a planner question](../how-to/architecture/resolve-a-planner-architecture-question.md)
+[Design a new architecture](../how-to/architecture/design-a-new-architecture.md) · [Resolve a contract gap](../how-to/architecture/resolve-a-planner-architecture-question.md)
 
 [Architecture task index](_overview.md#task-index)

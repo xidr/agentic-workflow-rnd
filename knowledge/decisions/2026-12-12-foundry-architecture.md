@@ -18,7 +18,7 @@ Use the existing architecture subjects where applicable. Give each workflow one 
 
 [Native Foundry delegation](2026-12-14-foundry-native-agents.md) uses the same architecture assignments and independent review triggers with native profiles.
 
-For the planned template revision, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) let either coordinator adopt technical designs within delegated authority after the required challenge. This replaces mandatory user adoption for those choices. Independent review, explicit contract history, verification and the planner’s delivery responsibility remain.
+In the revised template, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) let either coordinator adopt technical designs within delegated authority after the required challenge. This replaces mandatory user adoption for those choices. Independent review, explicit contract history, verification and the planner’s delivery responsibility remain.
 
 ## Alternatives considered
 

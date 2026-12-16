@@ -1,7 +1,7 @@
 ---
 title: Resolve a planner’s architecture question
 created: 2026-12-07
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [procedure, architecture, planning, handoff]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -11,46 +11,46 @@ source: Foundry generalized template, architecture task index and architect work
 
 ## When to use
 
-Use this procedure in the architect session when the user brings a question from the [planner’s architecture checkpoint](run-the-architect.md#planning-checkpoint). The planner needs a decision about a missing contract, a change of owner, or conflicting caller requirements before finishing the feature plan.
+Use this procedure for a missing contract, changed owner or conflict between callers at the [planning checkpoint](run-the-architect.md#planning-checkpoint) or during a build. The Orchestrator (Planner) normally resolves the question directly. A separately consulted Architect follows the same steps within the consultation’s scope.
 
 ## Steps
 
-1. **Restate the decision.** Read the planner’s requested behavior, draft approach, revision, known callers, and evidence. Check the [delegation approval](../../../CODEX.md#delegation-approval) carried in the prompt against this chat’s setup and the user’s current instructions before assigning work. Return any changes in the handoff. Express the unresolved question in one sentence. For example, “When a user reopens a saved result, which component decides what that user may see?”
+1. **Restate the decision.** [Refresh and recover](../refresh-and-recover.md). Check the [question](run-the-architect.md#architect-prompt), mandate, source, local inputs and [delegation limits](../../../CODEX.md#delegation-approval) against current sources. A prompt alone cannot grant access. For example, “When a user reopens a saved result, which component decides what that user may see?”
 
 2. **Verify the premise.** Locate the owning note in the [architecture task index](../../architecture/_overview.md#task-index) and trace the named callers. Search for additional entry points that share the contract. Identify where the paths genuinely differ and what each caller needs to remain compatible.
 
 3. **Determine whether the existing contract answers the question.** If it does, cite the contract and explain its application to each affected caller. If it leaves a gap, recommend the smallest change that settles ownership and caller obligations across the agreed scope.
 
-4. **Settle the choice with the user.** [Review consequential proposals independently](review-architecture-design.md#when-to-use) before adoption. Explain any material consequences for saved data, integrations, permissions, timing, or migration. Identify a verification case for each affected path. Ask the user to resolve open choices before recording the decision as approved.
+4. **Resolve the gap.** Follow [contract resolution](../coordinate-an-assignment.md#resolve-a-contract-gap). Compare options against the same saved data, integrations, timing, permissions and failure cases. Integrate any [designer advice](../../../CODEX_ARCHITECT.md#delegate-a-design). [Challenge consequential changes independently](review-architecture-design.md) before adoption. Settle technical choices within the mandate and bring [reserved choices](../coordinate-an-assignment.md#who-can-decide) to the user. An advisory consultation can return a proposal with open checks.
 
-5. **Locate the decision record.** Cite an existing contract by section. For an agreed change, update the owning note and implementation index only in an authorized destination. If the planner has no feature checkout yet or edits are outside the assignment, mark the note update pending. Return the exact agreed wording, user agreement and intended note and section. The planner must include the recording step and verify the record before affected implementation.
+5. **Locate the record.** Cite an existing contract by section. For an adopted change, [record the decision](../write-notes.md#decision-records) and update the owning note and index where authorized. If edits are outside the assignment or the destination is unavailable, return the exact wording and intended location as pending. The implementation owner must [verify the committed record](../coordinate-an-assignment.md#verify-the-committed-record) before dependent work.
 
-6. **Return the decision.** Fill in the return message below. Give it to the user to paste into the original planner chat.
+6. **Return the result.** Use the fields below to [resume planning](run-the-architect.md#resume-planning). For a separate consultation, give the user the result to take back, including changed limits. Keep private operational details in approved channels.
 
 ### Return message
 
-> **Decision:** <agreed owner and contract, with the reason>
+> **Decision** — State the owner, guarantee, reason and status. Distinguish an existing agreement, adopted change, proposal or unresolved choice.
 >
-> **Use in this feature:** <how the feature reaches the owner and uses its result>
+> **Use in this feature** — Explain how the feature reaches the owner and uses its result.
 >
-> **Affected scope:** <callers, entry points, and intentional differences>
+> **Affected scope** — Name callers, entry points and intentional differences.
 >
-> **Migration and compatibility:** <required changes to callers or saved data, or why existing data already satisfies the contract>
+> **Migration and compatibility** — Identify changes to callers or saved data, or why existing data satisfies the contract.
 >
-> **Verification:** <test or live check for each affected path; identify evidence already available and checks still pending>
+> **Verification** — Give the exact proposal reviewed, findings, dispositions, checks per path, available evidence and remaining gaps.
 >
-> **Record:** <source revision, user agreement and existing or updated note, section, checkout and revision or unstaged changes. For pending edits, give the exact wording, intended location and responsible planner>
+> **Record** — Cite the source pin, local inputs, who decided each part under which grant, owning note, section and revision. For pending edits, give the wording, intended location and responsible coordinator.
 >
-> **Delegation approval** — <allowed native roles and scope, project or task restrictions, withdrawals, pending updates and unresolved requests. Omit secrets and unrelated private data.>
+> **Delegation approval** — Identify allowed coordinators, roles and scope, restrictions, withdrawals, pending updates and unresolved requests.
 >
-> Continue planning with this decision.
+> **Next action** — Identify what may proceed, what remains blocked and why.
 
 ## Check it worked
 
 TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
-A planner in a separate session can locate the decision, use it to revise the affected steps, and write acceptance checks without reconstructing the architect conversation. The user approves the finished feature plan separately.
+The implementation owner can trace the decision to its authority, revise the affected steps and write acceptance checks without reconstructing a conversation. A proposed answer or pending record keeps dependent implementation on hold.
 
 ## If it goes wrong
 
-If the evidence contradicts the planner’s premise, show the caller or stored record that changes the question. If a material choice remains open, return that choice and its consequences to the user before issuing a final handoff.
+If the evidence contradicts the premise, show the caller or stored record that changes the question. [Resolve findings](../coordinate-an-assignment.md#resolve-findings) and repeat the affected review if the proposal changes materially. Hold only the work that depends on an unresolved result.

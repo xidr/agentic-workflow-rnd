@@ -1,7 +1,7 @@
 ---
 title: Run the architecture checkpoint as a planner
 created: 2026-12-02
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [procedure, architecture, planning]
 status: draft
 source: Foundry generalized template, architecture task index and planner workflow at the installed revision
@@ -11,54 +11,52 @@ source: Foundry generalized template, architecture task index and planner workfl
 
 ## When to use
 
-Run this checkpoint before presenting a finished feature plan. Repeat it if a builder discovers that the approved design leaves a shared behavior or its ownership unresolved.
-
-The checkpoint answers one question: does the existing approved architecture cover the requested change?
+The Orchestrator (Planner) checks the architecture before presenting a finished feature plan. Repeat when a new caller, changed assumption or builder discovery puts the contract in doubt. Resolve technical gaps in this assignment. Keep any [stricter consultation or approval rule](../../../AGENTS.md#hard-rules).
 
 ## Steps
 
 ### Planning checkpoint
 
+[Refresh and recover](../refresh-and-recover.md). For a mid-build discovery, first [pause affected work](../coordinate-an-assignment.md#resolve-a-contract-gap). Account for the writer, partial edits and blocked successors.
+
 1. **State the intended behavior.** Describe what the user should be able to do and through which entry points. For example, a document action may be available from both a sheet and a macro.
 2. **Find the owner.** Look up the behavior in the [architecture implementation index](../../architecture/_overview.md#task-index). Read the owning architecture note and trace the affected entry points in code. Identify what each caller relies on, including stored results or hooks where relevant.
 3. **Compare the request with the approved contract.** Can the current owner deliver the requested behavior while preserving what its callers rely on? Cite the code and [active principles](../../principles/_overview.md) that determine your answer. If [Architecture first](../../principles/architecture-first.md) is active, show how each contract obligation will be checked.
-4. **Report the checkpoint to the user.** Use the format below and wait for their response.
+4. **Record the conclusion.** Use the [working record](../manage-a-roadmap.md#choose-the-smallest-useful-record) or the reply for read-only planning. Check [who can decide](../coordinate-an-assignment.md#who-can-decide) against the cumulative effect.
 
 #### Checkpoint report
 
-- **Draft approach:** <user-visible outcome and proposed implementation>
-- **Existing contract and owner:** <architecture note, code path, and symbol>
-- **Affected callers:** <entry points and what each relies on>
-- **Architecture adjustment needed:** <Yes or No, with the reason>
+- **Draft approach** — Observable outcome and proposed implementation.
+- **Existing contract and owner** — Architecture note, code path, symbol and source revision.
+- **Affected callers** — Entry points, obligations and checks.
+- **Architecture adjustment needed** — Yes or no, with evidence and the next step.
 
 | Answer | When it applies | Next step |
 |---|---|---|
-| **No** | The approved contract covers the behavior and callers agree on its meaning. The builder can choose local details, such as a private helper. | Wait for the user to say to continue. Then write the finished plan and request plan approval. |
-| **Yes** | A contract is missing, its behavior or owner must change, or callers make conflicting assumptions that the current architecture leaves unresolved. | Include a completed architect prompt in the report. The user takes it to a separate architect session. |
+| **No** | The approved contract covers the behavior and callers agree on its meaning. | Cite the contract and [continue](#resume-planning). Leave private details such as a helper to the builder. |
+| **Yes** | A contract is missing, its behavior or owner must change, or callers make conflicting assumptions. | Frame the [question](#architect-prompt) and [resolve it](resolve-a-planner-architecture-question.md). Keep dependent work on hold. |
 
 ### Architect prompt
 
-Give the user a prompt that makes sense in a fresh session. Fill in the paths, revision, evidence, and question before handing it over.
+Use these fields in the current assignment. For a separate consultation requested by the user or required locally, give the user the bounded question to take to the Architect. Neither coordinator launches the other. Share only permitted inputs.
 
-> Act as the architect in this chat. Review the architecture for <feature or family> at <repository or worktree path and revision>.
+> **Question** — Which owner or shared guarantee must be settled for this outcome?
 >
-> The user wants <observable behavior and constraints>. My proposed approach is <approach>. The current owner is <path and symbol>. Its documented contract is <note and section>.
+> **Mandate** — Identify the assignment, user goal, decision limits, fixed agreements, open assumptions and stopping point.
 >
-> The affected entry points are <callers and what each relies on>. The evidence is <code, tests, observations, or conflicting examples>.
+> **Source** — Identify the repository, revision, relevant local inputs, owning note and code path.
 >
-> **Delegation approval** — <allowed native roles and scope, project or task restrictions, withdrawals, pending updates and unresolved requests. Omit secrets and unrelated private data.>
+> **Approach and evidence** — Describe the proposal if any, affected entry points, conflicting examples, caller obligations and checks.
 >
-> Please settle this question: <specific decision about ownership or shared behavior>.
+> **Delegation approval** — Identify permitted coordinators, roles and scope, project or task restrictions, withdrawals, pending updates and unresolved requests.
 >
-> Start at the architect guide in the project’s `AGENTS.md` and follow “Resolve a planner’s architecture question.” Check for other affected callers, settle the design with me, and give me a decision I can take back to the planner.
+> Follow the project’s `AGENTS.md` and “Resolve a planner’s architecture question”. Return the decision or open question, evidence and pending work.
 
 ### Resume planning
 
-When the user brings back the architect’s decision and asks you to continue, verify the decision against the cited source and user agreement. Locate the recorded note by checkout and revision, or include pending wording and its destination as the first affected plan step. Verify the approved record in the feature checkout before implementing the dependent change. Use the agreed owner, caller obligations, migration scope, and verification cases in the finished plan. Ask the user to approve that plan separately.
+[Refresh](../refresh-and-recover.md) on return. Check the [result](resolve-a-planner-architecture-question.md#return-message) against the source, current mandate, agreements and review evidence. Reconcile [delegation limits](../../../CODEX.md#handoffs-and-host-approvals) and apply withdrawals immediately.
 
-Before delegating again, reconcile the returned [delegation approval](../../../CODEX.md#delegation-approval) with this chat’s setup and the user’s instructions. Apply withdrawals and narrower limits immediately. Resolve any uncertainty about the affected permission before relying on it.
-
-If a builder raised the question mid-batch, identify which plan steps the decision changes and revise those steps before resuming the affected work.
+Revise affected steps, dependencies and checks for the owner, caller differences and migration obligations. Include any pending recording step. [Verify the committed contract](../coordinate-an-assignment.md#verify-the-committed-record) before dependent implementation. Reassess provisional edits. [Continue eligible work](../coordinate-an-assignment.md#choose-the-next-action) through the agreed stopping point. A planning request ends with the plan.
 
 ## Check it worked
 
@@ -68,4 +66,4 @@ The finished plan names the approved contract and its owner, identifies the affe
 
 ## If it goes wrong
 
-If code and documentation disagree, show the discrepancy with a concrete caller. If the architect’s return leaves a question open, take that specific question back to the user before planning the affected steps.
+If code and documentation disagree, show the discrepancy with a concrete caller. Keep the affected steps open until the evidence, required challenge and decision are in place. Continue independent work within current limits.

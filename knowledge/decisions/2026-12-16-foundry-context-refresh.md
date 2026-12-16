@@ -12,7 +12,7 @@ This decision applies to the Architect and implementation coordinator. It uses t
 
 ## Context
 
-The [current continuation instructions](../../templates/foundry/generalized/CODEX.md#continuing-in-another-session) rely on a returning Planner checking the conversation and plan. A fresh Architect can have neither. A coordinator can also remember its assignment perfectly while the user withdraws permission or a new caller changes the required checks.
+At `b71c694` the [continuation instructions](../../templates/foundry/generalized/CODEX.md#continuing-in-another-session) rely on a returning Planner checking the conversation and plan. A fresh Architect can have neither. A coordinator can also remember its assignment perfectly while the user withdraws permission or a new caller changes the required checks.
 
 Following every link is too broad. Starting at `AGENTS.md`, the inline Markdown links reached the following files. Count each of `AGENTS.md`, `CODEX.md`, `CODEX_ARCHITECT.md`, `CODEX_PLANNER.md` and the tracked knowledge pages once. Ignore fragments and skip examples fenced by three backticks.
 
@@ -36,7 +36,7 @@ On 2026-12-16 the user approved these six choices in the maintainer chat after r
 5. Briefly revalidate authority, continuity, rules and inputs before every write, including delegated writes.
 6. Bound recovery attempts and keep client-assisted reminders optional.
 
-**Implementation is pending.** The wording, procedure, timing and retry examples, client integration and tests below remain proposals. No hook, timer, access change or installation is authorized by this decision.
+Use the [template rule](../../templates/foundry/generalized/AGENTS.md#hard-rules) and [shared procedure](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md). Timing experiments and client integration remain unverified. No hook, timer, access change or installation is authorized by this decision.
 
 ### Proposed hard rule
 

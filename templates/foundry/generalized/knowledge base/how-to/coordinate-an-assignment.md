@@ -59,6 +59,8 @@ Use [native delegation](../../CODEX.md#delegation-approval) for assigned work. C
 
 Check the diff, run [applicable checks](commit-and-test.md), commit just the verified scope and assign a fresh independent reviewer the immediate parent, tested commit, criteria, evidence and risks. Apply this to documentation and every correction too. No contributor to the work can supply its independent review. An investigation, proposal review or check of a different version cannot substitute.
 
+After the write pause, the coordinator may check a separate progress diff without another review cycle if it changes only task checkboxes, evidence pointers or [plan removal](manage-a-roadmap.md#retire-a-plan-without-losing-work). Preserve stricter local rules. Changes to requirements, permissions, claims or finding dispositions are substantive. Keep the final review receipt in a permitted surviving report.
+
 ### Verify the committed record
 
 Follow registration, links and dependencies from the [index](../INDEX.md) at the decision commit. Inspect committed files or establish equivalent inputs including scanned inventories. A local note or uncommitted index can mask an omission. Verify the recorded guarantee against the challenged text. Correct, verify and review a broken route before relying on it.

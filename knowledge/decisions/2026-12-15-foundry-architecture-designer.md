@@ -16,7 +16,7 @@ On 2026-12-15 the user approved adopting [architecture-designer](../../templates
 
 This extends the Foundry role set to seven. It preserves the [manual handoff](2026-12-13-architect-chat.md), the [review triggers](2026-12-12-foundry-architecture.md) and all six tiered roles. The [maintainer workflow](2026-12-13-maintainer-planner.md) stays at six.
 
-For the planned template revision, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) let both coordinators request original proposals and adopt in-scope technical choices without a user relay. This replaces the Architect-only restriction and mandatory user settlement of those choices. The designer remains read-only. Independent review and project delegation limits still apply.
+In the revised template, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) let both coordinators request original proposals and adopt in-scope technical choices without a user relay. This replaces the Architect-only restriction and mandatory user settlement of those choices. The designer remains read-only. Independent review and project delegation limits still apply.
 
 ## Alternatives considered
 

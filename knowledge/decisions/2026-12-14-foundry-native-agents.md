@@ -18,7 +18,7 @@ The user still carries decisions between [separate coordinator chats](2026-12-13
 
 The [architecture designer](2026-12-15-foundry-architecture-designer.md) expands the Foundry role set from six to seven. That addition preserved the original builders, reviewers, handoff and permission checks.
 
-For the planned template revision, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) replace the required user handoff for in-scope technical decisions. Both coordinators can request original designs where permitted. Native execution, checkout verification, independent reviews and local restrictions remain.
+In the revised template, the [persistent workflow defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) replace the required user handoff for in-scope technical decisions. Both coordinators can request original designs where permitted. Native execution, checkout verification, independent reviews and local restrictions remain.
 
 ## Alternatives considered
 
