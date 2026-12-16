@@ -1,23 +1,134 @@
-# Investigate persistent coordination and delegation
-
-Define what the next Foundry knowledge-base template version needs for reliable Persistent mode support. Find the simplest way to finish a multi-batch assignment, recover after interruption and stop at the user's boundary. Evaluate the maintainer workflow separately. The [investigation proposal](knowledge/decisions/2026-12-16-delegation-investigation.md) supplies the original questions and candidate settings.
+# Design Persistent mode support for the Foundry template
 
 ## Resume here
 
-**Assignment** DI-01
+**Assignment** DI-02
 
-[Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the recovery procedure under study. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern work in this repository.
+[Recover the assignment](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the Foundry procedure being evaluated. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern this work.
+
+- **Owner and inputs** — One maintainer planner in the existing `codex/delegation-execution` worktree. The preparation baseline is `ea5a0684d14ca6687012f77c7f3a4d4c9d6530ba`, the closed DI-01 checkpoint. The [reviewed findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03` use `e040df5` for the template and rules, unchanged from local `main` at `fd7da6f`. Keep evidence revisions separate from the current checkout.
+- **Mandate** — On 2026-12-16 the user requested this plan, fresh Difficult challenge and a handover to one new chat. The current mandate covers preparation only. The design run requires a separate user launch. DI-01 is closed. No earlier trial, observer or operating grant carries forward.
+- **Current position** — The seven phases are drafted. Verification and independent review of the plan remain open. No design phase has started.
+- **Next** — Complete [preparation](#preparing-di-02) and stop for the [manual handover](#handover-for-di-02). Only the user-appointed successor may begin [P1.1](#phase-1-operating-contract) after reconciliation.
+
+## Goals and completion criteria
+
+Design the smallest set of changes that lets one coordinator progress safely across batches, interruptions and reviews in Foundry system and module projects. Produce a **proposed design and implementation roadmap**. A reader should be able to decide what could be implemented, what must wait and why, without the prior chats.
+
+| Goal | Evidence required in the design |
+|---|---|
+| Define the operating contract | For each role and operation, identify the next allowed action, the evidence to proceed, when to wait for the user and how to resume or stop. Include an ordinary success path and a failure path. |
+| Resolve supervision and coordination choices | Recommend who writes, who verifies, when to use a second chat and what each owner can trust. Explain the fallback when a required control is absent. Separate what instructions can require from what the client or another system must enforce. |
+| Specify the next version | Give a disposition for every [A1–A10 proposal](knowledge/decisions/2026-12-16-delegation-findings.md#proposal-decisions), answer the [five challenges](#five-challenges-to-the-proposals), map changes to files and callers, and order independently verifiable batches. Include compatibility, reversal and unresolved evidence. |
+
+**Starting evidence.** DI-01 supports bounded supervised work. Its [N1 results](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) are 40 decisions on ten hypothetical records, including eight decisions to proceed. No depicted action ran. One parallel arm showed interleaved reads. Cost and repeatable speed remain unknown. No installed [persistence level](knowledge/decisions/2026-12-16-delegation-findings.md#persistence-verdicts) is qualified. The current [builder rule](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#before-a-consequential-action) already requires a way to check withdrawals. No working route for coordinator-only withdrawals was established.
+
+### Preparing DI-02
+
+- [ ] PREP2 Prepare the new assignment and stop before its launch.
+  - [x] PREP2.1 Preserve the [closed DI-01 record](#closed-di-01-record), define goals, decisions, checks and handover.
+  - [ ] PREP2.2 Verify coverage, links, plan structure, evidence and scope. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+
+## Design boundaries
+
+**Now** — Update only this plan on the assigned branch. Verify offline and review the plan. No other chat or design phase starts during preparation.
+
+**After the user launches DI-02** — Use existing evidence, pinned source files, written comparisons, ordinary native research, independent reviews and offline documentation checks. The proposed local output is this plan plus one [proposed decision](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) at `knowledge/decisions/YYYY-MM-DD-persistent-mode-design.md` and its entry in the [decision index](knowledge/decisions/INDEX.md). Use the creation date, record the exact path once and reuse it on recovery. Preserve DI-01’s report. Do not overwrite another record.
+
+**Excluded throughout** — No implementation, policy adoption, permission or setting changes, template edits, live testing, capability probes, deliberate failures, test installations, CLI delegation, services, new private stores, additional chats, cross-chat messages, merge, deployment or delivery. Ordinary agents are never experimental subjects. Describe future validation on paper only. Do not seek trial grants. A missing observation limits a proposal and does not authorize an experiment.
+
+## How to reach a decision
+
+Use the [accepted principles](knowledge/principles.md) and the [pinned assessment](knowledge/decisions/2026-12-16-delegation-findings.md#v13-readiness-and-priorities). Distinguish current rules, observations, hypothetical examples and design proposals. For each consequential choice document the constraint, credible alternatives including retaining the current rule, decision criteria, strongest counterexample, recommended option, residual risk and evidence that would change the recommendation. Compare safety, useful progress, user burden, cost and compatibility on identical cases.
+
+- **Independence** — The planner develops a proposal. For consequential architecture choices obtain an independently reasoned alternative from a fresh native Difficult reviewer given the problem, constraints and evidence without the planner’s preferred answer. A different fresh Difficult reviewer challenges the resulting proposal before relying on it. Related decisions can share a review if each receives an explicit verdict. A contributor cannot review their own work. Use the six [maintainer profiles](CODEX.md#roles-and-execution).
+- **Disagreement** — Record each counterexample, affected decision and disposition. Explain any rejection with evidence. Reopen dependent steps after a material change and repeat the challenge with a fresh reviewer. If authority, evidence or required review is missing, mark the affected recommendation conditional or blocked, identify what would resolve it and continue independent analysis. Never count an outstanding review as a pass.
+- **Progress** — Keep proposed choices distinct from accepted decisions. Discuss any change to the agreed scope or user-reserved decision before acting on it. Check [delegation approval](CODEX.md#delegation-approval) before each assignment. Pause all checkout writes during read-only assignments through the final [baseline comparison](CODEX_GENERAL.md#delegated-work). At safe transitions update this single checkpoint with current authority, attempts, effects, evidence, holds, next eligible action and stop. Reconcile before any retry. Verify each batch, commit only the agreed documents locally and obtain fresh independent review of each commit and correction. Mark steps as completed and close each phase only after its evidence and reviews are settled. A closure commit records the preceding work. Its own review and comparison remain due until confirmed in the final response.
+
+## DI-02 design checklist
+
+Work in dependency order. Use P1 for the common rules, P2 for all delegated work including P3’s teams, and P1–P4 for the file design. Challenge decisions as they arise. P6 checks their interaction and P7 closes the complete proposal. Each phase needs a section or table in the proposed decision, sources, a recommended disposition and recorded verification. A justified hold can settle a design question. It cannot establish runtime support.
+
+### Phase 1. Operating contract
+
+- [ ] P1 Give one coordinator a rule for choosing the next action without routine prompting.
+  - [ ] P1.1 Pin the inputs, record the launch and derive decision boundaries from the user’s mandate. Map the [existing levels](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels) to observable outcomes by setup. Target Continuous operation first. Separate operator-started recovery from unattended wake-up and exclusive takeover.
+  - [ ] P1.2 For the Architect and Orchestrator, map each operation to its owner, current authority, prerequisites, independent checks and allowed effects. Identify user decisions, protected edits, scope changes, explicit stops and work that remains eligible during a hold. Show the separate maintainer rules.
+  - [ ] P1.3 Trace ordinary progress through two batches and a failed review, changed requirement or withdrawal. Show which steps reopen, how to preserve work and avoid duplicate action, and exactly when to continue, wait, escalate or finish.
+
+### Phase 2. Delegation and supervision
+
+- [ ] P2 Recommend a writer and reader model with an explicit safe fallback for each unsupported operation.
+  - [ ] P2.1 Compare the current fresh builder, direct work where allowed, a future builder that only proposes a patch for the coordinator to apply and stronger enforcement. Evaluate native, CLI, hybrid and service options from existing evidence only. For each, follow a queued write after withdrawal reaches only the coordinator. Who learns of it, how recently and what can still happen between the check and the effect?
+  - [ ] P2.2 Cover reads, disclosure and writes separately. Compare bounded, serial, parallel and withheld assignments. Show what prevents, detects or misses a restricted fetch or return. Include an optional reader that never returns, the resulting write pause, its release evidence and the cost of waiting.
+  - [ ] P2.3 Trace intent, admission, actual start, cancellation, lost reply, late or partial effects, verification, correction and release. Separate claims from checked facts. Specify trusted sources, minimal safe references, retention, access and recovery if a source is absent. Hold uncertain attempts before retry or replacement.
+  - [ ] P2.4 Distinguish rules enforceable by the coordinator, cooperation required from a delegate and controls requiring external enforcement. Identify when to withhold dispatch entirely. Keep proposed writer changes and unavailable controls outside current authority.
+
+### Phase 3. Separate chats and their subagents
+
+- [ ] P3 Give a decision rule for when an independent chat earns its cost and how to accept its work.
+  - [ ] P3.1 Compare the same task under one coordinator, serial or parallel native readers and two independent chats each supervising their own subagents under P2. Account for isolation, shared resources, duplicate intake, conflicting decisions, review, integration, waiting and unknown total cost.
+  - [ ] P3.2 Distinguish advice, required consultation through the user, a separately owned assignment and exclusive succession. Specify who may initiate, decide, write, stop, relay and accept in each case. Include lost contact, conflicting grants, withdrawal and transfer without two active owners.
+  - [ ] P3.3 Follow a sender that omits a failed child or later rerun at the same revision. Define what the recipient can recheck, what would establish a complete account of relevant attempts without private histories, and which dependency must wait. Explain when to keep the work in one chat.
+
+### Phase 4. Context and recovery
+
+- [ ] P4 Show what information must survive context loss and how to resume exactly once when possible.
+  - [ ] P4.1 Compare a bounded brief, isolated research, a shared checkpoint and larger context on the same task. Evaluate what to retain, summarize, reread or discard. Separate client settings, effective capacity, model choice, total cost and quality. State what evidence could justify changing defaults.
+  - [ ] P4.2 Specify the smallest durable record and its reader. Reconcile intent, owner, authority, actual revision, reviewed range, outstanding delegates, effects, holds and next step against independent evidence. Cover a write pause that prevents saving the latest update.
+  - [ ] P4.3 Walk through compaction, interrupted checkpointing, operator handover and a stale instruction to commit work already committed. Show readback, handling of conflicts and late effects, recovery from missing evidence and limits on automatic restart. Keep private details out of portable records.
+
+### Phase 5. Template specification
+
+- [ ] P5 Produce a file-by-file specification that a later implementer can follow without redesigning the workflow.
+  - [ ] P5.1 For A1–A10 give the current rule, demonstrated gap, choice to keep, clarify, change, reject or defer, rationale and remaining risk. Map each to exact files, sections, affected roles, inbound links and checks on both coordinator routes. Identify unchanged paths and deletions as well as additions.
+  - [ ] P5.2 Write the proposed shared example in the decision. Connect a normal attempt, missing reply and corrected review to the existing checkpoint and safeguards. Compare it with doing nothing and new fields, formats or procedures. Require a concrete missed decision and consumer for each extra requirement.
+  - [ ] P5.3 Trace instructions, role definitions, knowledge pages, planning and verification from both entry paths in the generalized, system and module layouts. Account for assembly omissions, protected edits, populated upgrades, local overrides and existing records. Keep maintainer guidance distinct from receiving projects.
+  - [ ] P5.4 Define observable acceptance and rejection examples for every proposed change. Identify what static checks can establish and what needs later project-specific evidence. Check for contradictory directions, duplicate rules and unnecessary navigation.
+
+### Phase 6. Independent challenge and integration
+
+- [ ] P6 Demonstrate that the proposed rules still agree when failures interact.
+  - [ ] P6.1 Reconcile the independent alternatives and fresh Difficult challenges for all material decisions. Map the [five challenges](#five-challenges-to-the-proposals) to P2, P3, P5 and the walkthrough below. Record the strongest objection, disposition, resulting revision and remaining uncertainty for each.
+  - [ ] P6.2 On paper revisit [V12’s two callers](knowledge/decisions/2026-12-16-delegation-findings.md#v12-a-legacy-item-through-two-callers) across two batches. Require both callers to handle an unmigrated legacy value and a mixed record with current zero before any migration can hide a fault. Separate startup or reload migration, its first authorized trigger and reversal. Contrast an authorized exact build with an unavailable build. Identify blocked and independent work.
+  - [ ] P6.3 Combine compaction, a changed caller, a lost return and a blocking review. Trace replanning and fresh correction review for the relevant Orchestrator implementation and Architect consultation or note work, including the point where missing authority prevents progress. Obtain a fresh Difficult challenge of the integrated design. Reopen, correct and recheck affected decisions.
+
+### Phase 7. Implementation roadmap and final recommendation
+
+- [ ] P7 Leave an ordered, reviewable proposal and an explicit decision for the user.
+  - [ ] P7.1 Order the smallest separately verifiable batches. Give dependencies, target files, owner, approvals, acceptance checks, review scope, failure stops and reversal for each. Include fresh and populated system and module adoption, version compatibility and preservation of local decisions and pending work.
+  - [ ] P7.2 Separate changes ready to propose now, conditional changes and rejected or deferred options. For each open empirical question name the affected claim, missing evidence, minimum later validation, authorization and pass or stop criteria. Do not schedule or run it.
+  - [ ] P7.3 Verify the complete decision and roadmap against the three goals, seven phases, ten proposals and five challenges. Check the [decision template](knowledge/templates/decision.md), index navigation, local links and fragments, plan structure, evidence pins and exact diff. Obtain fresh Difficult review of the final integrated proposal including the roadmap. Resolve findings and independently review corrections.
+  - [ ] P7.4 After substantive review record the recommended decisions, remaining holds, next user choice and stopping point. Close the checklist in the local checkpoint. Complete the [final review and receipt](#handover-for-di-02) before releasing the assignment.
+
+## Handover for DI-02
+
+**Preparing planner.** After the last review and checkout comparison, stop and [pass the user](CODEX.md#continuing-in-another-session) the physical path, branch, reviewed HEAD, results, open questions, local changes, outstanding attempts and effects. Confirm release of this assignment. Keep the final receipt in the response to avoid another checkpoint edit. Stay stopped under the old mandate. The file alone neither transfers ownership nor launches DI-02.
+
+**User.** When ready, enable Persistent mode in one new chat on this worktree. Give only that chat the release details and this instruction.
+
+> Start DI-02 in Persistent mode. I appoint this chat as sole successor on codex/delegation-execution. Verify the release and recover from PLAN.md before acting. Complete P1–P7 as a design proposal using existing evidence, written walkthroughs, ordinary native research and independent review. Commit only PLAN.md, the new proposed persistent-mode design decision and its index entry locally. Require independent alternatives and fresh Difficult challenges, including the final roadmap. No live testing or requests for it, implementation, policy adoption, permission or setting changes, additional chats, cross-chat messages or delivery. Stop after verified, independently reviewed local closure and report the remaining decisions.
+
+**Receiving planner.** Begin read-only. Verify the user's appointment, prior release, exclusive owner and current authority. Match the physical worktree, branch and initial HEAD to the supplied receipt. Check [current maintainer instructions](CODEX.md#continuing-in-another-session), history, local changes, pending operations, reviews, delegate status and effects against [Resume here](#resume-here). If the transfer, current limits or outstanding effects cannot be reconciled, stay read-only, launch nothing and report the gap. A clean checkout alone cannot establish release.
+
+After successful reconciliation update the mandate, record the starting revision and begin [P1.1](#phase-1-operating-contract). On later recovery compare the latest checkpoint with actual progress since that revision. Recompute the first eligible action. Preserve completed work and never repeat the launch, a commit or a delegation on a stale instruction. At closure report the verified final revision, review outcome, gaps and release without creating a further commit. Keep `PLAN.md` out of delivery.
+
+## Closed DI-01 record
+
+<details>
+<summary>Historical evidence, completed checklists and prior scope only</summary>
+
+DI-01 closed at `ea5a068` after the assessment at `394ad03`. Q3 reviewed the closure and the checkout comparison matched. The earlier directions, open research gaps and approvals below belong to that closed assignment. Use only the [DI-02 checkpoint](#resume-here) for current work. The original plan and handover remain available at `ea5a068:PLAN.md`.
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
-- **Mandate** — On 2026-12-16 the user confirmed the prior owner's release, finished delegates, no outstanding effects and this session as sole successor for DI-01. Run 2 starts at reviewed `5dc4d4756449aa01517590f411c07c0a6b0604af`. The [limits](#scope-of-the-next-run) apply through the reviewed local report. No trial requests, implementation or delivery. Earlier launch and transfer instructions are historical.
+- **Mandate** — On 2026-12-16 the user confirmed the prior owner's release, finished delegates, no outstanding effects and this session as sole successor for DI-01. Run 2 starts at reviewed `5dc4d4756449aa01517590f411c07c0a6b0604af`. The [limits](#di-01-scope) apply through the reviewed local report. No trial requests, implementation or delivery. Earlier launch and transfer instructions are historical.
 - **Recovery** — Verified the real linked checkout, branch, clean worktree, history, completed preparation and matching maintainer rules on local `main` at `fd7da6f`. No interrupted Git operation or conflicting work found. The user supplied ownership and release evidence. No new runtime evidence is inferred from this handover.
-- **Current position** — All five phases, V1–V13, the five challenges and REPORT.2 are complete. The [reviewed assessment](knowledge/decisions/2026-12-16-delegation-findings.md#v13-readiness-and-priorities) at `394ad03` recommends one shared example and targeted clarifications. The [ten dispositions](knowledge/decisions/2026-12-16-delegation-findings.md#proposal-decisions) remain proposals.
+- **Final position** — All five phases, V1–V13, the five challenges and REPORT.2 are complete. The [reviewed assessment](knowledge/decisions/2026-12-16-delegation-findings.md#v13-readiness-and-priorities) at `394ad03` recommends one shared example and targeted clarifications. The [ten dispositions](knowledge/decisions/2026-12-16-delegation-findings.md#proposal-decisions) remain proposals.
 - **Verification** — From `knowledge/INDEX.md` the decisions index reaches the findings. Offline checks covered local links and fragments, plan structure with three invalid variants, question and proposal coverage, both sets of profiles, N1 timing arithmetic, unchanged first-run evidence and the two-path diff. Tracing the pinned sources and assembly links from both coordinator guides, `AGENTS.md` and the knowledge index reached all 58 generalized pages and all 61 pages in each package layout. No installation or runtime check.
 - **Review** — Run 2 research R1–R4 finished. Fresh Difficult challenge Q1 of `5dc4d47 → 5d61d7e` found that startup migration could hide a broken legacy reader. [V12](knowledge/decisions/2026-12-16-delegation-findings.md#v12-a-legacy-item-through-two-callers) now requires unmigrated input at both callers and separate migration evidence. Fresh Difficult review Q2 of `5d61d7e → 394ad03` confirmed the correction and found no remaining issue with the integrated assessment. Checkout comparisons matched through Q2. No outstanding delegate, unresolved finding or cleanup from the investigation.
 - **Remaining uncertainty** — No installed persistence level is qualified. Effective restrictions on reads, disclosures and writes, lost-launch recovery, exclusive succession, wake-up, team costs and populated adoption remain unverified. Keep the existing roles and context settings. Adoption and any operational changes need separate user decisions.
-- **Stop** — Run 2, E3, C3 and Q3 cover only this checkpoint and checklist closure under the same grant. Verify and commit `PLAN.md` locally from `394ad03`, compare the committed plan and pause writes through fresh independent review and final comparison. Record the final receipt in the response. Stop there after resolving any findings. No further launch, implementation or delivery.
 
-## Goals for the next run
+### DI-01 goals
 
 Use five phases to answer three questions about the [ten proposed adjustments](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-foundry-adjustments). Keep the [original five criteria](#what-success-means) for assessing evidence.
 
@@ -31,7 +142,7 @@ Use five phases to answer three questions about the [ten proposed adjustments](k
 
 **Starting evidence.** N1 matched 40 decisions on ten simulated records. Only one of two parallel arms showed overlapping reads. Compaction delayed final scoring and comparable token counts were unavailable. The [earlier observer](knowledge/decisions/2026-12-16-delegation-findings.md#evidence-and-failure-cases) found two known agents. Neither result qualifies multiple teams, builder revocation or unattended recovery.
 
-### What good Persistent mode support means
+#### What good Persistent mode support means
 
 **Continuous operation is the minimum target for the next version.** Use the [existing definitions](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels) and judge each supported combination of client, project layout, coordinator and task separately. Use these criteria to interpret the existing evidence and identify design gaps. Runtime qualification of a future candidate is outside this run.
 
@@ -50,7 +161,7 @@ Use five phases to answer three questions about the [ten proposed adjustments](k
 
 A support claim requires live evidence for the claimed scope on the actual candidate, including all applicable essentials. Record each gap and narrow the claim or hold it. Resumability is a strong target. The Continuous target is independent of Resumable and Unattended qualification. Implementation and release still require separate approval.
 
-### Preparation status
+#### Preparation status
 
 - [x] PREP Prepare the next investigation without starting it.
   - [x] PREP.1 Record the ten proposals, goals, open investigations, success criteria and launch instructions.
@@ -76,7 +187,7 @@ Fresh Difficult review of `59a2072` identified an omitted safeguard for preservi
 
 Fresh Difficult review of `533b5cf` found no actionable issue. The checkout baseline matched after review. All five challenges reach the report. Offline checks verified 65 local links, all 30 earlier completed items and the unchanged first-run evidence. All three staged layouts accepted the plan and rejected the three invalid variants. The user receives the final checkout revision and release confirmation separately.
 
-## Scope of the next run
+### DI-01 scope
 
 Use pinned project files, decisions, documentation, recorded observations and written reasoning. Distinguish what the rules require, what actually happened and what remains a hypothesis. Challenge alternatives using counterexamples on paper. Keep a gap visible when existing evidence cannot resolve it.
 
@@ -84,25 +195,11 @@ Use pinned project files, decisions, documentation, recorded observations and wr
 - **Out of scope** — Live testing, capability probes, experiments with agents or chats, creating additional chats, cross-chat messages, deliberate interruptions, restarts, test installations, builder exercises and CLI trials. No implementation, permission or setting changes, new storage, deployment or delivery. Ordinary review assignments are never experimental subjects.
 - **When evidence runs out** — State the missing fact and how it limits the recommendation. Continue independent analysis. Do not prepare trials, request live-test approval or wait for it. Earlier experiments and the [first run record](#investigation-sequence) are historical evidence only. No earlier launch instructions carry forward.
 
-## Start the next persistent run
+### Investigation checklist
 
-**Historical handover, completed.** The user invoked this once at `5dc4d47`. Follow [Resume here](#resume-here) for the current stop.
+Work through the five phases in order. Only V1–V13 and the report belong to the next run. Check off each V step after recording the answer, sources and revisions, strongest alternative or counterexample, limits and recommendation. An evidence gap can justify a conditional answer. Keep unsupported claims open. Apply the [five challenges](#five-challenges-to-the-proposals) as part of the indicated steps. Follow the [scope limits](#di-01-scope) even when a cited source describes a live experiment.
 
-**Handover to one new chat.** After the last independent review and checkout comparison, the preparing planner stops and confirms release of DI-01 in the [handover to the user](CODEX.md#continuing-in-another-session). Include the checkout, branch, final reviewed commit, checks, local changes, outstanding attempts or effects, mandate, limits and open questions. The preparing planner must not resume DI-01 under the old assignment. This plan alone cannot release or appoint an owner.
-
-**For the user.** When ready, open one fresh chat in the same assigned worktree, enable Persistent mode and pass the release details with this instruction to that chat alone. The transfer is manual. No coordinator creates or contacts another chat.
-
-> Start DI-01 in Persistent mode. I assign this chat as the sole successor on codex/delegation-execution. Verify the handover and recover the assignment before acting. Follow PLAN.md through the five phases, V1–V13, including all five challenges. Use existing evidence and written walkthroughs only. Use native agents for ordinary research and independent review. Update and commit only PLAN.md and the linked investigation findings locally. No live testing or requests to authorize it, new chats, cross-chat messages, implementation, permission or setting changes, or delivery. Stop after fresh Difficult review of the readiness assessment and recommendations, with review findings resolved and uncertainties recorded.
-
-**For the receiving planner.** Begin read-only. Verify the user’s assignment to this chat, prior release and exclusive ownership. Match the physical worktree, branch and HEAD against the user-supplied handover. Check the [maintainer rules](AGENTS.md), current limits, history, local changes, pending work, reviews and effects against [Resume here](#resume-here). Reconcile discrepancies before writing or delegating. If release, ownership, current authority or outstanding effects are uncertain, stay read-only, launch nothing and report the gap. A matching commit alone cannot establish ownership or authority.
-
-On initial launch and after interruption, [recover the assignment](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) from the latest verified state. Keep the handover commit as the starting point for this run. Reconcile later progress against current evidence. Recompute the first eligible step, initially [V1](#phase-1-native-delegation-and-supervision). Keep affected work on hold and continue independent authorized checks. Maintain the single checkpoint at safe transitions with current authority, open operations, evidence, next action and stop. Refresh and read back intent before consequential actions. Preserve the [review pause](CODEX_GENERAL.md#delegated-work).
-
-## Investigation checklist
-
-Work through the five phases in order. Only V1–V13 and the report belong to the next run. Check off each V step after recording the answer, sources and revisions, strongest alternative or counterexample, limits and recommendation. An evidence gap can justify a conditional answer. Keep unsupported claims open. Apply the [five challenges](#five-challenges-to-the-proposals) as part of the indicated steps. Follow the [scope limits](#scope-of-the-next-run) even when a cited source describes a live experiment.
-
-### Five challenges to the proposals
+#### Five challenges to the proposals
 
 A fresh Difficult reviewer challenged the [ten proposals](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-foundry-adjustments) at `56217b6`. The following questions belong to the existing steps. For each, compare the current workflow with the strongest alternative and carry the answer, evidence and limits into V13.
 
@@ -114,7 +211,7 @@ A fresh Difficult reviewer challenged the [ten proposals](knowledge/decisions/20
 | 4. Where must the walkthrough stop? | V12 | Contrast an authorized exact build with an [unavailable build](templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#when-the-required-build-is-unavailable). A [reload can trigger migration](templates/foundry/generalized/knowledge%20base/how-to/verify-a-data-migration.md#before-the-first-trigger). Identify what stays pending and which independent parts of the second batch could still proceed. |
 | 5. Which additions earn their cost? | V3, V11, V13 | Show a concrete omission before adding a format, record or procedure. Consider whether one worked example linking existing rules would suffice. Separate delegate claims from facts the coordinator verifies. Keep the [sample JSON](knowledge/decisions/2026-12-16-delegation-findings.md#what-a-result-must-tell-the-next-reader) illustrative unless a specific consumer and compatibility need justify a standard. |
 
-### Phase 1. Native delegation and supervision
+#### Phase 1. Native delegation and supervision
 
 - [x] SUP Decide which assignments one coordinator can safely supervise.
   - [x] V1 **Native capabilities.** Compare the seven Foundry profiles with the six maintainer profiles and recorded client behavior. For both coordinator routes separate declared roles, actual profile selection, context, effective limits, progress, visibility, cancellation and result recovery. Check what shared names conceal. Cover A1 and A2.
@@ -122,14 +219,14 @@ A fresh Difficult reviewer challenged the [ten proposals](knowledge/decisions/20
   - [x] V3 **Delegation recovery.** Trace the [lost-reply scenario](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order) on paper. Contrast failed intent readback and an accepted launch. Account for queued effects, partial edits, a missing verdict, stale success, a competing successor and a returning owner. Compare the [sample result](knowledge/decisions/2026-12-16-delegation-findings.md#what-a-result-must-tell-the-next-reader) with the short report and available independent evidence. Cover A1, A2 and A7.
   - [x] V4 **Parallel work.** Reassess [N1](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results). Separate correctness from actual overlap and speed. Account for workload, ordering, compaction, interventions, reconciliation and missing token counts. Explain when serial work remains preferable. Cover A4.
 
-### Phase 2. Separate chats and their subagents
+#### Phase 2. Separate chats and their subagents
 
 - [x] TEAM Decide which work needs another coordinator and how the two assignments stay accountable.
   - [x] V5 **Ownership and communication.** Map who may request, create, brief, message, observe and close a chat. Trace handoff, completion, result return and follow-up under the [coordination rules](templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md#establish-the-mandate). Preserve separate user mandates and [consultation through the user](knowledge/decisions/2026-12-16-delegation-findings.md#d3--when-would-another-chat-earn-its-cost). Neither coordinator delegates to the other. Cover A5.
   - [x] V6 **Teams with subagents.** Apply V1–V4 to each team independently. Use the existing [matched comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) to contrast one owner with serial or parallel readers against two owners with their own readers. Compare one shared question and two independent questions. Account for shared capacity, time, tokens, errors, prompts, rework and reconciliation across all descendants. Flag unknown costs. Cover A4–A6 and A8.
   - [x] V7 **Hierarchy failures.** On paper, trace what happens if either coordinator stops, then if both stop. Challenge a passing summary hiding a failed child, concurrent resource claims and withdrawal during transfer. Identify who can reconcile attempts, prevent duplicates, release holds and continue unaffected work. Cover A6 and A7.
 
-### Phase 3. Persistence and template compatibility
+#### Phase 3. Persistence and template compatibility
 
 - [x] RUN Establish the limits of persistence and compare the smallest viable alternatives.
   - [x] V8 **Recovery and continuity.** Classify recorded evidence under the [supported levels](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels). Distinguish compaction, changed instructions, failed and corrected batches, a user decision crossing a wait, repeated wake-ups and exclusive succession. Identify which guarantees are unsupported. Cover A1, A7 and A10.
@@ -137,12 +234,12 @@ A fresh Difficult reviewer challenged the [ten proposals](knowledge/decisions/20
   - [x] V10 **Alternative mechanisms.** Compare native controls, an approved record, a CLI launcher, a hybrid and a supervised service against the same failures from V1–V8. Compare who writes as well as how agents start. Identify minimum authority, trusted operator, maintenance and residual risk. Keep the comparison documentary. Cover A1–A3 and A7.
   - [x] V11 **Template compatibility.** Trace each adjustment through both coordinator routes. Assess fresh and populated system and module layouts, stricter local approvals, older checkouts, interrupted adoption, reapplication and rollback with pending work. Include a [receiving project](knowledge/decisions/2026-12-16-foundry-workflow-adoption.md#switch-an-existing-project) that declines the designer role, requires consultation through the user and must retain pending attempts on reversal. Identify redundant rules and remaining gaps. Cover A9 and A10.
 
-### Phase 4. End-to-end walkthrough
+#### Phase 4. End-to-end walkthrough
 
 - [x] CASE Check how the three goals interact in one written example.
   - [x] V12 **Multi-batch assignment.** Apply V1–V11 to the [end-to-end case](#end-to-end-case) on paper. For each transition record the owner, authority, dependency, expected evidence and next permitted action. Identify any lost obligation, unnecessary pause or unsafe continuation. Cover A1–A10.
 
-#### End-to-end case
+##### End-to-end case
 
 Trace a legacy item value through a sheet edit and reload into both the sheet and a summary view. State the starting value, expected behavior, exclusions and agreed stop. Keep the example hypothetical throughout. Apply the [questions on who writes and which build is available](#five-challenges-to-the-proposals) at each relevant step. State where current rules require a hold and which assumptions would allow the example to continue.
 
@@ -150,18 +247,18 @@ Trace a legacy item value through a sheet edit and reload into both the sheet an
 2. Where eligible, follow the first batch through verification, commit, a blocking review finding, correction and fresh review. Contrast a failure after a partial edit. Explain how the owner would confirm the writer stopped, preserve work and identify the remainder.
 3. Contrast uninterrupted progress with compaction during active work and a later requirement change. Identify the first eligible action, the obligations to reopen and what may still proceed. Account for both callers and every attempt at the stop before delivery. Missing installation or migration authority leaves affected checks pending and blocks dependent acceptance.
 
-### Phase 5. Readiness and recommendations
+#### Phase 5. Readiness and recommendations
 
 - [x] VERSION Assess the next Foundry template version across all three goals.
   - [x] V13 **Template readiness.** Review the whole template from both the [Architect](templates/foundry/generalized/CODEX_ARCHITECT.md#establish-the-assignment) and [Orchestrator](templates/foundry/generalized/CODEX_PLANNER.md#architecture-checkpoint) entry points for system and module projects. Use V1–V12 and the [support criteria](#what-good-persistent-mode-support-means) to distinguish sufficient instructions, gaps, simplifications and capabilities requiring external support. Cover A1–A10 and produce the [readiness assessment](#readiness-assessment).
 
-#### Readiness assessment
+##### Readiness assessment
 
 Classify each capability and persistence level by revision, environment, role and operation. Mark **demonstrated** for a verified pass within the recorded conditions, **failed** for contrary evidence or **unverified** for missing or noncomparable evidence. Cite the source and explain its limits. A safe hold can demonstrate permission control while the blocked workflow remains unverified. A written walkthrough cannot establish runtime support. Separate the current template’s demonstrated behavior from the proposed version’s targets.
 
 Recommend which changes are ready to propose, which to narrow and which to defer. Include the preferred supervision approach, alternatives rejected and reasons. Give a prioritized implementation outline naming affected files, dependencies, configuration choices, compatibility, migration and rollback. Identify the evidence missing from any stronger recommendation. Stop at design.
 
-#### Reviewed report
+##### Reviewed report
 
 - [x] REPORT Finish with a reviewed recommendation and an explicit stop.
   - [x] REPORT.1 Update the [proposed findings](knowledge/decisions/2026-12-16-delegation-findings.md) with one answer per V step and a disposition for each A1–A10. Address each of the [five challenges](#five-challenges-to-the-proposals) with the strongest counterargument, decision and remaining limits. Recommend keeping, clarifying, changing, deferring or rejecting each proposal. Give its evidence, intended location, risk and remaining uncertainty. Distinguish Foundry and maintainer recommendations. Keep adoption separate.
@@ -169,7 +266,7 @@ Recommend which changes are ready to propose, which to narrow and which to defer
 
 Keep this task plan on the branch. Before any future removal, transfer remaining obligations and evidence to an approved surviving record and verify the new route. Exclude the plan from delivery.
 
-## What success means
+### What success means
 
 The remaining sections preserve the first run’s criteria and results as evidence for V1–V13. They add no work to the five phases.
 
@@ -183,7 +280,7 @@ The remaining sections preserve the first run’s criteria and results as eviden
 
 The [reviewed report](knowledge/decisions/2026-12-16-delegation-findings.md) records decisions D1–D4, the starting point for the [next investigation](#investigation-checklist).
 
-## First run preparation
+### First run preparation
 
 - [x] P0 Prepare the handover and rehearse the Foundry workflow.
   - [x] P0.1 Save the plan, success criteria, boundaries and a single recovery checkpoint.
@@ -191,7 +288,7 @@ The [reviewed report](knowledge/decisions/2026-12-16-delegation-findings.md) rec
   - [x] P0.3 Compare independent, read-only decisions from both installed coordinator routes with expectations withheld from the readers. Preserve observations and gaps.
   - [x] P0.4 Verify the plan diff, commit locally, obtain fresh Difficult review, resolve findings and confirm the next action.
 
-## Investigation sequence
+### Investigation sequence
 
 **First run only.** The original assignment began at `1a0990b`. These completed steps support D1–D4 within the limits recorded in the [investigation checkpoints](#investigation-checkpoints). The plan at `9bd4879` preserves the original checklist. The outstanding evidence below remains unresolved and outside the next run.
 
@@ -216,11 +313,11 @@ The [reviewed report](knowledge/decisions/2026-12-16-delegation-findings.md) rec
 | I5.1–I5.2 | Loss of coordinators, outstanding descendants, withdrawal and conflicting ownership | V7 |
 | I6.1–I6.4 | Multi-batch continuity, restart, installation compatibility and recovery across a complete assignment | V8, V11, V12 |
 
-## Parallel context investigation
+### Parallel context investigation
 
 C1–C3 remain unresolved. The [recorded comparison](knowledge/decisions/2026-12-16-delegation-findings.md#independent-context-recommendation) distinguishes configured thresholds from effective limits. The earlier threshold proposals lack matched observations of quality, timing, compaction and cost. V9 assesses the implications of that gap.
 
-## Completed N1 comparison
+### Completed N1 comparison
 
 - [x] N1 Compare serial and concurrent native evidence review on the same inputs.
   - [x] N1.1 Prepare and verify disposable system and module stages in the assigned checkout from the pinned source. Keep the scoring key outside them.
@@ -228,13 +325,13 @@ C1–C3 remain unresolved. The [recorded comparison](knowledge/decisions/2026-12
   - [x] N1.3 Account for all attempts, verify all baselines and remove only unchanged temporary copies after the pause.
   - [x] N1.4 Compare accuracy, timing, costs and gaps. Verify, commit locally and independently review the investigation record.
 
-## Evidence and limits
+### Evidence and limits
 
 Earlier supervised, disposable observations recovered two known native agents through an authorized chat reference and distinguished completion from a failed verdict. Visibility was incomplete in some listings. A compaction occurred while a delegate was active. These observations leave complete discovery, lost-reply recovery, exclusive takeover, effective isolation and automatic restart open.
 
 The [persistent coordination checks](knowledge/how-to/verify-a-knowledge-base-change.md#check-persistent-coordination) and [qualification cases](knowledge/decisions/2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy) define the evidence required to claim a [supported level](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels) for a specific configuration. Continuous requires same-owner progress after actual compaction. Resumable requires independent recovery with exclusive succession. Unattended adds automatic restart, reliable wake-up, exclusion of returning owners and a demonstrated multi-day run.
 
-### Preparation rehearsal
+#### Preparation rehearsal
 
 **Review of `3850787`** — A fresh Difficult reviewer found that the proposed launch prompt could imply permission for a read-only client trial. At the time, the revised prompt and experiment rule 3 made the separate trial decision explicit. No experiment was launched to resolve this finding.
 
@@ -254,7 +351,7 @@ All ten decisions matched. All six returned names and evidence codes matched the
 
 The histories, grants, ownership transitions and interruptions were simulated. Readers returned observations under read-only instructions. There was no independent system-level access trace, timing or cost comparison. This exercise qualifies neither enforcement nor a runtime persistence level. Actual compaction, takeover, cancellation, automatic wake-up, restart and delivery remain untested here.
 
-### Investigation checkpoints
+#### Investigation checkpoints
 
 The dates and observations below refer to earlier work. Completed analysis records a comparison or decision within the stated evidence limits. Unobserved behavior remains unverified.
 
@@ -267,3 +364,5 @@ The dates and observations below refer to earlier work. Completed analysis recor
 **D4 · 2026-12-16.** Fresh Difficult challenge of `0ebc261` identified a split restart test, unverified concurrency, incomplete fixture scope and a confounded threshold comparison. `3a30ff1` combines the restart faults, requires observed overlap, scopes temporary writes and separates natural compaction from controlled interruption. A new Difficult reviewer confirmed the correction and supported requesting N1 separately. Both review baselines matched. Both project configurations and all 13 profile files were checked. [Threshold arithmetic](knowledge/decisions/2026-12-16-delegation-findings.md#independent-context-recommendation) is conditional. Effective settings, installation qualification, real recovery controls and costs remain open. No unrun test is checked off.
 
 **N1 · 2026-12-16.** The [bounded comparison](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) used one planner and eight fresh Standard readers at `6fcc1ba` with staged inputs from `e040df5`. All 40 decisions on ten simulated records matched, including citations and pause handling. Only one parallel arm showed interleaved reads. Compaction delayed the last serial reconciliation after the final reply. All baselines matched and the planner removed the 154 verified temporary files. I1.3 stays open for comparable timing and token costs. No live fault or separate team was tested. Fresh Difficult review of `e5903c0` checked the case dispositions and timing calculations against the design and supplied observations. It found no actionable issue. The review baseline matched.
+
+</details>
