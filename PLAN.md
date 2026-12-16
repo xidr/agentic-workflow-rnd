@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D1–D4 complete as investigation decisions at `3a30ff1`. The user authorized N1 only on 2026-12-16 at `6fcc1ba`, including setup and cleanup. All eight readers are accounted for. The checkout pause ended after matching comparisons. Both temporary copies were removed and cleanup verified. The [observations](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) await independent review.
-- **Next** — Verify the report and checkpoint, commit locally and obtain fresh Difficult review of N1. Resolve any findings and verify the stop. No more trials, new chats, implementation, changes to settings or permissions, or delivery.
+- **Current position** — D1–D4 complete as investigation decisions at `3a30ff1`. On 2026-12-16 the user authorized N1 alone at `6fcc1ba`, including setup and cleanup. The [N1 results](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) at `e5903c0` passed fresh Difficult review. All eight readers are accounted for, the pause ended and cleanup was verified. No outstanding trial operation.
+- **Next** — Stop at the reviewed N1 result. I1.3 remains open for comparable timing and token costs. Recheck authority and prerequisites before any further trial. No new chats, implementation, changes to settings or permissions, or delivery.
 
 ## What success means
 
@@ -92,11 +92,11 @@ Execution comes first. Supervision applies to each execution route. A separate c
 
 ## Authorized comparison
 
-- [ ] N1 Compare serial and concurrent native evidence review on the same inputs.
+- [x] N1 Compare serial and concurrent native evidence review on the same inputs.
   - [x] N1.1 Prepare and verify disposable system and module stages in the assigned checkout from the pinned source. Keep the scoring key outside them.
   - [x] N1.2 Run up to eight fresh Standard readers, at most two at a time, across serial, parallel, parallel and serial arms. Reverse the layout order for the second pair. Score five independent cases per reader. Require observed overlap for a timing comparison.
   - [x] N1.3 Account for all attempts, verify all baselines and remove only unchanged temporary copies after the pause.
-  - [ ] N1.4 Compare accuracy, timing, costs and gaps. Verify, commit locally and independently review the investigation record.
+  - [x] N1.4 Compare accuracy, timing, costs and gaps. Verify, commit locally and independently review the investigation record.
 
 ## Experiment rules
 
@@ -145,4 +145,4 @@ Checked analysis steps record a completed comparison or decision within the stat
 
 **D4 · 2026-12-16.** Fresh Difficult challenge of `0ebc261` identified a split restart test, unverified concurrency, incomplete fixture scope and a confounded threshold comparison. `3a30ff1` combines the restart faults, requires observed overlap, scopes temporary writes and separates natural compaction from controlled interruption. A new Difficult reviewer confirmed the correction and supported requesting N1 separately. Both review baselines matched. Both project configurations and all 13 profile files were checked. [Threshold arithmetic](knowledge/decisions/2026-12-16-delegation-findings.md#independent-context-recommendation) is conditional. Effective settings, installation qualification, real recovery controls and costs remain open. No unrun test is checked off.
 
-**N1 · 2026-12-16.** The [bounded comparison](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) used one planner and eight fresh Standard readers at `6fcc1ba` with staged inputs from `e040df5`. All 40 decisions on ten simulated records matched, including citations and pause handling. Only one parallel arm showed interleaved reads. Compaction delayed the last serial reconciliation after the final reply. All baselines matched and the planner removed the 154 verified temporary files. I1.3 stays open for comparable timing and token costs. No live fault or separate team was tested.
+**N1 · 2026-12-16.** The [bounded comparison](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) used one planner and eight fresh Standard readers at `6fcc1ba` with staged inputs from `e040df5`. All 40 decisions on ten simulated records matched, including citations and pause handling. Only one parallel arm showed interleaved reads. Compaction delayed the last serial reconciliation after the final reply. All baselines matched and the planner removed the 154 verified temporary files. I1.3 stays open for comparable timing and token costs. No live fault or separate team was tested. Fresh Difficult review of `e5903c0` checked the case dispositions and timing calculations against the design and supplied observations. It found no actionable issue. The review baseline matched.
