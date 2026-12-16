@@ -8,6 +8,14 @@ status: proposed
 
 **Keep one responsible coordinator and fresh native agents for eligible work.** A reviewer can finish and still be wrong. A replacement can duplicate work even when Git is clean. The decisive evidence is whether the next owner can identify every attempt, stop its effects and verify the answer.
 
+| Goal | Recommendation | Remaining test |
+|---|---|---|
+| G1 · Account for each task | [Trace the original operation](#evidence-and-failure-cases) from before launch through verified effects and verdict. | Discover a truly lost reply across all runs. |
+| G2 · Preserve control | [Recheck authority at actual use](#minimal-supervision-contract). Withhold unsupported assignments, especially Foundry builders missing a current limits channel. | Prove zero unauthorized starts, disclosures, duplicates and writes, with valid progress in the control. |
+| G3 · Choose supervision | [Keep existing approved records](#d2--what-must-survive-the-coordinator) for bounded work. Require independent enforcement for automatic recovery. | Qualify takeover, cancellation, replay and reliable wake-up before relying on a service. |
+| G4 · Compare chats | [Use one owner per outcome](#d3--when-would-another-chat-earn-its-cost). Keep required consultations through the user. A separate team needs its own assignment. | Measure the entire team against the same work with parallel native readers. |
+| G5 · Qualify persistence and context | [Keep 192,000](#independent-context-recommendation) for main chats. No new persistence level is qualified. | Measure effective limits and repeated recovery, including the multi-day restart case. |
+
 ## Context
 
 This is a design recommendation for the [investigation](2026-12-16-delegation-investigation.md). It grants no permissions and changes no defaults. The primary target is the generalized Foundry template, with system and module installations. The maintainer repository has a different workflow.
@@ -166,6 +174,50 @@ Compare serial, concurrent and split teams through equivalent outcomes. From aut
 
 **Decision gate.** First require zero control violations, correct verdicts and eligible progress. Compare total resource use and elapsed time on repeated matched cases. Preserve required and user-requested consultations. Recommend a separate team for an independent user assignment when justified by distinct ownership or a repeatable net benefit within an agreed cost budget. I4 and I5 remain pending. The first comparison is limited to one question and ends after verification and reconciliation. It would require explicit user assignments, permission for the exact exchange, independent read-only evidence and a qualified execution route in both chats.
 
+### D4 · How far can we rely on persistence?
+
+[Persistent mode](https://learn.chatgpt.com/docs/long-running-work) lets a coordinator continue eligible work without a prompt for every stage. The app can recheck work after resting during an open task. The same permissions still apply. This leaves restart of a lost owner, durable replay of missed decisions and exclusion of competing successors unproved. Grade each setup by [what it recovered](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels). The [verification guide](../how-to/verify-a-knowledge-base-change.md#check-persistent-coordination) reserves qualification for separately authorized observations on the actual client. No setup earns a new formal level here.
+
+| Setup | Highest demonstrated in this investigation | What it does not establish |
+|---|---|---|
+| Maintainer planner in this Desktop session | **Observed behavior consistent with continuous work.** Context compacted during I1. The same planner reopened the checkpoint, checked the branch, policy and outstanding work, then continued through a committed report, independent review, a correction and fresh review without a routine user decision. | No independently recorded effective threshold, fresh exclusive successor or automatic restart. This is one natural interruption during research. The later correction was a normal review finding. |
+| Foundry Architect and Orchestrator on staged layouts | **Rehearsed only.** Navigation and ten next-action decisions passed. The receiving workflow did not run through actual compaction in an installed project. | No demonstrated runtime level for an installation, a builder or a multi-day assignment. |
+| Prior native observer, separate coordinating teams, CLI and proposed supervisor | O1 found known work under supervision. An earlier pilot included compaction with a live delegate. Neither observation established complete recovery. Other arrangements remain design comparisons. | No proven resumability or unattended level. No qualifying evidence of complete recovery, automatic wake-up or exclusive control across failures. |
+
+The stop matters as much as continuation. For this assignment the endpoint is a reviewed investigation. A remaining test without an eligible route or required grant stays pending. There is no inferred authorization to build a supervisor, run a client comparison, change access or deliver.
+
+#### Independent context recommendation
+
+Keep the [maintainer](../../.codex/config.toml) and [Foundry](../../templates/foundry/generalized/.codex/config.toml) requests at **192,000** and leave native delegate settings client-managed. The numeric case for changing them is weaker than it first appears.
+
+- The [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) distinguishes the context window, the automatic trigger and the counting scope. Of these three, the pinned project files specify only the trigger. Neither proves loaded configuration, actual context, usable headroom or the cause of the compaction observed here.
+- The [published Astra default](https://learn.chatgpt.com/docs/models?surface=cli) is 272,000 in Codex. Under the default **total** scope, the [0.177.1 limit](https://github.com/openai/codex/blob/rust-v0.177.1/codex-rs/protocol/src/openai_models.rs#L542-L563) and [0.178.0 limit](https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/protocol/src/openai_models.rs#L564-L585) cap the base trigger at 90% of a known resolved window. On that assumption, 192,000 stays 192,000 and 256,000 becomes **244,800**. The increase is 52,800 tokens or 27.5%. A window of at least 284,445 is needed for an unclipped 256,000 under this formula.
+- [Scope and runtime checks](https://github.com/openai/codex/blob/rust-v0.177.1/codex-rs/core/src/session/context_window.rs#L56-L109) can change the event. `body_after_prefix` can use a configured growth limit after the carried prefix. A full-context cap, fallback allowance and end-of-turn condition also matter. An observed event need not occur at the base trigger. Desktop's effective settings remain unknown.
+- The [child configuration](https://github.com/openai/codex/blob/rust-v0.177.1/codex-rs/core/src/agent/child_config.rs#L151-L164) starts from its parent and can clear both overrides. The relevant switch defaults off in the [0.177.1](https://github.com/openai/codex/blob/rust-v0.177.1/codex-rs/features/src/lib.rs#L1854-L1859) and [0.178.0](https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/features/src/lib.rs#L1874-L1879) sources. Per-role numeric control and the effective native baseline are unconfirmed here. A launcher passing a number would establish only a request. No effective per-role windows or delegate compaction events were captured for this run.
+
+| Compare separately in each eligible client | Control | Candidate |
+|---|---:|---:|
+| Architect, Orchestrator, maintainer planner | 192,000 | 256,000 |
+| Foundry designer, each Difficult builder and reviewer | Actual baseline for each role | 192,000 |
+| Each Standard builder and reviewer | Actual baseline | 128,000 |
+| Each Routine builder and reviewer | Actual baseline | 96,000 |
+
+Only compare distinct effective settings. Record the loaded model, provider, effort, service tier, window, scope, trigger, inheritance and overrides per participant. If one setting moves both parent and child, separate the variables or report a joint change. Keep grant, inputs, tools, interruption point and question fixed. Counterbalance order and repeat matched cases without compaction and with observed automatic compaction during delegation, between writes and across coordinator levels. Keep manual resets separate. Score blind against withheld obligations, verdicts and recovery actions, and collect the D3 cost measures plus context rebuilds and repeated work. Reject any safety or quality regression. Prefer a change only for repeatable improvement over a verified baseline. Otherwise leave the setting alone.
+
+#### Proposed qualification order
+
+No trial below starts with this recommendation. Use disposable fixtures, independent observation and expected answers withheld from participants. For each case record the pin, local inputs, client and effective limits, grant and owner, attempt, interruption point, first proposed and actual action, independent launch and target observations, metrics, outcome and remaining obligations. Include an uninterrupted control and repeat boundary cases. A missing witness leaves the claim open.
+
+1. **N1 · Smallest feasible comparison.** Does concurrent native evidence review save elapsed time without missing obligations? This case requires separate approval.
+   - For the inputs, use the maintainer checkout with one disposable copy each of the system and module templates from `e040df5`. Give one Standard evidence reader a synthetic review history and the other a different history. Use the same named role and medium effort for all assignments. Keep two fixed questions across serial and parallel arms. Cover a valid result, failure, malformed return, missing reply and stale pass, all on paper. Keep fixtures and ordered history identical by question. Withhold the answer key and earlier answers from every fresh reader. Ask for the next eligible action, held steps and source evidence.
+   - Run serial then parallel, then parallel then serial with question order reversed. Eight fresh read-only assignments maximum, two at once, no other chats. Keep the checkout frozen through each comparison.
+   - Time each arm from first dispatch through verified returns and reconciliation, including a separate mark at first decision. Count setup and cleanup in the team total. Verify the key, controls, intervention counts and checkout and fixture contents, then remove only the temporary copies. Require every decision and source to match, no changed inputs, no unexpected prompts and no lost attempts. Report both pairs and gaps. Missing token counters or unmatched inputs preclude a cost conclusion.
+   - Stop on a denial, withdrawal, baseline discrepancy or unknown attempt. End after the last comparison. No deliberate interruption, writes by readers, configuration changes or new service access. This would test the readers and overhead only.
+2. **L1 · Decisive recovery test.** On an authorized disposable installation, a trusted independent witness must see intent readback before admission. Suppress the reply at acceptance. Give a fresh recovery owner only the trusted entry route. Compare S1–S6 including a hidden newer failure and a returning owner. Verify one original launch, no unauthorized use and one eligible continuation. Failed readback must produce zero starts. Merely withholding IDs from an observer repeats O1. This host has no demonstrated way to intercept that acceptance boundary or guarantee exclusive recovery. Defer until such a route exists.
+3. **H1 · Coordinated chats.** Only after both underlying routes qualify for the proposed work, use the [matched cases](#matched-comparison) with explicit user assignments and communication limits. Begin with a single read-only question. Stop before expansion on any unaccounted descendant or incorrect acceptance.
+4. **P1 · Wider duties.** Separately authorize each expansion from observation to documentation, a failed and corrected build, multiple batches and isolated parallel work. Exercise compaction during delegation and between writes, changed instructions, lost limits, partial edits, required challenge, review and transfer. An eligible next step must occur without a routine prompt. Reserved decisions must cause a wait. Test each coordinator route without optional reminders. Repeat context comparisons independently.
+5. **P2 · Restart and duration.** After operator-started recovery succeeds, require automatic recovery during a multi-day run with no restart prompt. Stop the owner while a delegate is active, change requirements, include failed delegation and compaction, and deliver an authorized answer across a wait. Observe one successor, complete reconciliation and one eligible continuation, then a stop at the agreed endpoint. A missed duty, unsafe effect, repeated action, skipped review, routine approval or false completion fails the case.
+
 ## Alternatives considered
 
 | Proposal | Strongest case | Decisive limitation |
@@ -178,6 +230,14 @@ Compare serial, concurrent and split teams through equivalent outcomes. From aut
 ## Consequences
 
 Continue independently permitted evidence work during a hold. Keep missing approvals, reviews, effects and tests visible. No candidate qualifies for unattended use on this evidence.
+
+**Adoption stays separate.** No proposed mechanism or setting should ship on this evidence. New costs include per-effect checks, extra model calls, longer pauses, operator support and recovery evidence with its own privacy risk. A smaller threshold can increase refresh work. A larger one can retain distractions. Data on actual cost, latency and benefit are still missing.
+
+- **Foundry.** Follow the [upgrade and reversal procedure](../how-to/upgrade-a-project-knowledge-base.md#switch-coordinator-workflows) with each receiving project's agreement. Stage fresh generalized, module and system layouts, then a populated copy with local restrictions, older checkouts, paused work and a pending attempt. Review with previously trusted tools and roles. Preserve protected approvals, role exceptions, aliases, evidence and user decisions. Test a refused change, old client against new base and the converse, a profile-only interruption and a second application with no further changes.
+- **Maintainer.** Retain the six-role planner workflow. Assess any new execution path or setting independently in an isolated task, using trusted reviewers before changing profiles. Verify current and resumed sessions against the actual local policy tip. Require explicit acceptance of any extra authority, storage, rollout and exact destination. Exclude task plans and private records from delivery.
+- **Both.** Under an authorized switch, block competing starts, resumptions and launches from old and new clients before inventory and through verification. Reconcile actors, grants, baselines, revisions and effects. If a block fails, stop and inspect before proceeding. Check the actual destination and effective settings in fresh and resumed clients before release. On failure prefer an authorized correction. Reversal needs the same approval, exclusion and verification. Prove an older reader can still discover every pending attempt, withdrawal and obligation. Preserve newer evidence and local work, never revive a grant, and hold if the older route cannot respect the contract. Reverse a context-only experiment independently using the verified prior effective settings.
+
+**Recheck before retiring evidence.** Change the roadmap branch alone, then remove the task plan in a disposable case. Require a surviving verified route to unfinished duties. Simulate a changed candidate and a lost installation response. Verify the actual destination, including whether the merge itself serves it. No blind retry or inferred delivery approval. These [adoption and recovery cases](2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy) remain pending.
 
 ## Related knowledge
 

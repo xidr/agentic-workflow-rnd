@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D3 challenge of `c4393ea` found a missing mandatory consultation route, incomplete time and usage accounting and an assumption about equal capacity. The baseline matched. The revised [comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) addresses all three. No new chat or trial granted.
-- **Next** — Verify and commit the revision, get fresh Difficult review, then assess I6 and C. Keep live comparisons and unavailable measurements open.
+- **Current position** — D3 settled at `833303c` after fresh review. D4, the [goal summary](knowledge/decisions/2026-12-16-delegation-findings.md) and [trial boundaries](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order) are proposed. This session advanced after compaction. No effective trigger, controlled trial, new persistence level or permission change is claimed.
+- **Next** — Verify D4 and the integrated report, commit and obtain fresh Difficult challenge. Resolve findings. Only then seek separate approval for a feasible read-only trial. Without a grant leave it pending. Stop at the reviewed investigation.
 
 ## What success means
 
@@ -75,7 +75,7 @@ Execution comes first. Supervision applies to each execution route. A separate c
 - [ ] I5 Test hierarchical supervision on the I4 arrangement.
   - [ ] I5.1 Interrupt either coordinator and then both. Recover outstanding descendants, ownership and results. Check for orphaned actions and duplicate assignment.
   - [ ] I5.2 Trace withdrawal, conflicting resource claims, stale results and transfer with an active delegate across the hierarchy.
-  - [ ] D3 Decide which tasks belong in the original chat, a native agent or a separate coordinator. Preserve one accountable owner per assignment.
+  - [x] D3 Decide which tasks belong in the original chat, a native agent or a separate coordinator. Preserve one accountable owner per assignment.
 
 - [ ] I6 Qualify persistent operation on the viable arrangements from D1–D3.
   - [ ] I6.1 Progress from a read-only investigation to documentation, a corrected batch, multiple batches and isolated parallel work only as authorized.
@@ -132,3 +132,5 @@ Checked analysis steps record a completed comparison or decision within the stat
 **D1 · 2026-12-16.** During I1 the same maintainer planner recovered after a context compaction, checked the root, rules, unchanged inputs and sole local checkpoint edit, then continued to a verified batch. The effective trigger was unavailable. The [evidence table](knowledge/decisions/2026-12-16-delegation-findings.md#evidence-and-failure-cases) separates earlier pilots and simulations. Full role and note suites passed, along with navigation and plan checks in three staged layouts. Fresh Difficult challenge of `7f3ff2d` identified withdrawal on return, a stronger supervised CLI alternative and unverified profile selection. `16e70b6` addressed all three. A new Difficult reviewer found no remaining issue. Both baselines matched. Timing, enforcement and live fault controls remain open.
 
 **D2 · 2026-12-16.** Fresh Difficult challenge of `0ee78a4` found four gaps. `b2606e1` covers repeated queue delivery, changing prerequisites, a stopped reader with an unusable report and the distinction between supervised holds and stronger recovery. A new Difficult reviewer verified the correction. Both baselines matched. The [six paired cases](knowledge/decisions/2026-12-16-delegation-findings.md#can-a-weaker-contract-fail) are simulations. The JSON parses and its verified failure, open blocker and human references agree. I3.3 still lacks live interrupted refresh and wake-up evidence.
+
+**D3 · 2026-12-16.** Fresh Difficult challenge of `c4393ea` identified omission of a required user-mediated consultation, early termination of cost measurement and a capacity assumption. `833303c` resolved all three. A new Difficult reviewer confirmed the correction. Both baselines matched. The [matched comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) is a design analysis. No second coordinating team was launched. Actual whole-team costs, interruptions and recovery remain unmeasured.
