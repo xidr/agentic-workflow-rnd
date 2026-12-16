@@ -6,7 +6,7 @@ Define what the next Foundry knowledge-base template version needs for reliable 
 
 **Assignment** DI-01
 
-[Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the workflow under test. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern work in this repository.
+[Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the recovery procedure under study. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern work in this repository.
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — On 2026-12-16 the user narrowed the next run to investigation and design using existing evidence. Update, verify and independently review this plan now. Wait for a separate instruction to start. The earlier observer and N1 grants are spent.
@@ -136,6 +136,8 @@ Recommend which changes are ready to propose, which to narrow and which to defer
 - [ ] REPORT Finish with a reviewed recommendation and an explicit stop.
   - [ ] REPORT.1 Update the [proposed findings](knowledge/decisions/2026-12-16-delegation-findings.md) with one answer per V step and a disposition for each A1–A10. Recommend keeping, clarifying, changing, deferring or rejecting each proposal. Give its evidence, intended location, risk and remaining uncertainty. Distinguish Foundry and maintainer recommendations. Keep adoption separate.
   - [ ] REPORT.2 Verify coverage of V1–V13 and A1–A10, the readiness verdicts, links, plan structure, assumptions and unresolved questions. Commit locally. Obtain fresh Difficult challenge of the integrated recommendation, resolve findings and independently review corrections. Refresh the checkpoint and stop at the reviewed report with remaining user decisions and evidence gaps clearly identified.
+
+Keep this task plan on the branch. Before any future removal, transfer remaining obligations and evidence to an approved surviving record and verify the new route. Exclude the plan from delivery.
 
 ## What success means
 
