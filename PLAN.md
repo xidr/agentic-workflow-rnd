@@ -20,7 +20,7 @@ Decide which of the [ten proposed adjustments](knowledge/decisions/2026-12-16-de
 | Goal | Evidence needed for a positive recommendation | Work |
 |---|---|---|
 | 1. Which native tasks can we supervise safely? | Trace every attempt to a verified result or a specific hold. Require zero unauthorized starts, disclosures, writes, duplicates or skipped reviews. With unchanged authority the next eligible action occurs once. | G1–G3 · V1–V4, V10 |
-| 2. When is a separate chat with its own subagents worthwhile? | Compare equal work through final reconciliation. Require correct decisions, all descendants accounted for and a reason for separate ownership or a repeatable benefit within the agreed cost budget. | G1, G2, G4 · V5–V7 |
+| 2. When is a separate chat with its own subagents worthwhile? | Compare equal work through final reconciliation. Require correct decisions and account for every descendant. Justify a separate team by distinct ownership or a repeatable benefit within an agreed cost budget. | G1, G2, G4 · V5–V7 |
 | 3. What can survive interruption? | State the highest demonstrated level per setup, the evidence for each recovery and the smallest safe change. Retain defaults when context or upgrade evidence is insufficient. | G2, G3, G5 · V8, V9, V11 |
 
 **Required output.** A reviewed comparison covering all eleven questions and one recommendation per adjustment, including evidence gaps, safe defaults and the smallest test that could change each unresolved decision.
@@ -64,7 +64,9 @@ Use V1–V11 for this run. Keep the [earlier decisions and open tests](#investig
   - [ ] V10 **Alternative mechanisms.** For gaps found in V1–V8 compare current native controls, an approved record, a CLI launcher, a hybrid and a supervised service against the same failures. Identify the minimum new authority, trusted operator, maintenance and residual risk. Keep CLI analysis documentary. Cover A1–A3, A7 and D1–D2.
   - [ ] V11 **Template compatibility.** Trace each proposed adjustment from the shared instructions through both coordinator routes. Identify redundant rules and remaining gaps. Specify checks for fresh and populated system and module copies, stricter local approvals, older checkouts, interrupted adoption, a second application and rollback with pending work. Cover A9, A10 and I6.3.
 
-**Order and holds.** Start with V1. V2–V4 inform the routes eligible for V5–V7. An independent reader comparison can proceed with its own prerequisites satisfied. Require V6 evidence before a live V7 case. V8 may assess one owner independently. V9 can proceed independently. Keep working on documentary comparisons and case design while an observation is blocked.
+**Order and holds.** Start with V1. V2–V4 inform the routes eligible for V5–V7. V8 may assess one owner independently. V9 can proceed alongside the other questions. Continue independent work and paper analysis, including V7, while an observation is blocked.
+
+**Before a live V7 interruption (I5)**, first complete an uninterrupted, separately authorized live V6 trial with the same coordinators' roles, delegate structure, task, inputs and limits. Independently verify success and reconcile every attempt and effect in that control. A simulation or a run with a different team leaves the control open. Obtain separate approval for the interruption under the [experiment rules](#experiment-rules).
 
 - [ ] REPORT Finish with a reviewed recommendation and an explicit stop.
   - [ ] REPORT.1 Update the [proposed findings](knowledge/decisions/2026-12-16-delegation-findings.md) with one answer per V step and a disposition for each A1–A10. For each proposal recommend keeping the current rule, clarifying it, proposing a future change, deferring or rejecting it. Give the supporting evidence, intended location, risk and next decisive test. Distinguish Foundry and maintainer recommendations. Keep adoption separate.
