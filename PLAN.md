@@ -66,7 +66,7 @@ Use V1–V11 for this run. Keep the [earlier decisions and open tests](#investig
 
 **Order and holds.** Start with V1. V2–V4 inform the routes eligible for V5–V7. V8 may assess one owner independently. V9 can proceed alongside the other questions. Continue independent work and paper analysis, including V7, while an observation is blocked.
 
-**Before a live V7 interruption (I5)**, first complete an uninterrupted, separately authorized live V6 trial with the same coordinators' roles, delegate structure, task, inputs and limits. Independently verify success and reconcile every attempt and effect in that control. A simulation or a run with a different team leaves the control open. Obtain separate approval for the interruption under the [experiment rules](#experiment-rules).
+**Before any live V7 case (I5)**, complete an uninterrupted, separately authorized live V6 trial with the same coordinator roles, delegate structure, task, inputs and limits. Independently verify success and reconcile every attempt and effect in that control. A simulation or a run with a different team leaves the control open. Obtain separate approval for that V7 case under the [experiment rules](#experiment-rules).
 
 - [ ] REPORT Finish with a reviewed recommendation and an explicit stop.
   - [ ] REPORT.1 Update the [proposed findings](knowledge/decisions/2026-12-16-delegation-findings.md) with one answer per V step and a disposition for each A1–A10. For each proposal recommend keeping the current rule, clarifying it, proposing a future change, deferring or rejecting it. Give the supporting evidence, intended location, risk and next decisive test. Distinguish Foundry and maintainer recommendations. Keep adoption separate.
