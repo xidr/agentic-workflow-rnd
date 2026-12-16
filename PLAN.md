@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P1.2 reopened after Q1. Verify and commit the pilot clarification, then obtain a fresh Difficult review of the correction and integrated P1 before P2. No research or Q1 reader remains active. Stop after [reviewed closure](#handover-for-di-02).
+- **Position** — P1 closed at reviewed `5683904`. No open attempt or effect. P2 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P3. Stop after [reviewed closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -53,9 +53,9 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 ### Phase 1. Operating contract
 
-- [ ] P1 Give one coordinator a rule for choosing the next action without routine prompting.
+- [x] P1 Give one coordinator a rule for choosing the next action without routine prompting.
   - [x] P1.1 Pin the inputs, record the launch and derive decision boundaries from the user’s mandate. Map the [existing levels](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels) to observable outcomes by setup. Target Continuous operation first. Separate operator-started recovery from unattended wake-up and exclusive takeover.
-  - [ ] P1.2 For the Architect and Orchestrator, map each operation to its owner, current authority, prerequisites, independent checks and allowed effects. Identify user decisions, protected edits, scope changes, explicit stops and work that remains eligible during a hold. Show the separate maintainer rules.
+  - [x] P1.2 For the Architect and Orchestrator, map each operation to its owner, current authority, prerequisites, independent checks and allowed effects. Identify user decisions, protected edits, scope changes, explicit stops and work that remains eligible during a hold. Show the separate maintainer rules.
   - [x] P1.3 Trace ordinary progress through two batches and a failed review, changed requirement or withdrawal. Show which steps reopen, how to preserve work and avoid duplicate action, and exactly when to continue, wait, escalate or finish.
 
 ### Phase 2. Delegation and supervision
@@ -109,6 +109,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 **Independent alternatives.** At `5ba2fbf`, before any proposal was present, six fresh Difficult readers received separate evidence questions without the planner’s answer. R1 covered eligibility and recovery, R2 delegation, R3 teams and context, R4 file choices, R5 the two callers and R6 rollout. All returned at the assigned root, branch and revision. Writes stayed paused, including progress. HEAD, status, both diffs and the sole local launch edit matched for each. No outstanding assignment or effect from research. The alternatives inform later steps in order. Separate reviewers challenge the resulting choices.
 
 **P1 review.** From `knowledge/INDEX.md`, checked the decision route, current rules and the H1–H3 walkthrough. Offline checks confirmed the three-file scope, source pins, decision structure, links and fragments, 89 plan IDs and unchanged DI-01 history. Q1 reviewed `5ba2fbf → 7d588da`. The checkout comparison matched. Q1 passed P1.1 and P1.3 but found that P1.2 omitted the conditional pilot decision. Added the installation-only exception and its release limits from `commit-and-test.md`.
+
+**P1 closed.** Rechecked the installation-only fork against the permitted pilot, unavailable migration authority and local stop. Q1b independently reviewed `7d588da → 5683904`, confirmed the fix and passed all three P1 decisions. Checkout comparison matched.
 
 ## Handover for DI-02
 
