@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P7.1 and P7.2 reviewed at `69db899`. Navigation correction drafted. No open attempt or effect. Verify and commit it locally, then obtain fresh Difficult review of the correction and affected decisions before [local closure](#handover-for-di-02).
+- **Position** — P1–P7 recorded through the independently reviewed proposal at `e25800f`. This is the local closure record. Only verify and independently review the closure and any necessary corrections, compare the checkout, report and release. No other attempt or effect is pending. The [launch instructions](#handover-for-di-02) below are historical. The recovery and retention limits still apply. Do not relaunch DI-02. Only the final response can confirm the closure review and release.
 
 ## Goals and completion criteria
 
@@ -98,11 +98,11 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 ### Phase 7. Implementation roadmap and final recommendation
 
-- [ ] P7 Leave an ordered, reviewable proposal and an explicit decision for the user.
+- [x] P7 Leave an ordered, reviewable proposal and an explicit decision for the user.
   - [x] P7.1 Order the smallest separately verifiable batches. Give dependencies, target files, owner, approvals, acceptance checks, review scope, failure stops and reversal for each. Include fresh and populated system and module adoption, version compatibility and preservation of local decisions and pending work.
   - [x] P7.2 Separate changes ready to propose now, conditional changes and rejected or deferred options. For each open empirical question name the affected claim, missing evidence, minimum later validation, authorization and pass or stop criteria. Do not schedule or run it.
-  - [ ] P7.3 Verify the complete decision and roadmap against the three goals, seven phases, ten proposals and five challenges. Check the [decision template](knowledge/templates/decision.md), index navigation, local links and fragments, plan structure, evidence pins and exact diff. Obtain fresh Difficult review of the final integrated proposal including the roadmap. Resolve findings and independently review corrections.
-  - [ ] P7.4 After substantive review record the recommended decisions, remaining holds, next user choice and stopping point. Close the checklist in the local checkpoint. Complete the [final review and receipt](#handover-for-di-02) before releasing the assignment.
+  - [x] P7.3 Verify the complete decision and roadmap against the three goals, seven phases, ten proposals and five challenges. Check the [decision template](knowledge/templates/decision.md), index navigation, local links and fragments, plan structure, evidence pins and exact diff. Obtain fresh Difficult review of the final integrated proposal including the roadmap. Resolve findings and independently review corrections.
+  - [x] P7.4 After substantive review record the recommended decisions, remaining holds, next user choice and stopping point. Close the checklist in the local checkpoint. Complete the [final review and receipt](#handover-for-di-02) before releasing the assignment.
 
 ## DI-02 verification and review
 
@@ -130,7 +130,15 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 **P7 review.** From `knowledge/INDEX.md`, followed the decision index to the three proposed batches, local adoption cases and eleven evidence boundaries. Checked the decision template, scope, pins, all phase and proposal mappings, links, plan structure, history and exact diff. The pinned Markdown readers agreed on the links, checkpoint and fenced example. Q7 reviewed `805d7f8 → 69db899` and passed all three goals, P1–P6, A1–A10, the five challenges and the substance of P7.1–P7.3. Reconciled the wait and compared the checkout with no change. Q7 found an incorrect direction in challenge 1. Link directly to B1 and recheck the hold before closing P7.3.
 
+**P7 substantive review complete.** Q7b reviewed `69db899 → e25800f`, confirmed the B1 link and passed the affected decisions and integrated roadmap through P7.3. Repeated intake after the wait. The checkout comparison matched. No open finding. Verified 125 decision links and 110 fragments, the three-file scope, 89 unique plan IDs including 54 unchanged DI-01 items and the review history. This entry closes the checklist for the reviewed work. Its own independent review and comparison remain due before release.
+
+**Recommendation and remaining holds.** Keep one coordinator, current writer roles, independent reviews, one checkpoint and the existing context settings. Withhold builder assignments unless the writer can verify current restrictions, including withdrawals. An unaccounted reader keeps all checkout writes paused. Keep consultation through the user and require independent coverage for another team’s required result. The user’s next choice is whether to commission the [three documentation batches](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) separately from this proposal. The recommended order is dispatch guidance, the shared example, then dependency checks. Keep implementation, project switches, live work and delivery outside this assignment.
+
+**Evidence and stop.** The [remaining questions](knowledge/decisions/2026-12-16-persistent-mode-design.md#evidence-still-needed) include actual installed behavior, enforcement at the time of each effect, lost attempts, disclosure controls, complete histories, costs, wake-up and exclusive recovery. All installed persistence levels remain unverified. No trial is requested or scheduled. Retain the three local records and the original evidence. No operational authority carries forward. The final closure review, comparison and release belong in the response.
+
 ## Handover for DI-02
+
+**Launch completed.** The original handover through P1.1 is preserved for provenance only. It grants no further launch. Recovery, closure and retention still apply.
 
 **Preparing planner.** After the last review and checkout comparison, stop and [pass the user](CODEX.md#continuing-in-another-session) the physical path, branch, reviewed HEAD, results, open questions, local changes, outstanding attempts and effects. Confirm release of this assignment. Keep the final receipt in the response to avoid another checkpoint edit. Stay stopped under the old mandate. The file alone neither transfers ownership nor launches DI-02.
 
