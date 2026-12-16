@@ -162,7 +162,9 @@ Apply [migration preflight](../../templates/foundry/generalized/knowledge%20base
 - **Only installation missing.** The old build supplies a baseline. Name each deferred observation, reason, owner and blocked step. Where local rules allow, commit the bounded candidate for [conditional pilot review](../../templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#when-the-required-build-is-unavailable) only after all other prerequisites to exposure pass. Check that exact candidate, exposure, compatibility, containment, backup, recovery and stops. An unresolved material finding blocks the pilot. A favorable review permits proposing the pilot. Installation requires separate approval of the exact candidate and destination. Keep the batch open and block dependent expansion until the deferred evidence passes fresh independent review.
 - **Missing authority or unsafe trigger.** Stop before that trigger even on the exact build. A missing migration grant cannot use the installation exception. Missing required checks block ordinary commit, review and acceptance. In either blocked case, independent authorized source tracing or fixture inventory may continue.
 
-Use a fresh copy of each applicable input for **each** real reader. Check the value before formatting and the display under the agreed contract. A helper test, prior conversion or a write by the first reader invalidates the comparison.
+Give the sheet and the summary **separate fresh copies** of each applicable input. At each real reader, compare the record’s identity and raw fields with the untouched input before and after **every** read, including repeats. Check field presence, types and values. Check the selected value before formatting and the display under the agreed contract. A helper test or a previously converted copy cannot establish the result.
+
+Fail the check if either reader writes to the record or changes the input in memory, even if it restores the original values. For example, a summary that displays zero but removes legacy `"3"` fails. If evidence of intact input or read-only behavior is missing for either reader, leave that check pending. A failed or pending check blocks acceptance and dependent expansion.
 
 | Input at the sheet and at the summary | Expected observation |
 |---|---|
@@ -173,6 +175,6 @@ Use a fresh copy of each applicable input for **each** real reader. Check the va
 
 Separately, on **one untouched item**, confirm identity, raw legacy `"3"`, no current field and **3 in both displays** before editing. Confirm the raw fields are still intact, then save zero once as the editor. Immediately, on reopen and after reload, check identity, stored numeric zero, no extra writes, sheet zero and the agreed numeric or localized summary. On separate copies, check that malformed text and a denied edit leave the raw record unchanged.
 
-Check [migration](../../templates/foundry/generalized/knowledge%20base/how-to/verify-a-data-migration.md#test-the-transition) separately, including references, repeat and supported recovery. If either reader cannot receive the intact inputs, leave that evidence pending and block acceptance and dependent expansion.
+Check [migration](../../templates/foundry/generalized/knowledge%20base/how-to/verify-a-data-migration.md#test-the-transition) separately, including references, repeat and supported recovery.
 
 These are acceptance scenarios. Only separately authorized observations on the actual client qualify a [supported level](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#supported-levels). Reserve unattended claims for the multi-day restart and competing-owner trial. Never infer them from an offline pass.
