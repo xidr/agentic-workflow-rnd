@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P2 closed at reviewed `2391bf5`. No open attempt or effect. P3 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P4. Stop after [reviewed closure](#handover-for-di-02).
+- **Position** — P3.1 reopened after Q3. Verify and commit the cost comparison correction. Obtain fresh Difficult review of the correction and integrated P3 before P4. No prior reader or other effect remains open. Stop after [reviewed closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -70,8 +70,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 - [ ] P3 Give a decision rule for when an independent chat earns its cost and how to accept its work.
   - [ ] P3.1 Compare the same task under one coordinator, serial or parallel native readers and two independent chats each supervising their own subagents under P2. Account for isolation, shared resources, duplicate intake, conflicting decisions, review, integration, waiting and unknown total cost.
-  - [ ] P3.2 Distinguish advice, required consultation through the user, a separately owned assignment and exclusive succession. Specify who may initiate, decide, write, stop, relay and accept in each case. Include lost contact, conflicting grants, withdrawal and transfer without two active owners.
-  - [ ] P3.3 Follow a sender that omits a failed child or later rerun at the same revision. Define what the recipient can recheck, what would establish a complete account of relevant attempts without private histories, and which dependency must wait. Explain when to keep the work in one chat.
+  - [x] P3.2 Distinguish advice, required consultation through the user, a separately owned assignment and exclusive succession. Specify who may initiate, decide, write, stop, relay and accept in each case. Include lost contact, conflicting grants, withdrawal and transfer without two active owners.
+  - [x] P3.3 Follow a sender that omits a failed child or later rerun at the same revision. Define what the recipient can recheck, what would establish a complete account of relevant attempts without private histories, and which dependency must wait. Explain when to keep the work in one chat.
 
 ### Phase 4. Context and recovery
 
@@ -113,6 +113,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 **P1 closed.** Rechecked the installation-only fork against the permitted pilot, unavailable migration authority and local stop. Q1b independently reviewed `7d588da → 5683904`, confirmed the fix and passed all three P1 decisions. Checkout comparison matched.
 
 **P2 closed.** Traced both roles through E1, queued E2, a cached return and an unaccounted optional reader. Compared attempts and release evidence with V1–V4 and V10. Q2 reviewed `5683904 → 2391bf5` and passed all four decisions. The checkout comparison matched. A current builder withdrawal route, complete discovery and enforced prevention remain unverified.
+
+**P3 review.** Traced both user relays, resource claims, a missing rerun at H and the cost endpoint through V5–V7. Q3 reviewed `2391bf5 → 3b9ec23`. P3.2 and P3.3 passed. The checkout comparison matched. Q3 challenged the direct lookup cost claim in P3.1. It omits a required independent check, and even its own total usage is unknown. Removed the unsupported comparison.
 
 ## Handover for DI-02
 

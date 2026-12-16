@@ -114,7 +114,7 @@ Suppose the task needs independent evidence for a sheet and a summary against on
 
 | Organization | Work, waiting and failure cost |
 |---|---|
-| One coordinator alone | Can answer an optional factual lookup without delegating the evidence. This cheaper path cannot meet the independent evidence requirement. |
+| One coordinator alone | Can answer an optional factual lookup without dispatch. This cannot satisfy the independent evidence requirement, so there is no comparable completion cost. |
 | One with two serial native readers | One intake and integration. Each pause ends before the next dispatch. Lets a first result refine or eliminate optional follow-up. Both required traces still count. |
 | One with two parallel native readers | Same questions, separate attempts, one shared pause. Saves at most the shorter trace before overhead. The slower or lost reader controls release. |
 | Two user-assigned coordinators with one reader each | A owns the feature and sheet trace, B an independently useful compatibility audit of the summary. Two intakes, two sets of admission, local review, recovery and release duties, an authorized handoff, then verification and integration by A. A disagreement about zero precedence reopens the contract. Neither summary overrides the other. |
