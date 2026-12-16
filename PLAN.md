@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P6 closed at reviewed `805d7f8`. No open attempt or effect. P7 roadmap drafted. Verify and commit it locally, then obtain fresh Difficult review of the entire proposal and resolve findings. Record [reviewed closure](#handover-for-di-02) separately and stop.
+- **Position** — P7.1 and P7.2 reviewed at `69db899`. Navigation correction drafted. No open attempt or effect. Verify and commit it locally, then obtain fresh Difficult review of the correction and affected decisions before [local closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -99,8 +99,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 ### Phase 7. Implementation roadmap and final recommendation
 
 - [ ] P7 Leave an ordered, reviewable proposal and an explicit decision for the user.
-  - [ ] P7.1 Order the smallest separately verifiable batches. Give dependencies, target files, owner, approvals, acceptance checks, review scope, failure stops and reversal for each. Include fresh and populated system and module adoption, version compatibility and preservation of local decisions and pending work.
-  - [ ] P7.2 Separate changes ready to propose now, conditional changes and rejected or deferred options. For each open empirical question name the affected claim, missing evidence, minimum later validation, authorization and pass or stop criteria. Do not schedule or run it.
+  - [x] P7.1 Order the smallest separately verifiable batches. Give dependencies, target files, owner, approvals, acceptance checks, review scope, failure stops and reversal for each. Include fresh and populated system and module adoption, version compatibility and preservation of local decisions and pending work.
+  - [x] P7.2 Separate changes ready to propose now, conditional changes and rejected or deferred options. For each open empirical question name the affected claim, missing evidence, minimum later validation, authorization and pass or stop criteria. Do not schedule or run it.
   - [ ] P7.3 Verify the complete decision and roadmap against the three goals, seven phases, ten proposals and five challenges. Check the [decision template](knowledge/templates/decision.md), index navigation, local links and fragments, plan structure, evidence pins and exact diff. Obtain fresh Difficult review of the final integrated proposal including the roadmap. Resolve findings and independently review corrections.
   - [ ] P7.4 After substantive review record the recommended decisions, remaining holds, next user choice and stopping point. Close the checklist in the local checkpoint. Complete the [final review and receipt](#handover-for-di-02) before releasing the assignment.
 
@@ -127,6 +127,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 **P6 review.** Reconciled the independent alternatives with the five challenges. Walked both inputs through each caller, the build and trigger branches, P → H1 → D → H2 → H3 and the N1 → N2 route. Q6 reviewed `e1cf334 → d797ff3` and passed P6.1 and P6.3. The checkout comparison matched. Q6 found a P6.2 gap affecting challenge 4. A stale summary could turn correct only after saving. Added the raw baseline and both rendered views on the same untouched item before the editor saves, retaining the separate fixture and migration checks.
 
 **P6 closed.** Rechecked both raw values and displays before editing through reload, the old and exact build paths, migration and reversal. Q6b reviewed `d797ff3 → 805d7f8`, confirmed the same-item correction and passed all three integrated decisions and all five challenges. The checkout comparison matched. The case is hypothetical. The builder, caller, world and migration observations remain unverified.
+
+**P7 review.** From `knowledge/INDEX.md`, followed the decision index to the three proposed batches, local adoption cases and eleven evidence boundaries. Checked the decision template, scope, pins, all phase and proposal mappings, links, plan structure, history and exact diff. The pinned Markdown readers agreed on the links, checkpoint and fenced example. Q7 reviewed `805d7f8 → 69db899` and passed all three goals, P1–P6, A1–A10, the five challenges and the substance of P7.1–P7.3. Reconciled the wait and compared the checkout with no change. Q7 found an incorrect direction in challenge 1. Link directly to B1 and recheck the hold before closing P7.3.
 
 ## Handover for DI-02
 
