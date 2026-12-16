@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D1 settled after fresh review of `16e70b6`. D2 is drafted. [Supervision cases](knowledge/decisions/2026-12-16-delegation-findings.md#can-a-weaker-contract-fail) are simulations. No live trial granted. Missing readback, lost acknowledgments and withdrawal enforcement remain qualification gaps.
-- **Next** — Verify and commit D2 and obtain a fresh Difficult challenge. Resolve findings before assessing separate coordinating chats. Leave unrun live trials open and continue eligible design work.
+- **Current position** — D2 challenge of `0ee78a4` found queue redelivery, stale queued prerequisites, a stopped reader with an unusable report and an overly broad recovery requirement. The baseline matched. The revised [contract](knowledge/decisions/2026-12-16-delegation-findings.md#minimal-supervision-contract) addresses all four. No live trial granted.
+- **Next** — Check and commit the D2 revision, then obtain independent Difficult review before relying on it. Continue to I4 and I5 with unqualified routes kept pending.
 
 ## What success means
 
