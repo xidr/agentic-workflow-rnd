@@ -8,7 +8,7 @@ status: proposed
 
 **Proposal for the generalized Foundry template.** A coordinator can finish the work that is verifiable in the task checkout and identify exactly what still needs an installed build. Keep each outstanding check visible through review, installation and recovery. No check grants permission to put a build into service.
 
-[Choices](#choices-for-discussion) · [Evidence](#decide-what-the-evidence-proves) · [Live pilot](#when-the-required-build-is-unavailable) · [Approval](#bind-approval-to-the-operation) · [Before a trigger](#check-for-effects-before-the-first-trigger) · [Recovery](#recover-an-interrupted-operation) · [Trials](#tests-for-the-design)
+[Choices](#choices-for-discussion) · [Evidence](#decide-what-the-evidence-proves) · [Live pilot](#when-the-required-build-is-unavailable) · [History](#check-history-before-distribution) · [Approval](#bind-approval-to-the-operation) · [Before a trigger](#check-for-effects-before-the-first-trigger) · [Recovery](#recover-an-interrupted-operation) · [Trials](#tests-for-the-design)
 
 This applies to both Foundry coordinators within the [four accepted defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [durable state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh requirements](2026-12-16-foundry-context-refresh.md#accepted-choices). The [coordination](2026-12-16-foundry-coordination.md) and [roadmap](2026-12-16-foundry-roadmaps-and-plans.md) proposals remain open. No implementation, installation, test access or change to the [maintainer workflow](../../CODEX_GENERAL.md) follows from this proposal.
 
@@ -28,12 +28,12 @@ The H1 pilot in `knowledge/architecture/refactor-plan.md` calls for a GM startup
 
 ### Choices for discussion
 
-1. Track evidence per acceptance criterion and affected caller. Reuse results only for demonstrated equivalent inputs.
+1. Track evidence per criterion and caller. Confirm the latest result and reuse it only for demonstrated equivalent inputs.
 2. Allow independent review of a bounded candidate while checks requiring installation remain pending. Defer acceptance and block dependent expansion.
 3. Obtain explicit approval for each exact merge or installation, including isolated test installations. Group related requests when their details are known.
 4. Check for possible effects before the first trigger, including implicit writes on startup. Limit test data, roles and cleanup to authorized operations.
 5. Verify the merge, installation, served files and runtime results separately. Reconcile interrupted attempts before any overlapping operation.
-6. Keep final receipts outside the frozen candidate. Preserve outstanding verification, recovery and documentation obligations until settled.
+6. Keep receipts outside frozen candidates. Resume authorized implementation through the surviving record, preserving open checks, recovery and documentation obligations.
 
 ### Decide what the evidence proves
 
@@ -41,8 +41,8 @@ Use the existing [feature and bug records](../../templates/foundry/generalized/k
 
 - **Before review**, apply every matching [check category](../../templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#codex-checks). Exercise changed entry points, run the configured suite and lint where required, check the emitted content and promised languages, and follow changed documentation from the reader's entry. Inspect profile settings and behavior separately. A documentation assignment needs evidence for the claims it makes.
 - **For a fix**, preserve the [original failing case](../../templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#verify-a-fix). Use the same input, role, action and expectation on both builds. A live-only reproduction needs an authorized baseline observation before the fix. If that is missing, keep the observation pending and the bug open. Preserve the baseline and hold the behavior change.
-- **At commit**, compare tested changes, index and committed tree. Include local inputs that could mask a missing dependency. Obtain [independent review](../../templates/foundry/generalized/CODEX_PLANNER.md#review-each-batch) against the immediate parent and tested commit. Resolve findings against the evidence. Verify and independently review each corrective batch with fresh agents.
-- **When inputs change**, compare the actual files, generated outputs, dependencies, configuration, roles and environment relevant to the result. After a rebase, reconcile the reviewed change with the new base and any conflict resolutions. Repeat affected checks and obtain fresh review for changed work or risk. Unknown equivalence leaves the check open. Reusing an observation never transfers delivery approval.
+- **At commit**, compare tested changes, index and committed tree. Include local inputs that could mask a missing dependency. Obtain [independent review](../../templates/foundry/generalized/CODEX_PLANNER.md#review-each-batch) against the immediate parent and tested commit. [Resolve findings](2026-12-16-foundry-coordination.md#resolve-recurring-findings) against the evidence. Verify and independently review each corrective batch with fresh agents.
+- **Before reusing a result**, [check for later observations](2026-12-16-foundry-execution-state.md#check-that-the-record-is-current) even at the same commit. When inputs change, compare the actual files, generated outputs, dependencies, configuration, roles and environment relevant to the result. After a rebase, reconcile the reviewed change with the new base and any conflict resolutions. Repeat affected checks and obtain fresh review for changed work or risk. Unknown equivalence leaves the check open. Reusing an observation never transfers delivery approval.
 
 ### When the required build is unavailable
 
@@ -53,7 +53,7 @@ If B must first be installed, separate the decision to expose a pilot from the d
 1. Complete every check that must precede exposure. Identify exactly which observations require B running, why, who can perform them and what they block. Only the observations that need B installed can be deferred. A failed or missing prerequisite, unresolved material finding or missing required review blocks exposure. Respect stricter local sequencing.
 2. Where local rules permit, commit the bounded change and review its suitability for that specific pilot. Cover the pending cases, exposed users and data, compatibility, containment, backup, recovery and stop conditions. Record the review’s limits. A favorable review permits proposing this pilot for approval. Keep the affected batch and dependent expansion on hold until the deferred evidence passes review. [Transfer pending work](2026-12-16-foundry-roadmaps-and-plans.md#retire-a-plan-without-losing-work) before removing the plan from a delivery candidate.
 3. If an isolated installation is unavailable, consider a directly served pilot only when the project permits it and the operator can control exposure before the update. Obtain explicit approval disclosing the unverified behavior and affected destination. If the required protection or permission is missing, hold the pilot and continue independent work.
-4. After installation, run the authorized outstanding cases. Have a fresh independent reviewer assess permitted evidence against the original criteria and exact build before closing the conditional review. If the evidence cannot be shared or independently checked, keep the review open. A failed pilot stops expansion and further updates. Correct in isolation and repeat affected checks, review and approval on the new candidate. Apply the [pilot and caller rule](../../templates/foundry/generalized/knowledge%20base/principles/refactor-pilot-and-caller-verification.md) separately for each materially different path.
+4. After installation, run the authorized outstanding cases. Have a fresh independent reviewer assess permitted evidence against the original criteria and exact build before closing the conditional review. If the evidence cannot be shared or independently checked, keep the review open. A failed pilot stops expansion and further updates. Reconcile the destination and preserve restrictions before any correction. Apply the [pilot and caller rule](../../templates/foundry/generalized/knowledge%20base/principles/refactor-pilot-and-caller-verification.md) separately for each materially different path.
 
 **Keep a restricted pilot restricted.** Before installation, agree with the operator on the permitted clients, roles, worlds and actions. Record the limits, responsible operator, handover at the end of the test window and conditions for wider access in the surviving report. Confirm the operator can maintain those limits through an interruption. If that cannot be arranged, hold the update.
 
@@ -61,9 +61,18 @@ After preflight, admit only the approved pilot participants for the agreed cases
 
 An isolated pass can support the behavior it exercised. The final destination still needs its own installation and applicable live checks. A successful pilot cannot authorize another phase, merge or deployment.
 
+For authorized expansion or correction, [return to a working plan](2026-12-16-foundry-roadmaps-and-plans.md#continue-after-a-frozen-pilot). If B fails, a corrected C needs its own checks, review and exact installation approval even on the same disposable destination. Group known operations when possible. A future candidate cannot be included by guessing its identity. A standing grant for disposable installations would require a separate policy decision.
+
+### Check history before distribution
+
+At intake identify the history already available to the intended recipients. At freeze and again if the destination changes, inspect the candidate tree, release contents and every commit that would become reachable there, including deleted files and merged side branches. A historical [absolute checkout path](../../templates/foundry/generalized/CODEX_PLANNER.md#record-the-plan) can survive removal of a compliant older plan.
+
+- If the destination already has the old history, report any exposure through the permitted route. Preserve existing restrictions and address it separately. The inherited path alone need not block an unrelated clean change for that same audience.
+- Hold delivery if private material would be newly exposed in history, appears in the delivered files or could reach an unknown audience. Preserve the original and its evidence under existing controls. Obtain authorization before preparing any sanitized successor. Map old revisions to replacements and repeat affected verification, review and approval. Never rewrite history or discard a paused task automatically.
+
 ### Bind approval to the operation
 
-**Freeze the candidate.** Follow the [candidate checks](2026-12-16-persistent-foundry-workflows.md#finish-without-changing-the-approved-candidate). Reconcile the base, verify the full diff and review coverage, transfer lasting evidence and remove task plans. Inspect the final tree, release contents and reachable task history for private material. Confirm the exact full commit and, for a release, its source revision and immutable artifact identity. Use a digest where an identifier could be reused.
+**Freeze the candidate.** Follow the [candidate checks](2026-12-16-persistent-foundry-workflows.md#finish-without-changing-the-approved-candidate). Reconcile the base, verify the full diff and review coverage, transfer lasting evidence and remove task plans. Apply the [history and distribution check](#check-history-before-distribution). Confirm the exact full commit and, for a release, its source revision and immutable artifact identity. Use a digest where an identifier could be reused.
 
 **Make one specific recommendation.** State the operation, project and package, approved base and current tip, exact candidate, destination and current installed state where applicable. Name each requested effect, pending case, exposure, operator prerequisite and recovery route. Separate the permissions even when asking together. Reuse an existing explicit approval only within its verified limits.
 
@@ -75,7 +84,7 @@ An isolated pass can support the behavior it exercised. The final destination st
 | Exercise a live case | Confirm the world, roles, actions, fixtures, allowed writes, operating window where relevant and cleanup. An approved test world alone cannot authorize an installation or data migration. |
 | Restore, operate the service or push | The user controls these decisions. No automatic restore. Leave service operations and pushes to the user. |
 
-**Immediately before each effect**, [refresh and revalidate](2026-12-16-foundry-context-refresh.md#when-to-refresh), confirm exclusive use of the affected target and preserve [durable intent](2026-12-16-foundry-execution-state.md#keep-unfinished-operations-discoverable). Confirm a surviving, authorized place to record the outcome. Check the actual roots, branch, ancestry, destination contents, local edits, operator conditions and grants. Reconcile any movement. A changed base, candidate, artifact or destination needs renewed approval. Stop if the target or existing work cannot be protected. A written checkout rule cannot exclude a competing writer.
+**Immediately before each effect**, [refresh and revalidate](2026-12-16-foundry-context-refresh.md#when-to-refresh), [confirm current grants and evidence](2026-12-16-foundry-execution-state.md#check-that-the-record-is-current), establish exclusive use of the affected target and preserve [durable intent](2026-12-16-foundry-execution-state.md#keep-unfinished-operations-discoverable). Verify the outcome can be recorded in an authorized place that survives the checkout. Check the actual roots, branch, ancestry, destination contents, local edits, operator conditions and grants. Reconcile any movement. A changed base, candidate, artifact or destination needs renewed approval. Stop if the target or existing work cannot be protected. A written checkout rule cannot exclude a competing writer.
 
 ### Check for effects before the first trigger
 
@@ -111,7 +120,7 @@ If offline, report the confirmed disk state and keep required served and runtime
 
 A retry requires [evidence of safety](2026-12-16-foundry-execution-state.md#keep-unfinished-operations-discoverable) and current authority. If proof is unavailable, state the missing observation and hold that operation. Continue eligible independent work.
 
-**Close without editing the approved commit.** Retain the final review receipt, delivery results, cleanup and remaining obligations in a discoverable report that survives the checkout. Use the trusted assignment source to locate it. If lasting project notes need new evidence or a bug status change, prepare a separate authorized update and verify and review it. Preserve its own delivery boundary. A feature marked implemented can still have pending acceptance. Keep a bug open until the required evidence exists. A receipt that only records the review outcome stays in the report. It needs no further review of its own.
+**Close without editing the approved commit.** Retain the final review receipt, delivery results, cleanup and remaining obligations in a discoverable report that survives the checkout. Use the trusted assignment source to locate it. If lasting project notes need new evidence or a bug status change, include the update in an authorized later batch or a separate authorized change, then verify and review it. Preserve its own delivery boundary. A feature marked implemented can still have pending acceptance. Keep a bug open until the required evidence exists. A receipt that only records the review outcome stays in the report. It needs no further review of its own.
 
 ## Alternatives considered
 
@@ -133,6 +142,7 @@ Keep the [existing procedure paths](2026-12-13-foundry-how-tos.md#decision). Put
 4. Lose the reply to a directly served merge, then repeat against a separate clone. Test a delayed attempt, partial installation, offline server, unchanged manifest and stale GM client. No duplicate update, automatic restore or unsupported runtime claim.
 5. Exercise the H1 startup case on a disposable fixture. Withhold the migration baseline. Require a stop before a possible write, even on a direct browser join. Interrupt after a setting change and revoke cleanup authority. Preserve the outstanding effect.
 6. Resume after plan removal and again after installation. Locate the surviving receipt, pending roles and cleanup. Reject a changed candidate and prevent a report from amending the frozen commit. Repeat with a module on a supported host and a saved reference to a renamed pack entry.
+7. Place a private path only in a deleted legacy plan. Try delivery to an existing recipient with that history and one that would newly receive it. Block the new disclosure without rewriting either history. Repeat with the path in the current tree and hold both deliveries.
 
 These are proposed trials. The source walkthrough establishes no installation, client or live result.
 

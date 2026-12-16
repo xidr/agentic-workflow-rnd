@@ -8,7 +8,7 @@ status: proposed
 
 **Proposal for the generalized Foundry template.** Use a roadmap for commitments that outlive one bounded piece of work. Keep the current assignment small enough to resume. Advance when the next action is authorized and its dependencies are demonstrated where it will run.
 
-[Choices](#choices-for-discussion) · [Pick a record](#choose-the-smallest-useful-record) · [Plan a phase](#connect-the-roadmap-to-the-plan) · [Advance](#choose-the-next-action) · [Branches](#reconcile-work-across-branches) · [Retire a plan](#retire-a-plan-without-losing-work) · [Trials](#tests-for-the-design)
+[Choices](#choices-for-discussion) · [Pick a record](#choose-the-smallest-useful-record) · [Plan a phase](#connect-the-roadmap-to-the-plan) · [Advance](#choose-the-next-action) · [Branches](#reconcile-work-across-branches) · [Retire a plan](#retire-a-plan-without-losing-work) · [After a pilot](#continue-after-a-frozen-pilot) · [Trials](#tests-for-the-design)
 
 This applies to both the Architect and the implementation coordinator. It builds on the accepted [authority defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption), [execution state](2026-12-16-foundry-execution-state.md#accepted-choices) and [refresh choices](2026-12-16-foundry-context-refresh.md#accepted-choices). The [coordination design](2026-12-16-foundry-coordination.md) is still proposed. Installed rules and the [maintainer workflow](../../CODEX_GENERAL.md) remain unchanged.
 
@@ -29,31 +29,39 @@ Paths below refer to [Rogue Trader](../topics/references.md#systems) at `7471975
 ### Choices for discussion
 
 1. Add a shared `roadmaps/` directory and register existing roadmaps in place. Keep one authoritative record per initiative.
-2. Keep a portable, temporary root `PLAN.md` for implementation. Allow a short plan for a small fix and a working stage for self-contained documentation.
+2. Use a temporary root `PLAN.md` for substantial implementation. Let a bounded stage or an isolated fix carry its own checkpoint.
 3. Give work stable identifiers. Express each dependency as the result required by a particular action. Preserve obligations through splits and reordering.
 4. Proceed automatically through eligible work within the mandate. Decide pilot expansion, caller coverage, phase completion and delivery separately.
 5. Name the branch that owns shared progress. Recheck it before dependent work advances. Reconcile task results there with explicit approval for each merge.
-6. Transfer and verify surviving obligations before retiring a plan. Keep paused, cancelled and completed roadmaps discoverable.
+6. Transfer obligations before retiring a plan. Restore one working plan if authorized implementation remains after a pilot. Keep paused, cancelled and completed roadmaps discoverable.
 
 ### Choose the smallest useful record
 
 | Assignment | Working record | What survives |
 |---|---|---|
 | Inquiry or planning only | Return the answer or plan. Use an authorized handover for a long inquiry. | State any recovery limit. Save a document only when requested or authorized. |
-| Small isolated fix | A short root plan with one batch, the affected entry, checks and review. | The owning bug or feature and evidence. No roadmap required. |
+| Small isolated fix | Use [one short checkpoint](#handle-a-small-fix) in an existing bug or approved assignment record where permitted. | The owning bug or feature and evidence. No roadmap required. |
 | Bounded architecture or documentation stage | Work directly in the authorized stage checklist, or use a task plan if working detail would obscure the record. | The design, decisions, checks and open questions. |
-| Implementation spanning batches | One task-root `PLAN.md` for a bounded outcome. | Owning project notes, plus the roadmap result if one exists. |
+| Other implementation, including multi-batch work | Commit one task-root `PLAN.md` for a bounded outcome. | Owning project notes, plus the roadmap result if one exists. |
 | Initiative crossing assignments, phases or worktrees | One roadmap with a link to each lasting result. Use the appropriate working record above for each assignment. | Goals, dependencies, progress, evidence, remaining obligations and closure. |
 
 Use the installed knowledge root. Register `roadmaps/_overview.md` in the [knowledge index](../../templates/foundry/generalized/knowledge%20base/INDEX.md#start-by-task). Give each initiative a stable ID, descriptive link and short purpose. Put new records in `roadmaps/<initiative>.md`. Register an existing architecture or migration roadmap at its current path. Keep its anchors and local ownership. The directory needs no duplicate progress table. Leave architecture discovery coverage in the [workflow inventory](../../templates/foundry/generalized/knowledge%20base/architecture/diagrams/03-workflows/_overview.md#workflow-inventory).
+
+### Handle a small fix
+
+Use this route only for one isolated batch covered by an existing contract, with a reproducible offline check and no migration, live dependency or shared contract change. Show the plan first. Before dispatch, verify one durable **Resume here** checkpoint with the assignment ID, scope, base, stable steps, caller, expected result, checks and review. Use a root plan if local rules require it or no suitable record exists.
+
+Keep the fresh builder, before-and-after observations, [intent and recovery checks](2026-12-16-foundry-execution-state.md#keep-unfinished-operations-discoverable), independent batch review and delivery controls. Combine the fix, regression test and applicable notes where possible. Record the tested commit by a later evidence pointer. New claims or a change to the bug's disposition still require substantive review. Avoid creating and removing a plan just to hold these pointers.
+
+If discovery or correction takes the fix beyond those limits, pause the affected work. Preserve partial edits. Recheck scope and newly required approvals. When authorized, commit the bounded plan with the same IDs and open findings, verify it and switch the trusted reference once. Resolve any design gap before further implementation.
 
 ### Connect the roadmap to the plan
 
 **Roadmap.** Lead with the outcome, success checks, exclusions, constraints, [authority and stopping point](2026-12-16-persistent-foundry-workflows.md#who-can-decide), governing decisions and branch that owns the record. For each phase identify the outputs, entry conditions, work order, exit checks and dependencies. Link evidence and open questions by stable work ID. Keep the current position near the top. On each change of phase, authority or eligibility, update the affected entry at the next safe checkpoint. Link evidence from the owning notes instead of copying the test log. Split long detail into linked sections or pages with one owner for each result.
 
-**Plan.** Show the approach and checks before editing. At an authorized implementation start, commit the bounded plan on the assigned task branch. Name the assignment, starting base and branch, scope, exclusions, affected paths, callers and checks. Where applicable, include the source roadmap revision and phase and step IDs. Use stable checkbox IDs for batches and actionable steps. Include assigned roles, findings, resolutions and links to results. Keep [one current resume section](2026-12-16-foundry-execution-state.md#what-the-coordinator-records) per assignment. The roadmap points to active work by assignment ID and branch when available. Resolve the current route through the trusted assignment source. Avoid permanent links to temporary files.
+**Plan.** Show the approach and checks before editing. Where a root plan applies, commit it on the assigned task branch at the authorized start. Name the assignment, starting base and branch, scope, exclusions, affected paths, callers and checks. Where applicable, include the source roadmap revision and phase and step IDs. Use stable checkbox IDs for batches and actionable steps. Include assigned roles, findings, resolutions and links to results. Keep [one current resume section](2026-12-16-foundry-execution-state.md#what-the-coordinator-records) per assignment. The roadmap points to active work by assignment ID and branch when available. Resolve the current route through the trusted assignment source. Avoid permanent links to temporary files.
 
-Resolve the absolute root from the trusted assignment and current checkout. Supply it directly in authorized briefs. Keep paths specific to a machine, private identifiers and receipts out of portable records and commit history. Follow the [operational record rules](2026-12-16-foundry-execution-state.md#keep-unfinished-operations-discoverable) even for a short plan.
+Resolve the absolute root from the trusted assignment and current checkout. Supply it directly in authorized briefs. Keep paths specific to a machine, private identifiers and receipts out of portable records and commit history. Follow the [operational record rules](2026-12-16-foundry-execution-state.md#keep-unfinished-operations-discoverable) for every working record.
 
 **Example for a hypothetical authorized import pilot**
 
@@ -69,9 +77,9 @@ Check off completed steps as evidence arrives. Close a batch only after required
 
 ### Choose the next action
 
-At a batch or phase boundary, [refresh and reconcile](2026-12-16-foundry-context-refresh.md#when-to-refresh). Consider candidates in the agreed order.
+Use this check for both workflows, including single assignments without a roadmap. At a batch or phase boundary, [refresh and reconcile](2026-12-16-foundry-context-refresh.md#when-to-refresh). Consider candidates in the agreed order.
 
-**Check shared progress before relying on it.** On recovery and immediately before each dependent transition, including pilot expansion within a batch, resolve the current roadmap owner and revision from the trusted assignment source. Compare the owning branch, task and destination with their last reconciled revisions wherever distinct. Check relevant local inputs and outstanding attempts too. An unchanged task or policy branch says nothing about a separate roadmap branch.
+**Check shared progress before relying on it.** On recovery and immediately before each dependent transition, including expansion within a batch, [verify the latest grants and results](2026-12-16-foundry-execution-state.md#check-that-the-record-is-current). Where a roadmap applies, resolve its owner and revision through the trusted assignment source. Compare the owning branch, task and destination with their last reconciled revisions wherever distinct. Check relevant local inputs and outstanding attempts too. An unchanged task or policy branch says nothing about a separate roadmap branch.
 
 If any source moved, compare the affected IDs, dependencies, findings and evidence across all versions before proceeding. A new failure on the owning branch can invalidate a local pass. Recompute eligibility and retain the reconciled revisions at the next safe checkpoint. Missing history, an unavailable owner or conflicting evidence holds work that depends on it. Continue independently established work within the grant. This comparison confers no authority to merge.
 
@@ -108,8 +116,16 @@ Keep a paused plan and its open checks discoverable. After a withdrawal, respect
 
 1. Prepare and verify the successor and its evidence from the reader's entry point. For project notes, check the [committed record](2026-12-16-foundry-coordination.md#verify-the-committed-record) independently of provisional edits. For an external record, confirm the new owner can retrieve it after the checkout is gone. Preserve the plan until the new route works.
 2. Switch the trusted assignment reference to the verified successor and confirm the switch. On interruption, compare both versions and open attempts. If the transfer cannot be confirmed, retain the original plan. If the current owner or transferred scope is uncertain, reconcile before further changes. Only one resume section governs at a time.
-3. Remove only the task-generated plan. Check the [comparison at every depth](../../templates/foundry/generalized/knowledge%20base/how-to/merge-a-task-branch.md#steps) and the actual candidate contents for leftover task plans. Inspect reachable task history for private data. Removing the file leaves earlier versions intact. Recheck the surviving route without the plan. Hold delivery on any gap.
+3. Remove only the task-generated plan. Check the [comparison at every depth](../../templates/foundry/generalized/knowledge%20base/how-to/merge-a-task-branch.md#steps) and the actual candidate contents for leftover task plans. [Check the history the destination would receive](2026-12-16-foundry-verification-and-delivery.md#check-history-before-distribution). Removing the file leaves earlier versions intact. Recheck the surviving route without the plan. Hold delivery on any gap.
 4. Keep receipts after candidate freeze outside that commit in an authorized record. A subsequent project update needs its own authorized change. Keep completed and cancelled roadmaps indexed with the outcome, evidence and any separately owned follow-up. Apply the [worktree release rules](../../templates/foundry/generalized/knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree) separately.
+
+### Continue after a frozen pilot
+
+During an interim installation the verified successor remains the resume point. Keep candidate B immutable. Record [installation, live checks and independent review](2026-12-16-foundry-verification-and-delivery.md#when-the-required-build-is-unavailable) outside B and keep the affected batch open until its checks pass.
+
+1. **Resolve the outcome.** Reconcile outstanding attempts, restrictions and the latest evidence. An unknown effect holds dependent work. A reviewed pass permits only [eligible actions](#choose-the-next-action) within the existing grant. Under a pilot-only grant, report the outcome and surviving obligations. After failure keep expansion blocked. Start a correction only when authorized and safe in isolation.
+2. **Prepare the continuation.** For remaining implementation, verify the isolated task branch contains B, reconcile any later base changes and reassess affected checks. Keep implementation edits out of any served checkout. Commit a new bounded plan on a descendant of B. Retain the assignment, phase and unfinished step IDs, link B and its review evidence, carry open findings and cleanup, and identify the next correction or caller. Mark the new plan as pending until the trusted reference points to it. The surviving record still governs during preparation.
+3. **Switch once.** Verify the committed plan against the successor, switch the trusted assignment reference and confirm it before dispatch. On interruption, check the reference, both records and attempts. Complete only a missing authorized transition. The verified reference determines which checkpoint is active, even if the other still appears current. If the route is uncertain, hold writes and launches. Every new installation still needs approval for its exact candidate and destination.
 
 ## Alternatives considered
 
@@ -132,7 +148,8 @@ Adding a roadmap template would revise the [seven-template decision](2026-12-13-
 3. Split a step with an unresolved finding. Detect a lost obligation, duplicate ID, missing prerequisite and cycle in required dependencies. Allow ordinary cross-links and future compatibility references.
 4. Reconcile two branches with a new caller, a stale completion and a clean textual merge. Repeat with unchanged roadmap text but changed base instructions. Reject stale closure and any unapproved merge. Change only the roadmap branch to record a failed C1 pilot while the task still shows a pass. Hold expansion inside the batch and allow authorized independent H1 work.
 5. Interrupt before and after the successor switch and after plan removal. Recover through one verified route. Try an unrelated plan, a nested task plan and private data present only in history. Preserve unrelated work and block unsafe delivery. Cancel an initiative with open checks and cleanup. Require a cancellation record with the remaining obligations, no restart condition and no success claim. Repeat with only the assignment cancelled. Leave the wider initiative open.
-6. Exercise a small fix, a documentation-only stage and a populated upgrade with two existing roadmaps. Check fresh generalized, system and module layouts. Preserve local rules and find each record without a duplicate.
+6. Complete a small offline fix with one checkpoint and no plan-only commits. Introduce a migration dependency and verify transfer to a root plan before continuing. Repeat with a local root-plan requirement. Check a documentation stage and two existing roadmap owners on upgrade.
+7. Interrupt after pilot plan removal, after review and on either side of the return switch. With a reviewed pass and expansion authority, resume the next caller exactly once. With pilot-only authority, stop. On failure, trace the correction to a new candidate and require fresh approval before installing it. Preserve B and every outstanding check.
 
 These are proposed trials. Structural checks can flag inconsistent IDs, links and statuses. A reader must still assess real dependencies, authority and evidence.
 

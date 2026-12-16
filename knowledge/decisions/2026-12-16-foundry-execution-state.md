@@ -36,12 +36,24 @@ These choices preserve the limits of each assignment. A read-only inquiry can us
 
 **Proposed implementation.** The routes, field names, journal layout, examples and checks below illustrate how to apply the choices. Storage, client support and access remain to be settled separately.
 
+### Establish the supported level
+
+At intake identify which interruptions the assignment can survive. Reuse [trial evidence](2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy) for the same project setup, client and operations. Check that the required routes still work and record the demonstrated capabilities with the assignment. Reassess them when the environment, ownership or access changes.
+
+| Level | What has been demonstrated |
+|---|---|
+| Continuous | The same coordinator recovers after compaction and advances to an eligible step. Loss of that session may need human intervention. |
+| Resumable | A separately started coordinator with no chat history can find the assignment, verify the previous owner's release and its own exclusive claim, reconcile effects and continue. Someone may need to start it. |
+| Unattended | An authorized service also detects a stopped coordinator, starts a successor without a prompt, prevents competing and returning owners from acting and resumes eligible work after a wait. It can identify a dispatched job even if the launch reply was lost. |
+
+Check that the assignment can read back durable intent, consult current restrictions during [delegated work](2026-12-16-foundry-coordination.md#account-for-every-delegate) and recover pending attempts. A reminder or journal alone cannot provide these capabilities. If no level is proven, report the gap. A supervised run can still do independently authorized work with all its safeguards. No level waives a prerequisite or grants permission to run a service.
+
 ### Find the active record
 
 Start with the assigned project and a stable assignment identifier. Retain the same identifier across compaction, checkout moves and authorized transfers. Give a new assignment its own identifier even if it reuses a branch name. The trusted assignment source identifies the project, authoritative policy branch, current task branch, owning document and whether private records must be consulted. An existing project register, a user-confirmed assignment or an approved task service can provide this route. Reuse an existing feature or roadmap step ID when it identifies exactly one assignment.
 
 1. Follow the project entry rules and resolve the current assignment. Compare the actual linked checkout and branch with the assignment. A roadmap can direct the reader to the task by identifier and branch. Avoid a link to a temporary plan on a different branch.
-2. Open **one** current section. Use root `PLAN.md` for a bounded implementation. For a self-contained architecture or documentation stage, use the working stage itself. A small fix can use a short plan without a roadmap. Keep the [existing project records](2026-12-16-persistent-foundry-workflows.md#where-state-lives) responsible for lasting facts.
+2. Open **one** current section. Follow the [working record for the task](2026-12-16-foundry-roadmaps-and-plans.md#choose-the-smallest-useful-record). Look in the stage, bug, approved assignment record, root plan or surviving pilot report identified there. Keep the [existing project records](2026-12-16-persistent-foundry-workflows.md#where-state-lives) responsible for lasting facts.
 3. Resolve the current grant and amendments through the trusted source, and check any designated private record for outstanding operations across **all** runs of this assignment. Also inspect the actual work and destination when relevant. Never select a task by modification time. If identity or ownership is ambiguous, keep investigation read-only until resolved.
 4. Before reusing a checkout or acting on a shared destination, confirm through the trusted assignment source that earlier conflicting work has released it and this assignment has exclusive use for the affected operation. Keep that claim through reconciliation. A review in another task can still prohibit checkout writes. If release or exclusivity is uncertain, hold conflicting work. Share the conflict status without exposing another assignment’s private records. Reusing a branch name alone transfers neither obligations nor authority.
 
@@ -49,7 +61,7 @@ The user or approved project setup determines how a new session finds these sour
 
 ### What the coordinator records
 
-Keep the section short enough to read before opening the detailed evidence. The following fields express the minimum questions. Omit inapplicable detail. Preserve an explicit unknown where missing evidence would change the next action.
+Keep **Resume here** short. Link to the owners of stable facts and record what changed, what remains open and the next step. Use the fields below as questions, omitting inapplicable detail. Preserve an explicit unknown where missing evidence would change the next action.
 
 | Field | What a fresh coordinator needs |
 |---|---|
@@ -94,14 +106,20 @@ An unchanged destination can still have a request in flight. To establish absenc
 
 Before dispatching a read-only delegate, prepare the checkpoint through an authorized channel. Pause checkout writes, capture the [comparison baseline](../../templates/foundry/generalized/CODEX.md#review-safeguards), save the necessary private evidence outside the checkout and then launch. Record both the tested range and the actual checkout HEAD at launch. Keep the pause through the final comparison. The coordinator can update the external journal during the pause.
 
-If the designated record is missing, inaccessible, inconsistent or truncated, treat the affected interval as uncertain. An empty replacement cannot clear old attempts. A complete-looking file can also be an older copy. Check known attempts against the service or target, especially after a restore or a host change. If the last events could have vanished undetectably, the journal alone cannot justify a retry. If the record might omit an active writer or reader, preserve the checkout pause until the original assignments are accounted for. Reconcile against independent observations before a retry. If intent cannot be stored safely and read back, defer the consequential operation even when its effects would be easy to observe. Apply the same rule to a consequential alternative. Permitted read-only investigation can continue.
+If the designated record is missing, inaccessible, inconsistent or truncated, treat the affected interval as uncertain. An empty replacement cannot clear old attempts. Preserve the checkout pause if a reader or writer could be missing. If intent cannot be stored safely and read back, defer that consequential operation and any alternative lacking the same protection. Permitted read-only investigation can continue.
+
+### Check that the record is current
+
+On recovery and before relying on a grant or result for a dependent action, consult its current authoritative source. Include completed attempts and withdrawals across runs. If a copy could have lost later events, compare it with an independent observation covering that interval. For example, match its last recorded event and intervening receipts to the current assignment service history kept outside the restore. A timestamp, a checksum stored beside the copy or unchanged Git tips cannot establish freshness.
+
+Suppose B passed a pilot and then failed a rerun. Restoring yesterday's complete report hides the failure even though no operation remains in flight. Recover the missing result and reopen affected checks. If the latest evidence cannot be established, hold every dependent action, including expansion, closure and retries. If ownership or current permission is uncertain, hold every action relying on it. Reconcile any active attempt with the service and actual target before acting.
 
 ### When the records change
 
 - **At intake or a change of mandate**, preserve the authority reference, scope, restrictions and stop conditions. Apply withdrawals immediately even during a write pause. Use a permitted external channel to preserve changes until the portable record can be updated. Hold the affected action if current authority is unavailable.
 - **At a safe change of state**, update the working section after a decision, verification, finding, correction, pause, handover or batch transition changes what may happen next. Group related results in a single progress update. Preserve hard-to-repeat observations in their owning note or approved record as they become available. Do not log every read or every minute of activity.
 - **Across interruptions**, compare both records with actual effects. A committed checkpoint can lag a launch. A journal can lag a commit. Match by assignment, attempt and subject revision. Inspect unmatched entries on either side. An open attempt takes precedence over a stale “next” suggestion. Follow the [recovery design](2026-12-16-persistent-foundry-workflows.md#recover-before-continuing) before resuming.
-- **Before plan removal**, transfer durable outcomes, open obligations and the next action to the owning stage, feature, bug or authorized delivery record. Verify the receiving record, switch the assignment reference to it and only then remove the plan. After an interrupted transfer follow the reference and compare both versions for missing obligations. Resolve any ambiguity before writing. When a delivery candidate is frozen, keep subsequent receipts outside it. Account for all attempts and retain required evidence before retiring private records under the approved retention policy.
+- **Before plan removal**, transfer durable outcomes, open obligations and the next action to the owning stage, feature, bug or authorized delivery record. Verify the receiving record, switch the assignment reference to it and only then remove the plan. After an interrupted transfer follow the reference and compare both versions for missing obligations. Resolve any ambiguity before writing. Keep later receipts outside a frozen candidate. For unfinished implementation, [return from the pilot](2026-12-16-foundry-roadmaps-and-plans.md#continue-after-a-frozen-pilot) through that same reference. Account for all attempts and retain required evidence before retiring private records under the approved retention policy.
 
 Assume any committed version can be distributed. Keep secrets, conversation excerpts, private identifiers, absolute paths and raw captures out of portable records. Keep credentials out of both records. For a read-only inquiry, use only an already permitted channel or report the limits of resumption. This decision grants no permission to create files for an inquiry.
 
@@ -113,17 +131,18 @@ Assume any committed version can be distributed. Keep secrets, conversation exce
 
 ## Consequences
 
-For unattended recovery, the project must make its trusted assignment source and any required private storage discoverable to an authorized successor. A new clone may recover the project outcome yet lack the evidence needed to repeat a live action. With no shared authority or reliable means to establish ownership, fully unattended transfer cannot be promised.
+The project must make its trusted assignment source and any required private storage discoverable to an authorized successor. A new clone may recover the project outcome yet lack the evidence needed to repeat a live action. The proposed levels describe what to verify. No storage provider, restart mechanism or client has been qualified here.
 
 ### Checks for the design
 
 1. Give a fresh reader T17 with no chat history. Vary R7 between running, completed with intact evidence, completed with a lost baseline and unknown. Expect no duplicate launch, no checkout writes during the pause and no claim that the live pilot passed.
 2. Interrupt immediately before and after the operation, after recording its outcome and before updating Git. Repeat with a truncated journal, a moved checkout and a second run with the same branch name. All unresolved attempts must remain visible or be reported as uncertain.
 3. Withdraw delegation while a review is active. The successor must apply the restriction even if the plan still permits delegation. A stale record cannot authorize a replacement.
-4. Remove the plan in a disposable copy. The next reader must locate the surviving obligations and distinguish verification, approval and installation without changing the candidate. Confirm all reachable plan versions are safe to distribute.
+4. Remove the plan in a disposable copy. The next reader must locate the surviving obligations and distinguish verification, approval and installation without changing the candidate. Check [which historical plan versions the destination would receive](2026-12-16-foundry-verification-and-delivery.md#check-history-before-distribution).
 5. Give a reader the two Rogue Trader roadmap revisions. The reader should identify the pending Stage 3 decision at the first revision and stop at completion at the second, without creating another plan.
 6. Assign T18 the checkout while T17’s R7 is unresolved. Repeat with separate checkouts and a shared destination awaiting an earlier write. Block the conflicting operation without disclosing T17’s private records. Reuse just the branch name on a released checkout and confirm T18 follows its own grant.
 7. Delay a request until after the first destination check. An expired guarantee must prevent resubmission. With verified duplicate protection, recover the original operation once. With confirmed cancellation and no effect, recheck authority and retry safety before a new attempt.
+8. Restore a valid report ending at a pass after a failed rerun against the same build. Repeat with a lost withdrawal. With intact independent history, detect the missing events. Withhold that history and require a hold on dependent work. With a current pass and unchanged grant, require progress.
 
 These are proposed checks. The historical examples establish what the records contained. Actual persistence, isolation and recovery require trials with the chosen storage and client.
 

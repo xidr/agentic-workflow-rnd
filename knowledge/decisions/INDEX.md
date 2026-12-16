@@ -13,6 +13,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Who handles design questions here and why does Foundry still have an architect? | [Keep design decisions with the maintainer planner](2026-12-13-maintainer-planner.md) |
 | Which defaults were adopted for persistent Foundry work? | [Four accepted defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) · [Proposed implementation](2026-12-16-persistent-foundry-workflows.md#consequences) |
 | What does a fresh coordinator need to resume a Foundry assignment? | [Six accepted choices](2026-12-16-foundry-execution-state.md#accepted-choices) · [Proposed working record](2026-12-16-foundry-execution-state.md#what-the-coordinator-records) |
+| Which interruptions could a Foundry assignment survive? | [Proposed execution levels](2026-12-16-foundry-execution-state.md#establish-the-supported-level) · [Restart and recovery trials](2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy) |
 | When should a Foundry coordinator reread instructions and recover the assignment? | [Six accepted choices](2026-12-16-foundry-context-refresh.md#accepted-choices) · [Proposed procedure](2026-12-16-foundry-context-refresh.md#proposed-hard-rule) |
 | How could either Foundry coordinator resolve a design question during a build? | [Proposed coordination and delegation](2026-12-16-foundry-coordination.md) |
 | When can a Foundry initiative advance or retire a task plan? | [Proposed roadmap and plan lifecycle](2026-12-16-foundry-roadmaps-and-plans.md) |
