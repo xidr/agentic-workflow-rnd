@@ -10,8 +10,8 @@ Define what the next Foundry knowledge-base template version needs for reliable 
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — On 2026-12-16 the user requested expansion of the plan before launch. Prepare, verify and independently review the expanded plan only. The earlier observer and N1 grants are spent. Keep implementation, settings, permissions and delivery outside this assignment.
-- **Current position** — D1–D4 and [N1](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) remain recorded through `0d4e00e`. The prior plan was reviewed through `dbcb319`. No trial is active. The [expanded scope](#preparation-status) awaits verification and review.
-- **Next** — Verify and independently review the expansion, then stop pending the [user’s next launch](#start-the-next-persistent-run). On launch recover DI-01, recheck authority and begin [V1](#investigation-checklist) if eligible. Apply the [experiment rules](#experiment-rules). No trial, new chat or cross-chat exchange is approved by this plan.
+- **Current position** — Preparation is complete. D1–D4 and [N1](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) remain recorded through `0d4e00e`. The plan at `dbcb319` was expanded and [independently reviewed](#preparation-status) at `8850187`. All thirteen investigations remain open. No active trial or outstanding delegate.
+- **Next** — Stop pending the [user’s next launch](#start-the-next-persistent-run). On launch recover DI-01, recheck authority and begin [V1](#investigation-checklist) if eligible. Apply the [experiment rules](#experiment-rules). No trial, new chat or cross-chat exchange is approved by this plan.
 
 ## Goals for the next run
 
@@ -54,9 +54,11 @@ A support claim requires live evidence for the claimed scope on the actual candi
 
 Fresh Difficult review of `8bd35ff` requested a verified uninterrupted control. Review of `376b044` extended the concern to failures without interruption. `11d9ce8` covers every live V7 case and passed fresh Difficult review. Review baselines matched. All three staged layouts accepted the plan and rejected the three invalid variants. The first preparation checkpoint is `dbcb319`.
 
-- [ ] EXPAND Prepare V12 and V13 before the next launch.
+- [x] EXPAND Prepare V12 and V13 before the next launch.
   - [x] EXPAND.1 Define the next version’s acceptance criteria, integrated case, readiness decisions and updated launch instructions.
-  - [ ] EXPAND.2 Check coverage, links, plan structure and scope. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stop.
+  - [x] EXPAND.2 Check coverage, links, plan structure and scope. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stop.
+
+Fresh Difficult review of `8850187` found no actionable issue. The review baseline matched. The plan passed link and structure checks, including positive and negative cases in all three staged layouts. Live qualification remains open.
 
 ## Start the next persistent run
 
