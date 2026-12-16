@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — On 2026-12-16 the user requested the next investigation plan and proposed adjustments. Prepare, verify and independently review these records only. The earlier observer and N1 grants are spent. Keep implementation, settings, permissions and delivery outside this assignment.
-- **Current position** — D1–D4 reviewed at `3a30ff1`. The user separately approved N1 including setup and cleanup. The [N1 report](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) at `e5903c0` and checkpoint at `0d4e00e` are reviewed. Eight readers accounted for, pause released, temporary copies removed. No trial is active.
-- **Next** — Finish verification and fresh Difficult review of these two records, then stop. On explicit launch, recover DI-01, confirm current limits and begin [V1](#investigation-checklist) if still eligible. Keep the [experiment rules](#experiment-rules) in force. No further trial, new chat or cross-chat exchange is approved by this plan.
+- **Current position** — Preparation is complete. D1–D4 and [N1](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) remain recorded through `0d4e00e`. The [next investigation](#investigation-checklist) is ready at `11d9ce8` after [independent review](#preparation-status). All eight N1 readers were accounted for and cleanup was verified. No active trial or outstanding delegate.
+- **Next** — Stop here pending the [user’s next launch](#start-the-next-persistent-run). On launch recover DI-01, recheck authority and begin [V1](#investigation-checklist) if eligible. Apply the [experiment rules](#experiment-rules). No trial, new chat or cross-chat exchange is approved by this plan.
 
 ## Goals for the next run
 
@@ -29,9 +29,11 @@ Decide which of the [ten proposed adjustments](knowledge/decisions/2026-12-16-de
 
 ### Preparation status
 
-- [ ] PREP Prepare the next investigation without starting it.
+- [x] PREP Prepare the next investigation without starting it.
   - [x] PREP.1 Record the ten proposals, goals, open investigations, success criteria and launch instructions.
-  - [ ] PREP.2 Verify coverage and links at the task root and check the plan structure in all three staged layouts. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+  - [x] PREP.2 Verify coverage and links at the task root and check the plan structure in all three staged layouts. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+
+Fresh Difficult review of `8bd35ff` requested a verified uninterrupted control. Review of `376b044` extended the concern to failures without interruption. `11d9ce8` covers every live V7 case and passed fresh Difficult review. Review baselines matched. All three staged layouts accepted the plan and rejected the three invalid variants. The eleven investigations remain open.
 
 ## Start the next persistent run
 
