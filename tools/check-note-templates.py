@@ -626,6 +626,7 @@ def exercise_adoptions(records, rule, decision, check, probe):
     # Each branch can pass through its own single-scope intermediate before converging.
     index = rule.parents[1] / "INDEX.md"
     saved_index = index.read_text()
+    direct = {p: p.read_text() for p in (first, middle)}
     intermediates = []
     for prior, key in ((first, "a"), (middle, "b")):
         step = prior.with_name(f"2026-01-02-step-{key}.md")
@@ -640,14 +641,16 @@ def exercise_adoptions(records, rule, decision, check, probe):
     for step in intermediates:
         step.unlink()
     index.write_text(saved_index)
-    first.write_text(adopted("user"))
-    middle.write_text(adopted("user"))
+    for prior, text in direct.items():
+        prior.write_text(text)
     registry = rule.parents[1] / "roadmaps/_overview.md"
     saved = registry.read_text()
     row = f"| R4 | [Access](../decisions/{last.name}) | Access transition |"
     registry.write_text(saved.replace("|---|---|---|", "|---|---|---|\n" + row))
     rule.write_text(active.replace(reference, "decisions/" + last.name + "#b"))
     check("current named mixed-use source", warning="mixed-use page")
+    first.write_text(adopted("user"))
+    middle.write_text(adopted("user"))
     rule.write_text(active.replace(reference, "decisions/" + last.name + "#progress"))
     probe(last, adopted("user"), "expected dated user approval")
     rule.write_text(active.replace(reference, "decisions/" + last.name))

@@ -92,7 +92,16 @@ Builders leave edits unstaged and report paths, commands, results and gaps. Only
 
 Use a fresh independent reviewer who did not prepare the work. Designers cannot review their own proposals. Designers and reviewers must avoid writes, including changes to the Git index or refs and checks that generate files. Neither may request additional access.
 
-For every delegated design proposal, review or evidence check, pause all writes in that checkout, including progress updates, through the final comparison. Record the baseline outside it through an approved channel. Before and after, compare `git rev-parse HEAD`, `git status --short --branch --untracked-files=all` and any staged and unstaged diffs. Compare the contents of existing untracked work locally too. Preserve and investigate unexpected changes before relying on the result. These checks can detect changes after the fact. They cannot prevent writes or detect all side effects.
+For every delegated design proposal, review or evidence check, pause all writes in that checkout, including progress updates, through the final comparison. Record the baseline outside it through an approved channel. Before and after, compare HEAD, status and both diffs without refreshing the index. Use these commands for read-only inspection. Check local filters, monitors and other helpers for side effects before running them. If a safe comparison is unavailable, hold the assignment.
+
+```bash
+git rev-parse HEAD
+git --no-optional-locks status --short --branch --untracked-files=all
+git --no-optional-locks -c diff.autoRefreshIndex=false diff --no-ext-diff --no-textconv --cached
+git --no-optional-locks -c diff.autoRefreshIndex=false diff --no-ext-diff --no-textconv
+```
+
+Compare the contents of existing untracked work locally too. Preserve and investigate unexpected changes before relying on the result. These checks can detect changes after the fact. They cannot prevent writes or detect all side effects.
 
 ## Continuing in another session
 

@@ -43,10 +43,10 @@ Immediately before the update [revalidate the exact operation](merge-a-task-bran
 
 Follow the project’s approved update procedure, including its preparation, operator and post-update steps. Apply the checks below at the Git update step. If the procedure is missing or conflicts with these safeguards, stop and resolve the discrepancy with the operator before updating.
 
-1. Confirm the installed root, intended branch and local changes with `git rev-parse --show-toplevel` and `git status --short --branch`. Stop on a mismatch or if local work would be at risk.
+1. Confirm the installed root, intended branch and local changes with `git rev-parse --show-toplevel` and `git --no-optional-locks status --short --branch --ignored --untracked-files=all`. Stop on a mismatch or if local work would be at risk.
 2. Set `verified_commit` to the full approved commit ID. Confirm `git rev-parse --verify "$verified_commit^{commit}"` prints that exact ID. If unavailable, pause until the operator makes it available through the approved project procedure, then repeat the checks.
 3. Require `git merge-base --is-ancestor HEAD "$verified_commit"` to succeed. Stop on divergence or if the clone is ahead. Never reconcile histories in the installation.
-4. If already at the approved commit, verify the installation below. Otherwise [revalidate](merge-a-task-branch.md#approve-each-operation) and use the approved procedure to fast-forward to that exact commit. For a direct Git update, run `git merge --ff-only "$verified_commit"` in the verified clone only when the procedure calls for it. If the update fails, follow [recovery](#if-it-goes-wrong) before retrying.
+4. If already at the approved commit, verify the installation below. Otherwise [revalidate](merge-a-task-branch.md#approve-each-operation) and use the approved procedure to fast-forward to that exact commit. For a direct Git update, run `git merge --ff-only --no-overwrite-ignore "$verified_commit"` in the verified clone only when the procedure calls for it. If the update fails, follow [recovery](#if-it-goes-wrong) before retrying.
 
 ## Check it worked
 

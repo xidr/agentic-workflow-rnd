@@ -41,7 +41,7 @@ Begin with permitted observation. Refresh for recovery itself before following a
 
 ### Resume here
 
-Keep one authoritative section in the [selected working record](manage-a-roadmap.md#choose-the-smallest-useful-record). In new records follow `## Resume here` immediately with a line such as `**Assignment** T17`. Keep local formats on upgrade. Link to evidence and name material unknowns.
+Keep one authoritative section in the [selected working record](manage-a-roadmap.md#choose-the-smallest-useful-record). In new records follow `## Resume here` immediately with a line such as `**Assignment** T17`. After that line link directly to [Recover the assignment](#recover-the-assignment). From a root plan use `[Recover before acting](knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment)`. Adjust the relative path for other notes and verify the link after moves. Give an equivalent recovery reference in an external handover. Keep local formats on upgrade. Link to evidence and name material unknowns.
 
 - Give the coordinator role, outcome, phase, batch and stable step IDs, scope and grant references, amendments, limits, pending decisions and last checked policy revision.
 - Name the task branch, starting base, latest content revision, separate evidence pins and partial edits. Identify the last proven result, contract, tested inputs, review range, findings and resolutions.
