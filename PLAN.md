@@ -8,7 +8,7 @@
 
 - **Owner and inputs** — Maintainer planner in the assigned `codex/delegation-execution` checkout. Start at `5b2562164f5455c1e21405f2216aa859a70d199e`. The [DI-02 proposal](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) is unchanged from `e25800f`. Use the template and rules at the starting revision. They match local `main` at `fd7da6f`.
 - **Mandate** — On 2026-12-16 the user requested an implementation plan and a fresh Difficult challenge. Only `PLAN.md` may change now, including verified local commits and reviews. DI-02 ended with a proposed design. No previous grants carry forward.
-- **Current position** — The plan is drafted. Verification and independent challenge remain open. No implementation has started.
+- **Current position** — Fresh Difficult review of `67c37b2` found ambiguous release evidence and two stale historical links. The checkout comparison matched. Verification and independent review of the correction remain open. No implementation has started.
 - **Next** — Complete [plan preparation](#plan-preparation), then stop. The three documentation batches require a later user instruction to implement them.
 
 ## Intended outcome
@@ -48,7 +48,7 @@ All steps below are **pending separate authorization**. DOC1, DOC2 and DOC3 are 
 - [ ] DOC2 After DOC1 passes, give both roles a single installed example of recovery through interruption (A1, A2, A7, A9).
   - [ ] DOC2.1 In [refresh-and-recover.md](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#check-before-each-write) add `Follow a review through interruption` after `Check before each write` under Steps. Use the [T28 example](knowledge/decisions/2026-12-16-persistent-mode-design.md#shared-example-to-put-in-the-recovery-guide) and its Architect variation. Fence the plan excerpt. Keep the existing T17 example distinct. Link the new heading from `CODEX.md` Review safeguards, `CODEX_ARCHITECT.md` Assign and verify work, and [CODEX_PLANNER.md](templates/foundry/generalized/CODEX_PLANNER.md#review-each-batch) Review each batch.
   - [ ] DOC2.2 Include the [answer crossing a wait](knowledge/decisions/2026-12-16-persistent-mode-design.md#an-answer-arrives-before-the-wait) in the installed example. Preserve the outstanding question and last trusted position 17 through an approved route. Recover answer 18 even if it preceded the wait. Recheck sender, scope, later decisions and prior effects. A current answer permits one eligible action once the pause and other holds clear. A duplicate causes no repeat. A later withdrawal at 19 overrides a delayed 18. An unreadable interval keeps the dependent action on hold. Assume no automatic wake-up or new storage.
-  - [ ] DOC2.3 Add and trace normal, lost and failed returns from both roles. At launch J verify that only eligible progress changed since H and that P → H is the tested range. Reopen external intent before sending R7. If R7 is missing preserve the pause. Before release verify no start or late start is possible, or confirm termination and settled effects. A stop without a usable verdict needs comparison and fresh review. Distinguish a reported pass from verified evidence. F7 reopens S1 and leaves S2 open. Verify the correction against its actual parent and combined behavior with fresh R8. A failed R8 still blocks closure. Check both note registration and feature callers.
+  - [ ] DOC2.3 Add and trace normal, lost and failed returns from both roles. At launch J verify that only eligible progress changed since H and that P → H is the tested range. Reopen external intent before sending R7. If R7 is missing, keep the pause. For each reader prove it never started and cannot start later, or verify it and its descendants stopped and all effects are settled. A closed launch window alone cannot rule out an earlier start. Keep the pause through all final baseline comparisons and resolution of discrepancies. After a verified stop without a usable verdict, require fresh review under a new intent and pause. Distinguish a reported pass from verified evidence. F7 reopens S1 and leaves S2 open. Verify the correction against its actual parent and combined behavior with fresh R8. A failed R8 still blocks closure. Check both note registration and feature callers.
   - [ ] DOC2.4 Check the answer cases including supersession and duplicate wake after recovery. Follow all three new links. Extract T28 as a root plan and check its relative recovery link and IDs. Reject a second active checkpoint, confusion with T17 or reuse of its S1 result. Complete [batch verification and review](#batch-verification-and-review). Reverse the example, links and cases together, preserving DOC1.
 
 ### Batch 3. Dependencies and replanning
@@ -105,7 +105,7 @@ Fresh Difficult review of `302e896` found gaps in evidence retention and recover
 
 **Preparation only** — The earlier planner updated this plan and stopped for the manual handover.
 
-**DI-02 mandate** — Use existing evidence, pinned source files, written comparisons, ordinary native research, independent reviews and offline documentation checks. Use the [recorded output paths](#resume-here) and [decision procedure](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision). Preserve DI-01’s report and all other records.
+**DI-02 mandate** — Use existing evidence, pinned source files, written comparisons, ordinary native research, independent reviews and offline documentation checks. Use the [recorded output paths](#handover-for-di-02) and [decision procedure](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision). Preserve DI-01’s report and all other records.
 
 **Excluded throughout** — No implementation, policy adoption, permission or setting changes, template edits, live testing, capability probes, deliberate failures, test installations, CLI delegation, services, new private stores, additional chats, cross-chat messages, merge, deployment or delivery. Ordinary agents are never experimental subjects. Describe future validation on paper only. Do not seek trial grants. A missing observation limits a proposal and does not authorize an experiment.
 
@@ -208,7 +208,7 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 ### Handover for DI-02
 
-The handover was used once and conveys no new authority. The original receipt, inputs and launch text remain at `5b25621:PLAN.md`. Do not repeat that launch.
+The handover was used once and conveys no new authority. DI-02 covered `PLAN.md`, the [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) and its [decision index entry](knowledge/decisions/INDEX.md). The original receipt, inputs and launch text remain at `5b25621:PLAN.md`. Do not repeat that launch.
 
 </details>
 
@@ -217,7 +217,7 @@ The handover was used once and conveys no new authority. The original receipt, i
 <details>
 <summary>Historical evidence, completed checklists and prior scope only</summary>
 
-DI-01 closed at `ea5a068` after the assessment at `394ad03`. Q3 reviewed the closure and the checkout comparison matched. The earlier directions, open research gaps and approvals below belong to that closed assignment. Use only the [DI-02 checkpoint](#resume-here) for current work. The original plan and handover remain available at `ea5a068:PLAN.md`.
+DI-01 closed at `ea5a068` after the assessment at `394ad03`. Q3 reviewed the closure and the checkout comparison matched. The earlier directions, open research gaps and approvals below belong to that closed assignment. Use only the [current checkpoint](#resume-here) for current work. The original plan and handover remain available at `ea5a068:PLAN.md`.
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — On 2026-12-16 the user confirmed the prior owner's release, finished delegates, no outstanding effects and this session as sole successor for DI-01. Run 2 starts at reviewed `5dc4d4756449aa01517590f411c07c0a6b0604af`. The [limits](#di-01-scope) apply through the reviewed local report. No trial requests, implementation or delivery. Earlier launch and transfer instructions are historical.
