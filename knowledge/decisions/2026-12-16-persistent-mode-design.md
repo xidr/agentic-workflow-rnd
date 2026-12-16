@@ -220,10 +220,10 @@ Add one third-level heading, **Follow a review through interruption**, under Ste
 ~~~md
 ## Resume here
 
-**Assignment** T17
+**Assignment** T28
 [Recover before acting](knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment)
 
-Orchestrator, run 1, phase 1, task/import from B. Grant G permits
+Orchestrator, run 1, phase 1, task/quantity from B. Grant G permits
 the local compatibility fix through review. No installation.
 Check policy M and amendments. Keep both quantity readers.
 Evidence E at source S identifies the callers. Checks C passed
@@ -238,13 +238,13 @@ Resolve R7 and check both callers. Hold expansion. Stop locally.
   - [ ] S2 Resolve review and verify both callers
 ~~~
 
-> **Prepare.** Confirm current authority, eligible reviewer and approved external evidence route. Pause all checkout writes. Capture the full baseline at J. Save and reopen the external launch intent for T17, run 1, S2, review of P → H, attempt R7, grant G, fresh Difficult reviewer, checkout at J, evidence S and C, baseline and expected caller verdict. The recovery source maps R7 to that intent. Verify J differs only by progress and recheck limits before sending. With failed readback send nothing.
+> **Prepare.** Confirm current authority, eligible reviewer and approved external evidence route. Pause all checkout writes. Capture the full baseline at J. Save and reopen the external launch intent for T28, run 1, S2, review of P → H, attempt R7, grant G, fresh Difficult reviewer, checkout at J, evidence S and C, baseline and expected caller verdict. The recovery source maps R7 to that intent. Verify J differs only by progress and recheck limits before sending. With failed readback send nothing.
 >
 > **Normal return.** The reviewer reports a pass for both callers, including the mixed input. Match R7 to admission, execution and stop. Recheck permissions, independence, tested inputs, results and later evidence. Reconcile all reader baselines before writing. A verified pass clears this review only. Any pending pilot evidence still blocks expansion.
 >
 > **No reply.** The plan looks the same. Keep the pause and query R7, including across runs. A missing row on one page authorizes nothing. If R7 is stopped and accounted for but no verdict can be verified, complete the comparison, keep S2 open and obtain a fresh review under new intent and pause. If its status is unknown, do not replace it.
 >
-> **If the reply reveals a defect instead.** Reviewer — “Finished P → H. The sheet accepts current zero, but the summary displays legacy 3. F7 blocks.” Coordinator — “I verified R7’s stop and comparison, confirmed F7 against the mixed input and reopened S1 and S2. Expansion stays blocked.” After releasing the pause, preserve the failing case. Withhold dispatch unless the builder can check current restrictions. When eligible, use a fresh builder, verify stop and actual changes, repeat the failing case and all affected checks, and commit correction K. Under fresh safeguards a new reviewer R8 checks K against its immediate parent (J if unchanged), F7 and the combined result. Keep P → H and its failure visible. A new blocker requires resolution and fresh review of any correction. Close S2 only on verified caller and review evidence after the last comparison.
+> **If the reply reveals a defect instead.** Reviewer — “Finished P → H. The sheet accepts current zero, but the summary displays legacy 3. F7 blocks.” Coordinator — “I verified R7’s stop and comparison, confirmed F7 against the mixed input and reopened S1. S2 remains open. Expansion stays blocked.” After releasing the pause, preserve the failing case. Withhold dispatch unless the builder can check current restrictions. When eligible, use a fresh builder, verify stop and actual changes, repeat the failing case and all affected checks, and commit correction K. Under fresh safeguards a new reviewer R8 checks K against its immediate parent (J if unchanged), F7 and the combined result. Keep P → H and its failure visible. A new blocker requires resolution and fresh review of any correction. Close S1 again only when the corrected checks pass. Close S2 only on verified caller and review evidence after the last comparison.
 
 For an Architect, use the authorized stage and its relative recovery link. Substitute a committed note and reader question for the pilot. Verify registration and capture the answer from the index **before** the diff on a combined reader and batch review. A broken route needs correction and both checks again. This variation belongs beside the same example.
 
@@ -262,7 +262,7 @@ Follow [assembly](../how-to/assemble-a-foundry-template.md#prepare-a-fresh-stage
 
 On **each** path follow a normal review and a failed correction. Reject an untracked note hiding a missing registration, a builder without a current source or a second reviewer clearing an unresolved first attempt. On a populated project map these roles by purpose, preserve local routes, grants, historical records and tighter checks. Obtain [protected procedure approval](../../templates/foundry/generalized/AGENTS.md#knowledge-base) before assignment or edit. A local restriction in either the base or an older checkout still binds.
 
-A link walk can check locations, headings and reachability. Extract the sample as a root-plan excerpt for structural and link checks. Inspect its sequence manually, including both actual parents. Check both role inventories against their own source. No static check proves who approved an edit, what a running client loaded, whether a reader stopped or whether a real caller passed.
+A link walk can check locations, headings and reachability. Extract the sample as a root-plan excerpt for structural and link checks. Read both examples in the guide together. Creating the plan in T17 cannot satisfy the caller check in T28, even though each uses S1. Reject two meanings for the same assignment and step. Trace both actual parents and the checklist before and after F7. It invalidates the completed check and leaves the pending review open. Check both role inventories against their own source. No static check proves who approved an edit, what a running client loaded, whether a reader stopped or whether a real caller passed.
 
 ## Alternatives considered
 

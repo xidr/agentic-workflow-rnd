@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P4 closed at reviewed `ca686a3`. No open attempt or effect. P5 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P6. Stop after [reviewed closure](#handover-for-di-02).
+- **Position** — P5 correction drafted after Q5 at `9c09759`. No open attempt or effect. Verify and commit it locally, then obtain fresh Difficult review of the correction and affected decisions before P6. Stop after [reviewed closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -119,6 +119,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 **P3 closed.** Rechecked the direct case against the same required outcome. Q3b reviewed `3b9ec23 → 1e1fe18`, confirmed the correction and passed all three P3 decisions. The checkout comparison matched. Whole-team cost, recovery across teams and proof of comprehensive coverage remain open.
 
 **P4 closed.** Compared the current profiles and requested threshold with V9 and checked the conditional cap calculation. Traced compaction during a pause, stale commit, handover and the answer at 18 through V8, including supersession and duplicate wake. Q4 reviewed `1e1fe18 → ca686a3` and passed all four decisions. The checkout comparison matched. Effective settings, complete replay and exclusive recovery remain unverified.
+
+**P5 review.** Traced both role routes through all three source layouts, including assembly omissions, profile differences, overlay links, A1–A10 and the fenced excerpt. Q5 reviewed `ca686a3 → 9c09759`. After compaction, repeated intake against the original appointment, current limits and reviewed history. Preserved the Q5 pause through return and matching comparison. No other attempts or effects. Q5 passed the file choices and routes but found a collision with the guide’s T17 and an open step described as reopened. Gave the example a separate T28 and corrected the checklist transition. Recheck both examples together before closing P5.
 
 ## Handover for DI-02
 
