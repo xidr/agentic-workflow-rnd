@@ -176,6 +176,8 @@ The [verification and delivery proposal](2026-12-16-foundry-verification-and-del
 
 ### Implementation and upgrade order
 
+The [adoption proposal](2026-12-16-foundry-workflow-adoption.md#choices-for-discussion) maps [file ownership](2026-12-16-foundry-workflow-adoption.md#where-each-rule-belongs), [populated upgrades](2026-12-16-foundry-workflow-adoption.md#switch-an-existing-project) and [validation](2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy) to these stages.
+
 The following stages describe future work. Assemble a coherent candidate before exposing any changed permissions to a receiving project.
 
 | Order | Files and procedures to address |
