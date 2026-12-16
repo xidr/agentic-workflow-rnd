@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D2 settled after fresh review of `b2606e1`. [D3 comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) is analytical. A previous observer found two known agents. No hierarchical trial, new chat, cross-chat messages or capability tests authorized in this run.
-- **Next** — Verify and commit D3, pause for fresh Difficult review, resolve findings and continue to I6 and C. Keep live comparisons and unavailable measurements open.
+- **Current position** — D3 challenge of `c4393ea` found a missing mandatory consultation route, incomplete time and usage accounting and an assumption about equal capacity. The baseline matched. The revised [comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) addresses all three. No new chat or trial granted.
+- **Next** — Verify and commit the revision, get fresh Difficult review, then assess I6 and C. Keep live comparisons and unavailable measurements open.
 
 ## What success means
 
