@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D3 settled at `833303c` after fresh review. D4, the [goal summary](knowledge/decisions/2026-12-16-delegation-findings.md) and [trial boundaries](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order) are proposed. This session advanced after compaction. No effective trigger, controlled trial, new persistence level or permission change is claimed.
-- **Next** — Verify D4 and the integrated report, commit and obtain fresh Difficult challenge. Resolve findings. Only then seek separate approval for a feasible read-only trial. Without a grant leave it pending. Stop at the reviewed investigation.
+- **Current position** — D4 challenge of `0ebc261` found a split multi-day test, unverified concurrency, incomplete fixture scope and a confounded threshold comparison. The review baseline matched. [Revised trials](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order) address these issues. No live trial granted.
+- **Next** — Check and commit the D4 correction and obtain fresh Difficult review of the integrated recommendation and trial scope. Seek separate approval for N1 only if an eligible exploratory comparison is possible. Keep ungranted work pending. Stop at the reviewed investigation.
 
 ## What success means
 
