@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D4 challenge of `0ebc261` found a split multi-day test, unverified concurrency, incomplete fixture scope and a confounded threshold comparison. The review baseline matched. [Revised trials](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order) address these issues. No live trial granted.
-- **Next** — Check and commit the D4 correction and obtain fresh Difficult review of the integrated recommendation and trial scope. Seek separate approval for N1 only if an eligible exploratory comparison is possible. Keep ungranted work pending. Stop at the reviewed investigation.
+- **Current position** — D1–D4 complete as investigation decisions. [The reviewed report](knowledge/decisions/2026-12-16-delegation-findings.md) at `3a30ff1` addresses all five goals. No implementation, delivery, setting or permission changes. The [checkpoints](#investigation-checkpoints) distinguish verified comparisons from held experiments. No trial started during these reviews.
+- **Next** — Stop at the reviewed design unless the user separately authorizes [N1](knowledge/decisions/2026-12-16-delegation-findings.md#proposed-qualification-order). Recheck the latest grant first. Keep other live trials open. If N1 is authorized, preserve the fixed questions and withheld answers, observe overlap, verify and reconcile all attempts before cleanup and review the result.
 
 ## What success means
 
@@ -81,7 +81,7 @@ Execution comes first. Supervision applies to each execution route. A separate c
   - [ ] I6.1 Progress from a read-only investigation to documentation, a corrected batch, multiple batches and isolated parallel work only as authorized.
   - [ ] I6.2 Exercise compaction, changed instructions, failed delegation, waiting for a decision, restart and multi-day continuation. Test eligible progress and the authorized stop.
   - [ ] I6.3 Check fresh and populated installations, preservation of local restrictions and pending assignments, interrupted adoption and reversal.
-  - [ ] D4 Report demonstrated levels, costs, remaining risks, migration and rollback. Include the independent context recommendation and the verification still needed.
+  - [x] D4 Report demonstrated levels, costs, remaining risks, migration and rollback. Include the independent context recommendation and the verification still needed.
 
 ## Parallel context investigation
 
@@ -134,3 +134,5 @@ Checked analysis steps record a completed comparison or decision within the stat
 **D2 · 2026-12-16.** Fresh Difficult challenge of `0ee78a4` found four gaps. `b2606e1` covers repeated queue delivery, changing prerequisites, a stopped reader with an unusable report and the distinction between supervised holds and stronger recovery. A new Difficult reviewer verified the correction. Both baselines matched. The [six paired cases](knowledge/decisions/2026-12-16-delegation-findings.md#can-a-weaker-contract-fail) are simulations. The JSON parses and its verified failure, open blocker and human references agree. I3.3 still lacks live interrupted refresh and wake-up evidence.
 
 **D3 · 2026-12-16.** Fresh Difficult challenge of `c4393ea` identified omission of a required user-mediated consultation, early termination of cost measurement and a capacity assumption. `833303c` resolved all three. A new Difficult reviewer confirmed the correction. Both baselines matched. The [matched comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) is a design analysis. No second coordinating team was launched. Actual whole-team costs, interruptions and recovery remain unmeasured.
+
+**D4 · 2026-12-16.** Fresh Difficult challenge of `0ebc261` identified a split restart test, unverified concurrency, incomplete fixture scope and a confounded threshold comparison. `3a30ff1` combines the restart faults, requires observed overlap, scopes temporary writes and separates natural compaction from controlled interruption. A new Difficult reviewer confirmed the correction and supported requesting N1 separately. Both review baselines matched. Both project configurations and all 13 profile files were checked. [Threshold arithmetic](knowledge/decisions/2026-12-16-delegation-findings.md#independent-context-recommendation) is conditional. Effective settings, installation qualification, real recovery controls and costs remain open. No unrun test is checked off.
