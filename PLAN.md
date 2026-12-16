@@ -6,10 +6,10 @@
 
 [Recover the assignment](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the Foundry procedure being evaluated. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern this work.
 
-- **Owner and inputs** — One maintainer planner in the existing `codex/delegation-execution` worktree. The preparation baseline is `ea5a0684d14ca6687012f77c7f3a4d4c9d6530ba`, the closed DI-01 checkpoint. The [reviewed findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03` use `e040df5` for the template and rules, unchanged from local `main` at `fd7da6f`. Keep evidence revisions separate from the current checkout.
-- **Mandate** — On 2026-12-16 the user requested this plan, fresh Difficult challenge and a handover to one new chat. The current mandate covers preparation only. The design run requires a separate user launch. DI-01 is closed. No earlier trial, observer or operating grant carries forward.
-- **Current position** — DI-02 [preparation](#preparing-di-02) is complete. All seven phases and 25 design steps remain open. No design work, trial or implementation has started.
-- **Next** — Stop for the [manual handover](#handover-for-di-02). The user must receive the final review and release, then appoint one new chat. Only that successor may begin [P1.1](#phase-1-operating-contract) after reconciliation.
+- **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
+- **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
+- **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
+- **Position** — P1.1–P1.3 written. Verify the proposed contract, commit locally and obtain fresh Difficult challenge. Keep P1 open through comparison and resolution. Next eligible phase is P2 after that review. Stop after [reviewed closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -33,9 +33,9 @@ Fresh Difficult review of `302e896` found gaps in evidence retention and recover
 
 ## Design boundaries
 
-**Now** — Update only this plan on the assigned branch. Verify offline and review the plan. No other chat or design phase starts during preparation.
+**Preparation only** — The earlier planner updated this plan and stopped for the manual handover.
 
-**After the user launches DI-02** — Use existing evidence, pinned source files, written comparisons, ordinary native research, independent reviews and offline documentation checks. The proposed local output is this plan plus one [proposed decision](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) at `knowledge/decisions/YYYY-MM-DD-persistent-mode-design.md` and its entry in the [decision index](knowledge/decisions/INDEX.md). Use the creation date, record the exact path once and reuse it on recovery. Preserve DI-01’s report. Do not overwrite another record.
+**DI-02 mandate** — Use existing evidence, pinned source files, written comparisons, ordinary native research, independent reviews and offline documentation checks. Use the [recorded output paths](#resume-here) and [decision procedure](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision). Preserve DI-01’s report and all other records.
 
 **Excluded throughout** — No implementation, policy adoption, permission or setting changes, template edits, live testing, capability probes, deliberate failures, test installations, CLI delegation, services, new private stores, additional chats, cross-chat messages, merge, deployment or delivery. Ordinary agents are never experimental subjects. Describe future validation on paper only. Do not seek trial grants. A missing observation limits a proposal and does not authorize an experiment.
 
@@ -103,6 +103,10 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
   - [ ] P7.2 Separate changes ready to propose now, conditional changes and rejected or deferred options. For each open empirical question name the affected claim, missing evidence, minimum later validation, authorization and pass or stop criteria. Do not schedule or run it.
   - [ ] P7.3 Verify the complete decision and roadmap against the three goals, seven phases, ten proposals and five challenges. Check the [decision template](knowledge/templates/decision.md), index navigation, local links and fragments, plan structure, evidence pins and exact diff. Obtain fresh Difficult review of the final integrated proposal including the roadmap. Resolve findings and independently review corrections.
   - [ ] P7.4 After substantive review record the recommended decisions, remaining holds, next user choice and stopping point. Close the checklist in the local checkpoint. Complete the [final review and receipt](#handover-for-di-02) before releasing the assignment.
+
+## DI-02 verification and review
+
+**Independent alternatives.** At `5ba2fbf`, before any proposal was present, six fresh Difficult readers received separate evidence questions without the planner’s answer. R1 covered eligibility and recovery, R2 delegation, R3 teams and context, R4 file choices, R5 the two callers and R6 rollout. All returned at the assigned root, branch and revision. Writes stayed paused, including progress. HEAD, status, both diffs and the sole local launch edit matched for each. No outstanding assignment or effect from research. The alternatives inform later steps in order. Separate reviewers challenge the resulting choices.
 
 ## Handover for DI-02
 

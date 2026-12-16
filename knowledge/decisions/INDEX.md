@@ -32,5 +32,6 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Where does the main chat compaction setting come from? | [Keep the main chat threshold](2026-12-13-main-chat-compaction.md) |
 | How should we compare native and CLI delegation and test compaction thresholds? | [Proposed investigation for persistent Foundry work](2026-12-16-delegation-investigation.md) |
 | Which delegation can we supervise through an interruption? | [Proposed findings and limits](2026-12-16-delegation-findings.md) |
+| How far should a Foundry coordinator proceed after an interruption? | [Proposed Persistent mode design and roadmap](2026-12-16-persistent-mode-design.md) |
 
 [Knowledge index](../INDEX.md) · [Record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision) · [Decision template](../templates/decision.md)
