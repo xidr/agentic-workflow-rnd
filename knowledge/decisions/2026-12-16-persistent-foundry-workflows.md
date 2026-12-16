@@ -136,20 +136,11 @@ Keep one owner for each fact. Use stable initiative, phase, batch and step ident
 
 ### When to refresh
 
-Propose a hard rule in the installed `AGENTS.md` pointing to one refresh and recovery procedure. At each trigger reread the applicable `AGENTS.md` and follow every governing instruction for the activity, recursively. Follow conditions that apply now, including prerequisites, local overrides and mandatory checks. Track visited sections to break cycles. Index entries lead to relevant owners. Examples, archived instructions, cited historical revisions and incidental links supply evidence. They cannot direct current execution.
-
-| Trigger | Depth and result |
-|---|---|
-| Start, resume, compaction, change of owner or uncertain state | Rebuild the instruction route from the trusted project entry, assigned checkout, current base, workflow, mandate, relevant principles and procedures. Reconcile actual state before any new effects. |
-| Phase or batch boundary, changed instructions or new evidence | Compare changed rules, scope, dependencies, open reviews and proof against the proposed next action. Reopen affected decisions and checks. |
-| Delegation, significant decision, commit, migration, merge, installation or other consequential operation | Refresh the applicable route and current permissions immediately before acting. Recheck exact inputs and destination. Repeat if conditions change. |
-| Long uninterrupted investigation | Reorient at each completed research question or evidence checkpoint. Trial a 30-minute reminder only if observations show missed refreshes during long stretches. Avoid a mandatory full reread on a timer. |
-
-Record the governing revision and any local differences or changed obligations at meaningful transitions. Reuse an investigation when its question, sources, assumptions and relevant rules still match. Recheck affected claims when they change. Following inline Markdown links from `AGENTS.md` at the cited revisions reached 53 of 53 generalized pages and 641 of 644 Rogue Trader pages. The count includes the four entry files and tracked knowledge pages, skipping fenced examples. Blind recursion would spend context on almost the entire knowledge base.
-
-Give every entry route, plan and working stage a short link back to recovery. Repeat the trigger at delegation and delivery entry points so a reader can rediscover it without the original chat. A preflight check can flag missing evidence, a changed instruction revision or inconsistent states before a launch or release. Repository text alone cannot wake a coordinator, detect every compaction, enforce a read-only sandbox or discover an unrecorded withdrawal. Where supported, later evaluate a trusted [SessionStart hook](https://learn.chatgpt.com/docs/hooks#sessionstart) that points to recovery at startup, resume and root compaction. Test with hooks disabled. Keep the current compaction setting. Treat missing client capabilities as explicit limits on unattended recovery.
+The [proposed refresh and recovery procedure](2026-12-16-foundry-context-refresh.md#proposed-hard-rule) covers both coordinators. At each [trigger](2026-12-16-foundry-context-refresh.md#when-to-refresh), reread the applicable project rules, [follow the governing references](2026-12-16-foundry-context-refresh.md#follow-all-governing-references) and recheck the proposed action. Provide a way to [rediscover the rule](2026-12-16-foundry-context-refresh.md#when-a-reminder-is-missed) when a reminder is missed.
 
 ### Recover before continuing
+
+If continuity is uncertain, [recover the assignment](2026-12-16-foundry-context-refresh.md#recover-the-assignment) before taking action. Use the following checks for interrupted operations.
 
 **Record intent before effects.** For a consequential operation, preserve a safe identifier, owner, authorization reference, input revision or baseline, target, expected result and how to observe it. Capture the acknowledgment and verify actual effects before marking success. Also checkpoint changed grants, delegated results, corrections, decisions, blocked work and transitions between batches. Avoid writing a running transcript.
 
