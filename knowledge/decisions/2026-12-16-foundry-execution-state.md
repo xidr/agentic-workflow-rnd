@@ -1,14 +1,14 @@
 ---
 title: "Durable execution state for Foundry assignments"
 date: 2026-12-16
-status: proposed
+status: accepted
 ---
 
 # Durable execution state for Foundry assignments
 
-**Recommendation.** Keep one short **Resume here** section in the document that owns the current work. Give each consequential operation a recoverable record before it starts. Use an approved private journal for details that cannot safely or promptly go into Git. A new coordinator should be able to identify the last proven result, the work still at risk and the next permitted action without the original chat.
+**Six design choices accepted for the generalized Foundry template.** A new coordinator should be able to identify the last proven result, work still at risk and the next permitted action without the original chat. See the [accepted choices](#accepted-choices) and the [interrupted review example](#example-after-a-mid-batch-interruption).
 
-The [four defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) are accepted. This proposal describes one way to implement the durable records default. It selects no live storage location, grants no access and changes no installed instructions.
+This refines the durable records policy in the [four defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption). Implementation is pending. This decision selects no storage mechanism or location, grants no access and changes no installed instructions.
 
 ## Context
 
@@ -20,6 +20,21 @@ Two examples from [Rogue Trader](../topics/references.md#systems) at `7471975` s
 - At `20b42ba`, the V2 roadmap directed the Architect to check the final comparisons and consider adopting the build order. At `6ed1c0d`, the same section recorded Stage 3 complete and C1 conditional on separate approval. The stage carried its own working plan. The scope in `knowledge/decisions/2026-12-15-v2-stage-3.md` still controls the stopping point. See “Resume here” in `knowledge/architecture/refactor-plan.md` at both commits.
 
 ## Decision
+
+### Accepted choices
+
+On 2026-12-16 the user approved these six choices in the maintainer chat after reviewing the design at `a47dd70`.
+
+1. Keep one authoritative **Resume here** section per active assignment.
+2. Keep the assignment identifier stable across sessions, branch changes and worktree transfers.
+3. Preserve a durable record of intent before every consequential operation.
+4. Use private operational storage where necessary, with explicit approval for its location and access.
+5. Before resuming, reconcile recorded state with actual work, ownership and outstanding operations.
+6. Transfer all remaining obligations to a surviving record before retiring a plan.
+
+These choices preserve the limits of each assignment. A read-only inquiry can use a permitted handover in its report. Disclose any resulting gap in unattended recovery.
+
+**Proposed implementation.** The routes, field names, journal layout, examples and checks below illustrate how to apply the choices. Storage, client support and access remain to be settled separately.
 
 ### Find the active record
 
@@ -88,7 +103,7 @@ If the designated record is missing, inaccessible, inconsistent or truncated, tr
 - **Across interruptions**, compare both records with actual effects. A committed checkpoint can lag a launch. A journal can lag a commit. Match by assignment, attempt and subject revision. Inspect unmatched entries on either side. An open attempt takes precedence over a stale “next” suggestion. Follow the [recovery design](2026-12-16-persistent-foundry-workflows.md#recover-before-continuing) before resuming.
 - **Before plan removal**, transfer durable outcomes, open obligations and the next action to the owning stage, feature, bug or authorized delivery record. Verify the receiving record, switch the assignment reference to it and only then remove the plan. After an interrupted transfer follow the reference and compare both versions for missing obligations. Resolve any ambiguity before writing. When a delivery candidate is frozen, keep subsequent receipts outside it. Account for all attempts and retain required evidence before retiring private records under the approved retention policy.
 
-Assume any committed version can be distributed. Keep secrets, conversation excerpts, private identifiers, absolute paths and raw captures out of portable records. Keep credentials out of both records. For a read-only inquiry, use only an already permitted channel or report the limits of resumption. This proposal grants no permission to create files for an inquiry.
+Assume any committed version can be distributed. Keep secrets, conversation excerpts, private identifiers, absolute paths and raw captures out of portable records. Keep credentials out of both records. For a read-only inquiry, use only an already permitted channel or report the limits of resumption. This decision grants no permission to create files for an inquiry.
 
 ## Alternatives considered
 

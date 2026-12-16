@@ -12,7 +12,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Why does `AGENTS.md` lead to `CODEX.md` and a separate workflow file? | [Separate repository rules, tool instructions and workflows](2026-12-12-agent-and-workflow-instructions.md) |
 | Who handles design questions here and why does Foundry still have an architect? | [Keep design decisions with the maintainer planner](2026-12-13-maintainer-planner.md) |
 | Which defaults were adopted for persistent Foundry work? | [Four accepted defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) · [Proposed implementation](2026-12-16-persistent-foundry-workflows.md#consequences) |
-| What would a fresh coordinator need to resume a Foundry assignment? | [Durable execution state](2026-12-16-foundry-execution-state.md) (proposed) |
+| What does a fresh coordinator need to resume a Foundry assignment? | [Six accepted choices](2026-12-16-foundry-execution-state.md#accepted-choices) · [Proposed working record](2026-12-16-foundry-execution-state.md#what-the-coordinator-records) |
 | How do Foundry planners and architects delegate work? | [Native Codex subagents](2026-12-14-foundry-native-agents.md) replace the [Foundry CLI](2026-12-12-foundry-cli-workflows.md). |
 | Who can request an original Foundry design proposal? | [Current designer restriction](2026-12-15-foundry-architecture-designer.md) · [Accepted change for both coordinators](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) |
 | When does a Foundry question require a handoff? | [Current chat procedure](2026-12-13-architect-chat.md) · [Accepted change for in-scope decisions](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) |
