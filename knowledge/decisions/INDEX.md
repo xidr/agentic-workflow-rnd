@@ -30,5 +30,6 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | How do maintainers delegate work? | [Native Codex subagents](2026-12-14-maintainer-native-agents.md) replace the [maintainer CLI](2026-12-13-maintainer-cli-roles.md). |
 | What happened to the earlier sharing approvals? | [Native delegation](2026-12-14-foundry-native-agents.md) retired the [standing](2026-12-13-standing-delegation.md) and [task-only](2026-12-12-delegation-approval.md) CLI procedures. |
 | Where does the main chat compaction setting come from? | [Keep the main chat threshold](2026-12-13-main-chat-compaction.md) |
+| How should we compare native and CLI delegation and test compaction thresholds? | [Proposed investigation for persistent Foundry work](2026-12-16-delegation-investigation.md) |
 
 [Knowledge index](../INDEX.md) · [Record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision) · [Decision template](../templates/decision.md)
