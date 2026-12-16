@@ -9,9 +9,9 @@ Define what the next Foundry knowledge-base template version needs for reliable 
 [Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the recovery procedure under study. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern work in this repository.
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
-- **Mandate** — On 2026-12-16 the user narrowed the next run to investigation and design using existing evidence. Update, verify and independently review this plan now. Wait for a separate instruction to start. The earlier observer and N1 grants are spent.
-- **Current position** — D1–D4 and [N1](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) remain recorded through `0d4e00e`. The expanded plan at `9bd4879` has been reorganized into five investigation phases. Verification and independent review of the revised scope remain open. No investigation phase has started.
-- **Next** — Finish [preparation](#preparation-status) and stop pending the [user’s next launch](#start-the-next-persistent-run). On launch recover DI-01, recheck authority and begin [V1](#phase-1-native-delegation-and-supervision) if eligible. The [scope limits](#scope-of-the-next-run) apply throughout.
+- **Mandate** — On 2026-12-16 the user narrowed the next run to investigation and design using existing evidence. The user authorized plan preparation only. Wait for a separate instruction to start. The earlier observer and N1 grants are spent.
+- **Current position** — Preparation is complete. D1–D4 and [N1](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) remain recorded through `0d4e00e`. The [reviewed plan](#preparation-status) at `9a86ef8` limits the next run to five investigation phases. All thirteen questions remain open. No active trial or outstanding delegate.
+- **Next** — Stop pending the [user’s next launch](#start-the-next-persistent-run). On launch recover DI-01, recheck authority and begin [V1](#phase-1-native-delegation-and-supervision) if eligible. Apply the [scope limits](#scope-of-the-next-run) throughout. No live testing or requests to authorize it.
 
 ## Goals for the next run
 
@@ -60,9 +60,11 @@ Fresh Difficult review of `8bd35ff` requested a verified uninterrupted control. 
 
 Fresh Difficult review of `8850187` found no actionable issue. The review baseline matched. The plan passed link and structure checks, including positive and negative cases in all three staged layouts. Live qualification remains open.
 
-- [ ] SCOPE Prepare the five investigation phases without starting them.
+- [x] SCOPE Prepare the five investigation phases without starting them.
   - [x] SCOPE.1 Limit the next run to investigation and design. Retain the prior evidence and identify uncertainties outside this run.
-  - [ ] SCOPE.2 Verify the phase coverage, scope, evidence, links and plan structure. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+  - [x] SCOPE.2 Verify the phase coverage, scope, evidence, links and plan structure. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stopping point.
+
+Fresh Difficult review of `59a2072` identified an omitted safeguard for preserving evidence before any future plan removal. `9a86ef8` restored it and passed fresh Difficult review. Both review baselines matched. Offline checks verified the links, all 27 earlier completed items, the five phases and the open V1–V13 checklist. All three staged layouts accepted the plan and rejected the three invalid variants.
 
 ## Scope of the next run
 
