@@ -536,19 +536,28 @@ def exercise_roadmaps(vault, rule, check, probe):
     probe(architecture, old + "\n## Resume here\n**Assignment** T1 T2\n", "expected assignment ID")
     architecture.write_text(old)
     checkpoint = "## Resume here\n\n**Assignment** T17\n"
+    recovery = "how-to/refresh-and-recover.md#recover-the-assignment"
+    if "recover-the-assignment" not in heading_offsets(navigation_text(vault / "how-to/refresh-and-recover.md")):
+        raise AssertionError("Missing recovery heading")
+    root_link = f"knowledge%20base/{recovery}"
+    moved_link = f"../{recovery}"
+    moved = checkpoint + f"[Recover before acting]({moved_link})\n"
+    checkpoint += f"[Recover before acting]({root_link})\n"
     checklist = "- [ ] B2 Check pilot\n  - [x] S1 Offline\n  - [ ] S2 Live\n"
     plan.write_text(checkpoint + checklist)
+    require_link(plan, root_link)
     check("open batch with a completed step")
     probe(plan, checkpoint + checklist.replace("[ ] B2", "[x] B2"), "open in a checked batch")
     probe(plan, checkpoint + checklist.replace("S2", "S1"), "duplicate plan ID")
     probe(plan, checkpoint, "missing plan checkboxes")
     probe(plan, checkpoint + checklist + checkpoint, "duplicate resume checkpoint")
-    probe(page, active + checkpoint, "duplicate resume checkpoint")
-    probe(page, active + checkpoint.replace("Resume here", "Pending handover"), None)
+    probe(page, active + moved, "duplicate resume checkpoint")
+    probe(page, active + moved.replace("Resume here", "Pending handover"), None)
     probe(page, active + "\n~~~md\n" + checkpoint + "~~~\n", None)
-    page.write_text(active + checkpoint)
+    page.write_text(active + moved)
     probe(plan, checkpoint.replace("Resume here", "Pending handover") + checklist, None)
     plan.unlink()
+    require_link(page, moved_link)
     check("verified route after plan removal")
     page.unlink()
     migration.unlink()
@@ -898,9 +907,15 @@ def exercise(root, kind):
     registry.write_text(saved_registry.replace("|---|---|---|", "|---|---|---|\n" + row))
     named = original_decision.replace("tags:", "adopted_by: user\nauthority_ref: G2\nclauses: access\ntags:")
     named = named.replace("## Decision", "## Decision\n### access\n**Authority** user | G2\n**Successor** current")
-    last.write_text(named)
     old_rule = rule.read_text()
     uri = f"../decisions/{last.name}"
+    rule.write_text(old_rule.replace("../how-to/local.md", uri))
+    check("legacy retirement source after registration", warning="legacy inventory")
+    probe(rule, old_rule.replace("../how-to/local.md", uri + "#progress"), "link the replacement guidance")
+    probe(last, original_decision.replace("tags:", "adopted_by: user\nauthority_ref: G2\ntags:"),
+          "link the replacement guidance")
+    rule.write_text(old_rule)
+    last.write_text(named)
     for suffix in ("", "#progress"):
         probe(rule, old_rule.replace("../how-to/local.md", uri + suffix), "link the replacement guidance")
     rule.write_text(old_rule.replace("../how-to/local.md", uri + "#access"))
