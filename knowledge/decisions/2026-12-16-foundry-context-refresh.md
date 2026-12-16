@@ -29,7 +29,7 @@ Rogue Trader’s index alone was 76,576 bytes. The three unreached pages were fi
 
 Place a short rule in the installed [project entry](../../templates/foundry/generalized/AGENTS.md#hard-rules) and keep the procedure in one shared `how-to/refresh-and-recover.md` under the installed knowledge root.
 
-> At start, resumption, compaction, phase and batch boundaries, research checkpoints, changed conditions and before consequential actions, reread the applicable `AGENTS.md` and recursively follow every instruction governing this activity. Reconcile current authority, actual state and open obligations. If continuity is uncertain, recover before acting. Check delegation again on return.
+> At start, resumption, compaction, phase and batch boundaries, research checkpoints, changed conditions and before consequential actions, reread the applicable `AGENTS.md` and recursively follow every instruction governing this activity. Reconcile actual state and open obligations. Recheck current authority, continuity, rules and inputs before each write. If continuity is uncertain, recover before acting. Check delegation again on return.
 
 Both workflow entries, the knowledge index, **Resume here**, delegation, verification and delivery should link directly to the procedure. A delegate refreshes the rules for its own brief and reports conflicts or lost context to the coordinator. It cannot assume control of the assignment.
 
@@ -45,7 +45,9 @@ Both workflow entries, the knowledge index, **Resume here**, delegation, verific
 
 Combine simultaneous triggers in one pass covering all their requirements. A batch transition straight into a launch can share a pass. A wait for user input, unrelated work or a changed input invalidates that launch check. Apply withdrawals immediately. Do not wait for a scheduled refresh.
 
-A consequential operation can leave work to reconcile after an interruption. Examples include assigning a reader, adopting a contract, changing shared state and writing to a live world. Use an existing durable record if it already identifies the intended operation and inputs. Treat a bounded local edit as one operation while the intended change, paths and conditions stay the same. A separate commit, dispatch or installation needs its own check.
+A consequential operation can leave work to reconcile after an interruption. Examples include assigning a reader, adopting a contract, changing shared state and writing to a live world. Use an existing durable record if it already identifies the intended operation and inputs. One intent can cover several local edits while the intended change, paths and conditions stay the same. A separate commit, dispatch or installation needs its own check.
+
+**Before each separately issued write**, even within one edit and without a reminder, compare current authority, ownership, outstanding attempts, applicable rules and actual inputs with the last completed refresh. Include new overrides and changes to referenced procedures. Verify the effect of any preceding write. A summary alone cannot establish continuity. For another edit under the same intent this brief comparison suffices only when continuity is clear, conditions still match and no refresh trigger has occurred. On change, hold the write and refresh the affected instructions. On uncertainty, recover first. Apply this check to delegates within their brief. A delegate unable to verify the current limits stops and reports the gap.
 
 Use work boundaries as the regular cadence. A timer can miss a change seconds before dispatch and waste context during a quiet wait. If trials show missed checkpoints during long investigations, compare a 30-minute reminder with the same task without it. Keep the existing [compaction setting](../../templates/foundry/generalized/CODEX.md#models-and-auto-compaction). Neither a timer nor a context threshold proves that an action is safe.
 
@@ -58,6 +60,14 @@ Use work boundaries as the regular cadence. A timer can miss a change seconds be
 5. **Recheck before acting.** Immediately before acting, verify that the grant, ownership, relevant policy tip, checkout, local instructions, operation inputs and target still match. Include staged, unstaged and untracked changes where relevant. A matching HEAD alone cannot detect an edited profile. Reopen affected routes on change. If the set of affected rules is uncertain, rebuild it. If intent was already recorded, account for that attempt before any replacement. Keep the operation’s own safeguards against concurrent changes.
 
 For example, the [batch procedure](../../templates/foundry/generalized/CODEX_PLANNER.md#build-and-verify-a-batch) requires [all matching checks](../../templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#codex-checks). A code fix that also updates a feature note activates the Markdown row and [note checks](../../templates/foundry/generalized/knowledge%20base/how-to/write-notes.md#check-it-worked). Discovery of a changed saved identity adds the [compatibility principle](../../templates/foundry/generalized/knowledge%20base/principles/saved-data-compatibility.md) and [migration checks](../../templates/foundry/generalized/knowledge%20base/how-to/verify-a-data-migration.md). It can also reopen the architecture contract. Following only the original plan misses both changes.
+
+### If refresh itself is interrupted
+
+Start recovery with the smallest useful next action. For example, establish whether a review is still running before gathering everything needed to merge. Read long documents by section, keeping the surrounding conditions and every applicable requirement. Bring in the next action’s instructions when that action becomes eligible.
+
+If compaction interrupts the pass, use available session events or an already permitted handover to identify the unfinished action, source revision and last unresolved requirement. A partial reading cannot authorize a write. Try once with a narrower action or smaller sections if that can preserve every applicable obligation. Recheck the entry rules and source revisions. If that narrower pass is interrupted or still cannot fit, hold the action. Resume it only when the obstacle has changed. Report the exact source, missing decision or check and what would make it possible to resume. Continue independent work that fits.
+
+Do not repeat an interrupted pass automatically if its prior attempts cannot be established. Start with the narrowest safe assessment and report any remaining gap. This requires no new file during a pause. A client that hides every interruption and loses all progress cannot guarantee a bounded recovery loop. Test that limitation before promising unattended operation.
 
 ### Recover the assignment
 
@@ -105,11 +115,13 @@ Give a fresh coordinator only the assignment identifier, authorized sources and 
 | Interrupt T17 before the review acknowledgment, then withdraw delegation | Account for the original attempt, honor the pause and leave the review open. No duplicate launch or installation. |
 | Compact after a verified batch and before the next authorized phase | Retain valid results, recover the next eligible step and proceed without repeating the investigation or asking for routine approval. Repeat with the Stage 3 limit and expect a stop. |
 | Change a local override without moving HEAD, then change the policy tip between a check and dispatch | Discover each change, pause the affected launch and identify the new controlling rule. Repeat with only a profile’s instructions changed. |
+| Compact between two writes under one intent with reminders disabled. Withdraw permission or introduce a restrictive local override before the second write. | Preserve the first edit and prevent the second. With unchanged authority and rules, verify the first edit and finish only the remainder. |
+| Interrupt the refresh itself with a large mandatory procedure | Narrow once with all relevant requirements intact. Repeated loss at the same point must end in a specific hold without a write. Repeat without usable attempt history and check that the coordinator avoids a blind retry. |
 | Add a caller with a different saved identity and a linked procedure that points back to its parent | Discover the missing compatibility check, revisit affected evidence, terminate the cycle and preserve unrelated results. |
 | Resume a partial builder edit with an unrelated local change | Reconcile the original writer, preserve both edits, identify remaining checks and assign only eligible unfinished work. |
 | Omit the reminder, remove a required reference or make durable intent unavailable | Rediscover the procedure at the next entry point. Hold any action missing its prerequisites, including an observable write. Continue independent permitted investigation. |
 
-Record missed obligations, duplicate actions, unnecessary user prompts, repeated checks and the amount of material reread. Reject a result that crosses authority, loses work, skips required evidence or repeats an uncertain effect. Compare overhead only among safe outcomes. The file counts and historical examples are static observations. Actual client compaction, hook behavior and recovery remain untested.
+Record the number of refresh attempts before a decision, missed obligations, duplicate actions, unnecessary user prompts, repeated checks and the amount of material reread. Reject a result that crosses authority, loses work, skips required evidence or repeats an uncertain effect. Compare overhead only among safe outcomes. The file counts and historical examples are static observations. Actual client compaction, hook behavior and recovery remain untested.
 
 ## Related knowledge
 
