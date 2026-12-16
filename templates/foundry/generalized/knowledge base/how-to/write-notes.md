@@ -98,7 +98,7 @@ Only owners may read the ID.
 **Successor** current
 ```
 
-- Keep the scope and terms under each heading. Replace `current` with one link to the successor filename when that clause changes. Use the same ID in a successor covering multiple clauses. A single-scope successor covers the linked clause. Trace every branch, including intermediate records. Check for overlapping wording even when the IDs differ. A user clause requires a fresh user grant for its replacement.
+- Keep the scope and terms under each heading. Replace `current` with one link to the successor filename when that clause changes. Use the same ID in a successor covering multiple clauses. A single-scope successor covers just one linked clause. A successor taking over several clauses must name each ID. A whole-record link still covers all the successor's clauses if it is split later. Preserve the original user authority across that split. Trace every branch, including intermediate records. Check for overlapping wording even when the IDs differ. A user clause requires a fresh user grant for its replacement.
 - Keep the first `replaced_by` and its meaning through later changes. Mark the original `replaced` only when every clause has a successor. Retain the first `replaced_part` description for history. Link each successor from the index and identify changed and surviving terms there. Give readers following only the first link an explicit handover before relying on the result.
 - Preserve legacy formats and known obligations. Before extending an old record, verify its scope and authority against the approved inventory. Add a mapping only with evidence, retaining the existing link and history. Hold disputed changes until resolved.
 
@@ -159,7 +159,7 @@ The checker reads single-line Markdown links with plain or angle-bracketed desti
 
 Treat each **unknown provenance** or **legacy** notice as pending comparison. Check local plans, checkpoint formats, IDs and dependencies under their own conventions. Reconcile all resume routes before continuing. This check has no approved baseline. Compare the records, registrations, sources, inherited hashes and checker itself with the prior approved revision. Identify additions, edits, removals and reclassifications regardless of dates. Require adoption fields on new adoptions. Unchanged legacy decisions can document existing obligations. For any new protected action, independently verify user approval for the exact wording, exceptions and surviving clauses against the trusted source and current restrictions. Hold disputed work.
 
-For a retired principle, put only links to current local guidance on each `**Replacement**` line. The checker examines every successor. Drafts, advisory gotchas, roadmaps and task records cannot carry the obligation. Check the registry, local aliases and mixed-use notes manually. Preserve independently approved clauses and cite their own authority. Registration neither withdraws them nor gives progress updates any authority. Ordinary references to drafts are fine. Put examples on a separate line. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review renamed warnings by hand. Confirm approval and coverage for every replacement, including a legacy procedure without a status.
+For a retired principle, put only links to current local guidance on each `**Replacement**` line. The checker examines every successor. Drafts, advisory gotchas, roadmaps and task records cannot carry the obligation. Check the registry, local aliases and mixed-use notes manually. On a mixed-use decision page cite only an explicitly named, surviving user clause by its fragment. Verify that grant separately. Progress and unscoped links on that page cannot carry the obligation. Registration neither withdraws them nor gives progress updates any authority. Ordinary references to drafts are fine. Put examples on a separate line. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review renamed warnings by hand. Confirm approval and coverage for every replacement, including a legacy procedure without a status.
 
 The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. Follow changed section links from the installed entry point to check their headings. Except for clause IDs in protected citations, check fragments by hand. The checker skips fenced examples, four-space code blocks and inline code. Check deeply nested project lists by hand.
 
@@ -592,6 +592,10 @@ for src in sorted(roadmaps.glob("*.md")):
     if src == registry:
         continue
     fields = note_fields.get(src, {})
+    if src in initiatives and "initiative" not in fields and not any(
+            line.strip() == "## Work" for _, line in note_lines.get(src, [])):
+        print(f"{src}: verify legacy roadmap format and grant against the approved inventory", file=sys.stderr)
+        continue
     if src not in initiatives or fields.get("initiative") != initiatives[src]:
         errors.append(f"{src}: expected matching initiative registration")
     state = fields.get("status")
@@ -645,7 +649,8 @@ for src, lines in note_lines.items():
             assignment = lines[i+1][1] if i+1 < len(lines) else ""
             match = re.fullmatch(r"\*\*Assignment\*\* +(" + work_id + r") *", assignment)
             if not match:
-                if assignment.lstrip().startswith("**Assignment**"):
+                if (assignment.lstrip().startswith("**Assignment**")
+                        and not re.search(r"\*\*Assignment\*\* +[—–:-] +\S", assignment)):
                     errors.append(f"{src}:{number}: expected assignment ID after checkpoint heading")
                 else:
                     print(f"{src}:{number}: reconcile legacy checkpoint separately", file=sys.stderr)
@@ -690,6 +695,11 @@ for src, changes in successors.items():
         parties = authorities[target]
         owner = authorities[src][key]
         adopter = parties.get(key, parties.get(""))
+        if "" in parties and list(changes.values()).count(target) > 1:
+            errors.append(f"{location}: name all transferred clauses in {target.name}")
+        if not key and parties and "" not in parties:
+            # A whole-record successor can acquire named scopes later.
+            adopter = "user" if set(parties.values()) == {"user"} else "coordinator"
         if owner == "unknown":
             continue  # Coverage and grants are pending the legacy comparison.
         if adopter in {None, "unknown"}:
@@ -728,8 +738,11 @@ def current_grant(target, fragment):
     return parties.get(fragment) == "user" and fragment not in successors[target]
 
 def replacement(target, raw):
+    fragment = unquote(urlsplit(raw.strip("<>")).fragment)
     if target in invalid_replacements:
-        return False
+        # A separate, named decision clause survives registration of a mixed-use page.
+        return (fragment in authorities.get(target, {}) and bool(fragment)
+                and current_grant(target, fragment))
     if target in rules:
         return rules[target][0].get("status") == "active"
     if target.parent == repo:
@@ -738,7 +751,7 @@ def replacement(target, raw):
         return False
     path = target.relative_to(vault)
     if path.parts[0] == "decisions":
-        return current_grant(target, unquote(urlsplit(raw.strip("<>")).fragment))
+        return current_grant(target, fragment)
     return path.parts[0] not in {"templates", "archive", "roadmaps", "features", "bugs"}
 
 for src, (fields, lines) in rules.items():

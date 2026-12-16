@@ -471,6 +471,14 @@ def exercise_roadmaps(vault, rule, check, probe):
     draft = (vault / "templates/roadmap.md").read_text()
     page.write_text(draft)
     check("new draft and registered existing owners")
+    legacy = vault / "roadmaps/team.md"
+    legacy.write_text("---\nstatus: on-hold\n---\n# Team\n## Local milestones\n")
+    registered = registry.read_text()
+    registry.write_text(registered.replace(rows, rows + "| R4 | [Team](team.md) | Local milestones |\n"))
+    check("existing nonstandard roadmap inside registry directory", warning="legacy roadmap")
+    legacy.unlink()
+    registry.write_text(registered)
+    probe(page, draft.replace("initiative: R1\n", ""), "matching initiative registration")
     probe(registry, saved, "expected matching initiative registration")
     for old_value, duplicate in (("| R2 |", "| R1 |"), ("../topics/migration.md", "imports.md")):
         probe(registry, registry.read_text().replace(old_value, duplicate), "duplicate initiative")
@@ -503,6 +511,9 @@ def exercise_roadmaps(vault, rule, check, probe):
     plan.unlink()
     architecture.write_text(architecture.read_text() + "\n## Resume here\nKeep this older checkpoint.\n")
     check("pre-existing stage checkpoint", warning="legacy")
+    architecture.write_text(old + "\n## Resume here\n**Assignment** — T17, implementation coordinator\n")
+    check("existing prose assignment", warning="legacy checkpoint")
+    probe(architecture, old + "\n## Resume here\n**Assignment** T1 T2\n", "expected assignment ID")
     architecture.write_text(old)
     checkpoint = "## Resume here\n\n**Assignment** T17\n"
     checklist = "- [ ] B2 Check pilot\n  - [x] S1 Offline\n  - [ ] S2 Live\n"
@@ -576,6 +587,21 @@ def exercise_adoptions(records, rule, decision, check, probe):
         probe(last, decision().replace('"accepted"', '"proposed"'), "proposed successor")
         probe(last, adopted("user", decision(first)), "cycle")
         probe(last, decision(), "no adopted successor")
+    probe(first, mixed("b", full=True).replace(middle.name, last.name), "name all transferred clauses")
+    # A single successor may explicitly take over both clauses.
+    first.write_text(mixed("b", full=True).replace(middle.name, last.name))
+    split = adopted("user").replace("tags:", "clauses: a b\ntags:").replace(
+        "## Decision", "## Decision\n### a\n**Authority** user | G2\n**Successor** current\n"
+        "### b\n**Authority** user | G2\n**Successor** current")
+    last.write_text(split)
+    check("both clauses identifiable in one successor")
+    first.write_text(adopted("user", decision(middle)))
+    middle.write_text(split.replace('"accepted"', '"replaced in part"').replace(
+        "tags:", f"replaced_by: {last.name}\nreplaced_part: a\ntags:").replace(
+        "**Successor** current", f"**Successor** [Changed]({last.name})", 1))
+    check("an earlier whole link survives a later partial split")
+    probe(middle, middle.read_text().replace("adopted_by: user", "adopted_by: mixed").replace(
+        "**Authority** user", "**Authority** coordinator", 1), "coordinator cannot replace")
     for path, content in originals.items():
         path.write_text(content)
 
@@ -799,6 +825,23 @@ def exercise(root, kind):
     check("current replacement")
     exercise_roadmaps(vault, rule, check, probe)
     original_decision = last.read_text()
+    # A registered page may own a user-approved clause as well as a task.
+    registry = vault / "roadmaps/_overview.md"
+    saved_registry = registry.read_text()
+    row = f"| R4 | [Access](../decisions/{last.name}) | Access transition |"
+    registry.write_text(saved_registry.replace("|---|---|---|", "|---|---|---|\n" + row))
+    named = original_decision.replace("tags:", "adopted_by: user\nauthority_ref: G2\nclauses: access\ntags:")
+    named = named.replace("## Decision", "## Decision\n### access\n**Authority** user | G2\n**Successor** current")
+    last.write_text(named)
+    old_rule = rule.read_text()
+    uri = f"../decisions/{last.name}"
+    for suffix in ("", "#progress"):
+        probe(rule, old_rule.replace("../how-to/local.md", uri + suffix), "link the replacement guidance")
+    rule.write_text(old_rule.replace("../how-to/local.md", uri + "#access"))
+    check("explicit grant on mixed-use decision", warning="mixed-use page")
+    probe(last, named.replace("user", "coordinator"), "link the replacement guidance")
+    rule.write_text(old_rule)
+    registry.write_text(saved_registry)
     last.write_text(original_decision.replace("tags:", "adopted_by: coordinator\nauthority_ref: grant-23\ntags:"))
     probe(rule, rule.read_text().replace("../how-to/local.md", f"../decisions/{last.name}"),
           "link the replacement guidance")
