@@ -476,6 +476,8 @@ def exercise_roadmaps(vault, rule, check, probe):
     registered = registry.read_text()
     registry.write_text(registered.replace(rows, rows + "| R4 | [Team](team.md) | Local milestones |\n"))
     check("existing nonstandard roadmap inside registry directory", warning="legacy roadmap")
+    legacy.write_text(legacy.read_text() + "\n## Work\n- [ ] Legacy task\n")
+    check("local work checklist without the table", warning="legacy roadmap")
     legacy.unlink()
     registry.write_text(registered)
     probe(page, draft.replace("initiative: R1\n", ""), "matching initiative registration")
@@ -511,8 +513,10 @@ def exercise_roadmaps(vault, rule, check, probe):
     plan.unlink()
     architecture.write_text(architecture.read_text() + "\n## Resume here\nKeep this older checkpoint.\n")
     check("pre-existing stage checkpoint", warning="legacy")
-    architecture.write_text(old + "\n## Resume here\n**Assignment** — T17, implementation coordinator\n")
-    check("existing prose assignment", warning="legacy checkpoint")
+    for label in (" — T17, implementation coordinator", ": T17, implementation coordinator",
+                  " T17 — implementation coordinator"):
+        architecture.write_text(old + "\n## Resume here\n**Assignment**" + label + "\n")
+        check("existing prose assignment", warning="legacy checkpoint")
     probe(architecture, old + "\n## Resume here\n**Assignment** T1 T2\n", "expected assignment ID")
     architecture.write_text(old)
     checkpoint = "## Resume here\n\n**Assignment** T17\n"
@@ -595,6 +599,31 @@ def exercise_adoptions(records, rule, decision, check, probe):
         "### b\n**Authority** user | G2\n**Successor** current")
     last.write_text(split)
     check("both clauses identifiable in one successor")
+    # Two distinct scopes can converge after separate transfers.
+    for prior, key in ((first, "a"), (middle, "b")):
+        marker = f"### {key}\n**Authority** user | G2\n**Successor** "
+        prior.write_text(split.replace('"accepted"', '"replaced in part"').replace(
+            "tags:", f"replaced_by: {last.name}\nreplaced_part: {key}\ntags:").replace(
+            marker + "current", marker + f"[Changed]({last.name})"))
+    check("converging transfers name both successor clauses")
+    probe(last, adopted("user"), "name all transferred clauses")
+    registry = rule.parents[1] / "roadmaps/_overview.md"
+    saved = registry.read_text()
+    row = f"| R4 | [Access](../decisions/{last.name}) | Access transition |"
+    registry.write_text(saved.replace("|---|---|---|", "|---|---|---|\n" + row))
+    rule.write_text(active.replace(reference, "decisions/" + last.name + "#b"))
+    check("current named mixed-use source", warning="mixed-use page")
+    rule.write_text(active.replace(reference, "decisions/" + last.name + "#progress"))
+    first.write_text(adopted("user"))
+    middle.write_text(adopted("user"))
+    probe(last, adopted("user"), "expected dated user approval")
+    rule.write_text(active.replace(reference, "decisions/" + last.name))
+    probe(last, adopted("user"), "expected dated user approval")
+    last.write_text(decision())
+    check("existing unscoped legacy source", warning="legacy inventory")
+    last.write_text(split)
+    rule.write_text(active.replace("source: " + reference, "source: user 2026-01-01"))
+    registry.write_text(saved)
     first.write_text(adopted("user", decision(middle)))
     middle.write_text(split.replace('"accepted"', '"replaced in part"').replace(
         "tags:", f"replaced_by: {last.name}\nreplaced_part: a\ntags:").replace(
