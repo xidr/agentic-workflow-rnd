@@ -16,6 +16,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | When should a Foundry coordinator reread instructions and recover the assignment? | [Six accepted choices](2026-12-16-foundry-context-refresh.md#accepted-choices) · [Proposed procedure](2026-12-16-foundry-context-refresh.md#proposed-hard-rule) |
 | How could either Foundry coordinator resolve a design question during a build? | [Proposed coordination and delegation](2026-12-16-foundry-coordination.md) |
 | When can a Foundry initiative advance or retire a task plan? | [Proposed roadmap and plan lifecycle](2026-12-16-foundry-roadmaps-and-plans.md) |
+| When can a Foundry coordinator install a pilot or confirm delivery? | [Proposed verification and delivery procedure](2026-12-16-foundry-verification-and-delivery.md) |
 | How do Foundry planners and architects delegate work? | [Native Codex subagents](2026-12-14-foundry-native-agents.md) replace the [Foundry CLI](2026-12-12-foundry-cli-workflows.md). |
 | Who can request an original Foundry design proposal? | [Current designer restriction](2026-12-15-foundry-architecture-designer.md) · [Accepted change for both coordinators](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) |
 | When does a Foundry question require a handoff? | [Current chat procedure](2026-12-13-architect-chat.md) · [Accepted change for in-scope decisions](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) |
