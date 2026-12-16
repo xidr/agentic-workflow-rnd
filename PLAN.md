@@ -9,7 +9,7 @@
 - **Owner and authority** — The user launched DI-02 on 2026-12-16 in Persistent mode, confirmed the previous planner’s release, completed reviews and absence of open operations or effects, and appointed this chat sole successor on `codex/delegation-execution`. The [design limits](#design-boundaries) apply through reviewed local closure. No earlier trial or operating grant carries forward.
 - **Receipt and sources** — Start at reviewed `5ba2fbfb57058eb630907c4252f686f03eee3e80` after DI-01 closure at `ea5a068`. Reconciled the assigned linked root and IDE link, branch, history, clean index and working tree, Git operations and current delegates with the user’s receipt. Local policy at `main` (`fd7da6f`) matches this checkout. Use template and rules at `e040df5` and [DI-01 findings](knowledge/decisions/2026-12-16-delegation-findings.md#di-01-assessment) at `394ad03`. This handover supplies no runtime qualification.
 - **Output** — The [proposed design](knowledge/decisions/2026-12-16-persistent-mode-design.md) was absent at intake. Only that record, its [index entry](knowledge/decisions/INDEX.md) and this plan may change locally.
-- **Position** — P1 closed at reviewed `5683904`. No open attempt or effect. P2 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P3. Stop after [reviewed closure](#handover-for-di-02).
+- **Position** — P2 closed at reviewed `2391bf5`. No open attempt or effect. P3 drafted. Verify and commit it locally, then obtain fresh Difficult review and resolve findings before P4. Stop after [reviewed closure](#handover-for-di-02).
 
 ## Goals and completion criteria
 
@@ -60,11 +60,11 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 
 ### Phase 2. Delegation and supervision
 
-- [ ] P2 Recommend a writer and reader model with an explicit safe fallback for each unsupported operation.
-  - [ ] P2.1 Compare the current fresh builder, direct work where allowed, a future builder that only proposes a patch for the coordinator to apply and stronger enforcement. Evaluate native, CLI, hybrid and service options from existing evidence only. For each, follow a queued write after withdrawal reaches only the coordinator. Who learns of it, how recently and what can still happen between the check and the effect?
-  - [ ] P2.2 Cover reads, disclosure and writes separately. Compare bounded, serial, parallel and withheld assignments. Show what prevents, detects or misses a restricted fetch or return. Include an optional reader that never returns, the resulting write pause, its release evidence and the cost of waiting.
-  - [ ] P2.3 Trace intent, admission, actual start, cancellation, lost reply, late or partial effects, verification, correction and release. Separate claims from checked facts. Specify trusted sources, minimal safe references, retention, access and recovery if a source is absent. Hold uncertain attempts before retry or replacement.
-  - [ ] P2.4 Distinguish rules enforceable by the coordinator, cooperation required from a delegate and controls requiring external enforcement. Identify when to withhold dispatch entirely. Keep proposed writer changes and unavailable controls outside current authority.
+- [x] P2 Recommend a writer and reader model with an explicit safe fallback for each unsupported operation.
+  - [x] P2.1 Compare the current fresh builder, direct work where allowed, a future builder that only proposes a patch for the coordinator to apply and stronger enforcement. Evaluate native, CLI, hybrid and service options from existing evidence only. For each, follow a queued write after withdrawal reaches only the coordinator. Who learns of it, how recently and what can still happen between the check and the effect?
+  - [x] P2.2 Cover reads, disclosure and writes separately. Compare bounded, serial, parallel and withheld assignments. Show what prevents, detects or misses a restricted fetch or return. Include an optional reader that never returns, the resulting write pause, its release evidence and the cost of waiting.
+  - [x] P2.3 Trace intent, admission, actual start, cancellation, lost reply, late or partial effects, verification, correction and release. Separate claims from checked facts. Specify trusted sources, minimal safe references, retention, access and recovery if a source is absent. Hold uncertain attempts before retry or replacement.
+  - [x] P2.4 Distinguish rules enforceable by the coordinator, cooperation required from a delegate and controls requiring external enforcement. Identify when to withhold dispatch entirely. Keep proposed writer changes and unavailable controls outside current authority.
 
 ### Phase 3. Separate chats and their subagents
 
@@ -111,6 +111,8 @@ Work in dependency order. Use P1 for the common rules, P2 for all delegated work
 **P1 review.** From `knowledge/INDEX.md`, checked the decision route, current rules and the H1–H3 walkthrough. Offline checks confirmed the three-file scope, source pins, decision structure, links and fragments, 89 plan IDs and unchanged DI-01 history. Q1 reviewed `5ba2fbf → 7d588da`. The checkout comparison matched. Q1 passed P1.1 and P1.3 but found that P1.2 omitted the conditional pilot decision. Added the installation-only exception and its release limits from `commit-and-test.md`.
 
 **P1 closed.** Rechecked the installation-only fork against the permitted pilot, unavailable migration authority and local stop. Q1b independently reviewed `7d588da → 5683904`, confirmed the fix and passed all three P1 decisions. Checkout comparison matched.
+
+**P2 closed.** Traced both roles through E1, queued E2, a cached return and an unaccounted optional reader. Compared attempts and release evidence with V1–V4 and V10. Q2 reviewed `5683904 → 2391bf5` and passed all four decisions. The checkout comparison matched. A current builder withdrawal route, complete discovery and enforced prevention remain unverified.
 
 ## Handover for DI-02
 

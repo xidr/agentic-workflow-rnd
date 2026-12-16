@@ -104,6 +104,42 @@ Keep safe references portable. Use only approved evidence channels with defined 
 
 The coordinator can withhold dispatch, its own writes, reliance and acceptance. A delegate must cooperate with its brief. [Complete discovery, exclusive succession and enforcement at effects](2026-12-16-delegation-findings.md#minimal-supervision-contract) need independent controls. No stronger operational guarantee follows from these instructions.
 
+### P3. When a second owner helps
+
+**Keep the feature with one coordinator.** Use another chat only for a user-requested or locally required consultation, or a separately assigned outcome. Exclusive succession replaces an owner. It adds no second decision maker. These are [design cases](2026-12-16-delegation-findings.md#v5-who-owns-a-second-conversation), with no chat operation authorized here.
+
+#### Compare the same work
+
+Suppose the task needs independent evidence for a sheet and a summary against one pinned data contract. Keep both traces, their inputs, reviewer tiers and the same final integration and review obligations fixed. Apply [P2](#p2-who-can-still-act-after-withdrawal) independently to **every** team and child.
+
+| Organization | Work, waiting and failure cost |
+|---|---|
+| One coordinator alone | Can answer an optional factual lookup without delegating the evidence. This cheaper path cannot meet the independent evidence requirement. |
+| One with two serial native readers | One intake and integration. Each pause ends before the next dispatch. Lets a first result refine or eliminate optional follow-up. Both required traces still count. |
+| One with two parallel native readers | Same questions, separate attempts, one shared pause. Saves at most the shorter trace before overhead. The slower or lost reader controls release. |
+| Two user-assigned coordinators with one reader each | A owns the feature and sheet trace, B an independently useful compatibility audit of the summary. Two intakes, two sets of admission, local review, recovery and release duties, an authorized handoff, then verification and integration by A. A disagreement about zero precedence reopens the contract. Neither summary overrides the other. |
+
+A narrow single question has no second trace to overlap. A substantial reusable audit with separate ownership or genuinely independent capacity could justify B. One coordinator may already have both slots. Separate checkouts do not isolate shared Git refs, generated paths, caches, quotas, ports, worlds, installations or cleanup. Resolve aliases, verify exclusive use and serialize conflicts. One team’s local release does not release a shared target.
+
+**Compare through both owners’ reconciliation**, including user relays and routine prompts separately, queue time, repeated intake and reads, integration, review, corrections, failed work, cancellations and cleanup. Record first useful answer separately. Sum unique usage for both roots and all descendants without counting aggregate and child totals twice. Missing counters stay unknown. Require correct decisions, no missed obligations or prohibited effects, and eligible progress before comparing repeated matched elapsed time and total cost. No such [whole-team advantage](2026-12-16-delegation-findings.md#v6-what-does-a-second-team-buy) is measured. Absent separate responsibility, prefer a split only for repeatable net benefit within an agreed budget and explicit assignment. Cost cannot waive required consultation.
+
+#### What may cross the boundary
+
+| Relationship | Who initiates, acts and stops | What the recipient can accept |
+|---|---|---|
+| Advice | An owner can request a permitted native trace or consider authorized advice. The source stops at its brief. | Reproduce the fact against permitted primary evidence and preserve contrary evidence. This clears no required process. |
+| Consultation | Either owner can identify the need. For the [separate question](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/run-the-architect.md#architect-prompt), the Orchestrator gives the user the mandate, issue, pins, callers and limits. The user engages the Architect and relays the [answer](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/resolve-a-planner-architecture-question.md#return-message) back, including changes to authority. | Verify both legs, assumptions, decision status, scope, evidence, open checks and pending wording. The consultation can finish at advice. The Orchestrator retains feature plan, checkout, implementation and [recheck](../../templates/foundry/generalized/knowledge%20base/how-to/architecture/run-the-architect.md#resume-planning), including required challenge and committed contract. |
+| Separate obligation | The user specifies each owner, outcome, authority, permitted exchange, resources and stop. Each owner alone directs, stops and reconciles its children, writes only within its mandate and gets its own required reviews. | Require independent coverage below for any relied-on duty. A may hold integration and do independent inventory. Only B or its verified successor can resolve B’s missing attempt. |
+| Succession | Transfer only through trusted release and exclusive assignment, or verified exclusion of competitors, returning owners and old queued actions. The prior owner stays stopped. | One authorized successor recovers all runs, limits, effects and work before advancing. A timeout, archive, visible chat or transferred roadmap row establishes none of this. |
+
+Neither coordinator creates or directs the other. Check explicit user direction and permission for the specific channel, content and recipient of any exchange between chats. Keep mandatory relays through the user even where a tool can send directly. No implicit observation, forwarding, follow-up or chat management. Recheck before sending, queued release, receipt and use. If contact fails, grants conflict or a withdrawal cannot reach the other owner, hold affected transfers and dependencies, seek authorized cancellation and reconcile potential disclosures. Continue only disjoint permitted work. If both owners disappear recover each assignment separately before releasing shared claims.
+
+#### The missing failed child
+
+At H, B returns a signed pass. In an indistinguishable history a second reader failed later at H. A signature authenticates the subset. A new local pass cannot erase that finding or prove B completed its review.
+
+A derives the expected duties from the mandate, callers, dependencies and criteria. For a required duty, match them to a permitted source **independent of B’s selection**, covering every relevant admission path, owner, run, child, rerun, cancellation, withdrawal and late effect through use. A narrowly scoped query could return coverage bounds and a current position, attempt and target references, verdicts and unresolved effects. Check identity, independence, tested inputs, actual targets and superseding results. An unobserved launch path or stale cutoff defeats completeness. No [qualifying source](2026-12-16-delegation-findings.md#v7-what-can-the-receiver-rely-on) is established. Hold reliance, without requesting private histories. Once B resolves the failure with appropriate fresh review, A must recheck the complete account and its own dependencies. Where this proof cannot cross, keep the duty with one owner from the start when permitted.
+
 ## Alternatives considered
 
 **Require approval at each batch.** On H1 this would give a user another chance to catch a changed goal, at the price of an extra wait on every unchanged run. It still misses a revoked grant or failed prerequisite *inside* H2. Blindly following checked steps avoids that wait and misses the same failures. Keep the existing per-transition checks and explicit user gates. Reconsider a narrower extra checkpoint if a material choice repeatedly escapes them. A missing authority source already blocks reliance.
