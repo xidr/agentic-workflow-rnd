@@ -61,6 +61,8 @@ The design transfers more technical judgment to one coordinator. It adds record 
 
 ### Two coordinators, one assignment owner
 
+The [coordination proposal](2026-12-16-foundry-coordination.md#choices-for-discussion) details [delegation](2026-12-16-foundry-coordination.md#choose-the-assignment), [mid-build discoveries](2026-12-16-foundry-coordination.md#resolve-a-contract-gap) and [interrupted assignments](2026-12-16-foundry-coordination.md#account-for-every-delegate).
+
 **Architect** leads an intentional architecture assignment. It investigates existing systems, audits workflows, designs refactors, proposes principles, documents contracts and coordinates independent challenge. A documentation grant permits the agreed notes. It confers no runtime implementation authority.
 
 **Orchestrator** is the proposed name for the Planner. It owns requirements, implementation, in-scope architectural decisions, evidence, documentation and authorized delivery. It can resolve an architectural discovery without starting an Architect chat. Both coordinators may plan and maintain roadmaps. A direct inquiry remains read-only. An ambiguous request stays at investigation until the requested outcome is clear.
