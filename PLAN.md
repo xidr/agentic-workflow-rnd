@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — On 2026-12-16 the user requested preparation before personally starting Persistent mode. Save this plan, define goals and rehearse the existing workflow offline. Stop after P0. The proposed investigation and this file grant no additional access.
-- **Current position** — P0.1–P0.3 passed. See the [preparation rehearsal](#preparation-rehearsal). P0.4 awaits review of the trial boundary. The investigation has not started.
-- **Next** — Verify and independently review this plan, then wait for the user to start the investigation. The first proposed step is I1.1.
+- **Current position** — P0 complete. See the [preparation rehearsal](#preparation-rehearsal). Fresh Difficult review covered `3850787` and the clarification in `2d104b8`. No preparation findings remain open. The planned Persistent run has not started.
+- **Next** — Stop here until the user [starts the investigation](#how-to-start-the-later-run). After recovery, begin with I1.1. No investigation step is checked off by the rehearsal.
 
 ## What success means
 
@@ -27,11 +27,11 @@ The investigation ends with an evidence table, decisions D1–D4, separate deleg
 
 ## Prepare before launch
 
-- [ ] P0 Prepare the handover and rehearse the Foundry workflow.
+- [x] P0 Prepare the handover and rehearse the Foundry workflow.
   - [x] P0.1 Save the plan, success criteria, boundaries and a single recovery checkpoint.
   - [x] P0.2 Verify the committed template layouts, roles, navigation and plan structure.
   - [x] P0.3 Compare independent, read-only decisions from both installed coordinator routes with expectations withheld from the readers. Preserve observations and gaps.
-  - [ ] P0.4 Verify the plan diff, commit locally, obtain fresh Difficult review, resolve findings and confirm the next action.
+  - [x] P0.4 Verify the plan diff, commit locally, obtain fresh Difficult review, resolve findings and confirm the next action.
 
 ## How to start the later run
 
