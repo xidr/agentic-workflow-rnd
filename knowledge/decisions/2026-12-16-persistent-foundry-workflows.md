@@ -118,6 +118,8 @@ Recheck limits on return and before using results. Apply withdrawals immediately
 
 ### Where state lives
 
+The [roadmap and plan proposal](2026-12-16-foundry-roadmaps-and-plans.md#choices-for-discussion) describes [phase progression](2026-12-16-foundry-roadmaps-and-plans.md#choose-the-next-action), [branch reconciliation](2026-12-16-foundry-roadmaps-and-plans.md#reconcile-work-across-branches) and [plan retirement](2026-12-16-foundry-roadmaps-and-plans.md#retire-a-plan-without-losing-work).
+
 The [six accepted execution state choices](2026-12-16-foundry-execution-state.md#accepted-choices) refine the durable records default. The [working record](2026-12-16-foundry-execution-state.md#what-the-coordinator-records) and [interrupted review](2026-12-16-foundry-execution-state.md#example-after-a-mid-batch-interruption) illustrate the proposed implementation.
 
 Keep one owner for each fact. Use stable initiative, phase, batch and step identifiers across renames and reordering. A short “Resume here” section in the active plan or working stage gives the current owner, last reconciled state, open obligations and next eligible action with links. The roadmap points to the bounded record by task and branch while it exists. Avoid permanent links to a file that disappears at delivery.
