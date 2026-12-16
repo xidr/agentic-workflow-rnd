@@ -1,7 +1,7 @@
 ---
 title: Writing and reading knowledge-base notes
 created: 2026-11-11
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [procedure, knowledge-base, process]
 status: draft
 source: Foundry generalized template, AGENTS.md knowledge base rules and note templates at the installed revision
@@ -31,6 +31,7 @@ knowledge base/
 ├── how-to/           # procedures someone will repeat
 ├── reference/        # lookup material: paths, ids, specs, conventions, rule extracts
 ├── decisions/        # YYYY-MM-DD-short-title.md, preserve the reasoning
+├── roadmaps/         # initiative records and registry in _overview.md
 ├── features/         # requests, agreed behavior and results
 ├── bugs/             # open bug reports: <short-title>.md
 │   └── fixed/        # fixed, wontfix and outdated reports; not indexed, found by search
@@ -52,25 +53,61 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 - Update the existing note that owns the subject. Follow the specific lifecycle for [decisions](#decision-records), [principles](../principles/_overview.md#adopt-or-revise-a-principle) and [feature and bug records](#when-to-write-what).
 - **Example.** Record a shared interface in [Component boundaries](../architecture/component-boundaries.md), its rationale in the decision record and a test outcome in the feature record. Link the records so each fact has one owner.
 - Keep every note, including retired records. Never delete one. Use `outdated` where the note type supports it and link the replacement when available. Move a retired area to `archive/<area>/`.
-- **Decisions are replaced by a new record.** Preserve the original reasoning. Change the earlier record’s frontmatter when a later decision replaces it. Fixing a typo or a broken link is fine. Link the successor from the index and describe the scope of any partial replacement.
+- **Decisions are replaced by a new record.** Preserve the original reasoning. Update the earlier record’s [replacement history](#follow-replacements-by-clause) when a later decision replaces it. Fixing a typo or a broken link is fine. Link the successor from the index and describe the scope of any partial replacement.
 - Installed files may be served to clients. Summarize requests and decisions by role, date and channel. Exclude secrets (including passwords, keys and tokens), personal and account identifiers, private quotes and material the project lacks permission to distribute. Follow the [live evidence precautions](run-live-foundry-checks/run-live-foundry-checks.md#if-it-goes-wrong) for captures and traces.
 - **Ask before** large restructures (moving or renaming many files).
 
 ### Decision records
 
-Use [the decision template](../templates/decision.md) for choices evidenced in discussion, code, docs or git history. Keep the date and status in YAML frontmatter with `title` and `tags`. Write `Context`, `Decision`, `Alternatives` and `Consequences` as headings. Record what the evidence supports and mark missing evidence `TODO: unknown`.
+Use [the decision template](../templates/decision.md). Keep `title`, `date`, `status` and `tags` in frontmatter and the four headings in order. Start as `proposed` with blank adoption fields. Keep unresolved details explicit.
 
-- Use `proposed` while the choice is open. Mark it `accepted` only when adoption is evidenced. In Decision, state what the evidence establishes, when, the applicable scope and any exceptions. Adoption alone says nothing about delivery.
-- Only an adopted successor can replace a decision. Trace later replacements to the current choice. Never point back to the same decision or form a cycle.
-- For a full replacement, set `status: replaced` and `replaced_by: "YYYY-MM-DD-new-record.md"`. The value is the file path relative to the earlier decision.
-- For a partial replacement, set `status: replaced in part` and add `replaced_by` and `replaced_part`. Describe what changed and what still applies. Check that principles citing the earlier decision rely only on its surviving scope.
-- In the index, link the replacement, say what changed for a partial replacement and mark fully replaced records for historical reading.
+1. Establish [who can decide](coordinate-an-assignment.md#who-can-decide). Follow the [design and independent challenge steps](coordinate-an-assignment.md#resolve-a-contract-gap) for a contract gap. Keep protected edits subject to [user approval](../../AGENTS.md#knowledge-base).
+2. Mark an evidenced adoption `accepted`. Set `adopted_by` to `user`, `coordinator` for a delegated technical choice, or `mixed` for both. In `authority_ref`, give a safe reference to the dated approval or mandate. Under Decision identify the reviewed revision, covered clauses, callers, exclusions, exceptions, rationale, review evidence and who may replace each part. Separate decisions where scopes can change independently.
+3. Link the owning contract and register the decision in the [index](../INDEX.md). [Verify the committed route](coordinate-an-assignment.md#verify-the-committed-record) and compare the exact terms with the evidence. A technical adoption can settle the design within a mandate. It grants no permissions, waives no review and supplies no evidence of delivery.
+
+#### Follow replacements by clause
+
+Preserve the original reasoning. Use only adopted successors. Never create cycles or assign overlapping scopes to different successors. For a single full replacement set `status: replaced` and `replaced_by: YYYY-MM-DD-new-record.md` relative to the original. For a partial replacement use `status: replaced in part`, set `replaced_by` to the first successor and describe the first change in `replaced_part`.
+
+For mixed authority or partial changes, list every scope once in frontmatter, for example `clauses: storage access`. Use stable lowercase identifiers starting with a letter, with digits and hyphens allowed. Reserve level-three headings under Decision for these IDs. Under Decision give each its own heading, authority and outcome on separate lines. For example, after replacing storage alone, keep these fields in the original frontmatter and both clauses under Decision.
+
+```yaml
+status: replaced in part
+adopted_by: mixed
+authority_ref: task 17 and approval 42
+clauses: storage access
+replaced_by: 2026-12-16-storage.md
+replaced_part: Storage format under task 17.
+```
+
+```markdown
+### storage
+
+Store the ID on the item.
+
+**Authority** coordinator | task 17, design grant
+
+**Successor** [Change storage](2026-12-16-storage.md)
+
+### access
+
+Only owners may read the ID.
+
+**Authority** user | approval 42
+
+**Successor** current
+```
+
+- Keep the scope and terms under each heading. Replace `current` with one link to the successor filename when that clause changes. Use the same ID in a successor covering multiple clauses. A single-scope successor covers the linked clause. Trace every branch, including intermediate records. Check for overlapping wording even when the IDs differ. A user clause requires a fresh user grant for its replacement.
+- Keep the first `replaced_by` and its meaning through later changes. Mark the original `replaced` only when every clause has a successor. Retain the first `replaced_part` description for history. Link each successor from the index and identify changed and surviving terms there. Give readers following only the first link an explicit handover before relying on the result.
+- Preserve legacy formats and known obligations. Before extending an old record, verify its scope and authority against the approved inventory. Add a mapping only with evidence, retaining the existing link and history. Hold disputed changes until resolved.
 
 ### When to write what
 
 - **Principle.** Follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) and the [principle template](../templates/principle.md). New project rules start as drafts. Reserve `source: template` for the [unchanged defaults](../principles/_overview.md#inherited-defaults). Give each rule one file with a brief rationale, scope, observable checks and references. Link to it from workflows and architecture notes wherever it governs a step. Keep procedural steps, implementation evidence and dated reasoning in their owning notes.
 - **Gotcha.** For a recurring trap, [record a gotcha](#record-a-gotcha) where affected readers will find it.
 - **Decision:** you chose between real alternatives → `decisions/` from [the decision template](../templates/decision.md).
+- **Roadmap.** [Choose and maintain an initiative record](manage-a-roadmap.md). Register the existing owner in the [roadmap overview](../roadmaps/_overview.md) or start from the [roadmap template](../templates/roadmap.md). Keep progress separate from approvals and contracts.
 - **Feature.** Use the [feature template](../templates/feature.md) for a substantial request. Capture the agreement and observable acceptance criteria before describing the implementation. Follow [feature and bug evidence](#feature-and-bug-evidence).
 - **Bug.** When edits are authorized, start a [bug report](../templates/bug.md) at the first symptom. Register it in the [index](../INDEX.md) under Open bugs or the local reports section while `open` or `investigating`. Follow [verification and resolution](#feature-and-bug-evidence).
 - **How-to.** For a repeated task where order, decisions or recovery matter, follow [writing a procedure](#write-a-procedure).
@@ -116,13 +153,15 @@ Keep lasting results in the record before removing `PLAN.md`. Cite the tested re
 
 TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
-Run this check from the project root with Python 3. A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history and principle registration. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
+Review this code before running it from the project root with Python 3. A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history, principle registration and roadmap structure. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
 
 The checker reads single-line Markdown links with plain or angle-bracketed destinations and optional titles. After moving a report, check both the links to it and the relative links inside it. In decision fields, unquoted `null` and `~` count as missing values. Confirm the surviving scope of a partial replacement with the owner.
 
-For a retired principle, put only links to current local guidance on each `**Replacement**` line. The checker examines every successor. Draft notes and advisory gotchas cannot carry the obligation. Ordinary references to drafts are fine. Put examples on a separate line. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review renamed warnings by hand. Confirm approval and coverage for every replacement, including a legacy procedure without a status.
+Treat each **unknown provenance** or **legacy** notice as pending comparison. Check local plans, checkpoint formats, IDs and dependencies under their own conventions. Reconcile all resume routes before continuing. This check has no approved baseline. Compare the records, registrations, sources, inherited hashes and checker itself with the prior approved revision. Identify additions, edits, removals and reclassifications regardless of dates. Require adoption fields on new adoptions. Unchanged legacy decisions can document existing obligations. For any new protected action, independently verify user approval for the exact wording, exceptions and surviving clauses against the trusted source and current restrictions. Hold disputed work.
 
-The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. Follow changed section links from the installed entry point to check their headings. The checker skips fragments, fenced examples, four-space code blocks and inline code. Check deeply nested project lists by hand.
+For a retired principle, put only links to current local guidance on each `**Replacement**` line. The checker examines every successor. Drafts, advisory gotchas, roadmaps and task records cannot carry the obligation. Check the registry, local aliases and mixed-use notes manually. Preserve independently approved clauses and cite their own authority. Registration neither withdraws them nor gives progress updates any authority. Ordinary references to drafts are fine. Put examples on a separate line. The checker recognizes `gotchas.md` at the knowledge root and in `topics/system/` and `topics/module/`. Review renamed warnings by hand. Confirm approval and coverage for every replacement, including a legacy procedure without a status.
+
+The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. Follow changed section links from the installed entry point to check their headings. Except for clause IDs in protected citations, check fragments by hand. The checker skips fenced examples, four-space code blocks and inline code. Check deeply nested project lists by hand.
 
 ```bash
 python3 - <<'CHECK'
@@ -130,13 +169,14 @@ from datetime import date
 from hashlib import sha256
 from pathlib import Path
 import re
+import sys
 from urllib.parse import unquote, urlsplit
 
 vault = Path("knowledge base").resolve()
 repo = vault.parent
 notes = set(vault.rglob("*.md"))
 entry_files = ("AGENTS.md", "CODEX.md", "CODEX_PLANNER.md", "CODEX_ARCHITECT.md")
-templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md", "bug.md", "principle.md"}
+templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md", "bug.md", "principle.md", "roadmap.md"}
 decision_headings = ["Context", "Decision", "Alternatives", "Consequences"]
 principles = vault / "principles"
 catalog = principles / "_overview.md"
@@ -162,7 +202,10 @@ invalid_replacements = {
     vault / "topics/system/gotchas.md",
     vault / "topics/module/gotchas.md",
 }
+note_fields = {}
+note_lines = {}
 decisions = {}
+authorities = {}
 successors = {}
 bugs = {}
 open_statuses = {"open", "investigating"}
@@ -305,6 +348,74 @@ def note_links(line):
         navigable = bool(label.strip()) and (not image or len(escapes) % 2 == 1)
         yield link[0], raw, path if local else None, navigable
 
+def clause_history(src, fields, lines, first):
+    """Return original authorities and outgoing edges by clause. Empty ID means one scope."""
+    location = src.relative_to(repo)
+    status = fields.get("status", "")
+    party = fields.get("adopted_by", "")
+    reference = fields.get("authority_ref", "").strip()
+    ids = fields.get("clauses", "").split()
+    if status == "proposed":
+        if party or reference:
+            errors.append(f"{location}: proposed decision cannot claim adopted_by or authority_ref")
+        return {}, {}
+    if not {"adopted_by", "authority_ref", "clauses"}.intersection(fields):
+        print(f"{location}: unknown provenance, compare with the approved inventory", file=sys.stderr)
+        return {"": "unknown"}, {"": first} if first else {}
+    if party not in {"user", "coordinator", "mixed"} or not reference:
+        errors.append(f"{location}: expected adopted_by and authority_ref for adoption")
+    if not ids:
+        if party == "mixed" or status == "replaced in part" or "clauses" in fields:
+            errors.append(f"{location}: missing clause IDs")
+        if any(line.startswith(("**Authority**", "**Successor**")) for _, line in lines):
+            errors.append(f"{location}: clause history requires clause IDs")
+        return {"": party}, {"": first} if first else {}
+
+    # Every named scope needs exactly one authority and one current or replaced outcome.
+    owners, changes = {}, {}
+    sections = {}
+    clause = None
+    recording = False
+    for _, line in lines:
+        if line.startswith("## "):
+            recording = line == "## Decision"
+            clause = None
+        elif recording and line.startswith("### "):
+            clause = line[4:].strip()
+            if clause in sections:
+                errors.append(f"{location}: duplicate clause {clause}")
+            sections[clause] = []
+        elif line.startswith(("**Authority**", "**Successor**")):
+            if clause is None:
+                errors.append(f"{location}: unassigned clause history")
+            else:
+                sections[clause].append(line.strip())
+    if (set(ids) != sections.keys() or len(ids) != len(sections)
+            or not all(re.fullmatch(r"[a-z][a-z0-9-]*", key) for key in ids)):
+        errors.append(f"{location}: missing, duplicate or invalid clause IDs")
+    for key, entries in sections.items():
+        owner = re.fullmatch(r"\*\*Authority\*\* (user|coordinator) \| \S.*", entries[0]) if entries else None
+        if not owner or len(entries) != 2 or not entries[1].startswith("**Successor** "):
+            errors.append(f"{location}: expected one authority and successor per clause {key}")
+            continue
+        owners[key] = owner[1]
+        outcome = entries[1][len("**Successor** "):]
+        if outcome != "current":
+            link = inline_link.fullmatch(outcome)
+            if not link or link[1] or link[2] or not link[3].strip() or not re.fullmatch(r"[^/#?<>]+\.md", link[4]):
+                errors.append(f"{location}: invalid successor for clause {key}")
+            else:
+                changes[key] = src.parent / link[4]
+    expected = {"user", "coordinator"} if party == "mixed" else {party}
+    if set(owners.values()) != expected:
+        errors.append(f"{location}: clause authorities disagree with adopted_by")
+    if first and first not in changes.values():
+        errors.append(f"{location}: replaced_by must preserve the first clause successor")
+    state = "accepted" if not changes else "replaced" if len(changes) == len(ids) else "replaced in part"
+    if status != state:
+        errors.append(f"{location}: clause coverage requires status {state}")
+    return owners, changes
+
 for src in sorted(notes | {repo / name for name in entry_files}):
     document = body = src.read_text(encoding="utf-8")
     location = src.relative_to(repo)
@@ -331,6 +442,10 @@ for src in sorted(notes | {repo / name for name in entry_files}):
             errors.append(f"{location}: remove whitespace inside quoted bug status")
         bugs[src] = status
     lines = list(prose(body, first_line))
+    note_fields[src] = fields
+    note_lines[src] = lines
+    if src.parent == vault / "roadmaps" and src.name != "_overview.md" and len(metadata) != len(fields):
+        errors.append(f"{location}: duplicate roadmap field")
     if src.parent == vault / "templates" and src.name in templates and not any(line.strip() for _, line in lines):
         errors.append(f"{location}: empty note template")
     indexing = src == index or src.name == "_overview.md"
@@ -398,7 +513,7 @@ for src in sorted(notes | {repo / name for name in entry_files}):
                 errors.append(f"{location}: template source requires an unchanged default at its supplied path")
         rules[src] = fields, lines
         continue
-    decisions[src.relative_to(vault).as_posix()] = status
+    decisions[src] = status
     if len(metadata) != len(fields) or not all(fields.get(key, "").strip() for key in ("title", "date", "status", "tags")):
         errors.append(f"{location}: missing or duplicate decision fields")
     try:
@@ -411,39 +526,208 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     scope = fields.get("replaced_part", "").strip()
     if status not in {"proposed", "accepted", "replaced", "replaced in part"}:
         errors.append(f"{location}: invalid decision status {status}")
+    first = None
     if status.startswith("replaced"):
         target = (src.parent / replacement).resolve()
         if Path(replacement).is_absolute() or target not in notes or target.parent != src.parent:
             errors.append(f"{location}: invalid replaced_by path {replacement!r}")
         else:
-            successors[src] = target
+            first = target
     elif replacement:
         errors.append(f"{location}: replaced_by needs a replacement status")
-    if bool(scope) != (status == "replaced in part"):
+    branched = status == "replaced" and fields.get("clauses")
+    if not branched and bool(scope) != (status == "replaced in part"):
         errors.append(f"{location}: replaced_part must describe a partial replacement")
+    authorities[src], successors[src] = clause_history(src, fields, lines, first)
     headings = [line[3:] for _, line in lines if line.startswith("## ") and line[3:] in decision_headings]
     if headings != decision_headings:
         errors.append(f"{location}: expected {decision_headings}")
     if any(re.match(r"^(Date|Status):", line) for _, line in lines):
         errors.append(f"{location}: decision date and status belong in frontmatter")
 
+# Validate roadmap registrations and task records.
+roadmaps = vault / "roadmaps"
+registry = roadmaps / "_overview.md"
+work_id = r"[A-Za-z0-9][A-Za-z0-9._-]*"
+initiatives = {}
+
+def project_table(src, heading, header):
+    """Read the plain, one-line rows in the designated section only."""
+    active = found = columns = divider = False
+    for number, line in note_lines.get(src, []):
+        line = line.strip()
+        if line.startswith("## "):
+            active = line == "## " + heading
+            if active and found:
+                errors.append(f"{src}:{number}: duplicate {heading}")
+            found |= active
+        elif active and line.startswith("|"):
+            cells = [v.strip() for v in re.split(r"(?<!\\)\|", line)[1:-1]]
+            if not line.endswith("|") or len(cells) != len(header) or not all(cells):
+                errors.append(f"{src}:{number}: invalid {heading} row")
+            elif not columns and cells == header:
+                columns = True
+            elif columns and not divider and all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+                divider = True
+            elif divider:
+                yield number, cells
+            else:
+                errors.append(f"{src}:{number}: invalid {heading} table")
+    if not divider:
+        errors.append(f"{src}: missing {heading} table")
+
+for number, (key, link, _) in project_table(registry, "Initiatives", ["ID", "Initiative", "Purpose"]):
+    refs = [path for markup, _, path, visible in note_links(link) if markup == link and path and visible]
+    target = (roadmaps / refs[0]).resolve() if refs else None
+    if not re.fullmatch(work_id, key) or target not in notes or target == registry:
+        errors.append(f"{registry}:{number}: invalid initiative ID or link")
+    elif key in initiatives.values() or target in initiatives:
+        errors.append(f"{registry}:{number}: duplicate initiative ID or owner")
+    else:
+        initiatives[target] = key
+        invalid_replacements.add(target)
+
+# Registered owners elsewhere retain their own format, IDs and statuses.
+for src in sorted(roadmaps.glob("*.md")):
+    if src == registry:
+        continue
+    fields = note_fields.get(src, {})
+    if src not in initiatives or fields.get("initiative") != initiatives[src]:
+        errors.append(f"{src}: expected matching initiative registration")
+    state = fields.get("status")
+    if state not in {"draft", "active", "paused", "complete", "cancelled"}:
+        errors.append(f"{src}: invalid roadmap status")
+    needs, results = {}, {}
+    header = ["ID", "Work and check", "Requires", "Result", "Evidence"]
+    for number, (key, _, required, result, evidence) in project_table(src, "Work", header):
+        if not re.fullmatch(work_id, key) or key in needs:
+            errors.append(f"{src}:{number}: invalid or duplicate work ID {key}")
+        if result not in {"pending", "passed", "failed", "transferred"}:
+            errors.append(f"{src}:{number}: invalid work result")
+        if result != "pending" and evidence == "-":
+            errors.append(f"{src}:{number}: missing result evidence")
+        if state == "complete" and result not in {"passed", "transferred"}:
+            errors.append(f"{src}:{number}: incomplete work on complete roadmap")
+        needs[key] = set() if required == "-" else set(required.split())
+        results[key] = result
+    if not needs:
+        errors.append(f"{src}: missing work IDs")
+    for key, dependencies in needs.items():
+        for other in dependencies:
+            if other not in needs:
+                errors.append(f"{src}: {key} has missing prerequisite {other}")
+            elif results[key] == "passed" and results[other] != "passed":
+                errors.append(f"{src}: {key} passed with unmet prerequisite {other}")
+    # Repeatedly remove ready nodes. Only mandatory dependencies form edges.
+    while needs:
+        ready = {k for k, deps in needs.items() if not deps.intersection(needs)}
+        if not ready:
+            errors.append(f"{src}: required dependency cycle among {sorted(needs)}")
+            break
+        for key in ready:
+            del needs[key]
+
+plan = repo / "PLAN.md"
+if plan.is_symlink():
+    print("PLAN.md: review linked legacy plan separately", file=sys.stderr)
+elif plan.is_file():
+    try:
+        note_lines[plan] = list(prose(plan.read_text(encoding="utf-8"), 1))
+    except UnicodeError:
+        print("PLAN.md: review legacy encoding and checkpoints separately", file=sys.stderr)
+active_checkpoints = {}
+for src, lines in note_lines.items():
+    checkpoints = []
+    for i, (number, line) in enumerate(lines):
+        heading = re.fullmatch(r" {0,3}##[ \t]+(Resume here|Pending handover)(?:[ \t]+#+)?[ \t]*", line)
+        if heading:
+            invalid_replacements.add(src)
+            assignment = lines[i+1][1] if i+1 < len(lines) else ""
+            match = re.fullmatch(r"\*\*Assignment\*\* +(" + work_id + r") *", assignment)
+            if not match:
+                if assignment.lstrip().startswith("**Assignment**"):
+                    errors.append(f"{src}:{number}: expected assignment ID after checkpoint heading")
+                else:
+                    print(f"{src}:{number}: reconcile legacy checkpoint separately", file=sys.stderr)
+            else:
+                checkpoints.append(match[1])
+                if heading[1] == "Resume here":
+                    if match[1] in active_checkpoints:
+                        errors.append(f"{src}:{number}: duplicate resume checkpoint for {match[1]} "
+                                      f"also in {active_checkpoints[match[1]]}")
+                    active_checkpoints[match[1]] = src
+    if src == plan and len(checkpoints) > 1:
+        errors.append(f"{src}: duplicate resume checkpoint")
+    if src != plan:
+        continue
+    if not checkpoints:
+        print("PLAN.md: reconcile legacy plan and checkpoints separately", file=sys.stderr)
+        continue
+    ids = set()
+    batch_done = None
+    for number, line in lines:
+        item = re.match(r"^( *)- \[([ xX])\] +([^ ]+)", line)
+        if not item:
+            continue
+        indent, tick, key = item.groups()
+        if not re.fullmatch(work_id, key) or key in ids:
+            errors.append(f"{src}:{number}: invalid or duplicate plan ID")
+        ids.add(key)
+        if not indent:
+            batch_done = tick != " "
+        elif batch_done is None or (batch_done and tick == " "):
+            errors.append(f"{src}:{number}: step lacks a batch or remains open in a checked batch")
+    if not ids:
+        errors.append(f"{src}: missing plan checkboxes")
+
 # Follow full and partial replacements, including historical intermediate records.
+for src, changes in successors.items():
+    location = src.relative_to(repo)
+    for key, target in changes.items():
+        if target not in decisions or decisions[target] == "proposed":
+            errors.append(f"{location}: missing or proposed successor {target.name}")
+            continue
+        parties = authorities[target]
+        owner = authorities[src][key]
+        adopter = parties.get(key, parties.get(""))
+        if owner == "unknown":
+            continue  # Coverage and grants are pending the legacy comparison.
+        if adopter in {None, "unknown"}:
+            errors.append(f"{location}: no adopted successor for clause {key} in {target.name}")
+        elif owner == "user" and adopter != "user":
+            errors.append(f"{location}: coordinator cannot replace user clause {key} in {target.name}")
+        if target not in main_links:
+            errors.append(f"{location}: link clause successor {target.name} from INDEX.md")
+
+# Traverse all edges even when two branches converge.
 visited = set()
 for start in successors:
-    path = set()
-    current = start
-    while current in successors and current not in visited:
-        if current in path:
+    stack = [(start, False)]
+    active = set()
+    while stack:
+        current, leaving = stack.pop()
+        if leaving:
+            active.remove(current)
+            visited.add(current)
+        elif current in active:
             errors.append(f"{current.relative_to(repo)}: decision replacement cycle")
-            break
-        path.add(current)
-        current = successors[current]
-    if current not in visited and decisions.get(current.relative_to(vault).as_posix()) == "proposed":
-        errors.append(f"{start.relative_to(repo)}: proposed successor {current.name}")
-    visited.update(path)
+        elif current not in visited:
+            active.add(current)
+            stack.append((current, True))
+            stack.extend((target, False) for target in successors.get(current, {}).values())
 
-accepted = {"accepted", "replaced in part"}
-def replacement(target):
+def current_grant(target, fragment):
+    if decisions.get(target) not in {"accepted", "replaced in part"}:
+        return False
+    if target in invalid_replacements:
+        # Registration cannot withdraw an independently approved clause.
+        print(f"{target}: verify the original grant on this mixed-use page", file=sys.stderr)
+    parties = authorities[target]
+    if "" in parties:
+        return parties[""] in {"user", "unknown"}  # Unknown always carries a comparison warning.
+    return parties.get(fragment) == "user" and fragment not in successors[target]
+
+def replacement(target, raw):
     if target in invalid_replacements:
         return False
     if target in rules:
@@ -454,8 +738,8 @@ def replacement(target):
         return False
     path = target.relative_to(vault)
     if path.parts[0] == "decisions":
-        return decisions.get(path.as_posix()) in accepted
-    return path.parts[0] not in {"templates", "archive"}
+        return current_grant(target, unquote(urlsplit(raw.strip("<>")).fragment))
+    return path.parts[0] not in {"templates", "archive", "roadmaps", "features", "bugs"}
 
 for src, (fields, lines) in rules.items():
     location = src.relative_to(repo)
@@ -470,8 +754,8 @@ for src, (fields, lines) in rules.items():
         if not targets:
             errors.append(f"{location}: link the replacement guidance")
         for number, raw, target in targets:
-            if target is None or not replacement(target):
-                errors.append(f"{location}:{number}: link the replacement guidance to a current local note, check {raw}")
+            if target is None or not replacement(target, raw):
+                errors.append(f"{location}:{number}: link the replacement guidance to a current local source, exclude coordinator-only decisions and check {raw}")
     else:
         expected = ["Rule", "Rationale", "Scope", "Checks", "References"]
         sections = []
@@ -489,8 +773,9 @@ for src, (fields, lines) in rules.items():
         direct = source.startswith("user ") and date.fromisoformat(source[5:]).isoformat() == source[5:]
     except ValueError:
         direct = False
-    if not direct and decisions.get(source) not in accepted:
-        errors.append(f"{location}: expected dated user approval or an accepted local decision")
+    path, _, clause = source.partition("#")
+    if not direct and (not re.fullmatch(r"decisions/[^/]+\.md", path) or not current_grant(vault / path, clause)):
+        errors.append(f"{location}: expected dated user approval or a current user clause, exclude coordinator-only decisions")
 
 for note in sorted(notes - indexed - {vault / "INDEX.md"}):
     parts = note.relative_to(vault).parts

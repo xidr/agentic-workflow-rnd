@@ -280,7 +280,7 @@ def check_smoke(vault, kind):
 
 def check_starters(vault):
     defaults = {"bug": "open", "decision": "proposed", "feature": "proposed", "how-to": "draft",
-                "principle": "draft", "reference": "draft", "topic": "draft"}
+                "principle": "draft", "reference": "draft", "roadmap": "draft", "topic": "draft"}
     for name, default in defaults.items():
         path = vault / f"templates/{name}.md"
         header = re.match(r"\A---\n(.*?)^---\n", path.read_text(encoding="utf-8"), re.M | re.S)
@@ -389,7 +389,7 @@ def exercise_smoke(vault, kind):
 def exercise_starters(vault):
     check_starters(vault)
     for name, status in (("feature", "status: done"), ("bug", "status: fixed"),
-                         ("decision", "status:proposed")):
+                         ("roadmap", "status: active"), ("decision", "status:proposed")):
         path = vault / f"templates/{name}.md"
         changed = re.sub(r"^status:.*", status, path.read_text(), count=1, flags=re.M)
         reject_change(path, changed, f"{path}: expected status", check_starters, vault)
@@ -442,6 +442,144 @@ def exercise_gotchas(vault, kind):
     reject(owner, wrong + "\n``[Warnings](gotchas.md)``", "expected direct link to gotchas.md")
 
 
+def exercise_roadmaps(vault, rule, check, probe):
+    """Use the installed registry, starter and checker on new and existing owners."""
+    index = vault / "INDEX.md"
+    registry = vault / "roadmaps/_overview.md"
+    guide = vault / "how-to/manage-a-roadmap.md"
+    for target in ("roadmaps/_overview.md", "templates/roadmap.md", "how-to/manage-a-roadmap.md"):
+        require_link(index, target)
+    require_link(guide, "coordinate-an-assignment.md#choose-the-next-action")
+    require_link(guide, "refresh-and-recover.md#resume-here")
+    require_link(vault / "architecture/refactor-plan.md",
+                 "../how-to/manage-a-roadmap.md#choose-the-smallest-useful-record")
+    probe(index, index.read_text().replace("[Roadmap](templates/roadmap.md)", "Roadmap"),
+          "missing link to templates/roadmap.md")
+
+    # Retain two local owners with their own paths, headings and status conventions.
+    architecture = vault / "architecture/refactor-plan.md"
+    old = architecture.read_text()
+    architecture.write_text(old.replace("status: draft", "status: active") + "\n## Stage 3\nDesign complete.\n")
+    migration = vault / "topics/migration.md"
+    migration.write_text("---\nstatus: on-hold\n---\n# Migration\nAwait approval.\n")
+    saved = registry.read_text()
+    rows = ("| R1 | [Imports](imports.md) | Attribute creation |\n"
+            "| R2 | [Transition](../architecture/refactor-plan.md) | Stage 3 |\n"
+            "| R3 | [Migration](../topics/migration.md) | Preserve older readers |\n")
+    registry.write_text(saved.replace("|---|---|---|\n", "|---|---|---|\n" + rows))
+    page = vault / "roadmaps/imports.md"
+    draft = (vault / "templates/roadmap.md").read_text()
+    page.write_text(draft)
+    check("new draft and registered existing owners")
+    probe(registry, saved, "expected matching initiative registration")
+    for old_value, duplicate in (("| R2 |", "| R1 |"), ("../topics/migration.md", "imports.md")):
+        probe(registry, registry.read_text().replace(old_value, duplicate), "duplicate initiative")
+    active = draft.replace("status: draft", "status: active")
+    page.write_text(active)
+    for before, after, diagnostic in (
+            ("initiative: R1", "initiative: R1\ninitiative: R1", "duplicate roadmap field"),
+            ("initiative: R1", "initiative: other", "matching initiative registration"),
+            ("status: active", "status: done", "invalid roadmap status"),
+            ("| S2 |", "| S1 |", "duplicate work ID"),
+            ("| S1 S2 |", "| S1 S9 |", "missing prerequisite"),
+            ("| - | pending", "| P1 | pending", "dependency cycle"),
+            ("| S1 | pending", "| S2 | pending", "dependency cycle"),
+            ("| S1 | pending | - |", "| S1 | passed | B |", "unmet prerequisite"),
+            ("| pending | - |", "| passed | - |", "missing result evidence"),
+            ("status: active", "status: complete", "incomplete work")):
+        probe(page, active.replace(before, after), diagnostic)
+    complete = active.replace("status: active", "status: complete").replace("| pending | - |", "| passed | B |")
+    probe(page, complete, None)
+    probe(page, complete.replace("| - | passed", "| - | failed"), "unmet prerequisite")
+    probe(page, active.replace("status: active", "status: cancelled") + "\nCleanup pending.\n", None)
+    probe(page, active.replace("Pilot one caller", "See S2 for future compatibility. Pilot one caller"), None)
+
+    current = rule.read_text()
+    for path in ("roadmaps/imports.md", "architecture/refactor-plan.md", "topics/migration.md"):
+        probe(rule, current.replace("../how-to/local.md", "../" + path), "link the replacement guidance")
+    plan = vault.parent / "PLAN.md"
+    plan.write_text("# Existing local plan\n")
+    check("pre-existing plan", warning="legacy")
+    plan.unlink()
+    architecture.write_text(architecture.read_text() + "\n## Resume here\nKeep this older checkpoint.\n")
+    check("pre-existing stage checkpoint", warning="legacy")
+    architecture.write_text(old)
+    checkpoint = "## Resume here\n\n**Assignment** T17\n"
+    checklist = "- [ ] B2 Check pilot\n  - [x] S1 Offline\n  - [ ] S2 Live\n"
+    plan.write_text(checkpoint + checklist)
+    check("open batch with a completed step")
+    probe(plan, checkpoint + checklist.replace("[ ] B2", "[x] B2"), "open in a checked batch")
+    probe(plan, checkpoint + checklist.replace("S2", "S1"), "duplicate plan ID")
+    probe(plan, checkpoint, "missing plan checkboxes")
+    probe(plan, checkpoint + checklist + checkpoint, "duplicate resume checkpoint")
+    probe(page, active + checkpoint, "duplicate resume checkpoint")
+    probe(page, active + checkpoint.replace("Resume here", "Pending handover"), None)
+    probe(page, active + "\n~~~md\n" + checkpoint + "~~~\n", None)
+    page.write_text(active + checkpoint)
+    probe(plan, checkpoint.replace("Resume here", "Pending handover") + checklist, None)
+    plan.unlink()
+    check("verified route after plan removal")
+    page.unlink()
+    migration.unlink()
+    registry.write_text(saved)
+
+
+def exercise_adoptions(records, rule, decision, check, probe):
+    """Test provenance and both orders of a branched replacement."""
+    first, middle, last = records
+    originals = {p: p.read_text() for p in (*records, rule)}
+    active = originals[rule]
+    reference = "decisions/" + first.name
+
+    def adopted(party, text=None):
+        metadata = f"adopted_by: {party}\nauthority_ref: grant-23\n"
+        return (text or decision()).replace("tags: [access]", metadata + "tags: [access]")
+
+    def mixed(changed, full=False):
+        first_change = middle if changed == "a" else last
+        text = adopted("mixed", decision(first_change, "First change to " + changed))
+        text = text.replace("tags: [access]", "clauses: a b\ntags: [access]")
+        if full:
+            text = text.replace("replaced in part", "replaced")
+        details = ""
+        for key, party, target in (("a", "coordinator", middle), ("b", "user", last)):
+            result = f"[Changed]({target.name})" if full or key == changed else "current"
+            details += f"### {key}\n\n**Authority** {party} | grant-23\n\n**Successor** {result}\n"
+        return text.replace("## Alternatives", details + "## Alternatives")
+
+    check("unmodified legacy history", warning="unknown provenance")
+    first.write_text(adopted("user"))
+    middle.write_text(adopted("coordinator"))
+    last.write_text(adopted("user"))
+    check("technical adoption and independent user decision")
+    probe(first, adopted("coordinator"), "expected dated user approval")
+    probe(first, adopted("user").replace("authority_ref: grant-23", ""), "authority_ref")
+    probe(first, adopted("user").replace("adopted_by: user", ""), "adopted_by")
+    probe(first, adopted("user", decision(middle)), "coordinator cannot replace")
+    probe(first, adopted("mixed"), "missing clause IDs")
+    probe(middle, adopted("coordinator").replace('"accepted"', '"proposed"'), "cannot claim")
+    rule.write_text(active.replace(reference, reference + "#b"))
+    first.write_text(mixed("a"))
+    check("surviving user clause after technical replacement")
+    for suffix in ("", "#a", "#unknown"):
+        probe(rule, active.replace(reference, reference + suffix), "expected dated user approval")
+    probe(first, mixed("a").replace("clauses: a b", "clauses: a a"), "clause")
+    probe(first, mixed("a").replace("**Successor** current", ""), "clause")
+    probe(first, mixed("a").replace("replaced in part", "replaced"), "clause coverage")
+    rule.write_text(active.replace("source: " + reference, "source: user 2026-01-01"))
+    for changed in ("a", "b"):
+        first.write_text(mixed(changed))
+        check("first replaced clause " + changed)
+        first.write_text(mixed(changed, full=True))
+        check("complete coverage after " + changed)
+        probe(last, adopted("coordinator"), "coordinator cannot replace")
+        probe(last, decision().replace('"accepted"', '"proposed"'), "proposed successor")
+        probe(last, adopted("user", decision(first)), "cycle")
+        probe(last, decision(), "no adopted successor")
+    for path, content in originals.items():
+        path.write_text(content)
+
+
 def exercise(root, kind):
     shutil.copytree(FOUNDRY / "generalized", root, ignore=shutil.ignore_patterns("SETUP.md"))
     vault = root / "knowledge base"
@@ -461,9 +599,11 @@ def exercise(root, kind):
     guide = (vault / "how-to/write-notes.md").read_text()
     script = guide.split("python3 - <<'CHECK'\n")[1].split("\nCHECK\n")[0]
 
-    def check(label, error=None):
+    def check(label, error=None, warning=None):
         result = subprocess.run([sys.executable, "-I", "-"], cwd=root, input=script,
                                 capture_output=True, text=True)
+        if warning and warning not in result.stderr:
+            raise AssertionError(f"{kind}, {label}: expected warning {warning}, got {result.stderr}")
         passed = result.returncode == 0
         if passed != (error is None) or (error and error not in result.stderr) or "Traceback" in result.stderr:
             raise AssertionError(f"{kind}, {label}: expected {error or 'success'}, got {result.stderr}")
@@ -646,6 +786,8 @@ def exercise(root, kind):
     probe(first, decision(middle), "expected dated user approval")
     probe(rule, rule.read_text().replace(f"decisions/{first.name}\n", "user 2026-01-01\n"), None)
 
+    exercise_adoptions((first, middle, last), rule, decision, check, probe)
+
     # Retirement requires unambiguous replacement guidance.
     rule.write_text(rule.read_text().replace("status: active", "status: outdated")
                     + "\n**Replacement** [Local guidance](../how-to/local.md)\n")
@@ -655,6 +797,12 @@ def exercise(root, kind):
     with index.open("a") as out:
         out.write("\n[Local guidance](how-to/local.md)\n")
     check("current replacement")
+    exercise_roadmaps(vault, rule, check, probe)
+    original_decision = last.read_text()
+    last.write_text(original_decision.replace("tags:", "adopted_by: coordinator\nauthority_ref: grant-23\ntags:"))
+    probe(rule, rule.read_text().replace("../how-to/local.md", f"../decisions/{last.name}"),
+          "link the replacement guidance")
+    last.write_text(original_decision)
 
     # Warnings may support an approved replacement, but cannot carry the obligation.
     current = rule.read_text()

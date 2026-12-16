@@ -140,11 +140,14 @@ def check_agent(path, seen, roles, upgrade):
         if path.stem != role:
             raise SystemExit(f"{path}: name {role!r} must match the supplied profile filename")
         check_settings(path, data, {"model": MODEL, "model_reasoning_effort": roles[role]}, upgrade)
-        if upgrade:
+        if roles is FOUNDRY_ROLES:
             template = read(FOUNDRY / ".codex/agents" / path.name)
             for key in GUIDANCE:
                 if data[key] != template.get(key):
-                    print(f"Check local guidance {path}: {key} differs from the template")
+                    difference = f"{path}: {key} differs from the template"
+                    if not upgrade:
+                        raise SystemExit(difference)
+                    print(f"Check local guidance {difference}")
     elif upgrade:
         print(f"Check local agent {path}: {role}")
         for key in ("model", "model_reasoning_effort"):

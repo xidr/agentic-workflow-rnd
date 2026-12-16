@@ -1,7 +1,7 @@
 ---
 title: Knowledge base index
 created: 2026-12-07
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [index]
 status: draft
 ---
@@ -15,6 +15,9 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 | What do you need? | Where to start |
 |---|---|
 | Find the rules that apply to a change | [Project principles and adoption status](principles/_overview.md) |
+| Recover an assignment or check authority before acting | [Refresh and recover](how-to/refresh-and-recover.md) · [Choose the next action](how-to/coordinate-an-assignment.md#choose-the-next-action) |
+| Coordinate technical work or resolve a design discovery | [Coordinate an assignment](how-to/coordinate-an-assignment.md) |
+| Find an initiative or plan a phase | [Roadmap register](roadmaps/_overview.md) · [Manage a roadmap](how-to/manage-a-roadmap.md) |
 | Check for a recurring Foundry trap | [Shared Foundry gotchas](gotchas.md) |
 | Find a component owner, a caller, or a diagram | [Architecture task index](architecture/_overview.md#task-index) |
 | Plan a feature and define its acceptance checks | [Work as a planner](how-to/work-as-a-planner.md) |
@@ -50,4 +53,5 @@ Check [edit permissions](../AGENTS.md#knowledge-base) and [how to write and regi
 | A repeatable procedure and how to check it | [How-to](templates/how-to.md) | `how-to/` |
 | A standing rule, its scope and observable checks | [Principle](templates/principle.md) | `principles/` |
 | Facts to look up, such as identifiers or formats | [Reference](templates/reference.md) | `reference/` |
+| An initiative spanning phases, assignments or worktrees | [Roadmap](templates/roadmap.md) | `roadmaps/` |
 | How an area works today and where to start | [Topic](templates/topic.md) | `topics/` or `topics/<area>/` |
