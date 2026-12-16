@@ -9,9 +9,9 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 [Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the workflow under test. The [maintainer instructions](AGENTS.md) and [General workflow](CODEX_GENERAL.md) govern work in this repository.
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
-- **Mandate** — On 2026-12-16 the user requested preparation before personally starting Persistent mode. Save this plan, define goals and rehearse the existing workflow offline. Stop after P0. The proposed investigation and this file grant no additional access.
-- **Current position** — P0 complete. See the [preparation rehearsal](#preparation-rehearsal). Fresh Difficult review covered `3850787` and the clarification in `2d104b8`. No preparation findings remain open. The planned Persistent run has not started.
-- **Next** — Stop here until the user [starts the investigation](#how-to-start-the-later-run). After recovery, begin with I1.1. No investigation step is checked off by the rehearsal.
+- **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
+- **Current position** — P0 complete. During I1 the same planner recovered after a context compaction, checked the root, rules, unchanged inputs and the sole local checkpoint edit, then continued. [D1 evidence](knowledge/decisions/2026-12-16-delegation-findings.md#evidence-and-failure-cases) distinguishes prior observations from simulations. The withdrawal path and lost reply remain unproved. No live trial granted.
+- **Next** — Verify and commit the D1 proposal, then pause writes for a fresh Difficult challenge of that range and conclusions. Resolve findings before I3. Keep unrun trials open. Stop at the reviewed report or when no eligible work remains.
 
 ## What success means
 
@@ -33,13 +33,13 @@ The investigation ends with an evidence table, decisions D1–D4, separate deleg
   - [x] P0.3 Compare independent, read-only decisions from both installed coordinator routes with expectations withheld from the readers. Preserve observations and gaps.
   - [x] P0.4 Verify the plan diff, commit locally, obtain fresh Difficult review, resolve findings and confirm the next action.
 
-## How to start the later run
+## Instructions for the investigation
 
-Select Persistent mode in the assigned checkout, then send the following instruction to start the investigation.
+The launch brief prepared at P0 records the scope for a later reader. Confirm it against the current user mandate on every resumption.
 
 > Pursue DI-01 using PLAN.md. Recover the assignment, verify current authority and start at the first eligible step (initially I1.1). Continue eligible investigation and design work through the decision report. Keep this plan current and record the evidence for each decision. Use native roles for ordinary research and independent review within existing limits. Design any unapproved capability trials and mark them pending. Obtain fresh Difficult challenge before seeking my separate approval to run them, including read-only client trials. Do not implement, change settings or permissions, deliver, or start a separate chat without my explicit request.
 
-At intake, after compaction and after interruption, compare the actual root, branch, HEAD, local changes, policy, ownership, outstanding attempts and latest evidence across runs. Recompute the first eligible step. Keep holds on affected work, state the condition that releases each hold and continue independent authorized checks. A timeout or clean checkout cannot clear a missing attempt. If the user later starts the run, update this checkpoint at each safe transition with the new mandate, active step, evidence, open operations, next action and stop. Refresh before consequential actions. Preserve intent and read it back through an authorized recovery route before relying on it.
+At intake, after compaction and after interruption, compare the actual root, branch, HEAD, local changes, policy, ownership, outstanding attempts and latest evidence across runs. Recompute the first eligible step. Keep holds on affected work, state the condition that releases each hold and continue independent authorized checks. A timeout or clean checkout cannot clear a missing attempt. Update this checkpoint at each safe transition with the new mandate, active step, evidence, open operations, next action and stop. Refresh before consequential actions. Preserve intent and read it back through an authorized recovery route before relying on it.
 
 Keep this task plan on the branch. Before any future removal, transfer remaining obligations and evidence to an approved surviving record and verify the new route. Exclude the plan from delivery.
 
