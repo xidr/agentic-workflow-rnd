@@ -1,14 +1,14 @@
 ---
 title: "Context refresh and recovery for Foundry coordinators"
 date: 2026-12-16
-status: proposed
+status: accepted
 ---
 
 # Context refresh and recovery for Foundry coordinators
 
-**Recommendation.** Reread the project rules at each transition that can change what the coordinator may do. Follow every instruction that governs the next action. When continuity is uncertain, reconstruct the assignment before acting.
+**[Six design choices accepted](#accepted-choices) for the generalized Foundry template.** Reread the project rules at each transition that can change what the coordinator may do. Follow every instruction that governs the next action. When continuity is uncertain, reconstruct the assignment before acting.
 
-This proposal applies to the Architect and implementation coordinator in the generalized template. It uses the [four approved defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) and [six execution state choices](2026-12-16-foundry-execution-state.md#accepted-choices). The [maintainer workflow](../../CODEX_GENERAL.md) and installed projects remain unchanged.
+This decision applies to the Architect and implementation coordinator. It uses the [four approved defaults](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) and [six execution state choices](2026-12-16-foundry-execution-state.md#accepted-choices). The [maintainer workflow](../../CODEX_GENERAL.md) and installed projects remain unchanged.
 
 ## Context
 
@@ -24,6 +24,19 @@ Following every link is too broad. Starting at `AGENTS.md`, the inline Markdown 
 Rogue Trader’s index alone was 76,576 bytes. The three unreached pages were fixed bugs. Searching those reports for the symptom is an explicit step in the [bug procedure](../../templates/foundry/generalized/knowledge%20base/how-to/commit-and-test.md#investigate-a-bug). These counts measure reachability. They tell us neither the token cost nor which rules apply.
 
 ## Decision
+
+### Accepted choices
+
+On 2026-12-16 the user approved these six choices in the maintainer chat after reviewing the design at `d2b1488`.
+
+1. Require context refresh through `AGENTS.md` and one shared procedure.
+2. Reread the applicable instructions and recursively follow every reference governing the current activity.
+3. Refresh at work events and transitions. Evaluate timed reminders through trials.
+4. Recover the full assignment whenever continuity is uncertain.
+5. Briefly revalidate authority, continuity, rules and inputs before every write, including delegated writes.
+6. Bound recovery attempts and keep client-assisted reminders optional.
+
+**Implementation is pending.** The wording, procedure, timing and retry examples, client integration and tests below remain proposals. No hook, timer, access change or installation is authorized by this decision.
 
 ### Proposed hard rule
 

@@ -136,7 +136,7 @@ Keep one owner for each fact. Use stable initiative, phase, batch and step ident
 
 ### When to refresh
 
-The [proposed refresh and recovery procedure](2026-12-16-foundry-context-refresh.md#proposed-hard-rule) covers both coordinators. At each [trigger](2026-12-16-foundry-context-refresh.md#when-to-refresh), reread the applicable project rules, [follow the governing references](2026-12-16-foundry-context-refresh.md#follow-all-governing-references) and recheck the proposed action. Provide a way to [rediscover the rule](2026-12-16-foundry-context-refresh.md#when-a-reminder-is-missed) when a reminder is missed.
+The [six accepted refresh and recovery choices](2026-12-16-foundry-context-refresh.md#accepted-choices) cover both coordinators. The [proposed hard rule](2026-12-16-foundry-context-refresh.md#proposed-hard-rule) leads to one shared procedure. At each [trigger](2026-12-16-foundry-context-refresh.md#when-to-refresh), reread the applicable project rules, [follow the governing references](2026-12-16-foundry-context-refresh.md#follow-all-governing-references) and recheck the proposed action. Provide a way to [rediscover the rule](2026-12-16-foundry-context-refresh.md#when-a-reminder-is-missed) when a reminder is missed.
 
 ### Recover before continuing
 
