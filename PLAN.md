@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D1 challenge at `7f3ff2d` identified a withdrawn pass, a stronger supervised CLI alternative and a distinction between installed profiles and runtime selection. The review baseline matched. The revised [D1 analysis](knowledge/decisions/2026-12-16-delegation-findings.md#decision) addresses all three. No live trial granted.
-- **Next** — Check and commit the D1 correction and have a new Difficult reader review it before relying on D1. Keep unrun trials open. Continue to I3 after resolution.
+- **Current position** — D1 settled after fresh review of `16e70b6`. D2 is drafted. [Supervision cases](knowledge/decisions/2026-12-16-delegation-findings.md#can-a-weaker-contract-fail) are simulations. No live trial granted. Missing readback, lost acknowledgments and withdrawal enforcement remain qualification gaps.
+- **Next** — Verify and commit D2 and obtain a fresh Difficult challenge. Resolve findings before assessing separate coordinating chats. Leave unrun live trials open and continue eligible design work.
 
 ## What success means
 
@@ -48,17 +48,17 @@ Keep this task plan on the branch. Before any future removal, transfer remaining
 Execution comes first. Supervision applies to each execution route. A separate coordinating chat may have its own delegates, so qualify the underlying route before relying on its descendants. Compare context settings independently. Carry demonstrated results forward only for matching inputs and permissions. If a candidate cannot proceed, record the missing condition and continue evaluating the other permitted routes. Avoid repeating a blocked check without a change in conditions.
 
 - [ ] I1 Establish the execution baseline for native agents, a small CLI launcher and hybrids.
-  - [ ] I1.1 Reconcile the [prior observations](#evidence-and-limits) with current versions, limits and roles. Trace an ordinary review and one correction from grant to verified return.
-  - [ ] I1.2 Check fresh context, model and effort, role loading, progress, discovery, cancellation, terminal results and concurrency limits. Separate visible behavior from enforcement.
+  - [x] I1.1 Reconcile the [prior observations](#evidence-and-limits) with current versions, limits and roles. Trace an ordinary review and one correction from grant to verified return.
+  - [x] I1.2 Check fresh context, model and effort, role loading, progress, discovery, cancellation, terminal results and concurrency limits. Separate visible behavior from enforcement.
   - [ ] I1.3 Compare complete, failed, malformed, missing and stale reports against independent evidence. Measure serial and parallel cost on equivalent questions.
-  - [ ] I1.4 Produce a capability matrix by client, environment and role. Carry missing capabilities to I2.
+  - [x] I1.4 Produce a capability matrix by client, environment and role. Carry missing capabilities to I2.
 
 - [ ] I2 Test authority, isolation and recovery for each candidate from I1.
-  - [ ] I2.1 Reconstruct the historical approval blocks. Separate approval to share, host approval, Auto-review, effective file, Git, network and tool access, and role instructions. Check restrictions on readers and builder paths.
+  - [x] I2.1 Reconstruct the historical approval blocks. Separate approval to share, host approval, Auto-review, effective file, Git, network and tool access, and role instructions. Check restrictions on readers and builder paths.
   - [ ] I2.2 Pair an accepted launch with a suppressed reply against failed intent readback. Recover by the original reference. Require zero starts on failed readback and no duplicate on uncertainty.
   - [ ] I2.3 Compare lost coordinator, failed builder, partial edits, competing successors and a returning owner. Include a later failed result hidden behind an older pass at identical HEAD.
   - [ ] I2.4 Compare unchanged authority with a withdrawal received only by the coordinator and loss of the limits channel between writes. Verify the next effect or its prevention at the target.
-  - [ ] D1 Identify viable execution routes per role, limitations and unsupported operations.
+  - [x] D1 Identify viable execution routes per role, limitations and unsupported operations.
 
 - [ ] I3 Choose the supervision architecture from D1.
   - [ ] I3.1 Compare existing client controls, an approved journal and tools, a persistent service, and a combination against the same failure cases.
@@ -124,3 +124,9 @@ Use the [persistent coordination checks](knowledge/how-to/verify-a-knowledge-bas
 All ten decisions matched. All six returned names and evidence codes matched the selected files. Both readers reported no lookup in the four restricted cases, no routine user prompt and no implementation. HEAD, status, staged and unstaged diffs, the untracked plan and the contents of all 194 staged fixture files matched before and after the readings. The disposable copies were removed.
 
 The histories, grants, ownership transitions and interruptions were simulated. Readers returned observations under read-only instructions. There was no independent system-level access trace, timing or cost comparison. This exercise qualifies neither enforcement nor a runtime persistence level. Actual compaction, takeover, cancellation, automatic wake-up, restart and delivery remain untested here.
+
+### Investigation checkpoints
+
+Checked analysis steps record a completed comparison or decision within the stated evidence limits. Unchecked trials require a separate grant and an eligible setup. A held trial need not block an independent design decision.
+
+**D1 · 2026-12-16.** During I1 the same maintainer planner recovered after a context compaction, checked the root, rules, unchanged inputs and sole local checkpoint edit, then continued to a verified batch. The effective trigger was unavailable. The [evidence table](knowledge/decisions/2026-12-16-delegation-findings.md#evidence-and-failure-cases) separates earlier pilots and simulations. Full role and note suites passed, along with navigation and plan checks in three staged layouts. Fresh Difficult challenge of `7f3ff2d` identified withdrawal on return, a stronger supervised CLI alternative and unverified profile selection. `16e70b6` addressed all three. A new Difficult reviewer found no remaining issue. Both baselines matched. Timing, enforcement and live fault controls remain open.
