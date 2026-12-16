@@ -8,8 +8,8 @@
 
 - **Owner and inputs** — The user appointed this maintainer planner as sole successor on `codex/delegation-execution`. Implementation starts at reviewed `096e42cc073ce6155a33751b8668b040a904698d`. The [DI-02 proposal](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) matches `e25800f`. Starting rules, profiles, checks and templates match local `main` at `fd7da6f`.
 - **Mandate** — On 2026-12-16 the user authorized DOC1–DOC3 in order through verified local implementation, including this plan, offline checks and local commits. Use a fresh independent Difficult reviewer for every commit, including corrections and progress. Resolve all findings before advancing. Stop locally after review or report a blocker requiring the user. Keep [scope and exclusions](#implementation-scope) in force.
-- **Current position** — DOC3.1–DOC3.4 are complete. Both roles reached the consultation and dependency checks. The written cases cover both timings for “Empty”, duplicate work, intact inputs and the build restrictions.
-- **Next** — Complete [DOC3.5](#batch-3-dependencies-and-replanning). Verify the combined working and committed layouts, obtain fresh independent Difficult review and reconcile the checkout before recording closure.
+- **Current position** — DOC3.3 and DOC3.4 have been rechecked against both [findings](#implementation-evidence). R1 introduces the boolean case after the initial commit. Each reader now gets a separate current-only zero case with repeat and denied-edit checks.
+- **Next** — Complete [DOC3.5](#batch-3-dependencies-and-replanning). Verify the correction in every layout, commit it locally, obtain fresh independent Difficult review of both findings and the combined result, then reconcile the checkout.
 
 ## Intended outcome
 
@@ -89,6 +89,8 @@ Checks below are offline with Git 2.47.3 and Python 3.13.5. For each content cha
 **DOC2 · `4c8757e` → `37fbb28`.** The tested, staged and committed changes matched. The role and note suites passed. In each working and committed layout the installed checks accepted T28 as a root plan and rejected duplicate checkpoints, duplicate IDs and premature closure. The three direct links reached the same fenced example. Separate probes caught a missing direct link despite general reachability and a route relying on a local note. On paper an unknown R7 held writes, F7 reopened S1, a failed R8 blocked S2, and only a current answer allowed one eligible action. A fresh Difficult reviewer traced both routes before the diff and reported no findings. The checkout comparison matched. Recovery and notification behavior remain unverified in a client.
 
 **DOC2 progress · `37fbb28` → `fb298db`.** All three layouts passed with the plan update, including the T28 and registration probes. A different fresh Difficult reviewer confirmed only DOC3 remained open. The checkout comparison matched.
+
+**DOC3 · `fb298db` → `d66de0c`.** Tested, staged and committed files matched. Role and note suites passed. Both coordinator routes, the five question and eight return fields, pilot and migration links and earlier checks passed in each fresh working and committed layout. A fresh Difficult reviewer reached the ownership and dependency answers before seeing the diff. The batch review reopened DOC3.3 and DOC3.4. The initial checks would have caught the boolean defect before R1, and neither reader had a separate current-only zero case. The checkout comparison matched.
 
 ## DI-02 design record
 
