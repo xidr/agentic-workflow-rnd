@@ -10,8 +10,8 @@ Define what the next Foundry knowledge-base template version needs for reliable 
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — On 2026-12-16 the user narrowed the next run to investigation and design using existing evidence. The user authorized incorporating five review challenges and preparing a handover to one new chat. A separate user instruction is required to start. The earlier observer and N1 grants are spent.
-- **Current position** — The [five challenges](#five-challenges-to-the-proposals) from the Difficult review of `56217b6` are mapped to the existing questions. The handover is drafted. Verification and independent review remain open. No investigation phase has started.
-- **Next** — Finish [handover preparation](#preparation-status) and stop. Wait for [user-directed succession](#start-the-next-persistent-run) before the next run. Only the verified successor may begin [V1](#phase-1-native-delegation-and-supervision) under the [scope limits](#scope-of-the-next-run).
+- **Current position** — Handover prepared. D1–D4 and [N1](knowledge/decisions/2026-12-16-delegation-findings.md#n1-observed-results) remain recorded through `0d4e00e`. The [reviewed plan](#preparation-status) at `533b5cf` incorporates the [five challenges](#five-challenges-to-the-proposals). All thirteen questions remain open. No active trial or outstanding investigation delegate.
+- **Next** — Stop for the [manual handover](#start-the-next-persistent-run). The preparing planner confirms release to the user after final review and checkout comparison. Wait for the user to assign one new chat. Only the verified successor may recover DI-01 and begin [V1](#phase-1-native-delegation-and-supervision) under the [scope limits](#scope-of-the-next-run).
 
 ## Goals for the next run
 
@@ -66,9 +66,11 @@ Fresh Difficult review of `8850187` found no actionable issue. The review baseli
 
 Fresh Difficult review of `59a2072` identified an omitted safeguard for preserving evidence before any future plan removal. `9a86ef8` restored it and passed fresh Difficult review. Both review baselines matched. Offline checks verified the links, all 27 earlier completed items, the five phases and the open V1–V13 checklist. All three staged layouts accepted the plan and rejected the three invalid variants.
 
-- [ ] HANDOVER Prepare DI-01 for a user-started persistent run in one new chat.
+- [x] HANDOVER Prepare DI-01 for a user-started persistent run in one new chat.
   - [x] HANDOVER.1 Integrate the [five challenges](#five-challenges-to-the-proposals) into V1–V13 and define how the user hands the assignment to one successor.
-  - [ ] HANDOVER.2 Verify the questions, handover, limits, evidence, links and plan structure. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stop before launch.
+  - [x] HANDOVER.2 Verify the questions, handover, limits, evidence, links and plan structure. Commit locally, obtain fresh Difficult review, resolve findings and confirm the stop before launch.
+
+Fresh Difficult review of `533b5cf` found no actionable issue. The checkout baseline matched after review. All five challenges reach the report. Offline checks verified 65 local links, all 30 earlier completed items and the unchanged first-run evidence. All three staged layouts accepted the plan and rejected the three invalid variants. The user receives the final checkout revision and release confirmation separately.
 
 ## Scope of the next run
 
