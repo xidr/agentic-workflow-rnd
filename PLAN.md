@@ -10,8 +10,8 @@ Find the simplest way for a Foundry coordinator to finish a multi-batch assignme
 
 - **Owner and inputs** — Maintainer planner on `codex/delegation-execution`. Starting revision `e040df588b970be352ecb6dc3a23d3fa22e4b7db`, based on local `main` at `fd7da6f79c568b405ab2cd35e61ed8e35c4553ad`. Pin those template inputs separately from later plan commits.
 - **Mandate** — After completing preparation at `1a0990b`, the user started Persistent mode on 2026-12-16 and requested all five goals. Conduct the investigation through a reviewed decision report and keep this checkpoint current. No implementation or permission changes. The [experiment rules](#experiment-rules) still apply.
-- **Current position** — D2 challenge of `0ee78a4` found queue redelivery, stale queued prerequisites, a stopped reader with an unusable report and an overly broad recovery requirement. The baseline matched. The revised [contract](knowledge/decisions/2026-12-16-delegation-findings.md#minimal-supervision-contract) addresses all four. No live trial granted.
-- **Next** — Check and commit the D2 revision, then obtain independent Difficult review before relying on it. Continue to I4 and I5 with unqualified routes kept pending.
+- **Current position** — D2 settled after fresh review of `b2606e1`. [D3 comparison](knowledge/decisions/2026-12-16-delegation-findings.md#matched-comparison) is analytical. A previous observer found two known agents. No hierarchical trial, new chat, cross-chat messages or capability tests authorized in this run.
+- **Next** — Verify and commit D3, pause for fresh Difficult review, resolve findings and continue to I6 and C. Keep live comparisons and unavailable measurements open.
 
 ## What success means
 
@@ -61,11 +61,11 @@ Execution comes first. Supervision applies to each execution route. A separate c
   - [x] D1 Identify viable execution routes per role, limitations and unsupported operations.
 
 - [ ] I3 Choose the supervision architecture from D1.
-  - [ ] I3.1 Compare existing client controls, an approved journal and tools, a persistent service, and a combination against the same failure cases.
-  - [ ] I3.2 Trace assignment, owner generation, run, step, operation and unique attempt through preparation, admission, observation, cancellation, reconciliation and release. Separate recovery authority from permission to resume.
+  - [x] I3.1 Compare existing client controls, an approved journal and tools, a persistent service, and a combination against the same failure cases.
+  - [x] I3.2 Trace assignment, owner generation, run, step, operation and unique attempt through preparation, admission, observation, cancellation, reconciliation and release. Separate recovery authority from permission to resume.
   - [ ] I3.3 Define a machine-readable result and a short human report separating process state, evidence, verdict and finding disposition. Specify privacy and retention, conflict checks, current authority before dispatch and each effect, and reliable wake-up after a wait. Test interrupted refresh and repeated wake-ups.
-  - [ ] I3.4 Compare project files, shared server tools and user configuration for trusted ownership, portability, version compatibility and upgrade effort.
-  - [ ] D2 Select the least complex adequate design or document the missing guarantee. Identify what must survive the coordinator.
+  - [x] I3.4 Compare project files, shared server tools and user configuration for trusted ownership, portability, version compatibility and upgrade effort.
+  - [x] D2 Select the least complex adequate design or document the missing guarantee. Identify what must survive the coordinator.
 
 - [ ] I4 Evaluate separate coordinating chats using a route qualified for that work by D1 and D2.
   - [ ] I4.1 Compare a single coordinator with a user-authorized separate chat managing its own fresh agents. Start with one bounded read-only question.
@@ -130,3 +130,5 @@ The histories, grants, ownership transitions and interruptions were simulated. R
 Checked analysis steps record a completed comparison or decision within the stated evidence limits. Unchecked trials require a separate grant and an eligible setup. A held trial need not block an independent design decision.
 
 **D1 · 2026-12-16.** During I1 the same maintainer planner recovered after a context compaction, checked the root, rules, unchanged inputs and sole local checkpoint edit, then continued to a verified batch. The effective trigger was unavailable. The [evidence table](knowledge/decisions/2026-12-16-delegation-findings.md#evidence-and-failure-cases) separates earlier pilots and simulations. Full role and note suites passed, along with navigation and plan checks in three staged layouts. Fresh Difficult challenge of `7f3ff2d` identified withdrawal on return, a stronger supervised CLI alternative and unverified profile selection. `16e70b6` addressed all three. A new Difficult reviewer found no remaining issue. Both baselines matched. Timing, enforcement and live fault controls remain open.
+
+**D2 · 2026-12-16.** Fresh Difficult challenge of `0ee78a4` found four gaps. `b2606e1` covers repeated queue delivery, changing prerequisites, a stopped reader with an unusable report and the distinction between supervised holds and stronger recovery. A new Difficult reviewer verified the correction. Both baselines matched. The [six paired cases](knowledge/decisions/2026-12-16-delegation-findings.md#can-a-weaker-contract-fail) are simulations. The JSON parses and its verified failure, open blocker and human references agree. I3.3 still lacks live interrupted refresh and wake-up evidence.
