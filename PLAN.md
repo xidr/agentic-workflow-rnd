@@ -1,15 +1,77 @@
-# Implement the Persistent mode documentation changes
+# Investigate builder supervision in Persistent mode
 
 ## Resume here
 
-**Assignment** DOC-01
+**Assignment** BS-01
 
-[Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is a Foundry example under review. The [maintainer rules](AGENTS.md), [General workflow](CODEX_GENERAL.md) and [accepted principles](knowledge/principles.md) govern this task.
+[Recover before acting](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#recover-the-assignment) is the Foundry procedure under study. The [maintainer rules](AGENTS.md), [General workflow](CODEX_GENERAL.md) and [accepted principles](knowledge/principles.md) govern this work.
 
-- **Owner and inputs** — The user appointed this maintainer planner as sole successor on `codex/delegation-execution`. Implementation starts at reviewed `096e42cc073ce6155a33751b8668b040a904698d`. The [DI-02 proposal](knowledge/decisions/2026-12-16-persistent-mode-design.md#three-maintainer-batches) matches `e25800f`. Starting rules, profiles, checks and templates match local `main` at `fd7da6f`.
-- **Mandate** — On 2026-12-16 the user authorized DOC1–DOC3 in order through verified local implementation, including this plan, offline checks and local commits. Use a fresh independent Difficult reviewer for every commit, including corrections and progress. Resolve all findings before advancing. Stop locally after review or report a blocker requiring the user. Keep [scope and exclusions](#implementation-scope) in force.
-- **Current position** — DOC1–DOC3 and all 13 steps passed through reviewed content at `8096126`. The [implementation evidence](#implementation-evidence) records both DOC3 findings and their resolution. The separate builder supervision question remains open.
-- **Next** — Verify this closing plan update and obtain its own fresh independent Difficult review. Record the final revision, verdict and checkout comparison in the final report and stop locally. On recovery, check that report and reconcile any outstanding review before acting. No delivery is authorized.
+- **Current scope** — On 2026-12-16 the user requested the DOC3 correction, fresh Difficult review and this plan on `codex/delegation-execution`. This maintainer planner owns preparation only. [DOC-01 and its follow-up](#closed-doc-01-record) are complete. Use the correction at `3d5cea665720582c99ed1ed50bceeb050f9f483a` as the content baseline. The DOC3 review pause ended with no outstanding work. BS1–BS5 are unstarted.
+- **Stop after preparation** — Verify the plan, commit it locally and obtain fresh independent Difficult review. Report the exact reviewed revision, checkout comparison, open questions and any outstanding work in the closing response. On recovery, first check that response to avoid repeating a completed review. **Wait for an explicit start before BS1.** Earlier mandates do not carry over.
+- **On a later start or interruption** — Verify the current grant and limits, exclusive owner and any predecessor’s release, assigned root and link, branch, revision, current instructions, local changes and work in progress. Reconcile open attempts, late results, effects and review pauses against the original evidence, even at unchanged HEAD. Preserve prior work. Stay read-only and launch nothing while ownership or effects are unclear. Recheck affected conclusions if any input changed.
+
+## Decision and goals
+
+**If a user withdraws permission in the coordinator’s chat, how can the Foundry builder find out before its next write?** Determine which designs, if any, merit further evaluation. Keep [dispatch on hold](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#before-a-consequential-action) wherever the required route is unproven, including first, corrective and finish assignments.
+
+| Goal | Evidence required to finish |
+|---|---|
+| Identify who can know what | Trace one restriction from the original user decision to the actual writer. Identify the source, permitted reader, ordering, freshness, gaps and behavior on lost contact for each candidate route. |
+| Separate stopping from detecting | Show exactly where each option can stop a new request, prevent an already queued effect or only discover it later. Account for useful progress under unchanged authority. |
+| Recommend a practical course | Compare the existing writer, a builder that only proposes a patch and stronger enforcement on the same histories. Name the smallest viable next decision, outstanding evidence, costs, risks and grounds to reverse it. A justified hold is a valid result. |
+
+## Investigation boundaries
+
+The following is a **proposed offline assignment**. Use pinned repository sources, recorded observations, permitted published specifications and written counterexamples. Distinguish adopted rules, documented capabilities, observations in their original conditions, assumptions and unknowns. Tool listings, review receipts and paper walkthroughs cannot establish runtime behavior.
+
+- Keep roles, permissions, settings, approval routes, workflows and templates unchanged. No implementation, policy adoption, live tests, capability probes, intentional interruptions, builder trials, installations, project changes, delivery or deployment. No CLI delegation, new chats, cross-chat contact, private history inspection, services or new evidence stores. Ordinary native reviewers assess documents only.
+- Proposed local outputs for the later run are this checkpoint, a [proposed decision](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) at `knowledge/decisions/YYYY-MM-DD-builder-supervision.md` and its [index entry](knowledge/decisions/INDEX.md). Use the actual record date. Preserve prior decisions. Do not schedule tests or seek trial access. An evidence gap stays open.
+
+## Builder supervision checklist
+
+Work in order. **E1** is a verified edit. **E2** is a request to run a generator that may leave work in progress when it returns. Keep the grant, original inputs, target and required outcome fixed when comparing alternatives.
+
+### Establish the evidence
+
+- [ ] BS1 Map the current contract and the missing evidence.
+  - [ ] BS1.1 Pin the starting revision. Start from [Foundry instructions](templates/foundry/generalized/AGENTS.md) and the [installed index](templates/foundry/generalized/knowledge%20base/INDEX.md). Trace the [Architect](templates/foundry/generalized/CODEX_ARCHITECT.md#assign-and-verify-work) and [Orchestrator](templates/foundry/generalized/CODEX_PLANNER.md#build-and-verify-a-batch) through [native delegation](templates/foundry/generalized/CODEX.md#native-subagents), all three builder profiles and [every write](templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md#check-before-each-write). Cover systems, modules and stricter local approvals. Separate direct authorized Architect notes from implementation. Do not infer Orchestrator write authority from maintainer practice.
+  - [ ] BS1.2 Reconcile [DI-01’s withdrawal case](knowledge/decisions/2026-12-16-delegation-findings.md#v2-who-can-stop-the-next-write), [DI-02’s comparison](knowledge/decisions/2026-12-16-persistent-mode-design.md#the-second-write) and [DOC1](knowledge/how-to/verify-a-knowledge-base-change.md#dispatch-and-supervision). Identify precisely what each established and what new evidence could change the decision.
+
+- [ ] BS2 Determine whether a permitted source can keep the builder current.
+  - [ ] BS2.1 Compare the launch brief, a forwarded update or shared record, and a permitted read-only view of the original decision history. Check whether the builder itself could use each route. Separate what the coordinator can see from what the builder can verify. For each, identify who publishes, who can read, what history is covered and how to prove it is current through the check. Include missed or reordered updates, partial listings, coordinator loss before relay and unrelated private content. Reject a route that needs unapproved access.
+  - [ ] BS2.2 Show how to verify the assignment, exclusive owner, current grant, local rules, separate launch and edit intents, prior effect and inputs. Give two histories that look identical to a writer with stale evidence but demand opposite actions. State what could distinguish them and which operations to withhold if the distinction is unavailable.
+
+### Compare designs on paper
+
+- [ ] BS3 Trace E2 and recovery for each option listed in BS4. Record event order, each actor’s view, the first eligible action or hold, evidence at the target and any remaining risk.
+  - [ ] BS3.1 Contrast unchanged authority with failed intent readback, loss of contact, a local restriction at unchanged HEAD and withdrawal reaching only the coordinator before the next check. Require one eligible action under unchanged authority with all prerequisites met, no dispatch if either intent cannot be read back and no new affected request or write on prior loss. A reconnect alone restores no grant.
+  - [ ] BS3.2 Move withdrawal past the last check, first before admission and then after queueing but before the effect. Include a coordinator crash, helper and returning former owner. Identify who can establish the order of user decisions, releases and effects and reject stale or duplicate work at each destination, including during an outage. Hold work requiring prevention up front unless that guarantee is supported.
+  - [ ] BS3.3 Lose the reply with E1 preserved and E2 uncertain. Follow [the original attempt](knowledge/decisions/2026-12-16-persistent-mode-design.md#what-closes-an-attempt) through verified stop or proof it never started and cannot start, including descendants, queues and actual effects. Reject blind replay. Hold replacement on any uncertainty. Preserve partial and unrelated work. For a stopped builder, give only the verified remainder to a fresh authorized builder. Carry a failed review through correction, independent re-review and finish.
+
+- [ ] BS4 Compare the costs and failure modes under the same conditions.
+  - [ ] BS4.1 Trace today’s exclusive native builder, a hypothetical read-only patch proposer with coordinator application, and enforcement at the actual target. Consider both withholding dispatch and shortening it to a single operation. Check whether the latter just bundles several effects into one command. For a patch, apply [reader safeguards](templates/foundry/generalized/CODEX.md#review-safeguards) through final reconciliation. Check fetch and disclosure rights, lost returns, patch integrity, paths, links, local conflicts, generated outputs and validation of the applied tree. Require the same checks before each coordinator write and independent review of the actual commit. An Orchestrator applying a patch would require a change in authority.
+  - [ ] BS4.2 Compare prevention, detection, recovery, safe completions, stalled work, user involvement, review burden, operating cost and compatibility. Keep unmeasured costs unknown. Identify any changes needed in role duties, trust, permissions, upgrade and reversal. Reject a benefit that relies on skipping a check or simply moving the same race to another writer.
+
+### Reach a recommendation
+
+- [ ] BS5 Deliver a challenged recommendation for the user.
+  - [ ] BS5.1 Classify each route and operation as supported by existing evidence, contradicted or unverified. Cite the conditions and source for each verdict. Explain what remains possible today, what stays withheld, what to investigate next and what would change the verdict. If evidence is insufficient, specify the [minimum future observations](knowledge/decisions/2026-12-16-persistent-mode-design.md#evidence-still-needed), authorizations and stop conditions on paper only. Limit any claim to its observed conditions. A paper result cannot qualify Persistent mode.
+  - [ ] BS5.2 Have a fresh Difficult reviewer challenge the strongest alternative and the preferred recommendation against the same cases. Record each counterexample and disposition. Reopen affected conclusions and repeat challenge after material corrections. Verify the final proposal and index from the [maintainer entry](knowledge/INDEX.md). Report reviewed revisions, remaining gaps and the local stop.
+
+## Verification and handover
+
+For each later batch, preserve sources, adverse cases, unresolved evidence and remaining holds. Check off completed steps and update this one checkpoint with current scope, owner, revision, attempts, effects and next action at safe transitions. Check local links and headings, the plan IDs and prior history, the actual parent, staged scope and `git diff --check`. Verify the committed result. Follow [delegation approval](CODEX.md#delegation-approval) before each assignment and [review safeguards](CODEX_GENERAL.md#delegated-work) through final checkout comparison. Require fresh independent Difficult review of every local commit, including corrections and progress. Do not count the proposal challenge as commit review. Close batches only after verification, review and resolution.
+
+Keep `PLAN.md` on the task branch and out of delivery. Before any future removal, transfer remaining duties and evidence to an approved surviving record and verify recovery. Report the final checkpoint review and comparison in the closing response.
+
+## Closed DOC-01 record
+
+All seven original commits through `d7b0329` received separate Difficult reviews. The closing report confirmed the final comparison and clean local stop. [Implementation evidence](#implementation-evidence) covers the content through `8096126`. The prior mandate and checkpoint remain at `d7b0329:PLAN.md`.
+
+**DOC3 follow-up · `d7b0329` → `3d5cea665720582c99ed1ed50bceeb050f9f483a`.** The [maintainer walkthrough](knowledge/how-to/verify-a-knowledge-base-change.md#check-both-callers-on-the-candidate) now checks each caller’s input before and after each read, including repeats. A correct display cannot excuse a change to the record. Missing evidence leaves the check pending. Both outcomes block acceptance. The offline review followed the maintainer index and compared both reader orders with the [two-caller design](knowledge/decisions/2026-12-16-persistent-mode-design.md#p6-two-callers-under-combined-failure). Offline checks covered 32 hypothetical combinations, links, roles, note checks and all three layouts. A fresh Difficult reviewer reached the answer from the index before reading the diff and passed the correction with no findings. The checkout comparison matched. No client behavior was tested.
+
+<details>
+<summary>Original DOC-01 scope, completed steps and evidence</summary>
 
 ## Intended outcome
 
@@ -94,12 +156,14 @@ Checks below are offline with Git 2.47.3 and Python 3.13.5. For each content cha
 
 **DOC3 correction · `d66de0c` → `8096126`.** The revised walkthrough introduces the legacy boolean case during R1 and retains it from F1 onward. Both readers must preserve current-only zero on repeat. A denied edit must leave the raw record unchanged. Offline checks exposed both omissions in the parent and rejected 13 incomplete variants. The role and note suites and all three working and committed layouts passed again. Tested, staged and committed files matched. A different fresh Difficult reviewer traced the maintainer route before the diff and confirmed both fixes and the combined result. The checkout comparison matched. The consultation, replanning, caller and build cases were exercised on paper only. No installation, migration or client behavior was verified.
 
+</details>
+
 ## DI-02 design record
 
 <details>
 <summary>Prior goals, completed design steps and review evidence</summary>
 
-The user reported DI-02 finished. Its final proposal is at `e25800f` and its closing checkpoint at `5b25621`. The twelve substantive review ranges match the history. The separate closure response was outside this checkout. Only [DOC-01](#resume-here) is current. Earlier instructions and checklists below are historical.
+The user reported DI-02 finished. Its final proposal is at `e25800f` and its closing checkpoint at `5b25621`. The twelve substantive review ranges match the history. The separate closure response was outside this checkout. Follow only the [current checkpoint](#resume-here). Earlier instructions and checklists below are historical.
 
 ### Goals and completion criteria
 
