@@ -1,7 +1,7 @@
 ---
 title: Knowledge base index
 created: 2026-12-07
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [index]
 status: draft
 ---
@@ -36,7 +36,7 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 
 ## Project records
 
-Register new records here or in the relevant area overview. When restoring a snapshot, create the top-level directories in the [layout](how-to/write-notes.md#layout) even when empty. Include `bugs/fixed/` for resolved reports and `archive/` for retired material.
+Register new records here or in an area overview [reachable from this index](how-to/write-notes.md#rules). When restoring a snapshot, create the top-level directories in the [layout](how-to/write-notes.md#layout) even when empty. Include `bugs/fixed/` for resolved reports and `archive/` for retired material.
 
 ### Open bugs
 

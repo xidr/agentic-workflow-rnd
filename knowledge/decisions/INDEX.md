@@ -8,6 +8,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Why do new worktrees default to the main checkout? | [Keep new task worktrees under the main checkout](2026-12-07-project-local-worktrees.md) |
 | When can a new worktree live elsewhere? | [Honor required worktree locations and assignment procedures](2026-12-12-worktree-requirements.md) |
 | How can I browse external worktrees in the project IDE? | [Link external worktrees from the main checkout](2026-12-15-worktree-symlinks.md) |
+| When must a Foundry coordinator check checkout locations and exclusions? | [Check Foundry worktree locations before setup](2026-12-17-foundry-checkout-safety.md) |
 | Why might a routine edit need a difficult review? | [Choose builder and reviewer tiers independently](2026-12-11-independent-builder-and-reviewer-tiers.md) |
 | Why does `AGENTS.md` lead to `CODEX.md` and a separate workflow file? | [Separate repository rules, tool instructions and workflows](2026-12-12-agent-and-workflow-instructions.md) |
 | Who handles design questions here and why does Foundry still have an architect? | [Keep design decisions with the maintainer planner](2026-12-13-maintainer-planner.md) |
@@ -25,6 +26,8 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | How can a Foundry architect review a design before a feature plan exists? | [Review Foundry architecture before implementation](2026-12-12-foundry-architecture.md) |
 | Which Foundry principles apply after setup or upgrade? | Use [active defaults](2026-12-13-foundry-default-principles.md) on fresh installs and preserve [local adoption](2026-12-13-foundry-principles.md) on upgrades. |
 | How should new Foundry notes record adoption and verification? | [Separate starter defaults from project evidence](2026-12-13-foundry-note-templates.md) |
+| Why does the installed note check flag symlinks and outside references? | [Keep the installed note check inside its package](2026-12-17-foundry-package-boundary.md) |
+| How does a note become reachable from the index? | [Trace note registration from the live index](2026-12-17-foundry-note-registration.md) |
 | How should shared Foundry procedures change without breaking installed guidance? | [Keep procedures stable and distinguish project checks](2026-12-13-foundry-how-tos.md) |
 | How do inherited Foundry warnings relate to local evidence? | [Keep gotchas advisory](2026-12-13-foundry-gotchas.md) |
 | How do maintainers delegate work? | [Native Codex subagents](2026-12-14-maintainer-native-agents.md) replace the [maintainer CLI](2026-12-13-maintainer-cli-roles.md). |

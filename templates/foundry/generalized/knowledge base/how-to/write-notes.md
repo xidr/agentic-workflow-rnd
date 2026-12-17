@@ -1,7 +1,7 @@
 ---
 title: Writing and reading knowledge-base notes
 created: 2026-11-11
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, knowledge-base, process]
 status: draft
 source: Foundry generalized template, AGENTS.md knowledge base rules and note templates at the installed revision
@@ -49,7 +49,7 @@ There is no `inbox/`: file a note where it belongs. An area that retires moves w
 - **Conclusions, not transcripts.** Link to code rather than paraphrasing it; write what a newcomer couldn't learn from five minutes with the code: why it's shaped this way, what depends on it, what is half-finished.
 - **Links** use Markdown with a descriptive label and a path relative to the file containing the link. From `INDEX.md`, use `[Write notes](how-to/write-notes.md)`. From a topic subfolder, use `[Write notes](../../how-to/write-notes.md)`. Keep the `.md` extension and any section fragment.
 - **Size:** topic notes under ~60 lines. When an area outgrows one file it becomes `topics/<area>/` with an `_overview.md` that links the rest. Reference notes may be longer.
-- Register each note in the [index](../INDEX.md) or an area overview. Add a task and descriptive link to the matching table, or follow the local list format. Keep alphabetical sections alphabetical. Use topic overviews for their subfolders, the [architecture overview](../architecture/_overview.md) for subjects, [level indexes](../architecture/_overview.md#diagrams) for diagrams and the [principles overview](../principles/_overview.md) for rules. Keep gotchas alphabetical within their headings.
+- Register each Markdown note with a visible link in the [index](../INDEX.md) or an area’s `_overview.md`. Exempt the index itself and files under `templates/`, `archive/` and `bugs/fixed/` from this general rule. Register the overview itself the same way, following the chain back to the index. Cross-references from ordinary notes do not count. Add a task and descriptive link to the matching table, or follow the local list format. Keep alphabetical sections alphabetical. Use topic overviews for their subfolders, the [architecture overview](../architecture/_overview.md) for subjects, [level indexes](../architecture/_overview.md#diagrams) for diagrams and the [principles overview](../principles/_overview.md) for rules. Keep gotchas alphabetical within their headings.
 - Update the existing note that owns the subject. Follow the specific lifecycle for [decisions](#decision-records), [principles](../principles/_overview.md#adopt-or-revise-a-principle) and [feature and bug records](#when-to-write-what).
 - **Example.** Record a shared interface in [Component boundaries](../architecture/component-boundaries.md), its rationale in the decision record and a test outcome in the feature record. Link the records so each fact has one owner.
 - Keep every note, including retired records. Never delete one. Use `outdated` where the note type supports it and link the replacement when available. Move a retired area to `archive/<area>/`.
@@ -155,7 +155,13 @@ After candidate freeze, keep subsequent observations, review results and the nex
 
 TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
-Review this code before running it from the project root with Python 3. A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history, principle registration and roadmap structure. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
+Confirm the real package root independently from the assignment and work from that directory on a stable copy. Check each component before opening this guide or any entry file. If a path may be redirected, obtain the checker from a separate trusted copy of the intended revision. Review the code and use a trusted Python 3 interpreter in isolated mode as shown. Stop and recheck if files change during the run.
+
+The checker uses the package directory as its boundary. It inspects the vault, the four entry files and an optional root plan. It rejects symlinks in the vault or along a checked path, even if the destination is internal. It skips a linked optional plan with a review notice. An explicit Markdown link to it still fails. Unrelated paths such as IDE links are outside the inventory. Keep local exceptions pending review. Use relative links within the package. External web links are never fetched.
+
+A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history, principle registration and roadmap structure. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
+
+The checker follows registration links starting at `INDEX.md`. It visits each reachable overview once. Drafts and retained decisions in the regular layout need a route. Material under `archive/`, `bugs/fixed/` or `templates/` cannot register other notes. The checker still validates links in those directories. Keep the required direct index entries for the supplied templates, open reports and decision successors, and the prescribed principle and roadmap tables.
 
 The checker reads single-line Markdown links with plain or angle-bracketed destinations and optional titles. After moving a report, check both the links to it and the relative links inside it. In decision fields, unquoted `null` and `~` count as missing values. Confirm the surviving scope of a partial replacement with the owner.
 
@@ -166,17 +172,85 @@ For a retired principle, put only links to current local guidance on each `**Rep
 The check requires a matching template origin in the project catalog and compares each inherited principle’s path and text with the supplied defaults. If a comparison fails, check the installed template revision and follow [adoption and revision](../principles/_overview.md#adopt-or-revise-a-principle) for local changes. Keep the original comparison values. Confirm that copied prompts were replaced, local approval covers the stated scope and evidence supports each result. Follow changed section links from the installed entry point to check their headings. Except for clause IDs in protected citations, check fragments by hand. The checker skips fenced examples, four-space code blocks and inline code. Check deeply nested project lists by hand.
 
 ```bash
-python3 - <<'CHECK'
+python3 -I - <<'CHECK'
 from datetime import date
 from hashlib import sha256
 from pathlib import Path
+import os
 import re
+import stat
 import sys
 from urllib.parse import unquote, urlsplit
 
-vault = Path("knowledge base").resolve()
-repo = vault.parent
-notes = set(vault.rglob("*.md"))
+# Work from the independently verified package root, on a stable tree.
+repo = Path.cwd()
+vault = repo / "knowledge base"
+
+def file_kind(path):
+    """Call only for a direct child of a checked directory."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return "missing"
+    except OSError:
+        return "inaccessible"
+    if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        return "symlink"
+    if stat.S_ISDIR(info.st_mode):
+        return "directory"
+    return "file" if stat.S_ISREG(info.st_mode) else "special file"
+
+def stop(path, reason):
+    raise SystemExit(f"{path.relative_to(repo)}: {reason}")
+
+def document_target(parent, path):
+    """Check each component before descent, even one followed by '..'."""
+    if not path or path.startswith("/") or "\\" in path or "\0" in path:
+        return None
+    parts = path.split("/")
+    for i, part in enumerate(parts):
+        if part in {"", "."}:
+            continue
+        if part == "..":
+            if parent == repo:
+                return None
+            parent = parent.parent
+            continue
+        if re.match(r"[a-zA-Z]:", part) or part.lower().startswith("file:"):
+            return None
+        parent = parent / part
+        kind = file_kind(parent)
+        if kind == "symlink":
+            errors.append(f"{parent.relative_to(repo)}: review symlink before using this path")
+        if i == len(parts) - 1:
+            return parent if kind == "file" and os.access(parent, os.R_OK) else None
+        if kind != "directory":
+            return None
+    return None
+
+def inventory():
+    kind = file_kind(vault)
+    if kind != "directory":
+        stop(vault, f"expected a real directory, found {kind}")
+    pending = [vault]
+    while pending:
+        folder = pending.pop()
+        try:
+            children = sorted(folder.iterdir())
+        except OSError:
+            stop(folder, "cannot enumerate directory")
+        for child in children:
+            kind = file_kind(child)
+            if kind in {"symlink", "inaccessible", "missing"}:
+                stop(child, f"review {kind} entry before checking the vault")
+            if child.name.lower().endswith(".md"):
+                if kind != "file":
+                    stop(child, f"expected a regular document, found {kind}")
+                yield child
+            elif kind == "directory":
+                pending.append(child)
+
+notes = set(inventory())
 entry_files = ("AGENTS.md", "CODEX.md", "CODEX_PLANNER.md", "CODEX_ARCHITECT.md")
 templates = {"topic.md", "how-to.md", "reference.md", "feature.md", "decision.md", "bug.md", "principle.md", "roadmap.md"}
 decision_headings = ["Context", "Decision", "Alternatives", "Consequences"]
@@ -213,10 +287,17 @@ bugs = {}
 open_statuses = {"open", "investigating"}
 closed_statuses = {"fixed", "wontfix", "outdated"}
 index = vault / "INDEX.md"
-main_links = set()
+
+def needs_registration(note):
+    parts = note.relative_to(vault).parts
+    return parts[0] not in {"templates", "archive"} and parts[:2] != ("bugs", "fixed")
+
+required_notes = {note for note in notes if needs_registration(note)}
+routes = {note: set() for note in required_notes if note.name == "_overview.md"}
+routes[index] = set()
+main_links = routes[index]
 open_reports = set()
 has_open_section = False
-indexed = set()
 errors = []
 
 def visible_label(span):
@@ -337,6 +418,19 @@ inline_link = re.compile(
     r"""(?:[ \t]+(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\((?:[^()\\]|\\.)*\)))?[ \t]*\)"""
 )
 
+def markdown_path(raw):
+    """None skips non-document references. An empty path signals an invalid target."""
+    try:
+        url = urlsplit(raw.strip("<>"))
+        if url.scheme:
+            return "" if url.scheme == "file" or len(url.scheme) == 1 else None
+        path = unquote(url.path, errors="strict")
+    except ValueError:
+        return ""
+    if url.netloc or path.startswith(("/", "\\")) or re.match(r"(?i)(?:[a-z]|file):", path):
+        return ""
+    return path if path.lower().endswith(".md") else None
+
 def note_links(line):
     if "](" not in line:
         return
@@ -344,11 +438,8 @@ def note_links(line):
         escapes, image, label, raw = link.groups()
         if len(escapes) % 2 and not image:
             continue
-        url = urlsplit(raw.strip("<>"))
-        path = unquote(url.path)
-        local = not url.scheme and not url.netloc and path.endswith(".md")
         navigable = bool(label.strip()) and (not image or len(escapes) % 2 == 1)
-        yield link[0], raw, path if local else None, navigable
+        yield link[0], raw, markdown_path(raw), navigable
 
 def clause_history(src, fields, lines, first):
     """Return original authorities and outgoing edges by clause. Empty ID means one scope."""
@@ -407,7 +498,11 @@ def clause_history(src, fields, lines, first):
             if not link or link[1] or link[2] or not link[3].strip() or not re.fullmatch(r"[^/#?<>]+\.md", link[4]):
                 errors.append(f"{location}: invalid successor for clause {key}")
             else:
-                changes[key] = src.parent / link[4]
+                target = document_target(src.parent, markdown_path(link[4]))
+                if target is None or target.parent != src.parent:
+                    errors.append(f"{location}: invalid successor for clause {key}")
+                else:
+                    changes[key] = target
     expected = {"user", "coordinator"} if party == "mixed" else {party}
     if set(owners.values()) != expected:
         errors.append(f"{location}: clause authorities disagree with adopted_by")
@@ -418,8 +513,17 @@ def clause_history(src, fields, lines, first):
         errors.append(f"{location}: clause coverage requires status {state}")
     return owners, changes
 
+for required in (index, catalog, vault / "roadmaps/_overview.md"):
+    if required not in notes:
+        stop(required, "missing required document")
 for src in sorted(notes | {repo / name for name in entry_files}):
-    document = body = src.read_text(encoding="utf-8")
+    kind = file_kind(src)
+    if kind != "file":
+        stop(src, f"expected a regular document, found {kind}")
+    try:
+        document = body = src.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        stop(src, "cannot read UTF-8 document")
     location = src.relative_to(repo)
     header = ""
     first_line = 1
@@ -450,7 +554,6 @@ for src in sorted(notes | {repo / name for name in entry_files}):
         errors.append(f"{location}: duplicate roadmap field")
     if src.parent == vault / "templates" and src.name in templates and not any(line.strip() for _, line in lines):
         errors.append(f"{location}: empty note template")
-    indexing = src == index or src.name == "_overview.md"
     open_level = 0
     for number, line in lines:
         if src == index:
@@ -464,21 +567,19 @@ for src in sorted(notes | {repo / name for name in entry_files}):
                     and re.match(r" {0,3}\*\*Replacement\*\*", line))
         targets = []
         for markup, raw, path, navigable in note_links(line):
-            target = (src.parent / path).resolve() if path else None
+            target = document_target(src.parent, path) if path is not None else None
             if retiring:
                 targets.append((number, raw, target if navigable else None))
-            if target is None:
+            if path is None:
                 continue
-            if path.startswith("/") or not target.is_file():
+            if target is None:
                 errors.append(f"{location}:{number}: invalid Markdown target {raw}")
-            elif indexing and navigable:
-                indexed.add(target)
+            elif src in routes and navigable:
+                routes[src].add(target)
                 if src == catalog:
                     catalog_links[number, markup] = target
-                if src == index:
-                    main_links.add(target)
-                    if open_level:
-                        open_reports.add(target)
+                if src == index and open_level:
+                    open_reports.add(target)
         if retiring:
             if not targets or "](" in inline_link.sub("", line):
                 errors.append(f"{location}:{number}: link the replacement guidance with inline Markdown links")
@@ -530,8 +631,8 @@ for src in sorted(notes | {repo / name for name in entry_files}):
         errors.append(f"{location}: invalid decision status {status}")
     first = None
     if status.startswith("replaced"):
-        target = (src.parent / replacement).resolve()
-        if Path(replacement).is_absolute() or target not in notes or target.parent != src.parent:
+        target = document_target(src.parent, replacement)
+        if target not in notes or target.parent != src.parent:
             errors.append(f"{location}: invalid replaced_by path {replacement!r}")
         else:
             first = target
@@ -580,17 +681,17 @@ def project_table(src, heading, header):
 
 for number, (key, link, _) in project_table(registry, "Initiatives", ["ID", "Initiative", "Purpose"]):
     refs = [path for markup, _, path, visible in note_links(link) if markup == link and path and visible]
-    target = (roadmaps / refs[0]).resolve() if refs else None
+    target = document_target(roadmaps, refs[0]) if refs else None
     if not re.fullmatch(work_id, key) or target not in notes or target == registry:
-        errors.append(f"{registry}:{number}: invalid initiative ID or link")
+        errors.append(f"{registry.relative_to(repo)}:{number}: invalid initiative ID or link")
     elif key in initiatives.values() or target in initiatives:
-        errors.append(f"{registry}:{number}: duplicate initiative ID or owner")
+        errors.append(f"{registry.relative_to(repo)}:{number}: duplicate initiative ID or owner")
     else:
         initiatives[target] = key
         invalid_replacements.add(target)
 
 # Registered owners elsewhere retain their own format, IDs and statuses.
-for src in sorted(roadmaps.glob("*.md")):
+for src in sorted(path for path in notes if path.parent == roadmaps):
     if src == registry:
         continue
     fields = note_fields.get(src, {})
@@ -635,13 +736,18 @@ for src in sorted(roadmaps.glob("*.md")):
             del needs[key]
 
 plan = repo / "PLAN.md"
-if plan.is_symlink():
+plan_kind = file_kind(plan)
+if plan_kind == "symlink":
     print("PLAN.md: review linked legacy plan separately", file=sys.stderr)
-elif plan.is_file():
+elif plan_kind == "file":
     try:
         note_lines[plan] = list(prose(plan.read_text(encoding="utf-8"), 1))
     except UnicodeError:
         print("PLAN.md: review legacy encoding and checkpoints separately", file=sys.stderr)
+    except OSError:
+        stop(plan, "cannot read plan")
+elif plan_kind != "missing":
+    stop(plan, f"expected a regular document, found {plan_kind}")
 active_checkpoints = {}
 for src, lines in note_lines.items():
     checkpoints = []
@@ -805,16 +911,24 @@ for src, (fields, lines) in rules.items():
     except ValueError:
         direct = False
     path, _, clause = source.partition("#")
-    if not direct and (not re.fullmatch(r"decisions/[^/]+\.md", path) or not current_grant(vault / path, clause)):
+    if not direct and (not re.fullmatch(r"decisions/[^/]+\.md", path)
+                       or not current_grant(document_target(vault, path), clause)):
         errors.append(f"{location}: expected dated user approval or a current user clause, exclude coordinator-only decisions")
 
-for note in sorted(notes - indexed - {vault / "INDEX.md"}):
-    parts = note.relative_to(vault).parts
-    if parts[0] not in {"templates", "archive"} and parts[:2] != ("bugs", "fixed"):
-        errors.append(f"Missing index entry: {note.relative_to(vault)}")
+# Only the index and overviews reached through it can register another note.
+reached = {index}
+pending = [index]
+while pending:
+    for target in routes[pending.pop()]:
+        if target in required_notes and target not in reached:
+            reached.add(target)
+            if target in routes:
+                pending.append(target)
+for note in sorted(required_notes - reached):
+    errors.append(f"Missing index entry: {note.relative_to(vault)}")
 for name in sorted(templates):
     template = vault / "templates" / name
-    if not template.is_file():
+    if template not in notes:
         errors.append(f"Missing note template: {name}")
     elif template not in main_links:
         errors.append(f"INDEX.md: missing link to templates/{name}")
@@ -838,7 +952,7 @@ CHECK
 
 ## If it goes wrong
 
-Use the reported path to check the link, index entry or status against the owning note. If local approval or history is unclear, stop and ask the user before replacing evidence or changing a rule. Repeat the check and open the repaired route from the index.
+For a missing index entry, start at the index and find the first missing link in the route to that area. Restoring one overview link can reconnect several subjects. Keep archived notes and resolved reports available for search. Check any other diagnostic against the owning note. For an outside dependency or symlink, leave the original in place and agree on a package-local route or an explicit local exception before adoption. If local approval or history is unclear, stop and ask the user before replacing evidence or changing a rule. Repeat the check and open the repaired route from the index.
 
 ### Related
 

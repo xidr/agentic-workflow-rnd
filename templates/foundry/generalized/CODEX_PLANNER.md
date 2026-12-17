@@ -24,7 +24,7 @@ Apply [the user's decision rights](knowledge%20base/how-to/coordinate-an-assignm
 
 ## Record the plan
 
-[Prepare the task checkout](CODEX.md#task-checkouts) and run the applicable [setup](AGENTS.md#commands). Use the [smallest suitable record](knowledge%20base/how-to/manage-a-roadmap.md#choose-the-smallest-useful-record). For implementation, commit one temporary root `PLAN.md` at the authorized start unless the [small fix procedure](knowledge%20base/how-to/manage-a-roadmap.md#handle-a-small-fix) applies. Preserve existing plans and resolve conflicts first.
+Follow [Task checkouts](CODEX.md#task-checkouts) before any setup write or host request. Confirm the assignment and run the applicable [setup](AGENTS.md#commands). Use the [smallest suitable record](knowledge%20base/how-to/manage-a-roadmap.md#choose-the-smallest-useful-record). For implementation, commit one temporary root `PLAN.md` at the authorized start unless the [small fix procedure](knowledge%20base/how-to/manage-a-roadmap.md#handle-a-small-fix) applies. Preserve existing plans and resolve conflicts first.
 
 [Connect the plan to any roadmap](knowledge%20base/how-to/manage-a-roadmap.md#connect-the-roadmap-to-the-plan). Give batches and steps stable checkbox IDs. Maintain one verified [Resume here](knowledge%20base/how-to/refresh-and-recover.md#resume-here). Supply absolute paths only in authorized briefs. Check portable records for private details before each commit.
 

@@ -47,25 +47,82 @@ The [Orchestrator and Architect workflows](.codex/config.toml) share GPT-6.3 Ast
 
 ## Task checkouts
 
-The coordinator checks the chat’s assignment and `git worktree list` before edits or delegation. Reuse the assigned worktree at its current path. If setup is outside the assignment, use an authorized checkout or report the gap before any writes. Delegates leave checkout setup to the coordinator.
+Both coordinators verify the chat’s assignment and `git worktree list` before edits or delegation. Reuse an existing assignment at its current path without moving it or backfilling links. If setup is outside the assignment, use an authorized checkout or report the gap before writing. Delegates leave setup to the coordinator.
 
-For an assigned detached checkout, verify its base revision and create the agreed task branch there. For a new worktree, follow the [worktree rules](AGENTS.md#hard-rules). For the project default, set `task_name` and `base_branch` to the agreed values and run this command from the main checkout.
+### Before each setup write
 
-```bash
-git worktree add -b "task/${task_name}" ".worktree/${task_name}/" "${base_branch}"
-```
+Run these checks **before** creating a parent, branch (including in a detached checkout), worktree or IDE link, and before asking a host to do so. Recheck immediately before each operation and after any interruption or change. Stop on a failed check or missing, stale or conflicting evidence. On interruption, inspect the actual directories, links, refs, host assignment and worktree list. Reconcile any partial results before doing more.
 
-When Codex Desktop mandates its own location, create the worktree under `$HOME/.codex/worktrees/<name>/<repo>`, attach the real checkout to the chat with `attach_worktree` and confirm the assignment. Verify the absolute root, exact branch, base revision and local changes. The assignment determines the branch, regardless of prefix.
+1. **Identify the assignment.** Confirm current authority, main root, intended real task root, approved local worktree directory and any IDE link, exact task branch and agreed base commit against the trusted assignment. Check `git worktree list --porcelain`, local refs and pending changes. Resolve the approved base to a commit and compare it with the agreed revision. Use the assigned branch regardless of prefix. Check a new branch with `git check-ref-format --branch "$branch"` and require that exact, unused name.
+2. **Check the locations.** Use the [path check](#inspect-a-checkout-path) on a stable tree. From a verified root, inspect every existing component of the real checkout and any local link in order without following symlinks. Use a single directory name for the task. Refuse an empty name, an absolute or drive path, either slash, `.` or `..`. Include the parent itself in both exclusion checks if it will be created. Each approved parent must be a real directory or confirmed absent with permission to create it. Refuse redirects, dangling links and indeterminate errors. A new slot must be free, including in Git’s inventory. For an assigned checkout verify its real root, branch or detached state, base and local work. For an existing IDE entry allow only [matching link reuse](#link-an-external-worktree).
+3. **Check Git ignore.** For a nested checkout or IDE link, run `git check-ignore -- "$slot"` in the main checkout with the exact prospective project-relative path, even if its parent is absent. Require that exact path and no tracked content at or below it (`git --literal-pathspecs ls-files -- "$slot"` must succeed with no output).
+4. **Verify exclusions separately.** Follow [Delivery](AGENTS.md#what-this-is) to current evidence. Trace each real location and link against the configured serving roots, mappings and symlink handling. Separately check the actual packaging inputs, inclusion rules and link handling for every release path. Require both to exclude the location, its contents and any link. Git ignore alone proves neither.
+
+### Create or confirm the assignment
+
+- **Nested checkout.** Follow the [local worktree rules](AGENTS.md#hard-rules). In the main checkout the defaults are `slot=".worktree/$task_name"` and `branch="task/$task_name"`. Use the verified commit `base`. After the [checks](#before-each-setup-write), run `git worktree add -b "$branch" -- "$slot" "$base"`.
+- **External checkout.** When Desktop requires `$HOME/.codex/worktrees/<name>/<repo>`, check the planned root and local IDE slot before creation or dispatch. Follow the host’s creation procedure. Verify the returned checkout and recheck actual locations and exclusions before attaching the real checkout with `attach_worktree`. Confirm the chat’s assignment before linking. Preserve a supplied checkout on any mismatch.
+- **Detached assignment.** Require the agreed base at HEAD. Check the assigned root and any required link before branching. After the [checks](#before-each-setup-write), run `git switch -c "$branch" "$base"` in the real checkout.
+
+Confirm the actual worktree list, root, exact branch, base revision and local changes. For a new external checkout, including separate design or review work, [verify the IDE link](#link-an-external-worktree) before editing or delegating. Always use the real checkout for Git and delegation.
 
 ### Link an external worktree
 
-The coordinator creates the IDE link for each new external worktree, including a separate checkout for design or review. Run these steps from the main checkout.
+Start with the [shared check before each setup write](#before-each-setup-write), including the actual host assignment and both exclusions. In the main checkout set `root` to the verified absolute task root and `slot` to the approved local path (by default `.worktree/$task_name`).
 
-1. Identify the main checkout and assigned worktree in `git worktree list`. Set `root` to the verified absolute task root and `name` to the single task directory name (Desktop’s `<name>`). Confirm `.worktree` is excluded from served content and release packages. Git ignore rules alone do not ensure this.
-2. If `.worktree` is absent, create it with `mkdir -- .worktree`. Require a real directory, never a symlink. Set `link=".worktree/$name"` and confirm `git check-ignore -- "$link"` lists the intended path.
-3. If the entry is absent, use `ln -sT -- "$root" "$link"` (GNU `ln`). Leave existing entries in place, including dangling links. Require `test -L "$link" && test "$link" -ef "$root"`. Reuse a matching link. Stop and report conflicts or failed checks without replacing anything.
+1. Create any missing parent one approved component at a time (`mkdir -- .worktree` for the default). Repeat the shared check before each further write, including the link.
+2. Reuse a matching symlink. Only for a free slot run `ln -sT -- "$root" "$slot"` (GNU `ln`). Leave any conflict, including a dangling link, in place.
+3. Require `test -L "$slot" && test "$slot" -ef "$root"`. Stop and report any failure. Keep the link local until the [worktree is released](knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree).
 
-Keep the link local until the [worktree is released](knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree).
+### Inspect a checkout path
+
+For the location check, use a trusted Python 3 interpreter, or an equivalent local check. Set `parent` to the approved absolute parent and `name` to the single entry under it. Use the agreed `task_name` as `name` for the local path. For an external checkout also check its own parent and final directory name. Verify the actual checkout before testing a link to it. Set `use` to `new` before creation, `assigned` for an existing checkout, or `link` for an IDE entry after verifying its real task `root`. Stop on any error or unexpected result. A directory still needs assignment verification. A free slot still needs the checks above.
+
+```bash
+python3 -I - "$parent" "$name" "$use" "${root-}" <<'CHECK_SLOT'
+from pathlib import Path
+import ntpath
+import stat
+import sys
+
+def real_directory(info):
+    return stat.S_ISDIR(info.st_mode) and not (
+        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+parent, name, use, root = sys.argv[1:]
+if not name or name in {".", ".."} or "/" in name or "\\" in name or ntpath.splitdrive(name)[0]:
+    raise SystemExit("Require one directory name")
+base = Path(parent)
+if not base.is_absolute() or ".." in base.parts or use not in {"new", "assigned", "link"}:
+    raise SystemExit("Check the absolute parent and intended use")
+for directory in (*reversed(base.parents), base):
+    try:
+        info = directory.lstat()
+    except FileNotFoundError:
+        break
+    if not real_directory(info):
+        raise SystemExit(f"Review parent {directory}")
+slot = base / name
+try:
+    info = slot.lstat()
+except FileNotFoundError:
+    if use == "assigned":
+        raise SystemExit("Missing assignment")
+    print("free")
+else:
+    if use == "assigned" and real_directory(info):
+        print("directory")
+    elif use == "link" and stat.S_ISLNK(info.st_mode) and Path(root).is_absolute():
+        try:
+            if not slot.samefile(root):
+                raise SystemExit("Conflicting link")
+        except OSError:
+            raise SystemExit("Unverified link")
+        print("matching link")
+    else:
+        raise SystemExit("Occupied slot")
+CHECK_SLOT
+```
 
 ## Delegated work
 

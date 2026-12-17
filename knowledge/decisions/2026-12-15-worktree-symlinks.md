@@ -26,6 +26,6 @@ The IDE can follow an ignored link to the same files the planner and delegates u
 
 ## Related knowledge
 
-[Create and verify the link](../../CODEX.md#desktop-worktrees) · [Release a worktree](../how-to/merge-a-task-branch.md#release-a-worktree) · [Isolate changes and control delivery](../principles.md#isolate-changes-and-control-delivery)
+[Foundry setup checks](2026-12-17-foundry-checkout-safety.md) · [Create and verify the link](../../CODEX.md#desktop-worktrees) · [Release a worktree](../how-to/merge-a-task-branch.md#release-a-worktree) · [Isolate changes and control delivery](../principles.md#isolate-changes-and-control-delivery)
 
 [Maintainer decisions](INDEX.md) · [How to record a decision](../how-to/write-knowledge-notes.md#record-a-maintainer-decision)

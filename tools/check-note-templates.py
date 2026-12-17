@@ -1,6 +1,8 @@
-"""Exercise the trusted Foundry authoring check in disposable package copies."""
+"""Exercise the trusted Foundry authoring and checkout checks in disposable copies."""
 
 from datetime import date
+import inspect
+import os
 from pathlib import Path
 import re
 import shutil
@@ -263,7 +265,10 @@ def check_coordination(root):
     for entry, targets in (
         ("AGENTS.md", ("knowledge%20base/how-to/refresh-and-recover.md",
                        "knowledge%20base/how-to/coordinate-an-assignment.md#resolve-a-contract-gap",
-                       "CODEX.md#delegation-approval")),
+                       "CODEX.md#delegation-approval", "CODEX.md#task-checkouts",
+                       "CODEX.md#link-an-external-worktree")),
+        ("CODEX_PLANNER.md", ("CODEX.md#task-checkouts",)),
+        ("CODEX_ARCHITECT.md", ("CODEX.md#task-checkouts",)),
         ("CODEX.md", ("CODEX_ARCHITECT.md", "CODEX_PLANNER.md", ".codex/agents/architecture-designer.toml")),
         ("knowledge base/INDEX.md", ("how-to/refresh-and-recover.md",
                                      "how-to/coordinate-an-assignment.md#choose-the-next-action",
@@ -272,6 +277,72 @@ def check_coordination(root):
     ):
         for target in targets:
             require_link(root / entry, target)
+    guide = root / "CODEX.md"
+    text = navigation_text(guide)
+    headings = heading_offsets(text)
+    start = headings["link-an-external-worktree"]
+    section = re.split(r"^#{1,3} ", text[start:], maxsplit=1, flags=re.M)[0]
+    if not any(raw == "#before-each-setup-write" and title for raw, title in links(guide, section)):
+        raise AssertionError(f"{guide}: IDE link route must lead to the shared check")
+
+
+def exercise_checkout_paths(package):
+    """Run the read-only path check separately from project-specific exclusion decisions."""
+    guide = (package / "CODEX.md").read_text()
+    marker = """python3 -I - "$parent" "$name" "$use" "${root-}" <<'CHECK_SLOT'\n"""
+    if guide.count(marker) != 1:
+        raise AssertionError(f"{package.name}: missing checkout path command")
+    script = guide.split(marker)[1].split("\nCHECK_SLOT\n")[0]
+    with tempfile.TemporaryDirectory() as temp:
+        scratch = Path(temp).resolve()
+        target = scratch / "external"
+        target.mkdir()
+        parent = scratch / ".worktree"
+        slot = parent / "local"
+
+        def check(expected, *, directory=parent, name="local", use="new"):
+            result = subprocess.run([sys.executable, "-I", "-", str(directory), name, use, str(target)],
+                                    cwd=scratch, input=script, text=True, capture_output=True, timeout=10)
+            success = expected in {"free", "directory", "matching link"}
+            if (result.returncode != int(not success)
+                    or (result.stdout if success else result.stderr).strip() != expected):
+                raise AssertionError(f"{package.name}: expected {expected}, got {result}")
+
+        check("free")
+        if parent.exists():
+            raise AssertionError("path check created the parent")
+        check("Check the absolute parent and intended use", directory=Path("relative"))
+        check("Check the absolute parent and intended use", directory=parent / ".." / "other")
+        check("Check the absolute parent and intended use", use="unknown")
+        for name in ("", ".", "..", "/absolute", "a/b", r"a\b", "C:local"):
+            check("Require one directory name", name=name)
+        for dest in (target, scratch / "missing"):
+            parent.symlink_to(dest, target_is_directory=True)
+            check(f"Review parent {parent}")
+            check(f"Review parent {parent}", directory=parent / "nested")
+            parent.unlink()
+        parent.write_text("local evidence\n")
+        check(f"Review parent {parent}")
+        parent.unlink()
+        parent.mkdir()
+        check("free")
+        check("Missing assignment", use="assigned")
+        check("free", use="link")
+        slot.mkdir()
+        check("Occupied slot")
+        check("Occupied slot", use="link")
+        check("directory", use="assigned")
+        slot.rmdir()
+        for destination, result in ((target, "matching link"), (scratch, "Conflicting link"),
+                                    (scratch / "missing", "Unverified link")):
+            slot.symlink_to(destination, target_is_directory=True)
+            check("Occupied slot")
+            check("Occupied slot", use="assigned")
+            check(result, use="link")
+            if not slot.is_symlink() or slot.readlink() != destination or any(target.iterdir()):
+                raise AssertionError("path check changed an entry")
+            slot.unlink()
+    print(f"{package.name}: checkout checks passed")
 
 
 def check_smoke(vault, kind):
@@ -588,6 +659,15 @@ def exercise_adoptions(records, rule, decision, check, probe):
         return text.replace("## Alternatives", details + "## Alternatives")
 
     check("unmodified legacy history", warning="unknown provenance")
+    # Reachability through a valid overview cannot replace a required direct link.
+    index = rule.parents[1] / "INDEX.md"
+    direct_index = index.read_text()
+    overview = index.parent / "topics/_overview.md"
+    overview.write_text(f"[Decision](../decisions/{middle.name})\n")
+    via_overview = direct_index.replace(f"[Access](decisions/{middle.name})", "[Area](topics/_overview.md)")
+    index.write_text(via_overview)
+    check("legacy successor pending comparison", warning="unknown provenance")
+    index.write_text(direct_index + "\n[Area](topics/_overview.md)\n")
     first.write_text(adopted("user"))
     middle.write_text(adopted("coordinator"))
     last.write_text(adopted("user"))
@@ -601,6 +681,12 @@ def exercise_adoptions(records, rule, decision, check, probe):
     rule.write_text(active.replace(reference, reference + "#b"))
     first.write_text(mixed("a"))
     check("surviving user clause after technical replacement")
+    index.write_text(via_overview)
+    check("clause successor via overview", f"link clause successor {middle.name} from INDEX.md")
+    index.write_text(direct_index + "\n[Area](topics/_overview.md)\n")
+    check("direct clause successor restored")
+    overview.unlink()
+    index.write_text(direct_index)
     for suffix in ("", "#a", "#unknown"):
         probe(rule, active.replace(reference, reference + suffix), "expected dated user approval")
     probe(first, mixed("a").replace("clauses: a b", "clauses: a a"), "clause")
@@ -633,7 +719,6 @@ def exercise_adoptions(records, rule, decision, check, probe):
     check("converging transfers name both successor clauses")
     probe(last, adopted("user"), "name all transferred clauses")
     # Each branch can pass through its own single-scope intermediate before converging.
-    index = rule.parents[1] / "INDEX.md"
     saved_index = index.read_text()
     direct = {p: p.read_text() for p in (first, middle)}
     intermediates = []
@@ -680,6 +765,283 @@ def exercise_adoptions(records, rule, decision, check, probe):
         path.write_text(content)
 
 
+def observe_fixture(redirect):
+    """Run in the checker process. Observe the Python filesystem calls the checker uses."""
+    import os
+    import sys
+
+    package = os.getcwd()
+    scratch = os.path.dirname(package)
+
+    def observe(operation, name, follow=True):
+        if not isinstance(name, (str, bytes, os.PathLike)):
+            return
+        raw = os.path.join(package, os.fsdecode(name))
+        if raw == package:
+            return
+        if not raw.startswith(package + os.sep):
+            if raw == scratch or raw.startswith(scratch + os.sep):
+                print("OBSERVED", operation, "outside", file=sys.stderr)
+            return  # Ignore the interpreter and its standard library.
+
+        # A later '..' must not hide a prior escape or descent through an alias.
+        path = package
+        parts = raw[len(package) + 1:].split(os.sep)
+        for i, part in enumerate(parts):
+            if part in {"", "."}:
+                continue
+            path = os.path.dirname(path) if part == ".." else os.path.join(path, part)
+            if path == scratch:
+                print("OBSERVED", operation, "outside", file=sys.stderr)
+                return
+            if path == redirect and (follow or i < len(parts) - 1):
+                print("OBSERVED", operation, "alias", file=sys.stderr)
+                return
+
+    def wrap(operation):
+        original = getattr(os, operation)
+
+        def watched(path, *args, **kwargs):
+            follow = operation not in {"lstat", "readlink"} and kwargs.get("follow_symlinks", True)
+            observe(operation, path, follow)
+            return original(path, *args, **kwargs)
+
+        setattr(os, operation, watched)
+
+    # Metadata calls have no corresponding Python audit events.
+    for name in ("stat", "lstat", "access", "readlink"):
+        wrap(name)
+
+    def audit(event, args):
+        if event in {"open", "os.listdir", "os.scandir"}:
+            observe(event, args[0])
+
+    sys.addaudithook(audit)
+
+
+def run_checker(root, script):
+    return subprocess.run([sys.executable, "-I", "-"], cwd=root, input=script,
+                          capture_output=True, text=True, timeout=15)
+
+
+def exercise_boundaries(package, script):
+    """Use trusted checker text obtained before introducing any redirected inputs."""
+    with tempfile.TemporaryDirectory() as temp:
+        scratch = Path(temp)
+        root = shutil.copytree(package, scratch / "package")
+        vault = root / "knowledge base"
+        index = vault / "INDEX.md"
+        clean = index.read_text()
+        sibling = scratch / "sibling.md"
+        sibling.write_text("Outside fixture contents\n")
+        bridge = root / "bridge"
+        destination = scratch / "target"
+        destination.mkdir()
+        (destination / "sibling.md").write_text("Outside fixture contents\n")
+        (scratch / "AGENTS.md").write_text("Outside fixture contents\n")
+        bridge.symlink_to(destination, target_is_directory=True)
+        (scratch / "pointer").symlink_to(sibling)
+        monitor = inspect.getsource(observe_fixture)
+
+        def watched(source, link=None):
+            return run_checker(root, f"{monitor}\nobserve_fixture({str(link) if link else ''!r})\n{source}")
+
+        # Calibrate each operation separately, including paths that appear local after normalization.
+        for statement, event in (
+            ("os.lstat('../sibling.md')", "lstat outside"),
+            ("os.stat('../sibling.md')", "stat outside"),
+            ("os.access('../sibling.md', os.R_OK)", "access outside"),
+            ("os.readlink('../pointer')", "readlink outside"),
+            ("open('../sibling.md').close()", "open outside"),
+            ("os.listdir('..')", "os.listdir outside"),
+            ("os.scandir('..').close()", "os.scandir outside"),
+            ("os.stat('bridge')", "stat alias"),
+            ("open('bridge/sibling.md').close()", "open alias"),
+            ("os.stat('knowledge base/../../package/AGENTS.md')", "stat outside"),
+            ("os.stat('knowledge base/../bridge/../AGENTS.md')", "stat alias"),
+        ):
+            control = watched("import os\n" + statement, bridge)
+            if control.returncode or control.stderr.strip() != f"OBSERVED {event}":
+                raise AssertionError(f"unreliable observation for {statement}: {control.stderr}")
+
+        def check(label, error=None, *, link=None, warning=None):
+            result = watched(script, link)
+            output = result.stdout + result.stderr
+            if (result.returncode != (1 if error else 0)
+                    or (error and error not in result.stderr) or (warning and warning not in result.stderr)
+                    or any(s in output for s in ("OBSERVED", "Outside fixture contents", "Traceback"))):
+                raise AssertionError(f"{package.name}, {label}: expected {error or 'success'}, got {output}")
+
+        # Exercise the uninstrumented isolated invocation as well.
+        (root / "datetime.py").write_text("raise AssertionError('package import')\n")
+        clean_run = run_checker(root, script)
+        if clean_run.returncode or clean_run.stderr:
+            raise AssertionError(f"isolated startup: {clean_run.stderr}")
+        (root / "local file.md").write_text("# Local\n")
+        index.write_text(clean + "\n[Local](../local%20file.md#local) [Entry](../AGENTS.md)\n"
+                         "[Remote](https://example.org/guide.md) [Here](#project-records)\n")
+        check("internal and web links, unrelated IDE alias", link=bridge)
+        for link in ("../../sibling.md", "../../missing.md", "%2e%2e/%2E%2E/sibling.md",
+                     "../../package/AGENTS.md", sibling.as_uri(), str(sibling), "C:/notes.md",
+                     "C:%5Cnotes.md", r"\\server\share\note.md", "//server/share/note.md",
+                     "%2Fabsolute.md", "%00.md", "../bridge/sibling.md", "../bridge/../AGENTS.md"):
+            index.write_text(clean + f"\n[Outside]({link})\n")
+            check(link, f"knowledge base/INDEX.md:{len(clean.splitlines())+2}: invalid Markdown target",
+                  link=bridge)
+        index.write_text(clean)
+        bridge.unlink()
+
+        mixed = vault / "topics/local.MD"
+        mixed.write_text("[Outside](../../../sibling.md)\n")
+        index.write_text(clean + "\n[Local](topics/local.MD)\n")
+        check("mixed-case Markdown", "topics/local.MD:1: invalid Markdown target")
+        mixed.write_text("[Entry](../../AGENTS.md)\n")
+        check("mixed-case note with a valid link")
+        mixed.unlink()
+        index.write_text(clean)
+
+        # Dedicated metadata paths must use the same boundary as Markdown references.
+        decision = vault / "decisions/2026-01-01-one.md"
+        decision.write_text("---\ntitle: One\ndate: 2026-01-01\ntags: [test]\nstatus: replaced\n"
+                            "replaced_by: ../../../sibling.md\n---\n"
+                            "## Context\n## Decision\n## Alternatives\n## Consequences\n")
+        index.write_text(clean + f"\n[One](decisions/{decision.name})\n")
+        check("decision", "invalid replaced_by path")
+        decision.unlink()
+        index.write_text(clean)
+        register = vault / "roadmaps/_overview.md"
+        saved = register.read_text()
+        register.write_text(saved.replace("|---|---|---|", "|---|---|---|\n"
+                                           "| R1 | [Outside](../../../sibling.md) | Test |"))
+        check("initiative", "invalid initiative ID or link")
+        register.write_text(saved)
+        catalog = vault / "principles/_overview.md"
+        local = vault / "principles/local.md"
+        original = catalog.read_text()
+        catalog.write_text(original + "\n| [Local](local.md) | All | outdated | local |\n")
+        local.write_text("---\ntitle: Local\nupdated: 2026-01-01\ntags: [test]\nstatus: outdated\n"
+                         "---\n**Replacement** [Guidance](../../../sibling.md)\n")
+        check("retired principle", "link the replacement guidance")
+        catalog.write_text(original)
+        local.unlink()
+
+        for path in (vault, vault / "how-to", vault / "how-to/write-notes.md", index, root / "AGENTS.md",
+                     vault / "templates/topic.md", vault / "roadmaps"):
+            original = path.rename(scratch / "original")
+            path.symlink_to(original, target_is_directory=original.is_dir())
+            check(str(path.relative_to(root)), "symlink", link=path)
+            path.unlink()
+            original.rename(path)
+        alias = vault / "topics/alias.md"
+        for target in (index, scratch / "absent", alias):
+            alias.symlink_to(target)
+            check(f"alias to {target.name}", "symlink", link=alias)
+            alias.unlink()
+        plan = root / "PLAN.md"
+        plan.symlink_to(sibling)
+        check("optional plan", link=plan, warning="review linked legacy plan")
+        index.write_text(clean + "\n[Explicit](../PLAN.md)\n")
+        check("required plan", "invalid Markdown target", link=plan)
+        index.write_text(clean)
+        plan.unlink()
+        if hasattr(os, "mkfifo"):
+            os.mkfifo(alias)
+            check("pipe", "expected a regular document")
+            alias.unlink()
+        else:
+            print(f"{package.name}: named pipe check pending, mkfifo unavailable")
+        restricted = vault / "restricted"
+        restricted.mkdir()
+        restricted.chmod(0)
+        try:
+            try:
+                list(restricted.iterdir())
+            except PermissionError:
+                check("unreadable directory", "cannot enumerate directory")
+            else:
+                print(f"{package.name}: unreadable directory check pending, no denial")
+        finally:
+            restricted.chmod(0o700)
+        (root / "CODEX_ARCHITECT.md").unlink()
+        check("required entry", "CODEX_ARCHITECT.md: expected a regular document")
+        print(f"{package.name}: package boundary checks passed")
+
+
+def exercise_registrations(package, script):
+    """Distinguish a registered route from an arbitrary incoming link."""
+    with tempfile.TemporaryDirectory() as temp:
+        root = shutil.copytree(package, Path(temp) / "package")
+        vault = root / "knowledge base"
+        index = vault / "INDEX.md"
+        clean = index.read_text()
+        area = vault / "topics/area/_overview.md"
+        partner = vault / "topics/partner/_overview.md"
+        child = area.with_name("subject.md")
+        for overview in (area, partner):
+            overview.parent.mkdir()
+        child.write_text("---\nstatus: draft\n---\n# Local subject\n")
+        area.write_text("[Subject](subject.md)\n[Partner](../partner/_overview.md)\n")
+        partner.write_text("[Area](../area/_overview.md)\n")
+        disconnected = (area, partner, child)
+        start = "[Area](topics/area/_overview.md)"
+
+        def expect(label, extra="", missing=(), *, original=clean, errors=()):
+            index.write_text(original + "\n" + extra + "\n")
+            result = run_checker(root, script)
+            wanted = [f"Missing index entry: {p.relative_to(vault)}" for p in sorted(missing)]
+            wanted.extend(errors)
+            if result.returncode != int(bool(wanted)) or result.stderr.splitlines() != wanted:
+                raise AssertionError(f"{package.name}, {label}: expected {wanted}, got {result.stderr}")
+
+        expect("disconnected cycle with child", missing=disconnected)
+        expect("index reaches cycle and child", start)
+        expect("child registration alone", "[Subject](topics/area/subject.md)", (area, partner))
+        for hidden in (f"<!-- {start} -->", f"`{start}`", "!" + start,
+                       r"\[Area](topics/area/_overview.md)", "[](topics/area/_overview.md)",
+                       "~~~md\n" + start + "\n~~~"):
+            expect("invisible registration", hidden, disconnected)
+
+        ordinary = vault / "topics/ordinary.md"
+        ordinary.write_text("[Area](area/_overview.md)\n")
+        expect("ordinary cross-reference", "[Topic](topics/ordinary.md)", disconnected)
+        ordinary.unlink()
+        for folder in ("archive/local", "bugs/fixed", "templates"):
+            history = vault / folder / "_overview.md"
+            history.parent.mkdir(parents=True, exist_ok=True)
+            relative = "../" * len(Path(folder).parts)
+            history.write_text(f"# Earlier example\n\n[Area]({relative}topics/area/_overview.md)\n")
+            expect("unlinked historical overview", missing=disconnected)
+            expect("linked but exempt overview", f"[Older]({folder}/_overview.md)", disconnected)
+            expect("valid registration alongside unlisted history", start)
+            hits = [p for p in vault.rglob("*.md") if "# Earlier example" in p.read_text()]
+            if hits != [history]:
+                raise AssertionError(f"{package.name}: history search returned {hits}")
+            history.write_text("[Broken](missing.md)\n")
+            failed = run_checker(root, script)
+            if failed.returncode != 1 or "invalid Markdown target missing.md" not in failed.stderr:
+                raise AssertionError(f"{package.name}: skipped links in {folder}")
+            history.unlink()
+        partner.write_text("[Self](_overview.md)\n")
+        area.write_text("[Subject](subject.md)\n")
+        expect("isolated self-link", start, (partner,))
+        expect("direct route to self-link", start + "\n[Partner](topics/partner/_overview.md)")
+
+        # Specific index sections and direct entries are stricter than general coverage.
+        without_topic = clean.replace("[Topic](templates/topic.md)", "Topic")
+        area.write_text("[Subject](subject.md)\n[Template](../../templates/topic.md)\n")
+        both = start + "\n[Partner](topics/partner/_overview.md)"
+        expect("template via overview", both, original=without_topic,
+               errors=("INDEX.md: missing link to templates/topic.md",))
+        report = vault / "bugs/local.md"
+        report.write_text("---\nstatus: open\n---\n# Local\n")
+        area.write_text("[Subject](subject.md)\n[Report](../../bugs/local.md)\n")
+        expect("open report via overview", both,
+               errors=("knowledge base/bugs/local.md: list under Open bugs",))
+        expect("open report directly listed", both,
+               original=clean.replace("### Open bugs", "### Open bugs\n\n[Local](bugs/local.md)"))
+        print(f"{package.name}: registration checks passed")
+
+
 def exercise(root, kind):
     shutil.copytree(FOUNDRY / "generalized", root, ignore=shutil.ignore_patterns("SETUP.md"))
     vault = root / "knowledge base"
@@ -693,16 +1055,16 @@ def exercise(root, kind):
 
     check_navigation(root)
     check_coordination(root)
+    exercise_checkout_paths(root)
     if kind != "generalized":
         exercise_smoke(vault, kind)
     exercise_starters(vault)
     exercise_gotchas(vault, kind)
     guide = (vault / "how-to/write-notes.md").read_text()
-    script = guide.split("python3 - <<'CHECK'\n")[1].split("\nCHECK\n")[0]
+    script = guide.split("python3 -I - <<'CHECK'\n")[1].split("\nCHECK\n")[0]
 
     def check(label, error=None, warning=None):
-        result = subprocess.run([sys.executable, "-I", "-"], cwd=root, input=script,
-                                capture_output=True, text=True)
+        result = run_checker(root, script)
         if warning and warning not in result.stderr:
             raise AssertionError(f"{kind}, {label}: expected warning {warning}, got {result.stderr}")
         passed = result.returncode == 0
@@ -716,6 +1078,8 @@ def exercise(root, kind):
         path.write_text(original)
 
     check("fresh package")
+    exercise_boundaries(root, script)
+    exercise_registrations(root, script)
     # Run both checks on the same fresh catalog before adding project records.
     catalog = vault / "principles/_overview.md"
     original = catalog.read_text()

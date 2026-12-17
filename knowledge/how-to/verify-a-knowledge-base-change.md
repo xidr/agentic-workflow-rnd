@@ -8,6 +8,7 @@ Start with the intended result, the checkout or source revision under test, and 
 | Distributed template | [Stage the selected template](assemble-a-foundry-template.md) in a fresh directory, including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
 | Foundry note templates and authoring | [Check new and populated records](#check-foundry-note-templates) in each layout. | New copies have the intended defaults. Existing approvals and evidence survive. |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
+| Foundry task checkout | [Rehearse setup and refusal](#check-foundry-task-checkouts) through both workflows and the direct IDE link. | Unsafe paths and uncertain exclusions stop setup before a write or host request. |
 | Delegation approval | [Trace permissions](#check-delegation-approval) for the affected workflow. | Native assignments respect task and project limits. Required reviews remain independent. |
 | Codex configuration or role | Run the [role checks](#check-codex-roles) and inspect the instructions and paths in the checkout that uses them. | Each changed role resolves its instructions and points to files present in that checkout. |
 | Snapshot | Restore the recorded files and empty directories into a fresh scratch directory. Compare the restored inventory and file contents with the named source. | Paths and contents match the stated scope, and a link between two captured notes still works. [Render a snapshot](render-a-knowledge-base-snapshot.md) |
@@ -20,6 +21,14 @@ Report the revision or working copy, the check performed, the result, and any ga
 ## Check Foundry note templates
 
 From the root of a trusted checkout, run `python3 tools/check-note-templates.py`. The [test script](../../tools/check-note-templates.py) executes the embedded Python check in temporary copies of all three layouts. It exercises valid and broken decision histories, metadata, template links and bug locations. Check permissions and the meaning of recorded evidence manually.
+
+For the [package boundary](../decisions/2026-12-17-foundry-package-boundary.md), confirm that the guide and harness both use isolated Python. The suite takes the checker from the clean stage before substituting links. It tests a package-local import, sibling files, redirected inputs, invalid local paths, decision and roadmap references, an unreadable directory, a named pipe and a linked legacy plan. Treat any pending case as unverified. Run as an ordinary user on a filesystem that supports symlinks, permissions and named pipes.
+
+Include an indexed mixed-case Markdown filename with a bad link in its body. Confirm that both the [assembly](assemble-a-foundry-template.md#prepare-a-fresh-stage) and [upgrade](upgrade-a-project-knowledge-base.md) routes stop before opening a redirected entry or vault.
+
+The suite calibrates Python metadata calls and audit events for opens and directory scans against disposable outside targets and aliases, including paths that leave and return. The checker must reject unsafe targets with a useful location, without accessing them. Inspect new filesystem calls for gaps in observation. This covers the exercised operations on a stable copy. It cannot establish operating system isolation. On upgrade, compare the proposed checker with the local one and retain unapproved exceptions for review.
+
+For [registration](../decisions/2026-12-17-foundry-note-registration.md), run the installed checker on a populated copy. The suite compares the full list of missing paths for a disconnected cycle and its child, an isolated self-link and links supplied only by ordinary, archived, resolved or template notes. Confirm one visible index link can register an entire area, including nested overviews. Search for preserved history. An adopted clause successor reachable only through an overview still needs its direct index entry. Compare legacy provenance separately.
 
 Before adding project records, the suite follows links from both `AGENTS.md` and `knowledge base/INDEX.md` to every shipped Markdown page. It checks relative inline links, including encoded paths and same-page fragments, against files, directories and headings inside the stage. Code examples and hidden comments do not establish routes. A pair of guides linking only to each other fails until a reader can reach them.
 
@@ -42,6 +51,18 @@ For [starter defaults and project evidence](../decisions/2026-12-13-foundry-note
 Follow the installed index to the roadmap register, starter, [coordination](../../templates/foundry/generalized/knowledge%20base/how-to/coordinate-an-assignment.md) and [recovery](../../templates/foundry/generalized/knowledge%20base/how-to/refresh-and-recover.md) guides. Check a cycle, a missing prerequisite, contradictory progress and duplicate active checkpoints. Trace technical and user decisions, partial replacements and retirement to the actual approvals. Compare legacy records, registry changes, catalogs and checks with the trusted pre-change revision. A valid field cannot prove who approved a rule.
 
 Repeat on a populated copy before adopting new defaults. Include an accepted decision with a local exception, an older feature with a yes/no check and a procedure missing a creation date. Compare the records, index and local checks before and after the upgrade. A fresh copy of the decision template should still start as a proposal. Remove the temporary plan from the test copy and confirm that evidence remains reachable.
+
+## Check Foundry task checkouts
+
+From each fresh installation’s `AGENTS.md`, follow the Planner, Architect and direct IDE link routes to [Task checkouts](../../templates/foundry/generalized/CODEX.md#task-checkouts). The [note suite](#check-foundry-note-templates) checks these links and runs the read-only Python path example with missing and real directories, redirects, invalid names and conflicting or matching entries. It does not evaluate project-specific serving or release rules.
+
+For the [setup decision](../decisions/2026-12-17-foundry-checkout-safety.md), rehearse both coordinators on disposable Git repositories with synthetic serving and packaging configurations. Record the intended operation, every attempted write and any simulated host request. Compare directories, links, refs and `git worktree list --porcelain` before and after each case.
+
+1. With an absent or real approved parent, create a nested checkout. Confirm its exact root, branch and base. Try an external assignment and a detached checkout. Verify a new link and reuse it. Check [release](../../templates/foundry/generalized/knowledge%20base/how-to/merge-a-task-branch.md#release-a-worktree) with ignored local evidence and `status.showUntrackedFiles=no`.
+2. Separately vary the name, parent, occupied slot, ignore rule, serving roots and packaging inputs. Try stale rules and link handling as well as a missing exclusion. Require a stop before any setup write or host call, including on the direct link route. Check the redirect destination stayed untouched and a detached HEAD stayed detached.
+3. Change an exclusion after the simulated host assignment and again between parent creation and linking. Require a fresh stop with earlier results preserved. On a populated copy, exercise local paths and retained assignments without moving them or adding links.
+
+Report actual Git and filesystem operations separately from procedural walkthroughs. Synthetic results cannot prove the effective exclusions or host behavior of a receiving project.
 
 ## Check delegation approval
 

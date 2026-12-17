@@ -10,7 +10,9 @@ Choose the destination. Each setup page owns the recipe, installed entry point a
 
 ## Prepare a fresh stage
 
-From a checkout of the desired template revision, run the following in Bash with Git and GNU tar. Use a fresh stage for each assembly. Run the chosen setup page's recipe in the same shell.
+From a trusted checkout of the desired template revision, run the following in Bash with Git and GNU tar. Before extracting, inspect the chosen base and overlay in `git ls-tree -r HEAD -- templates/foundry`. Stop on any symlink or other non-regular entry in the selected trees. Use a fresh stage for each assembly. Run the chosen setup page's recipe in the same shell.
+
+For every layout, follow the [stage path checks](../../templates/foundry/generalized/SETUP.md#verify-the-stage) before opening the staged agent instructions, index or any other guide. Stop at a redirected entry or vault without reading through it.
 
 ```bash
 revision=$(git rev-parse --verify HEAD)

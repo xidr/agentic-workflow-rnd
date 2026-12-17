@@ -10,7 +10,7 @@ During setup, fill in these project facts from the receiving package and its ope
 - **Languages** — Record the working language, promised player-facing locales and any fallback or translated-content conventions. Link the owning procedure when applicable.
 - **Delegation** — Both main coordinators may assign [native builders, reviewers and the architecture designer](CODEX.md#delegation-approval) within the assigned task. Record any tighter limits by role, operation or coordinator here.
 - **Recovery** — Identify the approved source of assignments, current grants, withdrawals, ownership and any required private records. Confirm the authoritative local policy branch under **Delivery**. Record safe references and demonstrated [execution levels](knowledge%20base/how-to/refresh-and-recover.md#supported-levels). Keep private details outside the package.
-- **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision and any corresponding artifact.
+- **Delivery** — Record the base branch, the checkout or build artifact Foundry loads, its installed location, the server base URL and how to identify the deployed revision and any corresponding artifact. Give safe pointers to current serving and release rules, including how each handles worktree paths and links.
 - **Test environment** — Record the approved test world, host system and test roles. For a module, identify which module to enable in that world. Keep credentials outside the repository.
 
 ## Available workflows
@@ -41,7 +41,7 @@ Start each [native assignment](CODEX.md#native-subagents) without the parent con
 - Apply the [active project principles](knowledge%20base/principles/_overview.md) within their stated scope, including inherited defaults. Drafts impose no additional requirements.
 - For runtime changes, start at the [architecture task index](knowledge%20base/architecture/_overview.md#task-index). Complete the [architecture checkpoint](knowledge%20base/how-to/architecture/run-the-architect.md#planning-checkpoint) before presenting a finished feature plan.
 - Prepare changes in an isolated task worktree. Reuse an existing assignment at its current path. Verify the root and branch before editing. Leave other tasks’ worktrees alone.
-- Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. For every new external worktree, the coordinator preparing it must [create and verify a symlink](CODEX.md#link-an-external-worktree) at that local path before editing or delegating. Use the actual checkout path for Git and delegation.
+- Follow [Task checkouts](CODEX.md#task-checkouts) before any setup write or host request. Create new worktrees under `.worktree/<task-name>/` in the main checkout unless the environment mandates a different location or assignment procedure. For every new external worktree, the coordinator preparing it must [create and verify a symlink](CODEX.md#link-an-external-worktree) at that local path before editing or delegating. Use the actual checkout path for Git and delegation.
 - Preserve existing work, including overlapping local edits. Resolve conflicts before replacing it. Keep unrelated changes out of commits and delivery.
 - Keep credentials, private operational records, browser artifacts and task-generated `PLAN.md` files out of the delivered tree.
 - Verify affected behavior through its normal entry points. For [live checks](knowledge%20base/how-to/run-live-foundry-checks/run-live-foundry-checks.md), identify the deployed revision and test environment. Record role, action, expected result, observation and reasons for pending steps. Isolate sessions when comparing roles.
@@ -54,7 +54,7 @@ Fill in the project’s commands and procedures. Mark a check inapplicable when 
 
 | Task | Command or procedure |
 |---|---|
-| Set up a task checkout | <setup command and documentation-only exception> |
+| Set up a task checkout | [Confirm the task checkout](CODEX.md#task-checkouts), then <setup command and documentation-only exception> |
 | Run targeted tests | <command> |
 | Run the full suite | <command> |
 | Lint | <command and applicable paths> |
