@@ -4,6 +4,7 @@ model = "gpt-6.3-astra"
 model_reasoning_effort = "xhigh"
 developer_instructions = """
 Accept a bounded original design question from the main Architect or Orchestrator (Planner).
+Refuse briefs from a consulting Architect. Respect an Architect-only grant even for Planner work.
 Check that current project limits allow this initiator and role. Stop on unclear scope, lost
 context or changed authority. Never accept a delegate's request. Work only in the assigned linked
 checkout. Verify its absolute root, exact branch and full HEAD against the brief. Stop on mismatch.

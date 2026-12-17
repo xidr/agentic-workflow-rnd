@@ -19,7 +19,19 @@ Use this for any installation, including an isolated test build. Start with [can
 
 ## Steps
 
+### Switch coordination workflows
+
+For a workflow installation or reversal, check [activation](coordinate-an-assignment.md#activation) separately from the package update below.
+
+1. Obtain the project decision and protected approvals. Rehearse on a populated copy under existing trusted instructions. Preserve local names, guards, authority, checkpoint references and suspensions. Agree the exact revision, exposure, recovery and reversal with the operator.
+2. Before final inventory have the operator block starts, resumptions, queued actions and launches on affected routes. Reconcile all clients, owners, pending attempts, effects, review pauses and late arrivals. Admit only separately approved isolated validation. Hold the switch if coverage is incomplete.
+3. For each authorized change follow the normal [merge and installation approvals](merge-a-task-branch.md#approve-each-operation). Compare the actual policy tip, installed and served instructions, registered procedures, guard and profiles with the reviewed candidate. On partial or uncertain installation contain both versions. Reconcile actual effects before retrying.
+4. With the block in force test **fresh and resumed** clients separately, including a stale session. Check actual instructions, role loading, supervision before writes and disclosures, interruption, recovery, independent review and each intended [consultation route](architecture/consult-an-architect.md#check-it-worked). Prove an old Builder grant stays suspended. Record evidence, gaps and the operator's release by installation, client, role and operation. Keep unverified routes closed.
+5. [Recover each assignment](refresh-and-recover.md#recover-the-assignment) with one verified owner before allowing it to resume. To reverse, repeat the controls with new approval. Prove an older reader can recover every restriction, withdrawal, unresolved attempt, finding and obligation through a surviving handover first. Preserve newer evidence and work. Block an unsafe reversal. Restoration and service operations stay with the user.
+
 ### Prepare the destination
+
+For workflow changes start the [controlled switch](#switch-coordination-workflows) before altering the policy branch or installation. Keep the operator's block through verification.
 
 1. Match the destination and current state to the approval. Compare incoming and installed files. Record local changes, installed revision, approved full commit and any artifact identity and digest. If the artifact changed, even under the same name, repeat affected checks and obtain fresh approval. Recheck [distribution](merge-a-task-branch.md#check-history-before-distribution) for this destination.
 2. Agree with the operator on a recoverable backup, restoration procedure and how to contain exposure before any client could load the update. Use the [pack checks](build-and-verify-compendium-packs.md#steps) to identify affected artifacts. For changed packs and any packs being replaced, confirm worlds using them are closed. Back up the closed packs and inspect disposable copies for local document changes. Resolve differences with the operator.

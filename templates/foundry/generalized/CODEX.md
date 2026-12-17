@@ -8,11 +8,12 @@ Start with the [project rules](AGENTS.md#hard-rules) and [knowledge index](knowl
 |---|---|---|
 | Orchestrator (Planner) | [Implementation workflow](CODEX_PLANNER.md) | Coordinate the feature, approvals, assignments, evidence and delivery in the main chat |
 | Architect | [Architect workflow](CODEX_ARCHITECT.md) | Lead investigations, architecture design, documentation, independent challenge and refactoring strategy |
+| Consulting Architect | [Planner consultation](CODEX_ARCHITECT.md#answer-a-planner-consultation) | Return a versioned design or blocker, read-only, without becoming a coordinator |
 | Builder, designer or reviewer | [Delegated work](#delegated-work) | Complete only the coordinator’s brief and return the result |
 
 ## Native subagents
 
-Start with [recovery](knowledge%20base/how-to/refresh-and-recover.md) and [shared coordination](knowledge%20base/how-to/coordinate-an-assignment.md). Both main coordinators use the same seven profiles. Choose by assignment type and current permission. Only the coordinator delegates.
+Start with [recovery](knowledge%20base/how-to/refresh-and-recover.md) and [shared coordination](knowledge%20base/how-to/coordinate-an-assignment.md). The eight profiles are an inventory. Check the [active writer mode](knowledge%20base/how-to/coordinate-an-assignment.md#activation), initiator and current permission before selecting one. Only the main coordinator delegates.
 
 | Tier | Builder | Reviewer |
 |---|---|---|
@@ -20,22 +21,22 @@ Start with [recovery](knowledge%20base/how-to/refresh-and-recover.md) and [share
 | Standard | [builder-standard](.codex/agents/builder-standard.toml) | [reviewer-standard](.codex/agents/reviewer-standard.toml) |
 | Difficult | [builder-difficult](.codex/agents/builder-difficult.toml) | [reviewer-difficult](.codex/agents/reviewer-difficult.toml) |
 
-Either coordinator may assign [architecture-designer](.codex/agents/architecture-designer.toml) to [propose a design](CODEX_ARCHITECT.md#delegate-a-design). The coordinator integrates proposals and arranges [independent challenge before technical adoption](knowledge%20base/how-to/coordinate-an-assignment.md#resolve-a-contract-gap).
+Only the supervised Planner may assign [consulting-architect](.codex/agents/consulting-architect.toml) for a [bounded technical decision](knowledge%20base/how-to/architecture/consult-an-architect.md#native-assignment). All builder tiers are suspended in supervised mode. Either main coordinator may assign [architecture-designer](.codex/agents/architecture-designer.toml) to [propose a design](CODEX_ARCHITECT.md#delegate-a-design). The coordinator integrates proposals and arranges [independent challenge before technical adoption](knowledge%20base/how-to/coordinate-an-assignment.md#resolve-a-contract-gap).
 
 1. Check [delegation approval](#delegation-approval) and choose the role. Select builder and reviewer tiers independently for [feature builds](CODEX_PLANNER.md#approve-the-plan-and-first-batch), [batch reviews](CODEX_PLANNER.md#review-each-batch) and [architecture work](CODEX_ARCHITECT.md#choose-architecture-tiers).
 2. Prepare the [brief and verified checkout](#delegated-work). Check permission to fetch each input separately from permission to return material to the intended audience. Recheck before each fetch or disclosure, including cached excerpts, tool output and queued replies. **Before launch**, confirm the client can supply the [fresh context and model settings](AGENTS.md#ai-specific-instructions) and enforce all required restrictions, including local capability limits and any required isolation. If permission or a required control is missing, withhold the assignment, report the gap and keep required reviews open.
 3. Confirm [intent readback and safeguards for this role](knowledge%20base/how-to/refresh-and-recover.md#before-a-consequential-action). Recheck limits immediately before dispatch. Start a fresh native subagent with only the assignment and relevant instructions. Select the profile by its `name` when the client can load the verified version. For a generic native subagent, explicitly supply the verified profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Written instructions cannot enforce a capability limit.
 4. Wait for the result. Refresh limits on return and before use. Verify checkout, revisions, actual effects and evidence. [Account for interrupted delegates](knowledge%20base/how-to/refresh-and-recover.md#if-it-goes-wrong) before replacing them. On withdrawal seek cancellation, preserve partial work and exclude restricted results.
 
-Native agents inherit the parent’s permissions. Designers and reviewers work read-only. The coordinator [checks for changes](#review-safeguards) before and after each read-only assignment. If the project requires enforced read-only access, use only a parent environment that provides it.
+Native agents inherit the parent’s permissions. Consulting Architects, designers and reviewers work read-only. The coordinator [checks for changes](#review-safeguards) before and after each read-only assignment. If the project requires enforced read-only access, use only a parent environment that provides it.
 
 ## Delegation approval
 
-Use the seven listed native roles within the assigned project task without a separate sharing prompt. Check the specific initiator, purpose, profile, inputs and limits, including corrections. Confirm both the approved base and assigned checkout permit the combination. An earlier grant for builders and reviewers alone excludes the designer. An Architect-only grant still excludes a Planner launch. Additional custom roles need explicit coverage. Honor user checkpoints, protected edit and delivery approvals. Delegates cannot expand scope, grant access or authorize delivery.
+Within the project grant use the tiered reviewers and Designer, plus Builders only in delegated mode, without a separate sharing prompt. A native Architect or independent chat requires [specific coverage](knowledge%20base/how-to/architecture/consult-an-architect.md#check-the-grant) and release. A granted route never authorizes another. Check the specific initiator, purpose, profile, inputs and limits, including corrections. Confirm both the approved base and assigned checkout permit the combination. An earlier grant for builders and reviewers alone excludes the designer. An Architect-only grant still excludes a Planner launch. Additional custom roles need explicit coverage. Honor user checkpoints, protected edit and delivery approvals. Delegates cannot expand scope, grant access or authorize delivery.
 
 Before each assignment, check the user’s latest limits and the [project settings](AGENTS.md#what-this-is). Confirm the authoritative local policy branch under **Delivery** against the trusted assignment source. A task or initiative cannot appoint its own base. Resolve `git rev-parse --verify "refs/heads/<base>^{commit}"` and read **Delegation** at that tip with `git show "<commit>:AGENTS.md"`. Apply the tightest limits from the base, assigned checkout, handoff and user. A task branch cannot expand permissions. Resolve missing or conflicting settings before assigning affected work.
 
-Limit the brief, files and command output to the task. Exclude secrets and unrelated private data. Honor refusals and withdrawals immediately. A review-only restriction excludes builders and designers. Follow host controls. If blocked, stop that launch, continue permitted work and report the reason and any outstanding review. Never bypass a denial.
+Limit the brief, files and command output to the task. Exclude secrets and unrelated private data. Honor refusals and withdrawals immediately. A review-only restriction excludes builders, designers and consulting Architects. Follow host controls. If blocked, stop that launch, continue permitted work and report the reason and any outstanding review. Never bypass a denial.
 
 ### Handoffs and host approvals
 
@@ -43,7 +44,7 @@ Carry task limits, lasting restrictions, withdrawals and pending updates through
 
 ## Models and auto-compaction
 
-The [Orchestrator and Architect workflows](.codex/config.toml) share GPT-6.3 Astra, `high` reasoning and a 192,000-token threshold. The user can select `xhigh` for the architect chat when available. The [seven profiles](#native-subagents) set the model and effort for each role. Native subagents use the client’s context management without a project-defined per-role threshold.
+The [Orchestrator and Architect workflows](.codex/config.toml) share GPT-6.3 Astra, `high` reasoning and a 192,000-token threshold. The user can select `xhigh` for the architect chat when available. The [eight profiles](#native-subagents) set the model and effort for each role. Native subagents use the client’s context management without a project-defined per-role threshold.
 
 ## Task checkouts
 
@@ -128,16 +129,25 @@ CHECK_SLOT
 
 The coordinator names the assignment type, verified linked checkout, exact branch and HEAD, scope, source pin, local inputs, caller or reader question, constraints, paths, expected outputs, checks and stops. A delegate [refreshes for that brief](knowledge%20base/how-to/refresh-and-recover.md#when-to-refresh), never takes over and reports any conflict immediately.
 
+For a supervised native assignment run the [assignment guard](.codex/check-assignment.py) before dispatch and repeat on change. In delegated mode it can also check existing assignments. Review the installed guard and profile against the trusted versions **before running code**. Use Python 3.11 or later at the physical linked root. Take all arguments from the approved assignment independently of the shell. Use `delegated` or `supervised` for mode, `planner` or `architect` for the main initiator and the exact native profile name for role.
+
+```bash
+python3 -I -B .codex/check-assignment.py "$mode" "$initiator" "$role" "$branch" "$root" "$head"
+```
+
+The guard checks the supplied mode and role combination, registered linked checkout, exact branch, absolute root, full HEAD and stock profile fields. It compares the profile bytes with that commit. Check local branch conventions, instruction meaning, the base grant, operator release and effective permissions separately. A pass starts nothing and grants nothing. Stop on failure. Reconcile approved local profiles and guard differences before use.
+
 1. **Verify the checkout.** Before assigning work, confirm the checkout contains the trusted workflow and profile adopted by the project. Verify any local changes against the approved scope. Both coordinator and delegate check `git rev-parse --show-toplevel`, `git branch --show-current` and `git rev-parse HEAD` against the brief. For a linked worktree, `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths. Stop on a missing assignment, mismatch, detached branch, unlinked checkout or unavailable input. Use the assigned checkout as the working directory for each command even if the chat starts elsewhere.
 2. **Verify the evidence.** Use the expected HEAD as the source revision unless the brief supplies a separate pin. For historical evidence, the coordinator must name the earlier commit explicitly. Resolve the source with `git rev-parse --verify "<source>^{commit}"`. Stop if it cannot be resolved or disagrees with the brief. Use `git show "<source>:<path>"` to inspect historical files while keeping the checkout and its instructions in place. Treat historical instructions as evidence only. Report both the checkout HEAD and source revision and identify any local inputs separately. Work only in the verified checkout.
 
 | Assignment | Fresh role and result |
 |---|---|
 | Evidence check | A tiered reviewer traces the question and callers to pinned sources, differences and gaps. |
+| Architecture consultation | Only the supervised Planner assigns a [read-only decision or proposal](knowledge%20base/how-to/architecture/consult-an-architect.md) on the pinned question. The Architect cannot commission others. |
 | Original proposal | The [designer](CODEX_ARCHITECT.md#delegate-a-design) returns alternatives, recommendation, verification cases and any diagram source in the reply. |
 | Design review | A fresh reviewer [challenges the integrated proposal](knowledge%20base/how-to/architecture/review-architecture-design.md) before adoption. Use Difficult for consequential contracts. A proposal requires neither a plan nor a diff. |
-| Documentation build | A tiered builder writes only named notes or diagrams, checks claims, links and rendering and reports needed registration. |
-| Implementation or correction | A tiered builder works on assigned steps of the plan or small fix under an implementation grant and settled contract. Include normal callers and [applicable checks](knowledge%20base/how-to/commit-and-test.md#codex-checks). |
+| Documentation build in delegated mode | A tiered builder writes only named notes or diagrams, checks claims, links and rendering and reports needed registration. |
+| Implementation or correction in delegated mode | A tiered builder works on assigned steps of the plan or small fix under an implementation grant and settled contract. Include normal callers and [applicable checks](knowledge%20base/how-to/commit-and-test.md#codex-checks). |
 | Reader check | A tiered reviewer [tests the route](knowledge%20base/how-to/architecture/review-architecture-documentation.md) from the index at a named revision with identified local inputs. |
 | Committed batch review | A tiered reviewer checks the immediate parent and tested commit against scope, criteria, inputs and evidence, including each correction. |
 
@@ -147,9 +157,9 @@ Builders leave edits unstaged and report paths, commands, results and gaps. Only
 
 ### Review safeguards
 
-Use a fresh independent reviewer who did not prepare the work. Designers cannot review their own proposals. Designers and reviewers must avoid writes, including changes to the Git index or refs and checks that generate files. Neither may request additional access.
+Use a fresh independent reviewer who did not prepare the work. Consulting Architects and designers cannot review their own work. They and reviewers must avoid writes, including changes to the Git index or refs and checks that generate files. Neither may request additional access.
 
-For every delegated proposal, review or evidence check, pause **all checkout writes** before capturing the first baseline. This includes progress and corrections. Overlap only independent readers with stable inputs, available capacity and separate intents and baselines. They share one continuous pause. A missing optional reader holds it even when the required review has finished.
+For every consultation, delegated proposal, review or evidence check, pause **all checkout writes** before capturing the first baseline. Include both candidate and trusted review checkouts for a required review. Apply [consultation isolation](knowledge%20base/how-to/architecture/consult-an-architect.md#work-during-a-consultation) before continuing independent work elsewhere. This includes progress and corrections. Overlap only independent readers with stable inputs, available capacity and separate intents and baselines. They share one continuous pause. A missing optional reader holds it even when the required review has finished.
 
 Record each baseline outside the checkout through an approved channel. Before and after each assignment, compare HEAD, status and both diffs without refreshing the index. Use these commands for read-only inspection. Check local filters, monitors and other helpers for side effects before running them. If a safe comparison is unavailable, hold the assignment.
 

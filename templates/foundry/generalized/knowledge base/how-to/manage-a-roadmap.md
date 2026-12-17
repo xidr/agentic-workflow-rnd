@@ -1,7 +1,7 @@
 ---
 title: Manage a roadmap
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, planning, roadmaps]
 status: draft
 source: Foundry coordinator workflows and knowledge base rules at the installed revision
@@ -30,7 +30,7 @@ For commitments crossing assignments, phases or worktrees, also keep **one roadm
 
 Use this exception for one isolated batch under an existing contract with a reproducible offline check, no migration, live dependency or shared contract change. Show the plan. Before dispatch verify one durable [Resume here](refresh-and-recover.md#resume-here) with ID, scope, base, stable steps, caller, expected result, checks and review. Use a root plan when required locally or lacking a stable checkpoint.
 
-Keep the fresh builder, before and after observations, [operation safeguards](refresh-and-recover.md#before-a-consequential-action), regression check, notes, independent [batch review](coordinate-an-assignment.md#run-a-batch) and delivery controls. Add a later pointer to the tested commit. If [closing a bug](write-notes.md#feature-and-bug-evidence) will move the report, use a stable checkpoint from the start or [transfer it](#retire-a-plan-without-losing-work) before assigning the move. Keep the report.
+Keep the [active writer mode](coordinate-an-assignment.md#activation), before and after observations, [operation safeguards](refresh-and-recover.md#before-a-consequential-action), regression check, notes, independent [batch review](coordinate-an-assignment.md#run-a-batch) and delivery controls. Add a later pointer to the tested commit. If [closing a bug](write-notes.md#feature-and-bug-evidence) will move the report, use a stable checkpoint from the start or [transfer it](#retire-a-plan-without-losing-work) before assigning the move. Keep the report.
 
 If the fix grows beyond these limits, pause affected work and preserve partial edits. Recheck scope and approvals. When authorized, transfer the same IDs and open findings to a committed root plan. [Resolve any contract gap](coordinate-an-assignment.md#resolve-a-contract-gap) before resuming.
 

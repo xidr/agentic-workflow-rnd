@@ -1,6 +1,6 @@
 ---
 title: "Merge a task branch"
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, git, deploy, workflow]
 status: draft
 source: Foundry generalized template, AGENTS.md delivery rules at the installed revision
@@ -17,7 +17,7 @@ Use this for candidate preparation and approval, including an initiative branch,
 1. **Reconcile the base.** From the task root, locate the base checkout with `git worktree list`. Verify roots, branches and changes with `git rev-parse --show-toplevel` and `git --no-optional-locks status --short --branch --ignored --untracked-files=all`. In the task checkout set `base` to the agreed local branch and record its full tip. Require `git merge-base --is-ancestor "$base" HEAD`. Resolve movement in the task checkout and [reconcile records](manage-a-roadmap.md#reconcile-work-across-branches) even after a clean merge.
 2. **Transfer open work.** If a temporary plan exists, [transfer its obligations and retire it](manage-a-roadmap.md#retire-a-plan-without-losing-work). Verify the surviving report without the plan. Inspect `git diff "$base"...HEAD` and `git diff --name-status --no-renames "$base"...HEAD -- ':(top,glob)**/PLAN.md'`. Check actual candidate and release contents at every depth for task-generated plans. Preserve unrelated work.
 3. **Freeze the candidate.** [Check distribution](#check-history-before-distribution). Confirm [applicable checks](commit-and-test.md#codex-checks) and review coverage on the final candidate. Only [conditional pilot cases](commit-and-test.md#when-the-required-build-is-unavailable) may remain pending for that exposure. [Reassess previous results](commit-and-test.md#reuse-a-result). Pin `git rev-parse HEAD` and any release's source revision and immutable artifact identity. Use a digest for reusable identifiers.
-4. **[Approve each operation](#approve-each-operation).** For a directly served checkout include the live update and finish [destination preparation](deploy-to-live.md#prepare-the-destination) before merging. For installation without a merge continue at [destination preparation](deploy-to-live.md#prepare-the-destination) and skip step 5.
+4. **[Approve each operation](#approve-each-operation).** For workflow changes apply the [switch controls](deploy-to-live.md#switch-coordination-workflows) before changing any policy branch or installation. For a directly served checkout include the live update and finish [destination preparation](deploy-to-live.md#prepare-the-destination) before merging. For installation without a merge continue at [destination preparation](deploy-to-live.md#prepare-the-destination) and skip step 5.
 5. **Merge only when authorized.** In the base checkout set `verified_commit` to the approved full commit ID. [Revalidate the operation](#approve-each-operation), including the exact approved base tip and ancestry. Run `git merge --ff-only --no-overwrite-ignore "$verified_commit"`.
 
 ### Check history before distribution

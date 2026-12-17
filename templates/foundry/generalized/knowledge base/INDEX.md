@@ -17,6 +17,7 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 | Find the rules that apply to a change | [Project principles and adoption status](principles/_overview.md) |
 | Recover an assignment or check authority before acting | [Refresh and recover](how-to/refresh-and-recover.md) · [Choose the next action](how-to/coordinate-an-assignment.md#choose-the-next-action) |
 | Coordinate technical work or resolve a design discovery | [Coordinate an assignment](how-to/coordinate-an-assignment.md) |
+| Commission a design, request a revision or reconcile a lost answer | [Consult an Architect](how-to/architecture/consult-an-architect.md) · [Recover a consultation](how-to/refresh-and-recover.md#recover-a-consultation) |
 | Find an initiative or plan a phase | [Roadmap register](roadmaps/_overview.md) · [Manage a roadmap](how-to/manage-a-roadmap.md) |
 | Check for a recurring Foundry trap | [Shared Foundry gotchas](gotchas.md) |
 | Find a component owner, a caller, or a diagram | [Architecture task index](architecture/_overview.md#task-index) |

@@ -1,7 +1,7 @@
 ---
 title: Run the architecture checkpoint as a planner
 created: 2026-12-02
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, architecture, planning]
 status: draft
 source: Foundry generalized template, architecture task index and planner workflow at the installed revision
@@ -11,7 +11,7 @@ source: Foundry generalized template, architecture task index and planner workfl
 
 ## When to use
 
-The Orchestrator (Planner) checks the architecture before presenting a finished feature plan. Repeat when a new caller, changed assumption or builder discovery puts the contract in doubt. Resolve technical gaps in this assignment. Keep any [stricter consultation or approval rule](../../../AGENTS.md#hard-rules).
+The Orchestrator (Planner) checks the architecture before presenting a finished feature plan. Repeat when a new caller, changed assumption or implementation discovery puts the contract in doubt. Resolve technical gaps in this assignment. Keep any [stricter consultation or approval rule](../../../AGENTS.md#hard-rules).
 
 ## Steps
 
@@ -33,22 +33,26 @@ The Orchestrator (Planner) checks the architecture before presenting a finished 
 
 | Answer | When it applies | Next step |
 |---|---|---|
-| **No** | The approved contract covers the behavior and callers agree on its meaning. | Cite the contract and [continue](#resume-planning). Leave private details such as a helper to the builder. |
+| **No** | The approved contract covers the behavior and callers agree on its meaning. | Cite the contract and [continue](#resume-planning). Leave private details such as a helper to the authorized writer. |
 | **Yes** | A contract is missing, its behavior or owner must change, or callers make conflicting assumptions. | Frame the [question](#architect-prompt) and [resolve it](resolve-a-planner-architecture-question.md). Keep dependent work on hold. |
 
 ### Architect prompt
 
-Use these fields in the current assignment. For a separate consultation requested by the user or required locally, give the user the bounded question to take to the Architect. Neither coordinator launches the other. Share only permitted inputs.
+Use these fields for the current assignment or the [selected consultation route](consult-an-architect.md#choose-the-route). Give the user the question for a requested or mandatory relay. For a direct consultation, check the [grant](consult-an-architect.md#check-the-grant) and [start one attempt](consult-an-architect.md#start-one-attempt). Share only permitted inputs. Keep sensitive identifiers in the authorized private exchange.
 
+> **Identity** — Give the parent and child IDs, question owner, assigned Architect, route, attempt, prior version, revision requested and permitted return channel.
+>
 > **Question** — Which owner or shared guarantee must be settled for this outcome?
 >
-> **Mandate** — Identify the assignment, user goal, decision limits, fixed agreements, open assumptions and stopping point.
+> **Mandate** — Identify the assignment, user goal, exact delegated clauses, exclusions, fixed agreements, open assumptions, limits and stopping point.
 >
-> **Source** — Identify the repository, revision, relevant local inputs, owning note and code path.
+> **Source** — Give the approved repository, absolute linked root, exact branch and full HEAD, separate source pin, authorized local inputs, owning note and code path.
 >
 > **Approach and evidence** — Describe the proposal if any, affected entry points, conflicting examples, caller obligations and checks.
 >
-> **Delegation approval** — Identify permitted coordinators, roles and scope, project or task restrictions, withdrawals, pending updates and unresolved requests.
+> **Delegation approval** — Give the grant reference, permitted evidence and disclosures, allowed operations, roles, project limits, withdrawals, pending updates and unresolved requests.
+>
+> **Output** — Name the affected levels and publication destinations, expected caller checks, previous findings and dependencies. Request the [return fields](resolve-a-planner-architecture-question.md#return-message) or the precise missing evidence.
 >
 > Follow the project’s `AGENTS.md` and “Resolve a planner’s architecture question”. Return the decision or open question, evidence and pending work.
 

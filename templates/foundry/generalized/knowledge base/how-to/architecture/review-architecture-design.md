@@ -1,7 +1,7 @@
 ---
 title: Review an architecture design
 created: 2026-12-12
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, architecture, design, review]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -28,4 +28,4 @@ The coordinator can show which guarantees survived challenge and how each findin
 
 ## If it goes wrong
 
-Return missing decisions to the coordinator. [Resolve findings](../coordinate-an-assignment.md#resolve-findings) before adoption. Keep the decision open on a missing or unverifiable review. A designer cannot review their proposal. A factual trace cannot substitute for challenge, and a clean design review provides no evidence of runtime behavior or later batch review.
+Return missing decisions to the coordinator. [Resolve findings](../coordinate-an-assignment.md#resolve-findings) before adoption. Keep the decision open on a missing or unverifiable review. Neither the consulting Architect nor a Designer can supply independent review. Return findings to the main coordinator for [revision and fresh challenge](consult-an-architect.md#challenge-and-revise) when applicable. A factual trace cannot substitute for challenge, and a clean design review provides no evidence of runtime behavior or later batch review.

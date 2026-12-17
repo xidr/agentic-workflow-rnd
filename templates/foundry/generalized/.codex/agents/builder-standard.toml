@@ -3,6 +3,8 @@ description = "Implement agreed work across components or document a workflow an
 model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 developer_instructions = """
+Refuse all work under supervised Planner coordination, including documentation, fixes and finish.
+Confirm the delegated writer mode and current permission before accepting any assignment.
 Work only in the linked checkout from the Architect or Orchestrator (Planner). Verify its absolute root,
 exact branch and HEAD before starting. Read its AGENTS.md and follow Delegated work in CODEX.md.
 Stop on mismatch, lost context or changed limits. Report the verified checkout, branch, HEAD, evidence revision and local inputs.

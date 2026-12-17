@@ -262,15 +262,29 @@ def check_navigation(root):
 
 def check_coordination(root):
     """Require the short recovery, delegation and design routes in every fresh layout."""
+    consult = "knowledge%20base/how-to/architecture/consult-an-architect.md"
     for entry, targets in (
         ("AGENTS.md", ("knowledge%20base/how-to/refresh-and-recover.md",
+                       "knowledge%20base/how-to/coordinate-an-assignment.md#activation", consult,
                        "knowledge%20base/how-to/coordinate-an-assignment.md#resolve-a-contract-gap",
                        "CODEX.md#delegation-approval", "CODEX.md#task-checkouts",
                        "CODEX.md#link-an-external-worktree")),
-        ("CODEX_PLANNER.md", ("CODEX.md#task-checkouts",)),
-        ("CODEX_ARCHITECT.md", ("CODEX.md#task-checkouts",)),
-        ("CODEX.md", ("CODEX_ARCHITECT.md", "CODEX_PLANNER.md", ".codex/agents/architecture-designer.toml")),
+        ("CODEX_PLANNER.md", ("CODEX.md#task-checkouts", consult + "#choose-the-route",
+                              consult + "#reconcile-levels-14")),
+        ("CODEX_ARCHITECT.md", ("CODEX.md#task-checkouts", consult, consult + "#reconcile-levels-14")),
+        ("CODEX.md", ("CODEX_ARCHITECT.md", "CODEX_PLANNER.md", ".codex/agents/architecture-designer.toml",
+                      ".codex/agents/consulting-architect.toml", ".codex/check-assignment.py",
+                      consult + "#check-the-grant", consult + "#work-during-a-consultation")),
+        ("knowledge base/how-to/architecture/consult-an-architect.md", (
+            "../refresh-and-recover.md#recover-a-consultation", "run-the-architect.md#architect-prompt",
+            "resolve-a-planner-architecture-question.md#return-message", "review-architecture-design.md",
+            "../coordinate-an-assignment.md#verify-the-committed-record",
+            "../../../CODEX.md#review-safeguards")),
+        ("knowledge base/how-to/coordinate-an-assignment.md", (
+            "deploy-to-live.md#switch-coordination-workflows", "architecture/consult-an-architect.md#publish-the-contract")),
         ("knowledge base/INDEX.md", ("how-to/refresh-and-recover.md",
+                                     "how-to/architecture/consult-an-architect.md",
+                                     "how-to/refresh-and-recover.md#recover-a-consultation",
                                      "how-to/coordinate-an-assignment.md#choose-the-next-action",
                                      "how-to/coordinate-an-assignment.md#resolve-a-contract-gap",
                                      "how-to/work-as-a-planner.md", "how-to/architecture/work-as-an-architect.md")),

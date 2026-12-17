@@ -16,6 +16,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | What does a fresh coordinator need to resume a Foundry assignment? | [Six accepted choices](2026-12-16-foundry-execution-state.md#accepted-choices) · [Working record](2026-12-16-foundry-execution-state.md#what-the-coordinator-records) |
 | Which interruptions could a Foundry assignment survive? | [Execution levels](2026-12-16-foundry-execution-state.md#establish-the-supported-level) · [Restart and recovery trials](2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy) |
 | When should a Foundry coordinator reread instructions and recover the assignment? | [Six accepted choices](2026-12-16-foundry-context-refresh.md#accepted-choices) · [Refresh design](2026-12-16-foundry-context-refresh.md#proposed-hard-rule) |
+| When can a Planner commission an Architect directly? | [Supervised assignments and client capabilities](2026-12-17-planner-architect-coordination.md) |
 | How does either Foundry coordinator resolve a design question during a build? | [Coordination and delegation](2026-12-16-foundry-coordination.md) |
 | When can a Foundry initiative advance or retire a task plan? | [Roadmap and plan lifecycle](2026-12-16-foundry-roadmaps-and-plans.md) |
 | When can a Foundry coordinator install a pilot or confirm delivery? | [Verification and delivery procedure](2026-12-16-foundry-verification-and-delivery.md) |

@@ -1,7 +1,7 @@
 ---
 title: Work as a planner
 created: 2026-12-08
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, planning]
 status: draft
 source: Foundry generalized template, AGENTS.md Orchestrator workflow and CODEX_PLANNER.md at the installed revision
@@ -19,7 +19,7 @@ The **Orchestrator** (also called Planner) coordinates a feature or fix. Start w
 
 Identify who needs the change, how they reach it, what should remain unchanged and what they should observe. From the [index](../INDEX.md), find the applicable [principles](../principles/_overview.md), decisions and tests. At the [planning checkpoint](architecture/run-the-architect.md#planning-checkpoint), trace each caller to its owner. Cite an existing contract when it covers the change.
 
-If a guarantee is missing, [resolve the gap](coordinate-an-assignment.md#resolve-a-contract-gap) within this assignment. Keep any required local consultation. Reopen affected steps if the evidence changes. Bring [reserved decisions](coordinate-an-assignment.md#who-can-decide) to the user with a recommendation and the exact work blocked.
+If a guarantee is missing, [resolve the gap](coordinate-an-assignment.md#resolve-a-contract-gap) within this assignment. [Choose the permitted route](architecture/consult-an-architect.md#choose-the-route) and keep any required local consultation. Reopen affected steps if the evidence changes. Bring [reserved decisions](coordinate-an-assignment.md#who-can-decide) to the user with a recommendation and the exact work blocked.
 
 ### Plan and deliver
 

@@ -1,7 +1,7 @@
 ---
 title: Author architecture notes
 created: 2026-12-12
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, architecture, writing]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -69,7 +69,7 @@ Render at the width readers use. Check labels, arrows and branch outcomes. If te
 
 ### Register the route
 
-Builders report needed entries and check their own pages. The coordinator handles shared registration and [verifies the committed record](../coordinate-an-assignment.md#verify-the-committed-record).
+For a feature consultation [reconcile all affected levels](consult-an-architect.md#reconcile-levels-14) and [publish the Architect's reviewed contract](consult-an-architect.md#publish-the-contract) through the Planner. In delegated mode Builders report needed entries and check their own pages. The coordinator handles shared registration and [verifies the committed record](../coordinate-an-assignment.md#verify-the-committed-record).
 
 1. Record each discovered workflow once in the [workflow inventory](../../architecture/diagrams/03-workflows/_overview.md#workflow-inventory), even when it lacks a diagram. Reuse an established local inventory. Link to it from the level index.
 2. Keep the sequence on its workflow page or in a relevant subject section for a simple trace. Use [the level indexes](../../architecture/_overview.md#diagrams) for diagram pages. Link each page from its index and parent, with a way back. Use an owning note as parent when no wider diagram is needed.

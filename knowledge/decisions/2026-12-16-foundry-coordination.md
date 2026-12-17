@@ -1,7 +1,7 @@
 ---
 title: "Coordinating Foundry work and resolving architecture during a build"
 date: 2026-12-16
-status: accepted
+status: replaced in part
 ---
 
 # Coordinating Foundry work and resolving architecture during a build
@@ -21,6 +21,8 @@ At `b71c694` the [Planner checkpoint](../../templates/foundry/generalized/CODEX_
 [Rogue Trader](../topics/references.md#systems) at `7471975` shows why the distinction matters. In `knowledge/architecture/refactor-plan.md`, Stage 3.3 records a reader following thirteen routes at `6b4535d`. Independent challenge exposed cases including deletion of the last Basic skill. A fresh challenge and reader check at `b752238` covered the corrected character and content outcomes. Finding the rule, challenging it and observing the implementation answer different questions.
 
 ## Decision
+
+[Supervised Planner coordination](2026-12-17-planner-architect-coordination.md#decision) replaces the seven-role limit and, only in its activated scope, Builder dispatch and the prohibition on commissioning an Architect. The delegated default, independent challenge, review pauses and one accountable coordinator remain.
 
 ### Choices for discussion
 

@@ -1,7 +1,7 @@
 ---
 title: "Adopting and validating persistent Foundry workflows"
 date: 2026-12-16
-status: accepted
+status: replaced in part
 ---
 
 # Adopting and validating persistent Foundry workflows
@@ -29,6 +29,8 @@ On 2026-12-16 the existing [note tests](../../tools/check-note-templates.py) pas
 The existing [adoption procedure](../../templates/foundry/generalized/knowledge%20base/principles/_overview.md#adopt-or-revise-a-principle) still requires user approval. These structural results establish neither permission nor observed agent behavior.
 
 ## Decision
+
+[Planner and Architect coordination](2026-12-17-planner-architect-coordination.md#decision) changes the installation inventory to eight profiles and adds a guard. Only the supervised Planner can commission the new role. Preserve the controlled switch, recovery trials and local adoption requirements below.
 
 ### Choices for discussion
 

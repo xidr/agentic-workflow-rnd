@@ -17,7 +17,7 @@ TIERED = {
     "reviewer-standard": "medium",
     "reviewer-difficult": "xhigh",
 }
-FOUNDRY_ROLES = {**TIERED, "architecture-designer": "xhigh"}
+FOUNDRY_ROLES = {**TIERED, "architecture-designer": "xhigh", "consulting-architect": "xhigh"}
 RESERVED = {"planner", "architect", "builder", "reviewer"}
 GUIDANCE = ("description", "developer_instructions")
 MAIN_DEFAULTS = {"model": MODEL, "model_reasoning_effort": "high", COMPACTION: 192000}
@@ -27,6 +27,8 @@ DISABLE_ONLY = {"shell_tool", "apps", "plugins", "memories", "request_permission
 
 
 def read(path):
+    if path.is_symlink() or not path.is_file():
+        raise SystemExit(f"{path}: expected a regular local TOML file")
     try:
         with path.open("rb") as stream:
             return tomllib.load(stream)
@@ -157,11 +159,31 @@ def check_agent(path, seen, roles, upgrade):
         raise SystemExit(f"{path}: unexpected native agent")
 
 
+def check_guard(config, upgrade):
+    # Compare as data. Never load a receiving project's Python into the checker.
+    guard = config / "check-assignment.py"
+    if guard.is_symlink() or not guard.is_file():
+        raise SystemExit(f"{guard}: expected a regular local assignment guard")
+    try:
+        differs = guard.read_bytes() != (FOUNDRY / ".codex" / guard.name).read_bytes()
+    except OSError as error:
+        raise SystemExit(f"{guard}: {error}") from None
+    if differs:
+        if not upgrade:
+            raise SystemExit(f"{guard}: assignment guard differs from the template")
+        print(f"Check local assignment guard {guard}")
+
+
 def check(root, upgrade=False):
     if root == ROOT and upgrade:
         raise SystemExit("--upgrade requires a Foundry package checkout")
     roles = TIERED if root == ROOT else FOUNDRY_ROLES
     config = root / ".codex"
+    for folder in (config, config / "agents", config / "roles"):
+        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+            raise SystemExit(f"{folder}: expected a local directory")
+    if roles is FOUNDRY_ROLES:
+        check_guard(config, upgrade)
     check_project(config, upgrade)
     agents = config / "agents"
     paths = sorted(agents.glob("*.toml"))

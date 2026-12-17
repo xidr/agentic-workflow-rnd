@@ -10,7 +10,7 @@ source: Foundry generalized template, AGENTS.md commands and CODEX.md delegated 
 
 ## When to use
 
-Use this for a batch from either [coordinator](coordinate-an-assignment.md#run-a-batch). Builders run assigned checks and [leave edits unstaged](../../CODEX.md#delegated-work). Only the coordinator stages, commits and arranges independent review.
+Use this for a batch from either [coordinator](coordinate-an-assignment.md#run-a-batch). In delegated mode Builders run assigned checks and [leave edits unstaged](../../CODEX.md#delegated-work). Only the coordinator stages, commits and arranges independent review.
 
 ## Steps
 
@@ -29,8 +29,10 @@ Use the [project commands](../../AGENTS.md#commands). For each criterion identif
 | Pack production, pack consumers or translations | [Choose pack and consumer checks](build-and-verify-compendium-packs.md#steps) for affected packs and their callers. Run the project's required builds and validation. Inspect changed artifacts, verify translations in all promised locales and follow affected saved references. |
 | Saved formats, meanings or identities | [Verify a data migration](verify-a-data-migration.md) with older inputs and current readers. |
 | Markdown | Run the [knowledge checks](write-notes.md#check-it-worked) after registration. Follow changed routes from the reader's entry point. Check substantive claims against their sources, including in documentation-only batches. |
-| Codex role settings | Parse the changed TOML files. Compare [native profiles](../../CODEX.md#native-subagents) with the intended names, instructions, model settings and local restrictions. Check that the [designer](../../CODEX_ARCHITECT.md#delegate-a-design) accepts a scoped brief from either authorized coordinator, returns read-only advice and leaves independent review to a fresh reader. Check [chat defaults](../../CODEX.md#models-and-auto-compaction) separately. Report actual agent sessions separately from configuration checks. |
+| Codex role settings | Check the eight supplied profiles and [assignment guard](../../CODEX.md#delegated-work) against the active writer mode. Test the supervised Planner's read-only Architect, refused Builder, stale profile, wrong branch and main-Architect-only Designer restriction. Parse the changed TOML files. Compare [native profiles](../../CODEX.md#native-subagents) with the intended names, instructions, model settings and local restrictions. Check that the [designer](../../CODEX_ARCHITECT.md#delegate-a-design) accepts a scoped brief from either authorized coordinator, returns read-only advice and leaves independent review to a fresh reader. Check [chat defaults](../../CODEX.md#models-and-auto-compaction) separately. Report actual agent sessions separately from configuration checks. |
 | Behavior observable only in Foundry | Use the [live procedure](run-live-foundry-checks/run-live-foundry-checks.md) on the authorized build and record the role, action and result. |
+
+For coordination changes verify [activation and reversal](deploy-to-live.md#switch-coordination-workflows). Where calibration is required, record the actual writer, consultation route, effective role and effort, proposal version, latest completed independent review and remaining checks. Keep private references outside the package. Update after corrections and preserve prior findings. Never predict a final verdict. Keep the final receipt outside the frozen commit.
 
 ### Reuse a result
 

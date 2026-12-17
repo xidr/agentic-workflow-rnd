@@ -1,7 +1,7 @@
 ---
 title: Work as an architect
 created: 2026-12-07
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, architecture]
 status: draft
 source: Foundry generalized template, architecture task index and architect workflow at the installed revision
@@ -11,7 +11,7 @@ source: Foundry generalized template, architecture task index and architect work
 
 ## When to use
 
-Start here when acting as the project architect. The architect establishes who owns a behavior, what callers can rely on, where data and authority change hands, and how those agreements can be verified. Builders choose local implementation details within the agreed contracts.
+For a [Planner consultation](consult-an-architect.md), return a read-only answer and stop. The following steps are for the standalone project architect. The architect establishes who owns a behavior, what callers can rely on, where data and authority change hands, and how those agreements can be verified. The assigned writer chooses local implementation details within the agreed contracts.
 
 ## Steps
 

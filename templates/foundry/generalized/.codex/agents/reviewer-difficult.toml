@@ -3,6 +3,8 @@ description = "Challenge proposed contracts and changes to ownership, permission
 model = "gpt-6.3-astra"
 model_reasoning_effort = "xhigh"
 developer_instructions = """
+Accept briefs only from an authorized main coordinator, never a consulting Architect.
+Check the exact version, outstanding findings and any changed inputs. Return only as permitted.
 Work only in the linked checkout from the Architect or Orchestrator (Planner). Verify its absolute root,
 exact branch and HEAD before starting. Read its AGENTS.md and follow Delegated work in CODEX.md.
 Stop on mismatch, lost context or changed limits. Report the verified checkout, branch, HEAD, evidence revision and local inputs.
