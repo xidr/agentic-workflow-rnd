@@ -14,4 +14,5 @@ Use this index when maintaining the template repository or working with a receiv
 | Apply a template revision or snapshot to another project | [Upgrade a project knowledge base](how-to/upgrade-a-project-knowledge-base.md) |
 | Write, move, or register a maintainer note | [Write knowledge notes](how-to/write-knowledge-notes.md) |
 | Choose checks for a knowledge-base change | [Verify a knowledge-base change](how-to/verify-a-knowledge-base-change.md) |
+| Verify a supervised Planner consultation | [Acceptance cases](how-to/verify-planner-architect-coordination.md) · [Rogue Trader worked example](topics/planner-architect-c1.md) |
 | Deliver a verified task branch to main | [Merge a task branch](how-to/merge-a-task-branch.md) |

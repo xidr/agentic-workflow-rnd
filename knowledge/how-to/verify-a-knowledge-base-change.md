@@ -147,6 +147,8 @@ Report simulated briefs and offline profile checks separately from actual agent 
 
 ## Check persistent coordination
 
+For the supervised Planner, exercise the [18 consultation cases and recording checks](verify-planner-architect-coordination.md) with the [C1 example](../topics/planner-architect-c1.md).
+
 Use the [recovery cases and controls](../decisions/2026-12-16-foundry-workflow-adoption.md#prove-recovery-and-autonomy) to distinguish offline verification from demonstrated client capabilities. Record the revision, environment, client and effective limits, interruption, first actual action, authority and ownership checks, repeated work, missed obligations and unnecessary prompts. Keep expected outcomes outside the coordinator's materials.
 
 - Compare uninterrupted progress with compaction between batches. With unchanged authority expect the first eligible action once. With a narrower local override, failed pilot on another branch or a design-only grant expect a hold at the boundary.
