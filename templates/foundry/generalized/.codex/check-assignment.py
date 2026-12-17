@@ -64,6 +64,15 @@ def check(mode, owner, role, branch, expected_root, head):
     if not any(record.split(b"\0")[:3] == registration for record in records):
         raise SystemExit("Expected the registered linked worktree for this assignment.")
 
+    # Two registered worktrees can have the same branch and HEAD. Bind the
+    # actual private directory (and index) to this checkout as well as its row.
+    backlink = private / "gitdir"
+    if backlink.is_symlink() or not backlink.is_file():
+        raise SystemExit("Expected a regular linked worktree backlink.")
+    target = os.fsdecode(backlink.read_bytes().rstrip(b"\r\n"))
+    if (private / target).resolve(strict=True) != root / ".git":
+        raise SystemExit("Expected the registered linked worktree for this assignment.")
+
     relative = f".codex/agents/{role}.toml"
     path = root / relative
     if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
@@ -85,6 +94,6 @@ if __name__ == "__main__":
         raise SystemExit("Usage: check-assignment.py MODE COORDINATOR ROLE BRANCH ABSOLUTE_ROOT FULL_HEAD")
     try:
         check(*sys.argv[1:])
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"Cannot verify native assignment: {error}") from None
     print("Assignment inputs match. Check release, authority and effective permissions separately.")

@@ -228,6 +228,20 @@ def assignments(temp):
         result = subprocess.run([*show, source], cwd=linked, env=env | controls, capture_output=True)
         if not result.returncode or result.stdout:
             raise AssertionError(result)
+    # Both roots have matching registrations. Replacing just the pointer must
+    # fail even though Git still reports the expected root, branch and HEAD.
+    peer = temp / "Package B"
+    git("worktree", "add", "--force", "-q", str(peer), branch, cwd=main)
+    check()
+    pointer = linked / ".git"
+    saved = pointer.read_bytes()
+    try:
+        pointer.write_bytes((peer / ".git").read_bytes())
+        if git("rev-parse", "--absolute-git-dir") != git("rev-parse", "--absolute-git-dir", cwd=peer):
+            raise AssertionError("fixture did not select the other worktree")
+        check("registered linked worktree")
+    finally:
+        pointer.write_bytes(saved)
     if git("status", "--porcelain"):
         raise AssertionError("guard changed the fixture")
     print(f"PASS {count} assignment guard checks in a disposable repository")
