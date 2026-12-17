@@ -19,6 +19,9 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | How does either Foundry coordinator resolve a design question during a build? | [Coordination and delegation](2026-12-16-foundry-coordination.md) |
 | When can a Foundry initiative advance or retire a task plan? | [Roadmap and plan lifecycle](2026-12-16-foundry-roadmaps-and-plans.md) |
 | When can a Foundry coordinator install a pilot or confirm delivery? | [Verification and delivery procedure](2026-12-16-foundry-verification-and-delivery.md) |
+| How can two checks of one build cover different configurations? | [Tie each live result to the setup that produced it](2026-12-17-foundry-test-configurations.md) |
+| When may offline work continue after reproducing a live defect? | [Keep reproduction separate from a passing live check](2026-12-17-foundry-bug-reproduction.md) |
+| Does a caller change require building a pack? | [Select pack production and consumer checks independently](2026-12-17-foundry-pack-verification.md) |
 | How could a project adopt persistent Foundry workflows and verify recovery? | [Template adoption and deferred trials](2026-12-16-foundry-workflow-adoption.md) |
 | How do Foundry planners and architects delegate work? | [Native Codex subagents](2026-12-14-foundry-native-agents.md) replace the [Foundry CLI](2026-12-12-foundry-cli-workflows.md). |
 | Who can request an original Foundry design proposal? | [Original designer restriction](2026-12-15-foundry-architecture-designer.md) · [Accepted change for both coordinators](2026-12-16-persistent-foundry-workflows.md#choices-for-adoption) |
@@ -27,6 +30,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 | Which Foundry principles apply after setup or upgrade? | Use [active defaults](2026-12-13-foundry-default-principles.md) on fresh installs and preserve [local adoption](2026-12-13-foundry-principles.md) on upgrades. |
 | How should new Foundry notes record adoption and verification? | [Separate starter defaults from project evidence](2026-12-13-foundry-note-templates.md) |
 | Why does the installed note check flag symlinks and outside references? | [Keep the installed note check inside its package](2026-12-17-foundry-package-boundary.md) |
+| What if a bug report has no recognized state? | [Flag unresolved bug states without changing project history](2026-12-17-foundry-bug-status.md) |
 | How does a note become reachable from the index? | [Trace note registration from the live index](2026-12-17-foundry-note-registration.md) |
 | How should shared Foundry procedures change without breaking installed guidance? | [Keep procedures stable and distinguish project checks](2026-12-13-foundry-how-tos.md) |
 | How do inherited Foundry warnings relate to local evidence? | [Keep gotchas advisory](2026-12-13-foundry-gotchas.md) |

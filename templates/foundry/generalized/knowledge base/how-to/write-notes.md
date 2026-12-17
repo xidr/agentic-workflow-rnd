@@ -134,13 +134,14 @@ Keep existing project formats, approval history and evidence on upgrade. Leave u
 
 ### Feature and bug evidence
 
-Keep known results and open checks in the [surviving record](manage-a-roadmap.md#retire-a-plan-without-losing-work) before removing `PLAN.md`. Cite the tested revision and distinguish automated outcomes from [live observations](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked). Use that table once per tested build when runtime behavior matters. Record a contradictory observation as Fail and an unavailable check as Pending with a reason.
+Keep known results and open checks in the [surviving record](manage-a-roadmap.md#retire-a-plan-without-losing-work) before removing `PLAN.md`. Cite the tested revision and distinguish automated outcomes from [live observations](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked). Use that table once per tested build when runtime behavior matters. Tie each observation to its actual setup. A contradictory observation is Fail. Give each required but unrun case a Pending row with its intended setup, reason and next action.
 
 After candidate freeze, keep subsequent observations, review results and the next required action in the [surviving report](deploy-to-live.md#record-the-outcome) outside the candidate. Leave its status and contents unchanged. Updating a project note, changing a status or moving a report later needs a separately authorized and reviewed change.
 
 - **Features.** Start as `proposed`. Record the outcome of the request as `accepted` or `rejected`. Use `done` for the implemented scope. Report acceptance against each agreed criterion, merge, deployment and runtime results separately. If a required check fails or remains pending, identify the affected behavior as unverified.
-- **Fixes.** Preserve unsuccessful attempts under Tried and failed. Follow [Verify a fix](commit-and-test.md#verify-a-fix) and record both observations in Fix or the surviving report after freeze, including the live-only case. Keep the report open if required evidence is missing or the case still fails. Use `fixed` only after successful verification.
+- **Fixes.** Preserve unsuccessful attempts under Tried and failed. Follow [Verify a fix](commit-and-test.md#verify-a-fix) and record both observations in Fix or the surviving report after freeze, including the live-only case. A reproduced defect still has a failing behavior result. Record the two outcomes separately. Keep the report open if required evidence is missing or the case still fails. Use `fixed` only after successful verification.
 - **Other resolutions.** For `wontfix` or `outdated`, record the reason under Resolution and omit unused fix prompts.
+- **Unfamiliar or missing status.** Preserve the report and compare its meaning with the project's approved workflow. Review [Pending notices](#check-it-worked) before relying on the status for adoption or closure.
 - **Closing a report.** [Transfer any active checkpoint](manage-a-roadmap.md#retire-a-plan-without-losing-work) first. Move it to `bugs/fixed/` and remove the open report’s index entry. Repair links from other notes and adjust links inside the moved report for the extra directory level. Retain historical references and record recurring lessons as gotchas.
 
 ### How to read
@@ -160,6 +161,12 @@ Confirm the real package root independently from the assignment and work from th
 The checker uses the package directory as its boundary. It inspects the vault, the four entry files and an optional root plan. It rejects symlinks in the vault or along a checked path, even if the destination is internal. It skips a linked optional plan with a review notice. An explicit Markdown link to it still fails. Unrelated paths such as IDE links are outside the inventory. Keep local exceptions pending review. Use relative links within the package. External web links are never fetched.
 
 A zero exit status means the structural checks passed. It checks relative Markdown targets, index coverage, template presence and navigation, standard bug locations, decision history, principle registration and roadmap structure. It reads simple top-level frontmatter fields as used in the templates, including quoted status values and trailing comments. It does not validate arbitrary YAML. If an older index lacks an Open bugs section, it checks for a direct index entry instead.
+
+Read standard error even on success. A **Pending bug status** notice identifies a missing or unfamiliar state. Hold dependent adoption or closure until the owner confirms the meaning against an approved rule. Other work can continue. Keep stricter local checks. A notice alone leaves the exit code at zero. Independent errors still fail the check.
+
+This applies to Markdown reports directly in `bugs/` and `bugs/fixed/`. Reserve `_overview.md` for navigation in either folder. Check its links as usual. Preserve local names and reconcile conflicting uses before adopting these conventions. Never infer a state from the folder or silently rewrite an older record.
+
+A link from Open bugs to `bugs/fixed/` fails even when the status is unclear. Confirm the meaning before changing either the listing or the report. Resolve duplicate status fields with the owner. Never choose between them by position.
 
 The checker follows registration links starting at `INDEX.md`. It visits each reachable overview once. Drafts and retained decisions in the regular layout need a route. Material under `archive/`, `bugs/fixed/` or `templates/` cannot register other notes. The checker still validates links in those directories. Keep the required direct index entries for the supplied templates, open reports and decision successors, and the prescribed principle and roadmap tables.
 
@@ -541,12 +548,10 @@ for src in sorted(notes | {repo / name for name in entry_files}):
     duplicate_status = sum(key == "status" for key, _ in metadata) > 1
     if duplicate_status or status.strip() in {"draft", "outdated", "replaced"}:
         invalid_replacements.add(src)
-    if src.parent in {vault / "bugs", vault / "bugs/fixed"}:
+    if src.parent in {vault / "bugs", vault / "bugs/fixed"} and src.name != "_overview.md":
         if duplicate_status:
             errors.append(f"{location}: duplicate bug status")
-        if status != status.strip() and status.strip() in open_statuses | closed_statuses:
-            errors.append(f"{location}: remove whitespace inside quoted bug status")
-        bugs[src] = status
+        bugs[src] = [field_value(value) for key, value in metadata if key == "status"] or [""]
     lines = list(prose(body, first_line))
     note_fields[src] = fields
     note_lines[src] = lines
@@ -933,18 +938,40 @@ for name in sorted(templates):
     elif template not in main_links:
         errors.append(f"INDEX.md: missing link to templates/{name}")
 
-# A legacy index without a dedicated section can still list open reports directly.
-for report, status in bugs.items():
-    resolved = report.parent == vault / "bugs/fixed"
-    if status in open_statuses:
-        if resolved:
-            errors.append(f"{report.relative_to(repo)}: move open report to bugs/")
+def bug_state(report, status):
+    # An approved alias must belong to exactly one set.
+    if status != status.strip() and status.strip() in open_statuses | closed_statuses:
+        errors.append(f"{report.relative_to(repo)}: remove whitespace inside quoted bug status")
+    is_open = status in open_statuses
+    is_closed = status in closed_statuses
+    if status.strip() and is_open != is_closed:
+        return "open" if is_open else "closed"
+    detail = "missing" if not status.strip() else "unresolved"
+    if re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,47}", status):
+        detail += f" '{status}'"
+    print(f"{report.relative_to(repo)}: Pending bug status ({detail}), "
+          "confirm local meaning before adoption or closure", file=sys.stderr)
+
+
+for report, statuses in bugs.items():
+    path = report.relative_to(repo)
+    in_fixed = report.parent == vault / "bugs/fixed"
+    # Check every value, but never choose a state from duplicate fields.
+    states = [bug_state(report, value) for value in statuses]
+    state = states[0] if len(states) == 1 else None
+    if state == "open":
+        if in_fixed:
+            errors.append(f"{path}: move open report to bugs/ and update its links")
+        # A legacy index without a dedicated section can still list open reports directly.
         if report not in (open_reports if has_open_section else main_links):
-            errors.append(f"{report.relative_to(repo)}: list under Open bugs")
-    elif status in closed_statuses and not resolved:
-        errors.append(f"{report.relative_to(repo)}: move to bugs/fixed/")
-    if resolved and report in open_reports:
-        errors.append(f"{report.relative_to(repo)}: remove resolved report from Open bugs")
+            errors.append(f"{path}: list under Open bugs")
+    elif state == "closed":
+        if not in_fixed:
+            errors.append(f"{path}: move to bugs/fixed/")
+        if report in open_reports:
+            errors.append(f"{path}: remove resolved report from Open bugs")
+    elif in_fixed and report in open_reports:
+        errors.append(f"{path}: bugs/fixed/ conflicts with Open bugs, confirm the status before editing")
 if errors:
     raise SystemExit("\n".join(errors))
 CHECK

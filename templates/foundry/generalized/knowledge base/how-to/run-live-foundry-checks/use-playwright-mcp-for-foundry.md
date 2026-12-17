@@ -1,7 +1,7 @@
 ---
 title: Use Playwright MCP for Foundry checks
 created: 2026-11-24
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, foundry, playwright, validation]
 status: draft
 source: Foundry generalized template, live Foundry checks and configured Playwright MCP tools at the installed revision
@@ -11,7 +11,7 @@ source: Foundry generalized template, live Foundry checks and configured Playwri
 
 ## When to use
 
-Use Playwright MCP to drive a browser for a [live Foundry check](run-live-foundry-checks.md). Before starting a browser, navigating, joining or reconnecting, complete [live setup](run-live-foundry-checks.md#steps) through step 3 and [migration preflight](../verify-a-data-migration.md#before-the-first-trigger). A restored session could join automatically. Hold the trigger on any uncertainty.
+Use Playwright MCP to drive a browser for a [live Foundry check](run-live-foundry-checks.md). Before starting a browser, navigating, joining or reconnecting, complete [live setup](run-live-foundry-checks.md#steps) through step 3 and [migration preflight](../verify-a-data-migration.md#before-the-first-trigger). For live reproduction, [declare the pre-fix case](../commit-and-test.md#establish-a-live-baseline) before even starting the browser. A restored session could join automatically. Hold the trigger on any uncertainty.
 
 ## Steps
 
@@ -19,7 +19,7 @@ Use Playwright MCP to drive a browser for a [live Foundry check](run-live-foundr
 
 2. **Use stdio only if needed.** If the client already meets the requirements, skip to joining the world. Otherwise follow [Connect through stdio](#connect-through-stdio) on the configured host.
 
-3. **Join the world.** Set a repeatable viewport with `browser_resize` and open the join page with `browser_navigate`. Take a `browser_snapshot` and wait for the account selector. Use its current reference with `browser_select_option`, then use `browser_click` to join with the approved account. After `/game` loads, confirm the role, scene, permissions and loaded build in each session. Follow [live steps 4–6](run-live-foundry-checks.md#steps), including console errors from startup.
+3. **Join the world.** Set a repeatable viewport with `browser_resize` and open the join page with `browser_navigate`. Take a `browser_snapshot` and wait for the account selector. Use its current reference with `browser_select_option`, then use `browser_click` to join with the approved account. After `/game` loads, confirm the role, scene, permissions, actual settings, module states and loaded build in each session. Reconfirm those values on each client after an authorized [configuration switch](run-live-foundry-checks.md#compare-configurations). Follow [live steps 4–6](run-live-foundry-checks.md#steps), including console errors from startup.
 
 4. **Inspect the relevant surface.** Use `browser_snapshot` for sheet fields, dialogs, warnings, and chat controls. Take a fresh snapshot after navigation or a UI change before acting on a control reference. For rendered canvas content, use `browser_take_screenshot` and inspect the image from the relevant role's session. Use `browser_console_messages` to inspect errors during the check.
 
@@ -36,10 +36,11 @@ Use Playwright MCP to drive a browser for a [live Foundry check](run-live-foundr
 
 TODO: unverified in this project. Record the checked revision, outcome and remaining gaps.
 
-Use a concrete acceptance criterion from this project. For a permission check, exercise the same control with each relevant role and record what each can see or change. For a visual change, capture the affected surface before and after the action. Record reload and rejoin separately when both are part of the case.
+Use a concrete acceptance criterion from this project. For a permission check, exercise the same control with each relevant role and record what each can see or change. For a visual change, capture the affected surface before and after the action. Record reload and rejoin separately when both are part of the case. Tie each result to the verified setup on that client. Give each unrun case its intended setup, Pending reason and next action.
 
 ## If it goes wrong
 
+- **Failed expectation or console error.** Record Fail, preserve the observation and follow [live recovery](run-live-foundry-checks.md#if-it-goes-wrong) even for a declared symptom. Stop before any further trigger.
 - **Isolation or private storage is unavailable.** Stop and report the case pending. [Reconcile effects and cleanup](run-live-foundry-checks.md#if-it-goes-wrong) before closing processes or repeating an interrupted action.
 - **The server is configured but browser actions are missing.** Check which actions the current client exposes. For stdio, confirm that initialization completes and `tools/list` returns the browser actions.
 - **The join control is missing or a reference is stale.** Check whether an earlier attempt took effect or could still arrive. [Apply retry safeguards](../refresh-and-recover.md#if-it-goes-wrong) before acting again. When safe, wait for the page or dialog to finish loading and use a fresh snapshot.

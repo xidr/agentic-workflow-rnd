@@ -40,4 +40,4 @@ Identify exclusions and deferred work.
 For each criterion and caller, record Pass, Fail or Pending with the observation and evidence location. Explain any gap and name the next action and owner. Distinguish implemented scope from verified acceptance.
 
 - **Automated checks** — Tested revision, case or command, expected result and outcome.
-- **Live checks** — When required, use the [live results table](../how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) for each build. Otherwise explain why live checks do not apply.
+- **Live checks** — When required, use the [live results table](../how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) for each build. Identify each setup tested and give every required but unrun configuration its own Pending row with the reason and next action. Explain inapplicable cases separately.

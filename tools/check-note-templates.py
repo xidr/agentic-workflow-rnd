@@ -353,16 +353,35 @@ def check_smoke(vault, kind):
         raise AssertionError(f"{checklist}: expected a smoke test step")
     live = "run-live-foundry-checks/run-live-foundry-checks.md"
     require_link(checklist, live + "#check-it-worked", label="live-check result table")
+    require_link(checklist, live + "#compare-configurations")
     guide = checklist.parent / live
     text = navigation_text(guide)
     start = heading_offsets(text).get("check-it-worked")
     if start is None:
         raise AssertionError(f"{guide}: missing heading #check-it-worked")
     section = re.split(r"^ {0,3}#{1,2}[ \t]+", text[start:], maxsplit=1, flags=re.M)[0]
-    table = (r"^\| Role and action \| Expected \| Observed \| Result \|\n"
-             r"\|(?: *-{3,} *\|){4}\n\|(?:[^|\n]+\|){4}$")
-    if not re.search(table, section, re.M):
+    header = (r"^\| Role and action \| Expected \| Observed \| Result \|\n"
+              r"\|(?: *-{3,} *\|){4}\n")
+    tables = list(re.finditer(header, section, re.M))
+    if len(tables) != 1:
         raise AssertionError(f"{guide}: expected the live result table under Check it worked")
+
+    # Count the supplied example's visible items and contiguous rows before
+    # parsing them. An extra entry in a different format can change the meaning.
+    items = re.findall(r"^ {0,3}(?:(?:[-+*]|\d+[.)])[ \t]+|\*\*).*$", section, re.M)
+    rows = section[tables[0].end():].split("\n\n", 1)[0].splitlines()
+    problem = f"{guide}: expected one result per setup for the same action"
+    if len(items) != 2 or len(rows) != 2:
+        raise AssertionError(problem)
+
+    setups = [re.fullmatch(r"- \*\*(\w+)\*\* — (.+) (enabled|disabled)\.", line) for line in items]
+    results = [re.fullmatch(r"\| (\w+) · ([^|]+) \|(?:[^|]+\|){3}", line) for line in rows]
+    if (not all(setups + results) or len({entry[1] for entry in setups}) != 2
+            or len({entry[2] for entry in setups}) != 1
+            or {entry[3] for entry in setups} != {"enabled", "disabled"}
+            or {entry[1] for entry in results} != {entry[1] for entry in setups}
+            or len({entry[2] for entry in results}) != 1):
+        raise AssertionError(problem)
 
 
 def check_starters(vault):
@@ -471,6 +490,113 @@ def exercise_smoke(vault, kind):
     duplicate = text.replace("## Steps", "### Check it worked\n\n## Steps")
     for change in (moved, duplicate):
         reject_change(guide, change, "expected the live result table", check_smoke, vault, kind)
+    extra = "| Player opens map | Route | Unknown setup | Pass"
+    for change in (text.replace("| A · ", "| "), text.replace("| A · ", "| B · "),
+                   text.replace("- **B**", "- **A** — Overlay absent.\n- **B**"),
+                   text.replace("- **B**", "- **A** — Overlay 2.1 disabled\n- **B**"),
+                   re.sub(r"^(\| B · .*?)$", rf"\1\n{extra}", text, flags=re.M),
+                   text.replace("**A** —", "**B** —"), text.replace(" enabled.", " disabled."),
+                   re.sub(r"^- \*\*B\*\* — .*?$", "", text, flags=re.M),
+                   re.sub(r"^\| B · .*?$", "", text, flags=re.M)):
+        reject_change(guide, change, "expected one result per setup", check_smoke, vault, kind)
+
+
+def check_pack_routes(root, kind):
+    """Callers must reach the choice of checks before any build instructions."""
+    vault = root / "knowledge base"
+    how = vault / "how-to"
+    pack = "build-and-verify-compendium-packs.md"
+    choice = pack + "#steps"
+    action = "Choose pack and consumer checks"
+    require_link(root / "AGENTS.md", "knowledge%20base/how-to/" + choice, action)
+    require_link(vault / "INDEX.md", "how-to/" + choice, action)
+    require_link(vault / "gotchas.md", "how-to/" + choice, "Rebuild and inspect the pack")
+    require_link(how / "commit-and-test.md", choice, action)
+    require_link(how / "deploy-to-live.md", choice, "pack checks")
+    require_link(how / "verify-a-data-migration.md", choice, "previously saved reference")
+    if kind != "generalized":
+        checklist = how / f"check-a-foundry-{kind}.md"
+        require_link(checklist, choice, "choose the pack checks")
+        require_link(checklist, pack + "#check-the-consumer", "check the entry and its caller")
+
+    guide = how / pack
+    text = navigation_text(guide)
+    headings = heading_offsets(text)
+    start = headings.get("steps")
+    if start is None or start >= headings.get("build-and-inspect", 0):
+        raise AssertionError(f"{guide}: expected pack selection before build instructions")
+    section = re.split(r"^ {0,3}#{1,3}[ \t]+", text[start:], maxsplit=1, flags=re.M)[0]
+    # Each choice must reach its own section, even when two valid destinations are swapped.
+    expected = {
+        "unchanged": "#verify-an-unchanged-pack",
+        "consumer": "#check-the-consumer",
+        "Build in isolation and inspect": "#build-and-inspect",
+        "Trace where they ship": "#check-translations",
+    }
+    for label, target in expected.items():
+        if {raw for raw, title in links(guide, section) if title == label} != {target}:
+            raise AssertionError(f"{guide}: expected pack selection route {label} to {target}")
+
+
+def exercise_pack_routes(root, kind):
+    check_pack_routes(root, kind)
+    pack = "build-and-verify-compendium-packs.md"
+    how = root / "knowledge base/how-to"
+    entry = root / "AGENTS.md" if kind == "generalized" else how / f"check-a-foundry-{kind}.md"
+    bypass = entry.read_text().replace(pack + "#steps)", pack + "#build-and-inspect)")
+    reject_change(entry, bypass, pack + "#steps", check_pack_routes, root, kind)
+    guide = how / pack
+    text = guide.read_text()
+    bypass = text.replace("](#verify-an-unchanged-pack)", "](#build-and-inspect)", 1)
+    swapped = text.replace("](#build-and-inspect)", "](#verify-an-unchanged-pack)", 1).replace(
+        "](#verify-an-unchanged-pack)", "](#build-and-inspect)", 1)
+    for change in (bypass, swapped):
+        reject_change(guide, change, "expected pack selection route", check_pack_routes, root, kind)
+
+
+def fix_routes(vault, kind):
+    """Distinguish repeated destinations by the visible link for each action."""
+    how = vault / "how-to"
+    live = "run-live-foundry-checks/run-live-foundry-checks.md"
+    fix = "commit-and-test.md#establish-a-live-baseline"
+    recovery = live + "#if-it-goes-wrong"
+    bug = vault / "templates/bug.md"
+    yield bug, "../how-to/" + fix, "define the symptom and safe baseline"
+    yield bug, "../how-to/" + recovery, "recovery"
+    yield how / "write-notes.md", "commit-and-test.md#verify-a-fix", "Verify a fix"
+    yield how / "commit-and-test.md", recovery, "live recovery"
+    for label in ("possible triggers", "migration preflight"):
+        yield how / "commit-and-test.md", "verify-a-data-migration.md#before-the-first-trigger", label
+    yield how / "verify-a-data-migration.md", fix, "define the symptom and isolation"
+    yield how / "verify-a-data-migration.md", recovery, "live failure handling"
+    yield how / "deploy-to-live.md", recovery, "reproduced pre-fix defect"
+    for label in ("define the baseline and symptom", "authorized disposable baseline"):
+        yield how / live, "../" + fix, label
+    for label in ("coordinate recovery", "Stop further updates and coordinate recovery"):
+        yield how / live, "../deploy-to-live.md#if-it-goes-wrong", label
+    browser = how / "run-live-foundry-checks/use-playwright-mcp-for-foundry.md"
+    yield browser, "../" + fix, "declare the pre-fix case"
+    for label in ("live recovery", "Reconcile effects and cleanup"):
+        yield browser, "run-live-foundry-checks.md#if-it-goes-wrong", label
+    if kind != "generalized":
+        checklist = how / f"check-a-foundry-{kind}.md"
+        yield checklist, "commit-and-test.md#verify-a-fix", "plan the baseline and repeat"
+        yield checklist, recovery, "live recovery"
+
+
+def check_fix_routes(vault, kind):
+    for page, target, label in fix_routes(vault, kind):
+        require_link(page, target, label)
+
+
+def exercise_fix_routes(vault, kind):
+    check_fix_routes(vault, kind)
+    # Redirect just one link to another valid heading. A second occurrence must not hide it.
+    for page, target, label in fix_routes(vault, kind):
+        link = f"[{label}]({target})"
+        bypass = link.replace(target, target.partition("#")[0] + "#steps")
+        changed = page.read_text().replace(link, bypass, 1)
+        reject_change(page, changed, target, check_fix_routes, vault, kind)
 
 
 def exercise_starters(vault):
@@ -824,6 +950,83 @@ def run_checker(root, script):
                           capture_output=True, text=True, timeout=15)
 
 
+def exercise_bug_statuses(package, script):
+    """Distinguish a structural error from a state that needs a local decision."""
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp) / "package"
+        shutil.copytree(package, root)
+        vault = root / "knowledge base"
+        index = vault / "INDEX.md"
+        clean = index.read_text()
+        expected = []
+        links = ["\n## Imported records\n"]
+        missing = ("# No header\n", "---\ntitle: Incident\n---\n")
+        samples = {
+            "empty": ("", "missing"),
+            "space": ('"  "', "missing"),
+            "null": ("null # empty", "missing"),
+            "tilde": ("~", "missing"),
+            "literal": ('"null" # literal', "unresolved 'null'"),
+            "typo": ("investigatng", "unresolved 'investigatng'"),
+            "custom": ("'under-review' # local", "unresolved 'under-review'"),
+            "other": ('"private # value"', "unresolved"),
+        }
+        for directory in ("bugs", "bugs/fixed"):
+            folder = vault / directory
+            folder.mkdir(parents=True, exist_ok=True)
+            overview = folder / "_overview.md"
+            overview.write_text("# Earlier index\n")
+            if directory == "bugs":
+                links.append("[Overview](bugs/_overview.md)")
+            cases = {f"legacy-{n}.md": (text, "missing") for n, text in enumerate(missing)}
+            for name, (value, detail) in samples.items():
+                cases[name + ".Md"] = (f"---\nstatus: {value}\n---\n# Report\n", detail)
+            for name, (text, detail) in cases.items():
+                note = folder / name
+                note.write_text(text)
+                if directory == "bugs":
+                    links.append(f"[Imported]({note.relative_to(vault)})")
+                expected.append(f"{note.relative_to(root)}: Pending bug status ({detail}), "
+                                "confirm local meaning before adoption or closure")
+
+        def verify(text, errors=(), notices=()):
+            index.write_text(text)
+            before = {p: p.read_bytes() for p in (vault / "bugs").rglob("*") if p.is_file()}
+            result = run_checker(root, script)
+            wanted = sorted(expected + list(errors) + list(notices))
+            if result.returncode != int(bool(errors)) or sorted(result.stderr.splitlines()) != wanted:
+                raise AssertionError(f"{package.name}: expected {wanted}, got {result.stderr}")
+            after = {p: p.read_bytes() for p in (vault / "bugs").rglob("*") if p.is_file()}
+            if before != after:
+                raise AssertionError(f"{package.name}: bug records changed during the check")
+
+        (vault / "bugs/known.md").write_text('---\nstatus: "investigating" # active\n---\n')
+        (vault / "bugs/fixed/known.md").write_text("---\nstatus: fixed\n---\n")
+        active = clean.replace("### Open bugs", "### Open bugs\n\n[Known](bugs/known.md)")
+        populated = active + "\n".join(links) + "\n"
+        verify(populated)
+        legacy = "bugs/fixed/legacy-0.md"
+        verify(populated.replace("### Open bugs", f"### Open bugs\n\n[Old]({legacy})"),
+               [f"knowledge base/{legacy}: bugs/fixed/ conflicts with Open bugs, confirm the status before editing"])
+
+        linked = populated.replace("### Open bugs", "### Open bugs\n\n[Case](bugs/fixed/case.md)")
+        case = vault / "bugs/fixed/case.md"
+        for state, advice in (("investigating", "move open report to bugs/ and update its links"),
+                              ("fixed", "remove resolved report from Open bugs")):
+            case.write_text(f"---\nstatus: {state}\n---\n")
+            verify(linked, [f"knowledge base/bugs/fixed/case.md: {advice}"])
+
+        conflict = vault / "bugs/conflict.md"
+        for value, detail in (("investigatng", "unresolved 'investigatng'"), ("", "missing"), ("open", None)):
+            notices = [] if detail is None else [
+                f"knowledge base/bugs/conflict.md: Pending bug status ({detail}), "
+                "confirm local meaning before adoption or closure"]
+            for first, last in ((value, "fixed"), ("fixed", value)):
+                conflict.write_text(f"---\nstatus: {first}\nstatus: {last}\n---\n")
+                verify(populated + "[Case](bugs/conflict.md)\n",
+                       ["knowledge base/bugs/conflict.md: duplicate bug status"], notices)
+
+
 def exercise_boundaries(package, script):
     """Use trusted checker text obtained before introducing any redirected inputs."""
     with tempfile.TemporaryDirectory() as temp:
@@ -1059,6 +1262,8 @@ def exercise(root, kind):
     if kind != "generalized":
         exercise_smoke(vault, kind)
     exercise_starters(vault)
+    exercise_fix_routes(vault, kind)
+    exercise_pack_routes(root, kind)
     exercise_gotchas(vault, kind)
     guide = (vault / "how-to/write-notes.md").read_text()
     script = guide.split("python3 -I - <<'CHECK'\n")[1].split("\nCHECK\n")[0]
@@ -1078,6 +1283,7 @@ def exercise(root, kind):
         path.write_text(original)
 
     check("fresh package")
+    exercise_bug_statuses(root, script)
     exercise_boundaries(root, script)
     exercise_registrations(root, script)
     # Run both checks on the same fresh catalog before adding project records.
@@ -1382,7 +1588,7 @@ def exercise(root, kind):
     under_open = old_index.replace("### Open bugs", "### Open bugs\n\n[Access](bugs/fixed/access.md)")
     probe(index, under_open, "move open report to bugs/")
     closed.write_text("# Legacy closure\n")
-    probe(index, under_open, "remove resolved report from Open bugs")
+    probe(index, under_open, "bugs/fixed/ conflicts with Open bugs")
     closed.write_text("---\nstatus: wontfix\n---\n# Access\nHost limitation.\n")
     check("historical reference")
     probe(closed, closed.read_text().replace("wontfix", "outdated"), None)

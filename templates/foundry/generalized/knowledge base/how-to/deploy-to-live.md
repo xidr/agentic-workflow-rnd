@@ -1,6 +1,6 @@
 ---
 title: "Deploy to live"
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [procedure, foundry, deploy]
 status: draft
 source: Foundry generalized template, AGENTS.md delivery settings and approvals at the installed revision
@@ -22,7 +22,7 @@ Use this for any installation, including an isolated test build. Start with [can
 ### Prepare the destination
 
 1. Match the destination and current state to the approval. Compare incoming and installed files. Record local changes, installed revision, approved full commit and any artifact identity and digest. If the artifact changed, even under the same name, repeat affected checks and obtain fresh approval. Recheck [distribution](merge-a-task-branch.md#check-history-before-distribution) for this destination.
-2. Agree with the operator on a recoverable backup, restoration procedure and how to contain exposure before any client could load the update. For [changed packs](build-and-verify-compendium-packs.md), confirm worlds using them are closed. Back up the closed packs and inspect disposable copies for local document changes. Resolve differences with the operator.
+2. Agree with the operator on a recoverable backup, restoration procedure and how to contain exposure before any client could load the update. Use the [pack checks](build-and-verify-compendium-packs.md#steps) to identify affected artifacts. For changed packs and any packs being replaced, confirm worlds using them are closed. Back up the closed packs and inspect disposable copies for local document changes. Resolve differences with the operator.
 3. Apply the [first trigger check](verify-a-data-migration.md#before-the-first-trigger) and any [pilot restrictions](#keep-the-pilot-restricted). Have the operator restrict access before installation if another client could load the build immediately. Hold the update if protection is unavailable. Keep clients out until the installed build and safe starting conditions are confirmed.
 
 ### Keep the pilot restricted
@@ -60,7 +60,7 @@ Stop on any mismatch and [coordinate recovery](#if-it-goes-wrong) before continu
 
 ### Record the outcome
 
-Use an authorized report outside the frozen commit, discoverable through the [trusted assignment source](refresh-and-recover.md#resume-here) after checkout removal. Record each attempt and expected versus actual destination, build, merge, installation, served files and live results separately. Retain the review receipt, restrictions, cleanup, outstanding checks and owners. Use safe references. Keep private details and raw captures in [approved private storage](refresh-and-recover.md#before-a-consequential-action).
+Use an authorized report outside the frozen commit, discoverable through the [trusted assignment source](refresh-and-recover.md#resume-here) after checkout removal. Record each attempt and expected versus actual destination, build, merge, installation, served files and live results separately. Preserve the [live table](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked) per build, including the setup behind each observation and the reason and next action for each Pending case. Retain the review receipt, restrictions, cleanup, outstanding checks and owners. Use safe references. Keep private details and raw captures in [approved private storage](refresh-and-recover.md#before-a-consequential-action).
 
 A receipt alone needs no further review. Preserve the approved candidate. Later project evidence or status edits need a separately authorized, verified and reviewed change with its own delivery approval. Keep [bugs open and outstanding acceptance visible](write-notes.md#feature-and-bug-evidence) until required evidence exists.
 
@@ -69,4 +69,4 @@ A receipt alone needs no further review. Preserve the approved candidate. Later 
 - **Unmet conditions.** Hold installation on mismatched inputs or missing protection, permission or backup. If Foundry is offline, report confirmed disk state and mark required served and runtime checks pending. The user controls the service and pushes.
 - **Interrupted operation.** [Recover ownership and attempts](refresh-and-recover.md#recover-the-assignment). Compare target history, files, observations and in-flight work. Confirm the operator still enforces pilot limits. Check for unexpected access or writes. If exposure exceeded limits or is uncertain, halt affected work, notify the operator and agree on recovery.
 - **Lost reply.** If the served fast-forward ended and the branch, commit and files match, record merge and installation once. Keep restrictions. Continue authorized verification without reinstalling. If only the source merged and a separate clone still serves the old build, record only the merge. Reconcile any clone attempt before an approved installation. An unchanged target cannot exclude late arrival. Apply [retry safeguards](refresh-and-recover.md#if-it-goes-wrong).
-- **Partial or unknown outcome, wrong installed or served files or failed live case.** Stop further updates. Preserve backups and observations. Tell the operator what changed, what remains installed and which checks are open. Agree on recovery. Obtain authorization before any restore and verify the resulting state. Repeat affected checks.
+- **Partial or unknown outcome, wrong installed or served files or failed live case.** Stop further updates. Preserve backups and observations. Tell the operator what changed, what remains installed and which checks are open. Agree on recovery. Obtain authorization before any restore and verify the resulting state. Repeat affected checks only when safe and authorized. A [reproduced pre-fix defect](run-live-foundry-checks/run-live-foundry-checks.md#if-it-goes-wrong) keeps these duties. The limited offline continuation never applies to a candidate or pilot.

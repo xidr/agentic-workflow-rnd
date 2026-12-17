@@ -26,7 +26,7 @@ Start here when working on a Foundry VTT system or module. Follow the entry that
 | Resolve an implementation discovery without changing coordinators | [Resolve a contract gap](how-to/coordinate-an-assignment.md#resolve-a-contract-gap) |
 | Choose a note, diagram level or workflow record | [Author architecture notes](how-to/architecture/author-architecture-notes.md) |
 | Investigate a bug or verify its fix | [Investigate a bug](how-to/commit-and-test.md#investigate-a-bug) · [Verify a fix](how-to/commit-and-test.md#verify-a-fix) |
-| Check a changed pack and its saved references | [Build and verify compendium packs](how-to/build-and-verify-compendium-packs.md) |
+| Check a pack or its translations, saved links or callers | [Choose pack and consumer checks](how-to/build-and-verify-compendium-packs.md#steps) |
 | Check existing records across an upgrade | [Verify a data migration](how-to/verify-a-data-migration.md) |
 | Verify behavior in a running test world | [Run live Foundry checks](how-to/run-live-foundry-checks/run-live-foundry-checks.md) · [Use Playwright MCP](how-to/run-live-foundry-checks/use-playwright-mcp-for-foundry.md) |
 | Compare actions and visibility across roles | [Check multiple clients](how-to/run-live-foundry-checks/run-live-foundry-checks.md#check-multiple-clients) |
