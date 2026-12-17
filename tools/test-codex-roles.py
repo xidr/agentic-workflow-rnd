@@ -1,5 +1,6 @@
 """Exercise fresh and upgrade role checks on copies of the supplied profiles."""
 
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import shutil
@@ -170,20 +171,27 @@ def assignments(temp):
     path = linked / ".codex/agents/consulting-architect.toml"
     # A partial clone may have the working file but lack its promised object.
     # Do not let a read-only check fetch it, even from a local remote.
-    blob = git("rev-parse", f"HEAD:{path.relative_to(linked)}")
-    loose = main / ".git/objects" / blob[:2] / blob[2:]
     git("config", "remote.fixture.promisor", "true")
     git("config", "remote.fixture.url", str(temp / "absent"))
-    trace = temp / "git.trace"
-    withheld = temp / "withheld"
-    loose.rename(withheld)
-    try:
-        check("Cannot verify", GIT_TRACE=str(trace), GIT_ALLOW_PROTOCOL="file")
-        log = trace.read_text()
-        if "cat-file" not in log or " fetch " in log:
-            raise AssertionError(log)
-    finally:
-        withheld.rename(loose)
+
+    @contextmanager
+    def missing_blob(source, operation):
+        blob = git("rev-parse", source)
+        loose = main / ".git/objects" / blob[:2] / blob[2:]
+        trace = temp / f"{operation}.trace"
+        withheld = temp / "withheld"
+        loose.rename(withheld)
+        try:
+            yield {"GIT_TRACE": str(trace), "GIT_ALLOW_PROTOCOL": "file"}
+            log = trace.read_text()
+            if operation not in log or " fetch " in log:
+                raise AssertionError(log)
+        finally:
+            withheld.rename(loose)
+
+    relative = path.relative_to(linked)
+    with missing_blob(f"HEAD:{relative}", "cat-file") as controls:
+        check("Cannot verify", **controls)
     original = path.read_text()
     path.write_text(original + "# local edit\n")
     check("differs from the assigned commit")
@@ -208,6 +216,18 @@ def assignments(temp):
     git("commit", "-qam", "Reinstate exact profile")
     head = git("rev-parse", "HEAD")
     check()
+    # A valid assignment pin does not guarantee historical evidence is available.
+    source = f"{git('rev-parse', 'HEAD^')}:{relative}"
+    guide = (FOUNDRY / "CODEX.md").read_text()
+    show = ["git", "--no-lazy-fetch", "--no-replace-objects", "show"]
+    for target in ("<commit>:AGENTS.md", "<source>:<path>"):
+        if f'{" ".join(show)} "{target}"' not in guide:
+            raise AssertionError(f"check the offline evidence command for {target}")
+    with missing_blob(source, "show") as controls:
+        check(**controls)
+        result = subprocess.run([*show, source], cwd=linked, env=env | controls, capture_output=True)
+        if not result.returncode or result.stdout:
+            raise AssertionError(result)
     if git("status", "--porcelain"):
         raise AssertionError("guard changed the fixture")
     print(f"PASS {count} assignment guard checks in a disposable repository")

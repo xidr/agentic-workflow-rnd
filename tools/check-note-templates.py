@@ -282,6 +282,7 @@ def check_coordination(root):
             "resolve-a-planner-architecture-question.md#return-message", "review-architecture-design.md",
             "../coordinate-an-assignment.md#verify-the-committed-record",
             "../../../CODEX.md#review-safeguards")),
+        ("knowledge base/how-to/refresh-and-recover.md", ("coordinate-an-assignment.md#handle-a-user-relay",)),
         ("knowledge base/how-to/coordinate-an-assignment.md", (
             "deploy-to-live.md#switch-coordination-workflows", "architecture/consult-an-architect.md#publish-the-contract")),
         ("knowledge base/INDEX.md", ("how-to/refresh-and-recover.md",

@@ -92,7 +92,7 @@ In supervised mode obtain independent review for every commit, including progres
 
 ### Verify the committed record
 
-Follow registration, links and dependencies from the [index](../INDEX.md) at the decision commit. Inspect committed files or establish equivalent inputs including scanned inventories. A local note or uncommitted index can mask an omission. Verify the recorded guarantee against the challenged text. Correct, verify and review a broken route before relying on it.
+Follow registration, links and dependencies from the [index](../INDEX.md) at the decision commit. Inspect committed files or establish equivalent inputs including scanned inventories. A local note or uncommitted index can mask an omission. Inspect each required link, including the parent workflow and level index for a diagram. General registration through another overview can still pass. Compare the committed wording and diagram source with the challenged version. Correct, verify and review a broken route before relying on it.
 
 For substantial documentation require a [fresh reader](architecture/review-architecture-documentation.md). If permissions, tier, revision and scope cover both checks, the reader can also review that documentation batch. Give the question and entry first. Capture the route and answer before showing the diff. Record both results separately.
 
