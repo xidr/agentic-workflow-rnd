@@ -11,7 +11,7 @@ source: Foundry generalized template, architecture task index and architect work
 
 ## When to use
 
-For a [Planner consultation](consult-an-architect.md), return a read-only answer and stop. The following steps are for the standalone project architect. The architect establishes who owns a behavior, what callers can rely on, where data and authority change hands, and how those agreements can be verified. The assigned writer chooses local implementation details within the agreed contracts.
+For a [direct commission](consult-an-architect.md) from the supervised Planner, return a read-only answer and stop. The following steps are for the standalone project architect, including [questions assigned through the user](../coordinate-an-assignment.md#handle-a-user-relay). The architect establishes who owns a behavior, what callers can rely on, where data and authority change hands, and how those agreements can be verified. The assigned writer chooses local implementation details within the agreed contracts.
 
 ## Steps
 

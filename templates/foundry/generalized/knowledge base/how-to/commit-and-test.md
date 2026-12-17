@@ -36,7 +36,7 @@ For coordination changes verify [activation and reversal](deploy-to-live.md#swit
 
 ### Reuse a result
 
-[Check for later observations](refresh-and-recover.md#recover-the-assignment) even at the same commit. Compare relevant files, generated outputs, dependencies, configuration, roles and environment. After a rebase map the original review to the new base and inspect conflict resolutions. Repeat affected checks and obtain fresh review for changed work or risk. Unknown equivalence leaves the check open. Reused evidence conveys no delivery authority.
+[Check for later observations](refresh-and-recover.md#recover-the-assignment) even at the same commit. Compare relevant files, generated outputs, dependencies, configuration, roles and environment. After a rebase map the original review to the new base and inspect conflict resolutions. Repeat affected checks and obtain fresh review for changed work or risk. In supervised mode obtain a fresh independent review of every rewritten commit against its actual parent, even for an equivalent patch. Equivalent test evidence can still be reused. Unknown equivalence leaves the check open. Reused evidence conveys no delivery authority.
 
 ### When the required build is unavailable
 

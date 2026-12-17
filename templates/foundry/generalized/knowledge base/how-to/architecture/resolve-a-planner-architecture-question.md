@@ -11,7 +11,7 @@ source: Foundry generalized template, architecture task index and architect work
 
 ## When to use
 
-Use this procedure for a missing contract, changed owner or conflict between callers at the [planning checkpoint](run-the-architect.md#planning-checkpoint) or during a build. The Orchestrator (Planner) normally resolves the question directly. A [consulting Architect](consult-an-architect.md) follows the read-only steps and returns to the Planner. The Planner handles delegation, adoption, publication and verification for the feature.
+Use this procedure for a missing contract, changed owner or conflict between callers at the [planning checkpoint](run-the-architect.md#planning-checkpoint) or during a build. The Orchestrator (Planner) normally resolves the question directly. A [consulting Architect](consult-an-architect.md) follows the read-only steps and returns to the Planner. In a direct supervised consultation the Planner handles delegation, adoption, publication and verification for the feature. During [user relay](../coordinate-an-assignment.md#handle-a-user-relay) keep the existing publication duties.
 
 ## Steps
 
@@ -25,7 +25,7 @@ Use this procedure for a missing contract, changed owner or conflict between cal
 
 5. **Locate the record.** Cite an existing contract by section. For an adopted change, [record the decision](../write-notes.md#decision-records) and update the owning note and index where authorized. If edits are outside the assignment or the destination is unavailable, return the exact wording and intended location as pending. The implementation owner must [verify the committed record](../coordinate-an-assignment.md#verify-the-committed-record) before dependent work.
 
-6. **Return the result.** Use the fields below to [resume planning](run-the-architect.md#resume-planning). Return only through the [authorized route](consult-an-architect.md#start-one-attempt), including changed limits. For a required relay give the result to the user. Keep private operational details in approved channels.
+6. **Return the result.** Use the fields below to [resume planning](run-the-architect.md#resume-planning). Include changed limits. For a direct commission use only the [authorized route](consult-an-architect.md#start-one-attempt). For relay give the result to the user. Keep private operational details in approved channels.
 
 ### Return message
 

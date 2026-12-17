@@ -168,6 +168,22 @@ def assignments(temp):
     check("Cannot verify")
     git("switch", "-q", branch)
     path = linked / ".codex/agents/consulting-architect.toml"
+    # A partial clone may have the working file but lack its promised object.
+    # Do not let a read-only check fetch it, even from a local remote.
+    blob = git("rev-parse", f"HEAD:{path.relative_to(linked)}")
+    loose = main / ".git/objects" / blob[:2] / blob[2:]
+    git("config", "remote.fixture.promisor", "true")
+    git("config", "remote.fixture.url", str(temp / "absent"))
+    trace = temp / "git.trace"
+    withheld = temp / "withheld"
+    loose.rename(withheld)
+    try:
+        check("Cannot verify", GIT_TRACE=str(trace), GIT_ALLOW_PROTOCOL="file")
+        log = trace.read_text()
+        if "cat-file" not in log or " fetch " in log:
+            raise AssertionError(log)
+    finally:
+        withheld.rename(loose)
     original = path.read_text()
     path.write_text(original + "# local edit\n")
     check("differs from the assigned commit")

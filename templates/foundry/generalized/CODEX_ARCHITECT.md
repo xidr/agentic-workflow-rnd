@@ -1,6 +1,6 @@
 # Architect workflow for Codex
 
-For a bounded brief from the Planner, [answer the consultation](#answer-a-planner-consultation) and stop. The rest of this workflow is for the main Architect.
+For a direct commission from the supervised Planner, [answer the consultation](#answer-a-planner-consultation) and stop. For a user-assigned question, including a [user relay](knowledge%20base/how-to/coordinate-an-assignment.md#handle-a-user-relay), establish the standalone mandate below.
 
 Use this workflow for an architecture investigation, audit, design, documentation assignment or refactoring strategy. For design during implementation, stay in the [Orchestrator workflow](CODEX_PLANNER.md#architecture-checkpoint) and use the same [design brief](#delegate-a-design) and [independent review](knowledge%20base/how-to/architecture/review-architecture-design.md).
 

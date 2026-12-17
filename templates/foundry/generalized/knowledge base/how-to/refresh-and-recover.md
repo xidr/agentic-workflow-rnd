@@ -108,7 +108,7 @@ Resolve R7 and check both callers. Hold expansion. Stop locally.
   - [ ] S2 Resolve review and verify both callers
 ~~~
 
-**Prepare.** Confirm current authority, an independent Difficult reviewer and the approved external evidence route. Under [review safeguards](../../CODEX.md#review-safeguards), pause all checkout writes before capturing the full baseline at launch HEAD J. Verify that J adds only [eligible progress](coordinate-an-assignment.md#run-a-batch) to H and changes no tested input. The reviewer works at J and checks P → H.
+**Prepare.** Confirm current authority, an independent Difficult reviewer and the approved external evidence route. Under [review safeguards](../../CODEX.md#review-safeguards), pause all checkout writes before capturing the full baseline at launch HEAD J. Verify that J adds only [progress](coordinate-an-assignment.md#run-a-batch) to H and changes no tested input. In delegated mode check that diff under the progress rule. In supervised mode require separate independent review of H → J. Here R6 completed that review under its own intent and pause. Verify the external receipt and comparisons. A missing R6 leaves that review due. R7 works at J and checks only P → H.
 
 Save and reopen the external launch intent for T28, run 1, S2, grant G, attempt R7. Include the fresh reviewer’s role, checkout at J, baseline, range P → H, source S, evidence E and C, and the expected verdict for both callers including the mixed record. Confirm the recovery route finds this intent by R7. Recheck limits before sending. If readback fails, send nothing.
 

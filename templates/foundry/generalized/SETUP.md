@@ -34,7 +34,7 @@ Use a trusted project in a Codex client that supports fresh native subagents. Re
 - **Delegated** is the unchanged default for fresh projects. Verify Builder access to current restrictions before each write. Leave direct consultations off. Installing a profile never enables it.
 - **Supervised** is a separately approved switch. Replace the default Delegation entry with the approved scope, sole supervised Planner writer, suspension of all Builders, permitted initiators, reviewer and Designer limits and safe references to release evidence. Record native consultation and independent chat operations separately. Retain stricter local limits and mandatory relay where applicable. Use the [installed switch procedure](knowledge%20base/how-to/deploy-to-live.md#switch-coordination-workflows). An unverified route remains closed.
 
-Test the actual [assignment guard](CODEX.md#delegated-work) in a disposable linked checkout with Python 3.11 or later. Require an exact branch, root, full HEAD and approved profile. Check rejection of a consulting Architect outside supervised Planner work and all Builder tiers inside it. Inspect effective profile loading independently.
+Test the actual [assignment guard](CODEX.md#delegated-work) in a disposable linked checkout with Python 3.11 or later and Git supporting `--no-lazy-fetch`. Require an exact branch, root, full HEAD and approved profile. Check rejection of a consulting Architect outside supervised Planner work and all Builder tiers inside it. Inspect effective profile loading independently.
 
 ## Review project principles
 

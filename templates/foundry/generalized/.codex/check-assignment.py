@@ -22,7 +22,7 @@ EFFORT = {
 
 def git(*args):
     return subprocess.check_output(
-        ["git", "--no-optional-locks", "--no-replace-objects", *args],
+        ["git", "--no-lazy-fetch", "--no-optional-locks", "--no-replace-objects", *args],
         stderr=subprocess.PIPE,
     )
 

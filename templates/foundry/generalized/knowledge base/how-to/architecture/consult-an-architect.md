@@ -25,9 +25,9 @@ Start by pausing affected work and [tracing the contract](../coordinate-an-assig
 | A local technical detail stays within those guarantees | Decide it within the mandate. Ask for [Designer advice](../../../CODEX_ARCHITECT.md#delegate-a-design) only if useful and separately allowed. |
 | One bounded decision needs architectural judgment | Give a fresh [native Architect](../../../.codex/agents/consulting-architect.toml) one question and a stopping point. |
 | Cross-component work needs continuity over several exchanges | Use a dedicated, independently authorized Architect chat if supported. Keep questions, versions and limits distinct there. |
-| The user asks to relay or the project requires it | Give the user the [brief](run-the-architect.md#architect-prompt) and receive the [answer](resolve-a-planner-architecture-question.md#return-message) through the user. Apply the same evidence, authority and review checks. |
+| The user asks to relay or the project requires it | Give the user the [brief](run-the-architect.md#architect-prompt) and receive the [answer](resolve-a-planner-architecture-question.md#return-message) through the user. [Keep the established writer and publication duties](../coordinate-an-assignment.md#handle-a-user-relay). |
 
-Use the two direct routes only after [activation](../coordinate-an-assignment.md#activation). A feature mandate alone grants neither. For an unavailable capability consider only an independently authorized, suitable alternative. On refusal stop the denied operation. Never route around a restriction through another client, agent, shared file, CLI or user relay. State the precise missing action, owner and blocked dependencies.
+The remaining steps apply to the two direct routes. Use them only after [activation](../coordinate-an-assignment.md#activation). A feature mandate alone grants neither. For an unavailable capability consider only an independently authorized, suitable alternative. On refusal stop the denied operation. Never route around a restriction through another client, agent, shared file, CLI or user relay. State the precise missing action, owner and blocked dependencies.
 
 ### Check the grant
 
@@ -78,7 +78,7 @@ The Planner can commission Level 4 and ask the Architect to revise affected high
 
 ### Publish the contract
 
-Immediately before an authorized build, the Architect returns publication-ready component and data contracts, diagram source and proposed registration. The Planner verifies the exact challenged version and authority, obtains protected approvals, records adoption and is the **sole feature writer**. Credit Architect authorship and identify each decision maker separately. Under this adopted arrangement the Planner publishes on the Architect's behalf. If a local rule still requires the Architect personally to publish, hold the build until the user resolves that conflict. A pause never transfers feature writes.
+For a direct supervised consultation immediately before an authorized build, the Architect returns publication-ready component and data contracts, diagram source and proposed registration. The Planner verifies the exact challenged version and authority, obtains protected approvals, records adoption and is the **sole feature writer**. Credit Architect authorship and identify each decision maker separately. Under this adopted arrangement the Planner publishes on the Architect's behalf. If a local rule still requires the Architect personally to publish, hold the build until the user resolves that conflict. A pause never transfers feature writes.
 
 Link the [owning contract, decision and diagrams](author-architecture-notes.md#register-the-route) from the parent workflow, level index and applicable roadmap step with return paths. Render the diagrams. Verify the [committed record](../coordinate-an-assignment.md#verify-the-committed-record), exact published wording, recorded version, owner, dependencies and registration. Account for differences from the challenged version. Rechallenge material changes. Obtain independent reader and batch results before resuming. Keep the pilot, other callers and delivery separate.
 
