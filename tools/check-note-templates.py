@@ -282,7 +282,6 @@ def check_coordination(root):
             "resolve-a-planner-architecture-question.md#return-message", "review-architecture-design.md",
             "../coordinate-an-assignment.md#verify-the-committed-record",
             "../../../CODEX.md#review-safeguards")),
-        ("knowledge base/how-to/refresh-and-recover.md", ("coordinate-an-assignment.md#handle-a-user-relay",)),
         ("knowledge base/how-to/coordinate-an-assignment.md", (
             "deploy-to-live.md#switch-coordination-workflows", "architecture/consult-an-architect.md#publish-the-contract")),
         ("knowledge base/INDEX.md", ("how-to/refresh-and-recover.md",
@@ -294,13 +293,20 @@ def check_coordination(root):
     ):
         for target in targets:
             require_link(root / entry, target)
-    guide = root / "CODEX.md"
-    text = navigation_text(guide)
-    headings = heading_offsets(text)
-    start = headings["link-an-external-worktree"]
-    section = re.split(r"^#{1,3} ", text[start:], maxsplit=1, flags=re.M)[0]
-    if not any(raw == "#before-each-setup-write" and title for raw, title in links(guide, section)):
-        raise AssertionError(f"{guide}: IDE link route must lead to the shared check")
+    # A link elsewhere on the page cannot guide someone entering at these headings.
+    for entry, anchor, target in (
+        ("CODEX.md", "link-an-external-worktree", "#before-each-setup-write"),
+        ("knowledge base/how-to/refresh-and-recover.md", "recover-a-consultation",
+         "coordinate-an-assignment.md#handle-a-user-relay"),
+    ):
+        guide = root / entry
+        text = navigation_text(guide)
+        headings = heading_offsets(text)
+        if anchor not in headings:
+            raise AssertionError(f"{guide}: missing section {anchor}")
+        section = re.split(r"^ {0,3}#{1,3}[ \t]+", text[headings[anchor]:], maxsplit=1, flags=re.M)[0]
+        if not any(raw == target and title for raw, title in links(guide, section)):
+            raise AssertionError(f"{guide}#{anchor}: expected direct link to {target}")
 
 
 def exercise_checkout_paths(package):
