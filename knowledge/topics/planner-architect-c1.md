@@ -8,7 +8,7 @@ Take [Rogue Trader X](references.md#systems) at `01d9a2aaff26f22ba5eb50e8e6424af
 
 - `script/rogue-trader-x.js:102` registers the creator hook. `script/rules/basic-skills.mjs:11` reads the pack and selects before the embedded write. `script/data/skills.mjs:148` compares owned keys. Two clients can both select the missing key.
 - `script/api.mjs` checks the Actor in `actorFor`. Line 57 exposes `addBasicSkills({actorUuid})`. The response maps the created Items to keys. The call carries no public retry ID. Compare `script/sheets/character/tests-context.mjs:73` with the target in `knowledge/architecture/diagrams/03-workflows/grants.md`.
-- Use the [two histories](../decisions/2026-12-16-foundry-coordination.md#who-created-the-skill). In both, an Explorer with Perception 37 shows one untrained Awareness at 18 in Tests. If the creator won, the API reports `added: []`. If this API call won, its verified result is `added: ["awareness"]`. Counting survivors cannot distinguish them.
+- In the [two histories](../decisions/2026-12-16-foundry-coordination.md#who-created-the-skill) start with Awareness as the only missing eligible key. Both end with one untrained Awareness at 18 in Tests for an Explorer with Perception 37. If the creator supplied it, the confirmed v1 result is `added: []`. If this API call created it, its confirmed result is `added: ["awareness"]`. Counting survivors cannot distinguish them.
 
 ## Rehearse the exchange
 
@@ -115,6 +115,7 @@ Test both orders, a pause between selection and commitment, and a delayed respon
 | Race or failure | Required distinction |
 |---|---|
 | H2, A1 and another owner | For overlapping eligible acquisitions expect one new Item. Only a winning API call reports the key. Test NPC separately. Exclude an ineligible creator, deny revoked access and reconcile every missing pack, veto, partial failure and lost reply. |
+| Split credit after a lost reply | Start with two missing keys, `awareness` and a synthetic `other`. H2 creates Awareness. A1 creates only `other` and loses the reply. Recover A1 by its internal request ID and verify `added: ["other"]`. A new call against the unchanged Actor reports `added: []`. Repeat with the winners reversed and expect `["awareness"]` for the original request. |
 | C3 purchase, C5 rollback | Preserve a prior paid level and cost. If import wins, replan the 100 XP purchase against the imported Item, reconfirm changed terms and charge at most once. Revalidate any clashing rollback preview and the actual XP and rank. |
 | U1 edit and C4 deletion | Recheck key, kind and rating. If a twin becomes Advanced during confirmation, refuse to delete the last eligible plain Basic copy. Preserve the separate NPC Tests gate. Check competing removals and a later genuine gap. |
 | G7 Give | Order incoming and outgoing effects on the right Actors. Arrival first excludes import. A later intentional Give still transfers its own Item. Never credit the transfer to v1. |
