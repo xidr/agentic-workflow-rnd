@@ -61,7 +61,19 @@ def check(mode, owner, role, branch, expected_root, head):
     registration = [os.fsencode(f"worktree {expected_root}"), os.fsencode(f"HEAD {head}"),
                     os.fsencode(f"branch refs/heads/{branch}")]
     records = git("worktree", "list", "--porcelain", "-z").split(b"\0\0")
-    if not any(record.split(b"\0")[:3] == registration for record in records):
+    # A backup can retain an identical backlink and common directory.
+    # Require the active slot and exactly one row for this physical root,
+    # including aliases or conflicting registrations with a different HEAD.
+    registry = common.resolve(strict=True) / "worktrees"
+    assigned = []
+    for record in records:
+        if not record:
+            continue
+        fields = record.split(b"\0", 3)[:3]
+        checkout = os.fsdecode(fields[0].removeprefix(b"worktree "))
+        if (private / checkout).resolve() == root:
+            assigned.append(fields)
+    if private.resolve(strict=True).parent != registry or assigned != [registration]:
         raise SystemExit("Expected the registered linked worktree for this assignment.")
 
     # Two registered worktrees can have the same branch and HEAD. Bind the
@@ -70,7 +82,9 @@ def check(mode, owner, role, branch, expected_root, head):
     if backlink.is_symlink() or not backlink.is_file():
         raise SystemExit("Expected a regular linked worktree backlink.")
     target = os.fsdecode(backlink.read_bytes().rstrip(b"\r\n"))
-    if (private / target).resolve(strict=True) != root / ".git":
+    # Git registers the containing directory. Following a final symlink
+    # could accept a different checkout whose .git points at this file.
+    if os.path.basename(target) != ".git" or (private / target).parent.resolve(strict=True) != root:
         raise SystemExit("Expected the registered linked worktree for this assignment.")
 
     relative = f".codex/agents/{role}.toml"

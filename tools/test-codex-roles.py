@@ -242,6 +242,39 @@ def assignments(temp):
         check("registered linked worktree")
     finally:
         pointer.write_bytes(saved)
+    # A copy of the administrative directory carries the right backlink.
+    # An unregistered backup and a duplicate slot must both fail.
+    private = Path(git("rev-parse", "--absolute-git-dir"))
+    common = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir"))
+    for folder in ("backups", "worktrees"):
+        duplicate = common / folder / "copy"
+        shutil.copytree(private, duplicate)
+        try:
+            pointer.write_text(f"gitdir: {duplicate}\n")
+            if git("rev-parse", "--absolute-git-dir") != str(duplicate):
+                raise AssertionError("fixture did not select the copied directory")
+            check("registered linked worktree")
+        finally:
+            pointer.write_bytes(saved)
+        if folder == "worktrees":
+            # A different branch in the second row must not hide a duplicate root.
+            (duplicate / "HEAD").write_text("ref: refs/heads/base\n")
+            check("registered linked worktree")
+            # Only the original registration names our checkout. A final
+            # symlink in another directory can still resolve to our pointer.
+            alias = temp / "Alternate"
+            alias.mkdir()
+            (alias / ".git").symlink_to(pointer)
+            (duplicate / "HEAD").write_bytes((private / "HEAD").read_bytes())
+            (duplicate / "gitdir").write_text(f"{alias / '.git'}\n")
+            check()
+            try:
+                pointer.write_text(f"gitdir: {duplicate}\n")
+                check("registered linked worktree")
+            finally:
+                pointer.write_bytes(saved)
+            duplicate.rename(temp / "duplicate")
+        check()
     if git("status", "--porcelain"):
         raise AssertionError("guard changed the fixture")
     print(f"PASS {count} assignment guard checks in a disposable repository")
