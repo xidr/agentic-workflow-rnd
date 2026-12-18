@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B5 correction checked locally. Committed checks and fresh review Pending. No merge or push.
+**Status** — B5 complete through `fc960e9`. B6 working checks passed. Committed checks and review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Recheck the correction at its commit and have a fresh Difficult reviewer assess it against the original findings.
+**Next action** — Check the B6 commit and plan-free fixture, obtain a fresh Difficult review, resolve any findings and verify the combined work.
 
 ## Progress and evidence
 
@@ -18,8 +18,8 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 | B2 | [x] | [x] | [x] | [x] | [x] | [x] |
 | B3 | [x] | [x] | [x] | [x] | [x] | [x] |
 | B4 | [x] | [x] | [x] | [x] | [x] | [x] |
-| B5 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
-| B6 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B5 | [x] | [x] | [x] | [x] | [x] | [x] |
+| B6 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
 
 **B1 baseline** — Pass on the planning commit. Verified the assigned root, branch, registration, private backlink, ignored IDE link and unchanged policy, checker and Difficult profile at the starting tip. Role inventory passed 6/8. The previous review procedure did not separate the reviewer HEAD from the candidate or establish release after interruption.
 
@@ -76,6 +76,16 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B5 review of `ae0c1a7`** — Reader Pass on both entry points. The reviewer found the example rules, staged and pinned checks and installed suites. The 96 committed cases and compatibility checks passed. The review cleared quoted indentation and noted an unsupported closing indentation in a quoted list. Reproduced that rejection and the same error on a two-digit numbered item without a quote. Both checkout comparisons matched. Correction Pending.
 
 **B5 list example checks** — Working Pass. All 104 navigation cases and both parser consumers handled ordinary and quoted list examples. In additional focused checks 1,920 list and 200 quote combinations hid the example while preserving the following real link. Navigation output on the 134 staged pages matched the earlier installed harness. Staged and historical inventories, role and assembly checks and all three working installations passed.
+
+**B5 closed at `fc960e9`** — Pass. The fresh reader found the example exclusion and both checks before reviewing the diff. The independent review cleared the list correction. Both checkout comparisons matched. The committed inventory reached 65 pages from both starts and directly indexed 46 decisions. The 104 cases, 2,120 focused variations, lifecycle, assignment, role, assembly and three installed suites passed again. This is a bounded syntax check. Human review still covers rendered navigation, approval and replacement scope.
+
+**B6 baseline** — The General workflow at `fc960e9` allows all plans in chat. The handoff paragraph omits compaction, outstanding effects and surviving receipts. The delivery guide checks the final plan diff without a handoff rehearsal. For this task `8fb6d0a` preceded all implementation changes. The user authorized the six batches and local corrections only. Keep the task checkout and its plan available. Rehearse retirement and removal on a disposable copy.
+
+**B6 working checks** — Pass on the staged changes from `fc960e9`. Both entries reached 66 pages and 47 decisions, also on an exact 170-file copy without the task plan. All 104 navigation, 83 checkout, 62 maintainer and 70 Foundry assignment cases, both role inventories and published assignment examples passed.
+
+**B6 Git rehearsals** — Pass in disposable checkouts. Inquiry and small-change walkthroughs created no file for the plan. A conflicting link survived. The initial plan was reused. On expansion, a partly staged broken link failed the index check. Staging just the plan on a clean copy predicted the actual plan-only commit exactly. Staged, unstaged and untracked work survived. After a finding and an intervening checkpoint, Git showed the correction once, against its real parent and still missing review. A new process recovered the obligations without the plan. Withholding the handoff stopped removal. It distinguished local and staged deletions, a committed removal awaiting review and a receipt outside the checkout. The marker was absent from the final tree and diff but visible in history.
+
+**B6 recovery limits** — Pass for the procedural walkthrough. A stale checkbox, unresolved reader and pending effect held work. A late reply could neither override a newer withdrawal nor renew an already used grant. The prior owner retained control. Reviewer outcomes, permission events and transfer were simulated in the fixtures. During real compaction in this task, the planner recovered the staged work and collected the existing test run without starting a duplicate. No full client restart or transfer was demonstrated.
 
 ## Scope and decisions
 
@@ -139,25 +149,25 @@ Record each case from B1 onward with its layout or environment, source and teste
   - [x] Add explicit maintainer target selection for another root. Preserve existing Foundry defaults, eight profiles and upgrade notices. Inspect guard and test inputs before execution.
   - [x] Test all valid roles, cross-root checks and existing Foundry regressions. Reject wrong targets, roots, branches, revisions, roles, redirected Git state, missing objects, ambiguous registration and unapproved profile changes. Prove a guard-changing candidate can be reviewed using trusted prior controls.
 
-- [ ] **B5 — Knowledge validation and verification standards**
+- [x] **B5 — Knowledge validation and verification standards**
 
   Owners include [authoring](knowledge/how-to/write-knowledge-notes.md), the verification guide, both indexes and a bounded maintainer checker and tests under `tools/`.
 
   - [x] Validate tracked Markdown at a pinned revision. Check relative destinations, fragments, visible navigation independently from `AGENTS.md` and `knowledge/INDEX.md`, decision dates, filenames, statuses and direct registration.
   - [x] Validate links into templates without traversing them as maintainer routes. Exclude other worktrees and never dereference server or external paths. Check structural replacement links only. Review scope, reciprocal intent and approval manually without imposing a metadata migration.
-  - [ ] Extend the existing verification matrix with missing coordination routes, the result format above, regression evidence and recovery advice. Preserve existing heading links. For substantial navigation changes give a fresh reader the question before the diff and record navigation and batch review separately.
+  - [x] Extend the existing verification matrix with missing coordination routes, the result format above, regression evidence and recovery advice. Preserve existing heading links. For substantial navigation changes give a fresh reader the question before the diff and record navigation and batch review separately.
   - [x] Run valid and broken fixtures for links, headings, disconnected cycles, example or comment links, registrations and metadata. Preserve legitimate multi-successor histories. Compare the baseline of 60 pages and 41 decisions at the starting revision without hard-coding counts.
 
 - [ ] **B6 — Durable plans, recovery and session handoffs**
 
   Owners include [planning](CODEX_GENERAL.md#plan-and-implement-a-change), [session handoffs](CODEX.md#continuing-in-another-session), the verification guide and [plan exclusion at delivery](knowledge/how-to/merge-a-task-branch.md).
 
-  - [ ] Replace the blanket optional-plan wording. **For substantial, multi-batch maintainer implementation, the planner must write and commit a root `PLAN.md` in the assigned isolated worktree at the start of authorized work, before implementation edits or builder dispatch.** Reuse and reconcile an existing plan. Verify the committed plan and independently review it under the normal batch rules before proceeding.
-  - [ ] Keep chat-only plans available for small, single-batch tasks. If one grows into multiple batches, pause expansion, preserve partial work, resolve any scope change and commit the plan before continuing. Read-only inquiries and planning alone create no file unless requested.
-  - [ ] Include the outcome, boundaries, decisions, dependencies, batch and actionable step checkboxes, acceptance tests, review findings and a single **Resume here** section. Maintain it as work progresses. Save material checkpoints durably at safe transitions, outside review pauses.
-  - [ ] On start, compaction, interruption or handoff, reopen the plan and governing instructions. Reconcile current authority, restrictions, withdrawals, ownership, branch, tested revisions, local edits, outstanding agents, uncertain effects, evidence and next authorized action. Hold affected work until conflicts are resolved.
-  - [ ] Before retiring a plan, transfer outstanding obligations and evidence to an authorized surviving handoff and verify access without the plan. Independently review any committed removal. Keep the final review receipt outside the retiring plan to avoid an endless progress-commit cycle. Check the delivered tree and newly exposed history separately for private material.
-  - [ ] Rehearse initial plan creation before implementation, a small task staying in chat and one growing in scope. Recover after compaction, an interrupted correction, unresolved finding, late reply and narrowed permission. Resume after removal without losing obligations or duplicating work. Distinguish simulations from demonstrated client recovery.
+  - [x] Replace the blanket optional-plan wording. **For substantial, multi-batch maintainer implementation, the planner must write and commit a root `PLAN.md` in the assigned isolated worktree at the start of authorized work, before implementation edits or builder dispatch.** Reuse and reconcile an existing plan. Verify the committed plan and independently review it under the normal batch rules before proceeding.
+  - [x] Keep chat-only plans available for small, single-batch tasks. If one grows into multiple batches, pause expansion, preserve partial work, resolve any scope change and commit the plan before continuing. Read-only inquiries and planning alone create no file unless requested.
+  - [x] Include the outcome, boundaries, decisions, dependencies, batch and actionable step checkboxes, acceptance tests, review findings and a single **Resume here** section. Maintain it as work progresses. Save material checkpoints durably at safe transitions, outside review pauses.
+  - [x] On start, compaction, interruption or handoff, reopen the plan and governing instructions. Reconcile current authority, restrictions, withdrawals, ownership, branch, tested revisions, local edits, outstanding agents, uncertain effects, evidence and next authorized action. Hold affected work until conflicts are resolved.
+  - [x] Before retiring a plan, transfer outstanding obligations and evidence to an authorized surviving handoff and verify access without the plan. Independently review any committed removal. Keep the final review receipt outside the retiring plan to avoid an endless progress-commit cycle. Check the delivered tree and newly exposed history separately for private material.
+  - [x] Rehearse initial plan creation before implementation, a small task staying in chat and one growing in scope. Recover after compaction, an interrupted correction, unresolved finding, late reply and narrowed permission. Resume after removal without losing obligations or duplicating work. Distinguish simulations from demonstrated client recovery.
 
 ## Final acceptance
 

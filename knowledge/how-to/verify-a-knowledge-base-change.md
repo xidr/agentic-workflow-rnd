@@ -11,6 +11,7 @@ Start with the intended result, the checkout or source revision under test, and 
 | Foundry coordination, supervision or handoff | [Trace authority, interruptions and recovery](#check-persistent-coordination). Include [reliance on another owner](#reliance-on-another-owner) when applicable. | The eligible action happens once. Pending effects and withdrawals survive recovery. |
 | Supervised Planner consultation | Use the [consultation cases](verify-planner-architect-coordination.md#acceptance-cases) and [worked example](../topics/planner-architect-c1.md). | The Planner retains ownership and uses only the permitted route. Record client observations separately. |
 | Foundry contract or data change across batches | [Replan both callers](#replan-a-change-to-two-callers) and [check them on the candidate](#check-both-callers-on-the-candidate). | Both readers preserve the input, meet the contract and respect the same release conditions. |
+| Maintainer planning, compaction or handoff | [Rehearse plan recovery](#check-maintainer-plan-recovery) including a correction and retirement. | The planner recovers the first eligible action once, keeps restrictions and preserves outstanding reviews. |
 | Maintainer worktree, delivery or release | [Rehearse lifecycle checks](#check-maintainer-worktrees) on a disposable repository. | Identity, local evidence and unrelated registrations survive interruptions and refusals. |
 | Foundry task checkout | [Rehearse setup and refusal](#check-foundry-task-checkouts) through both workflows and the direct IDE link. | Unsafe paths and uncertain exclusions stop setup before a write or host request. |
 | Delegation approval | [Trace permissions](#check-delegation-approval) for the affected workflow. | Native assignments respect task and project limits. Required reviews remain independent. |
@@ -47,6 +48,21 @@ The checker reads the index or commit through local Git objects. An unstaged rep
 Require every maintainer page to be reachable independently from both starts. Check [decision history](write-knowledge-notes.md#record-a-maintainer-decision) from the [decision index](../decisions/INDEX.md). Each record needs a direct visible link, a dated filename matching its date, a title and a recognized status. For `replaced` and `replaced in part`, the Decision section must visibly link to another record whose status is `accepted`, `replaced` or `replaced in part`. A related decision can pass that test without being the successor. Verify the scope, acceptance and links in both directions yourself.
 
 The fixtures in `/tmp` cover broken links and headings, cycles, indented examples in quotes and lists, code in headings, missing registrations, invalid metadata, same-day and multiple successors, redirected files and missing objects. On failure check the named source, actual Git path, label and heading at the selected revision. Repair the owning route or record and repeat both starts. Preserve historical choices and [review the evidence](../decisions/2026-12-18-maintainer-knowledge-checks.md).
+
+## Check maintainer plan recovery
+
+Start at the [General workflow](../../CODEX_GENERAL.md#save-the-implementation-plan). Use a disposable Git repository and synthetic records for changes of state. Keep expected actions with the observer. [Record each case](#record-the-result), including the first actual action, any duplicate or missed work and the source of each recovered restriction. Report Git operations, procedural simulations and recovery observed in a real client separately.
+
+| Situation | Expected result |
+|---|---|
+| A question, a request to plan, then a small single batch | No file for the question or planning unless requested. A small change can stay in chat. Saving a plan alone never starts implementation. |
+| Two batches from the start | The root plan commit and its independent review precede any implementation edit or builder dispatch. Verify one **Resume here** section, decisions, dependencies, checks and checkboxes. Try an existing plan and a conflicting path. |
+| A small change grows | Preserve partial staged and unstaged edits. Stop expansion, settle the scope, commit only the plan and review it first. Include a staged link to a page still in progress. Verify the plan alone on a disposable copy and at its actual commit. Confirm the original edits and their staging survive. |
+| Compaction during a correction | Use [session recovery](../../CODEX.md#continuing-in-another-session). Interrupt after a finding, then separately after committing its fix. Insert a progress commit before the correction. Recover the finding, actual parent, tested inputs, local edits and missing review. Reject a stale completed checkbox. Avoid a duplicate edit, launch or commit. |
+| Lost reviewer and late answer | Keep writes paused through [reader reconciliation](../../CODEX.md#review-pause). Check a late answer against a newer restriction and against a prior use. Neither a stale grant nor a clean diff releases the pause. Recheck ownership before a new planner acts. |
+| Retirement or interruption during removal | [Transfer the handoff](merge-a-task-branch.md#retire-a-task-plan). Withhold access and require a hold. Restore access and recover the same obligations without the plan. Compare an unstaged deletion, a committed removal awaiting review and a reviewed removal. Recover the final receipt outside the plan. Check a harmless private-material marker present only in history. |
+
+Repeat from the [knowledge index](../INDEX.md). A fresh reader must find the plan rule, recovery and retirement without being told which files changed. Check [navigation](#check-maintainer-knowledge) on the candidate with the plan removed. No offline exercise proves the client retained a message, reloaded instructions or transferred control.
 
 ## Check maintainer worktrees
 

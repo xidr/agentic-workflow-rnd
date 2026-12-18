@@ -4,7 +4,7 @@ Start with the [repository rules](AGENTS.md#hard-rules). The main Codex session 
 
 ## Workflows
 
-Use the [General workflow](CODEX_GENERAL.md) for all maintainer tasks. If you received a builder or reviewer assignment, go directly to [delegated work](CODEX_GENERAL.md#delegated-work) and return your result to the planner.
+Use the [General workflow](CODEX_GENERAL.md) for all maintainer tasks. Planners [recover the current task](#continuing-in-another-session) on start, compaction, interruption and handoff. If you received a builder or reviewer assignment, go directly to [delegated work](CODEX_GENERAL.md#delegated-work) and return your result to the planner.
 
 ## Desktop worktrees
 
@@ -114,4 +114,12 @@ First confirm that every reader and any descendants have stopped or demonstrably
 
 ## Continuing in another session
 
-Pass on the task, agreed decisions, scope of existing approvals, outstanding requests, checkout and branch, tested revision, check results and any open questions. Identify uncommitted changes and the next step so the receiving session can confirm the current state before continuing. On resuming an older CLI task, read `AGENTS.md` and `CODEX.md` at the current tip of local `main`. Preserve tighter local limits and reconcile the checkout’s profiles before delegating.
+On start, after compaction or interruption, and when handing off or resuming, check the following before the next affected action. Use the same procedure within one chat. For a new task, establish what already exists and skip inapplicable checks. Preserve the [review pause](#review-pause) while accounting for readers.
+
+1. **Recover authority.** Reread the request, amendments, answers, withdrawals and open questions. Reopen `AGENTS.md`, `CODEX.md`, the General workflow and applicable instructions at the current local `main` tip and in the assigned checkout. Check overrides and host controls. Reconcile the checkout’s profiles and effective settings before delegating, including on older CLI tasks. Keep tighter limits. A checkpoint cannot renew permission.
+2. **Identify the owner and work.** Confirm who can still act, the previous owner's release on transfer, the [real checkout](#check-a-task-checkout), branch, HEAD, staged and unstaged work and local evidence. Protect overlapping changes. A continuing planner retains responsibility until a transfer is confirmed.
+3. **Reopen the record.** Read the [task plan](CODEX_GENERAL.md#save-the-implementation-plan) and its **Resume here** section, or the agreed chat plan for a small change. Compare local edits with the latest saved checkpoint (`git log -1 -- PLAN.md` from the task root) and the authorized handoff. If a required plan is missing, distinguish a new start from a lost checkpoint or completed [retirement](knowledge/how-to/merge-a-task-branch.md#retire-a-task-plan). Recover lost work before recreating anything. Recover from the surviving handoff after removal. Never assume a missing plan means finished work.
+4. **Reconcile actual effects.** Check active and interrupted assignments, descendants, late replies, pending writes and other uncertain effects before retrying. Match each answer to its sender, request, evidence and current limits. Account for newer decisions and prior use. Compare commits, tested inputs, results, open findings, corrections and independent reviews with the record. Reopen affected checks when they disagree.
+5. **Continue once.** Identify the first unfinished authorized action and its prerequisites. Hold affected work on missing evidence, uncertain ownership, conflicting instructions or unresolved effects. Resume only after reconciliation. Update the checkpoint when writes are safe.
+
+For a handoff, leave the task, decisions, approval limits, current owner, checkout and branch, exact tested revisions, results, local changes, outstanding requests, assignments, possible effects, findings and next action in an authorized place the next planner can actually retrieve. Verify that route before releasing responsibility. A private handoff can include details unsuitable for the task branch. [Rehearse recovery](knowledge/how-to/verify-a-knowledge-base-change.md#check-maintainer-plan-recovery).

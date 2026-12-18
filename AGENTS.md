@@ -19,7 +19,7 @@ Start each assignment without the parent conversation (`fork_turns="none"` where
 ## Hard rules
 
 - Stay within the agreed scope. Treat questions and investigations as read-only unless the user also requests changes. Obtain agreement before expanding the scope.
-- Before editing, propose a concise plan identifying the target, intended changes and verification. Ask the user about uncertainties that could affect scope, content, destination or agreed verification. Wait for resolution before proceeding with affected work.
+- Before editing, propose a concise plan identifying the target, intended changes and verification. Ask the user about uncertainties that could affect scope, content, destination or agreed verification. Wait for resolution before proceeding with affected work. Follow the [plan requirements](CODEX_GENERAL.md#save-the-implementation-plan) before implementation or builder dispatch.
 - Check [delegation approval](CODEX.md#delegation-approval) and [assignment inputs](CODEX.md#check-a-native-assignment) before each native assignment. Honor user restrictions and keep reviewers read-only. Never use a CLI fallback for maintainer work.
 - Apply the [accepted principles](knowledge/principles.md) throughout the task.
 - Prepare changes in the task’s assigned isolated checkout. Reuse an existing assignment at its current path. Verify the [checkout and its registration](CODEX.md#check-a-task-checkout) before editing or delegating. Leave other tasks’ worktrees alone.
