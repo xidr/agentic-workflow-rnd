@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B6 corrections checked locally. Committed checks and fresh review Pending. No merge or push.
+**Status** — B6 second correction checked locally. Committed checks and fresh review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Check the correction at its commit and have a fresh Difficult reviewer reassess both findings. Confirm combined acceptance before closing the plan.
+**Next action** — Confirm the ordering and permission checks at the correction commit. Resolve any findings with a fresh Difficult reviewer and verify final acceptance.
 
 ## Progress and evidence
 
@@ -90,6 +90,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B6 review of `2f04ec8`** — Reader Pass before the diff. Both starts led to expansion, recovery and retirement. The committed checks and three installed layouts passed. An offline guard in the plan-free copy accepted all six fixture ranges and refused the wrong correction parent. Both checkout comparisons matched. The reviewer found a read before ownership checks and a mixed index that could hide a missing heading. Both reproduced on disposable checkouts. A monitor observed a read through a replacement link. A plan link into a staged heading passed the mixed check but failed at the plan-only commit. Corrections Pending.
 
 **B6 correction checks** — Working Pass. The same monitor detected the intentional control read and no target access on recovery, reuse, update or retirement under the revised sequence. Dangling and hard links, a pipe and uncertain ownership also stopped access. Both mixed-index outcomes were reversed when only the plan was staged on its intended parent. That check caught the missing heading before commit. Both corrected trees matched the checked copies and preserved partial work. Repeated recovery, removal, guard, navigation, worktree and role checks passed.
+
+**B6 review of `1108d88`** — Reader Pass from both starts. All committed rehearsals, assignment, lifecycle, navigation, assembly and installed checks passed. The reviewer cleared the plan-only snapshot correction but found an earlier read and a missing permission field. Both checkout comparisons matched. On a disposable checkout, status and diff each opened the same-size replacement hard link before the prescribed check. Changing only permissions left the old type and link fields unchanged. Correction Pending.
+
+**B6 second correction checks** — Working Pass. The access monitor detected the status and diff controls. With checkout identification and the no-follow check first, all six walkthroughs stopped at the hard link without reading it, including both review comparisons. The mode field exposed a permission change and the original local mode passed on restoration. Prior plan, navigation, lifecycle, assignment and role checks passed again.
 
 ## Scope and decisions
 

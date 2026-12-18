@@ -23,7 +23,9 @@ check_task_checkout() {
 }
 ```
 
-For an assigned checkout set `head` to its expected full commit ID. Run `check_task_checkout ready --head "$head"` before planner edits or delegation to that checkout. Include `--external "$host"` when using the Desktop layout below. Require one registered checkout and branch, an active private Git directory, its own index, correct backlink and shared repository. Account for local edits with `git -C "$root" --no-pager -c core.fsmonitor=false --no-lazy-fetch --no-replace-objects --no-optional-locks status --short --branch --untracked-files=all` after the [helper checks](#review-pause). Check the assignment separately for a [primary reader](#trusted-review).
+For an assigned checkout set `head` to its expected full commit ID. Run `check_task_checkout ready --head "$head"` before planner edits or delegation to that checkout. Include `--external "$host"` when using the Desktop layout below. Require one registered checkout and branch, an active private Git directory, its own index, correct backlink and shared repository.
+
+Once identity is established, [check the plan path](#check-the-task-plan-path) before inspecting local changes. Account for local edits with `git -C "$root" --no-pager -c core.fsmonitor=false --no-lazy-fetch --no-replace-objects --no-optional-locks status --short --branch --untracked-files=all` after the [helper checks](#review-pause). Check the assignment separately for a [primary reader](#trusted-review).
 
 Keep older assignments in place. If a previously approved layout differs, verify the same identities, exclusions and existing links individually. Do not silently relocate, relink or backfill another task. Resolve any uncertainty before proceeding.
 
@@ -101,7 +103,7 @@ Use this procedure for read-only investigations, proposals, batch reviews and co
 
 Pause all writes including progress in the review and candidate checkouts before each reader's baseline. Prevent concurrent changes to shared inputs. Before the first baseline and on any change, rule out helper execution in **each** checkout. Use a trusted Git and environment. Reject Git redirections. Rule out trace destinations in the environment and Git configuration before any read-only command. Disable the pager, filesystem monitor, lazy fetching and replacement objects throughout. Require Git supporting these switches or verified equivalent protections. Inspect effective configuration including includes with `git --no-pager --no-lazy-fetch --no-replace-objects -c core.fsmonitor=false config --includes --name-only --list`. Check for clean and process filters, external diffs, hooks, nested repositories and other helpers. A known helper can still run. If a filter is configured, account for the effective attributes including candidate changes, local and global rules before status or diff. Use comparable, helper-free inspection or hold the review if any helper could run, the inputs change, a command fails or the comparison would be incomplete.
 
-Run in each affected checkout before and after each reader. Compare the outputs locally, plus the content of existing untracked work including link targets without following links. Use safe local digests for private content. Keep baselines outside the checkout in an approved channel.
+In each affected checkout, confirm physical identity and [check the plan path](#check-the-task-plan-path) **before each baseline and return comparison**. If the check fails, keep writes paused and reconcile before continuing. Run the following before and after each reader. Compare the outputs locally, plus the content of existing untracked work including link targets without following links. Use safe local digests for private content. Keep baselines outside the checkout in an approved channel.
 
 ```bash
 git --no-pager -c core.fsmonitor=false --no-lazy-fetch --no-replace-objects rev-parse HEAD
@@ -126,6 +128,8 @@ For a handoff, leave the task, decisions, approval limits, current owner, checko
 
 ### Check the task plan path
 
-Before opening, staging, updating or removing a task plan, verify the physical task root and rule out concurrent writes. Establish ownership from the request, assignment, handoff and Git history. From that root compare `git log -1 -- PLAN.md`, `git ls-tree HEAD -- PLAN.md` and `git ls-files --stage -- PLAN.md`. Check the working entry **without following links**, for example with GNU `stat -c '%F %h' -- PLAN.md`.
+After verifying the physical checkout, rule out concurrent writes. Check the root plan entry **before any status, diff, review baseline or other operation that could read it**, including opening, staging, updating or removing it. Even Git status can read a same-size replacement through a hard link.
+
+Establish ownership from the request, assignment, handoff and Git history. From that root compare `git log -1 -- PLAN.md`, `git ls-tree HEAD -- PLAN.md` and `git ls-files --stage -- PLAN.md`. Check the working entry **without following links**, for example with GNU `stat -c '%F %h %a' -- PLAN.md`. Compare its type, link count and permissions with the expected local file. Git records the executable bit but does not establish all local permissions.
 
 Only open an expected, task-owned regular file with one hard link. Hold on a symbolic link (even dangling), unexpected type or mode, conflicting entry, uncertain ownership or an inconclusive check. Preserve the entry and recover from authorized records without opening the suspect path or its target. If the name is absent, reconcile that with Git and the handoff before creating a plan or concluding it was [retired](knowledge/how-to/merge-a-task-branch.md#retire-a-task-plan). Repeat the check if anything changes.
