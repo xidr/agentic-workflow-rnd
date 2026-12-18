@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B5 complete through `fc960e9`. B6 working checks passed. Committed checks and review Pending. No merge or push.
+**Status** — B6 corrections checked locally. Committed checks and fresh review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Check the B6 commit and plan-free fixture, obtain a fresh Difficult review, resolve any findings and verify the combined work.
+**Next action** — Check the correction at its commit and have a fresh Difficult reviewer reassess both findings. Confirm combined acceptance before closing the plan.
 
 ## Progress and evidence
 
@@ -86,6 +86,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B6 Git rehearsals** — Pass in disposable checkouts. Inquiry and small-change walkthroughs created no file for the plan. A conflicting link survived. The initial plan was reused. On expansion, a partly staged broken link failed the index check. Staging just the plan on a clean copy predicted the actual plan-only commit exactly. Staged, unstaged and untracked work survived. After a finding and an intervening checkpoint, Git showed the correction once, against its real parent and still missing review. A new process recovered the obligations without the plan. Withholding the handoff stopped removal. It distinguished local and staged deletions, a committed removal awaiting review and a receipt outside the checkout. The marker was absent from the final tree and diff but visible in history.
 
 **B6 recovery limits** — Pass for the procedural walkthrough. A stale checkbox, unresolved reader and pending effect held work. A late reply could neither override a newer withdrawal nor renew an already used grant. The prior owner retained control. Reviewer outcomes, permission events and transfer were simulated in the fixtures. During real compaction in this task, the planner recovered the staged work and collected the existing test run without starting a duplicate. No full client restart or transfer was demonstrated.
+
+**B6 review of `2f04ec8`** — Reader Pass before the diff. Both starts led to expansion, recovery and retirement. The committed checks and three installed layouts passed. An offline guard in the plan-free copy accepted all six fixture ranges and refused the wrong correction parent. Both checkout comparisons matched. The reviewer found a read before ownership checks and a mixed index that could hide a missing heading. Both reproduced on disposable checkouts. A monitor observed a read through a replacement link. A plan link into a staged heading passed the mixed check but failed at the plan-only commit. Corrections Pending.
+
+**B6 correction checks** — Working Pass. The same monitor detected the intentional control read and no target access on recovery, reuse, update or retirement under the revised sequence. Dangling and hard links, a pipe and uncertain ownership also stopped access. Both mixed-index outcomes were reversed when only the plan was staged on its intended parent. That check caught the missing heading before commit. Both corrected trees matched the checked copies and preserved partial work. Repeated recovery, removal, guard, navigation, worktree and role checks passed.
 
 ## Scope and decisions
 
