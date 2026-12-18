@@ -1,5 +1,6 @@
 """Exercise the trusted Foundry authoring and checkout checks in disposable copies."""
 
+import argparse
 from datetime import date
 import inspect
 import os
@@ -11,7 +12,8 @@ import sys
 import tempfile
 from urllib.parse import unquote, urlsplit
 
-FOUNDRY = Path(__file__).resolve().parents[1] / "templates" / "foundry"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from stage_foundry import KINDS, ROOT, assemble, require_pin
 
 
 def procedure_field(key, raw):
@@ -1269,15 +1271,10 @@ def exercise_registrations(package, script):
 
 
 def exercise(root, kind):
-    shutil.copytree(FOUNDRY / "generalized", root, ignore=shutil.ignore_patterns("SETUP.md"))
     vault = root / "knowledge base"
     index = vault / "INDEX.md"
     if kind == "generalized":
         exercise_procedure_format(vault)
-    else:
-        shutil.copytree(FOUNDRY / kind, root, dirs_exist_ok=True, ignore=shutil.ignore_patterns("SETUP.md"))
-        with index.open("a") as out:
-            out.write(f"\n## Package guide\n\n[Guide](topics/{kind}/_overview.md)\n")
 
     check_navigation(root)
     check_coordination(root)
@@ -1635,7 +1632,13 @@ def exercise(root, kind):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--commit", help="test the committed HEAD instead of trusted working inputs")
+    args = parser.parse_args()
+    if args.commit is not None:
+        require_pin(ROOT, args.commit, "tools/check-note-templates.py")
     exercise_navigation()
     with tempfile.TemporaryDirectory() as temp:
-        for variant in ("generalized", "system", "module"):
-            exercise(Path(temp) / variant, variant)
+        for variant in KINDS:
+            print(f"{variant}: source {args.commit or 'working tree'}", flush=True)
+            exercise(assemble(variant, args.commit, scratch=Path(temp)), variant)

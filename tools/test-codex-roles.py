@@ -1,5 +1,6 @@
 """Exercise fresh and upgrade role checks on copies of the supplied profiles."""
 
+import argparse
 from contextlib import contextmanager
 import os
 from pathlib import Path
@@ -9,8 +10,8 @@ import sys
 import tempfile
 
 
-ROOT = Path(__file__).resolve().parents[1]
-FOUNDRY = ROOT / "templates/foundry/generalized"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from stage_foundry import ROOT, assemble, require_pin, require_role_inputs
 
 
 def run(*args, rejected=None, notice=None):
@@ -23,8 +24,8 @@ def run(*args, rejected=None, notice=None):
         raise AssertionError((cmd, result))
 
 
-def exercise(stage):
-    shutil.copytree(FOUNDRY / ".codex", stage / ".codex")
+def exercise(stage, foundry):
+    shutil.copytree(foundry / ".codex", stage / ".codex")
     agents = stage / ".codex/agents"
     run(stage, notice="8 native agent profiles")
     run("--upgrade", stage, notice="8 native agent profiles")
@@ -107,7 +108,7 @@ def exercise(stage):
     print("PASS fresh role comparison and upgrade notices")
 
 
-def assignments(temp):
+def assignments(temp, foundry):
     """Run the shipped guard against a disposable Git fixture, without any agent."""
     main = temp / "base"
     linked = temp / "Package A"
@@ -122,7 +123,7 @@ def assignments(temp):
             cwd=cwd, env=env, text=True, stderr=subprocess.PIPE,
         ).strip()
 
-    shutil.copytree(FOUNDRY / ".codex", main / ".codex")
+    shutil.copytree(foundry / ".codex", main / ".codex")
     git("init", "-q", "-b", "base", cwd=main)
     git("add", ".codex", cwd=main)
     git("commit", "-qm", "Installed profiles", cwd=main)
@@ -218,7 +219,7 @@ def assignments(temp):
     check()
     # A valid assignment pin does not guarantee historical evidence is available.
     source = f"{git('rev-parse', 'HEAD^')}:{relative}"
-    guide = (FOUNDRY / "CODEX.md").read_text()
+    guide = (foundry / "CODEX.md").read_text()
     show = ["git", "--no-lazy-fetch", "--no-replace-objects", "show"]
     for target in ("<commit>:AGENTS.md", "<source>:<path>"):
         if f'{" ".join(show)} "{target}"' not in guide:
@@ -281,7 +282,15 @@ def assignments(temp):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--commit", help="test the committed HEAD instead of trusted working inputs")
+    args = parser.parse_args()
+    if args.commit is not None:
+        require_pin(ROOT, args.commit, "tools/test-codex-roles.py")
+        require_role_inputs(ROOT, args.commit)
     run(ROOT, notice="6 native agent profiles")
     with tempfile.TemporaryDirectory() as directory:
-        exercise(Path(directory))
-        assignments(Path(directory).resolve())
+        temp = Path(directory)
+        foundry = assemble("generalized", args.commit, scratch=temp)
+        exercise(temp, foundry)
+        assignments(temp, foundry)

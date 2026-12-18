@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B1 correction in progress after independent review. No merge or push.
+**Status** — B2 working tests passed. Committed verification and review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Verify and independently review the correction to B1 before B2.
+**Next action** — Exercise the committed Bash recipe, roles, navigation, note and regression checks in all layouts. Independently review this batch.
 
 ## Progress and evidence
 
@@ -14,8 +14,8 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 
 | Batch | Scope | Baseline | Implement | Verify and commit | Review | Close |
 |---|---|---|---|---|---|---|
-| B1 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
-| B2 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B1 | [x] | [x] | [x] | [x] | [x] | [x] |
+| B2 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
 | B3 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | B4 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | B5 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -26,6 +26,12 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B1 working checks** — Pass. Both maintainer starts reached all 61 pages and 42 decisions were indexed. Missing role and unavailable object failed locally as expected. Walkthroughs of weakened controls, changed policy, interrupted and late readers held launch, reliance or write release as appropriate. Actual review and correction results to follow.
 
 **B1 review of `f7b2062`** — Reader route and dual comparisons passed. Two findings. The earlier commands let a configured monitor run and a known delayed effect could outlast the pause. A disposable marker reproduced the monitor invocation, then stayed unchanged with the monitor disabled. Preflight identified a selected clean filter before status. Updated the release walkthrough to wait for settlement before final comparisons. Both findings await correction review.
+
+**B1 closed at `4bcdb3d`** — Pass. The fresh Difficult reviewer confirmed both corrections, route and parent. Actual review of the newer candidate and correction from trusted main succeeded. Offline commands preserved both indexes, both checkout comparisons matched after termination and neither review remains outstanding. Interruption and late effects were procedural exercises.
+
+**B2 baseline** — Fail reproduced at `4bcdb3d` with mocked temporary directory failure, directory creation and extraction. The old recipe returned success targeting `/.`. The working-copy harness also allowed replacement and generated a different index.
+
+**B2 working checks** — Pass on disposable Git fixtures for failed initialization and extraction, redirects, file and directory collisions, stale or absent pins, a changed producer with identical output, corruption, archive attributes and an untracked repair. The generalized, system and module stages matched the previous published output at `5bd033d` byte for byte (76, 79 and 79 files). No installed defaults or paths changed. Working role checks passed 6/8 and 70 assignment cases. Both maintainer entries reached 62 pages and the index listed all 43 decisions. The installed-note, checkout, registration and boundary suites passed all three working layouts. Committed checks Pending.
 
 ## Scope and decisions
 
@@ -50,7 +56,7 @@ Record each case from B1 onward with its layout or environment, source and teste
 
 ## Implementation checklist
 
-- [ ] **B1 — Trusted independent reviews**
+- [x] **B1 — Trusted independent reviews**
 
   Owners include [Codex execution](CODEX.md#roles-and-execution), [delegated work](CODEX_GENERAL.md#delegated-work) and the verification guide.
 
@@ -58,17 +64,17 @@ Record each case from B1 onward with its layout or environment, source and teste
   - [x] Bind the governing policy tip, actual launch configuration, reviewer root, branch and HEAD separately from the candidate's actual parent and commit. Allow verified primary-checkout read-only inquiries, proposals, batch and corrective reviews, including newer candidates available as local Git objects. Keep writers in isolated task checkouts.
   - [x] Preserve tighter limits and withdrawals. Hold the review if trusted controls, effective profile or evidence cannot be established. Never fall back to candidate authority.
   - [x] Pause writes in all relevant checkouts. Compare HEAD, status, staged and unstaged diffs and existing untracked contents before and after each reader. Avoid lazy fetches, replacement objects, external helpers and index refreshes. Account for all readers, descendants and effects before release.
-  - [ ] Verify a valid review and correction from a trusted older checkout. Try a weakened profile, changed guard, missing role or object, changed policy, interrupted reader, timeout and late return. Require safe holds and unchanged local work. Never launch the weakened profile.
+  - [x] Verify a valid review and correction from a trusted older checkout. Try a weakened profile, changed guard, missing role or object, changed policy, interrupted reader, timeout and late return. Require safe holds and unchanged local work. Never launch the weakened profile.
 
 - [ ] **B2 — Safe assembly and committed verification**
 
   Owners include [assembly](knowledge/how-to/assemble-a-foundry-template.md), [template modification](knowledge/how-to/modify-a-template.md), the General workflow, verification guide and [note harness](tools/check-note-templates.py).
 
-  - [ ] Implement one maintainer assembly path under `tools/` for the published recipe and acceptance tests. Preserve `stage_package`, `stage_package system`, `stage_package module` and the resulting `$stage` in the caller's shell.
-  - [ ] Validate revision, fresh scratch root, path components and selected tree before use. Reject empty or redirected destinations, unsafe entries and overlay collisions. Stop on initialization or extraction failure. Never consume a partial stage.
+  - [x] Implement one maintainer assembly path under `tools/` for the published recipe and acceptance tests. Preserve `stage_package`, `stage_package system`, `stage_package module` and the resulting `$stage` in the caller's shell.
+  - [x] Validate revision, fresh scratch root, path components and selected tree before use. Reject empty or redirected destinations, unsafe entries and overlay collisions. Stop on initialization or extraction failure. Never consume a partial stage.
   - [ ] Keep an explicit precommit working-input check. After committing, exercise the published recipe at the tested pin using inspected same-revision checks. Compare inventory and bytes independently against Git blobs, accounting for root setup exclusions, archive transformations, hidden files and the exact generated index. Reject unexpected differences before embedded code runs.
-  - [ ] Verify installed navigation and applicable note and role checks in all three layouts. Exercise affected producers and consumers even with identical output. Test adoption on a populated copy when defaults or paths change.
-  - [ ] Simulate failed temporary directory creation safely. Test symlinks, duplicate overlays, stale HEAD, an untracked repair masking a missing committed file, changed working inputs and a changed producer with identical output. Confirm no writes escape the intended stage.
+  - [x] Verify installed navigation and applicable note and role checks in all three layouts. Exercise affected producers and consumers even with identical output. Test adoption on a populated copy when defaults or paths change.
+  - [x] Simulate failed temporary directory creation safely. Test symlinks, duplicate overlays, stale HEAD, an untracked repair masking a missing committed file, changed working inputs and a changed producer with identical output. Confirm no writes escape the intended stage.
 
 - [ ] **B3 — Worktree lifecycle protection**
 

@@ -5,7 +5,7 @@ Start with the intended result, the checkout or source revision under test, and 
 | Change | Check | Passing result |
 |---|---|---|
 | Maintainer note or index | Start at the maintainer’s entry point and follow the affected links, including heading fragments. For a move, search for the old path. | The reader can reach the answer or complete the procedure. |
-| Distributed template | [Stage the selected template](assemble-a-foundry-template.md) in a fresh directory, including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
+| Distributed template, assembly or consumer | [Check working inputs and the committed stage](#verify-the-assembled-commit), including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
 | Foundry note templates and authoring | [Check new and populated records](#check-foundry-note-templates) in each layout. | New copies have the intended defaults. Existing approvals and evidence survive. |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
 | Foundry task checkout | [Rehearse setup and refusal](#check-foundry-task-checkouts) through both workflows and the direct IDE link. | Unsafe paths and uncertain exclusions stop setup before a write or host request. |
@@ -18,9 +18,26 @@ Prefer automation for recurring checks with a clear pass or fail result. Pair ea
 
 Report the revision or working copy, the check performed, the result, and any gap. If the branch changes before delivery, repeat checks whose inputs changed. When reusing a result, identify the revision it covered.
 
+## Verify the assembled commit
+
+Use a stable, trusted checkout with the [assembly prerequisites](assemble-a-foundry-template.md#prepare-a-fresh-stage). Inspect the recipe, setup commands, tooling, reference profiles and embedded code before execution. Use trusted interpreters and a clean Git environment without redirections. The checks run code from these inputs on disposable copies. Inspect incoming work as data first. If trust is unresolved, record the affected exercise as Pending.
+
+1. Before committing, run the three commands below **without** `--commit "$revision"`. The [recipe tests](../../tools/test-assembly.py) use disposable Git fixtures. The [role suite](../../tools/test-codex-roles.py) and [note suite](../../tools/check-note-templates.py) exercise the local template inputs, including untracked files. Account for all differences from the intended commit. Follow the [installed route](modify-a-template.md) and test changed defaults or paths on a populated copy.
+2. After committing, set `revision` to the independently recorded full commit ID. Confirm it is still HEAD. Compare each tool, recipe and setup page with that revision before use. From the physical checkout root run these commands in order. Stop on any failure.
+
+```bash
+python3 -I -B tools/test-assembly.py --commit "$revision"
+python3 -I -B tools/test-codex-roles.py --commit "$revision"
+python3 -I -B tools/check-note-templates.py --commit "$revision"
+```
+
+The first check runs the published Bash and all three setup calls and checks all staged roles. Each pinned [assembly](../../tools/stage_foundry.py) compares the result with a separate listing of Git paths and raw bytes before handing it to a consumer. Check hidden files, root-only setup exclusions, duplicate destinations and the exact installed index. Include archive attributes, an untracked repair, a failed initializer, redirected entries and a changed producer with identical output. Exercise affected callers even if the package bytes stayed the same.
+
+Repeat the installed and applicable adoption checks at the pin. Record the source for each result. A working fix cannot repair a committed omission. On mismatch preserve the evidence, reconcile the inputs, start with a fresh stage and verify the corrected commit.
+
 ## Check Foundry note templates
 
-From the root of a trusted checkout, run `python3 tools/check-note-templates.py`. The [test script](../../tools/check-note-templates.py) executes the embedded Python check in temporary copies of all three layouts. It exercises valid and broken decision histories, metadata, template links and bug locations. Check permissions and the meaning of recorded evidence manually.
+From the root of a trusted checkout, run `python3 -I -B tools/check-note-templates.py`. The [test script](../../tools/check-note-templates.py) executes the embedded Python check in temporary copies of all three layouts. It exercises valid and broken decision histories, metadata, template links and bug locations. Check permissions and the meaning of recorded evidence manually.
 
 For the [package boundary](../decisions/2026-12-17-foundry-package-boundary.md), confirm that the guide and harness both use isolated Python. The suite takes the checker from the clean stage before substituting links. It tests a package-local import, sibling files, redirected inputs, invalid local paths, decision and roadmap references, an unreadable directory, a named pipe and a linked legacy plan. Treat any pending case as unverified. Run as an ordinary user on a filesystem that supports symlinks, permissions and named pipes.
 
@@ -111,7 +128,7 @@ Run [the role checker](../../tools/check-codex-roles.py) from the repository roo
 python3 tools/check-codex-roles.py
 ```
 
-For fresh stages, use the checker and generalized source from the same trusted revision as the stage. It compares role descriptions, instructions and the installed assignment guard with that source as data. A source compared to itself still needs independent inspection. Run [the regression checks](../../tools/test-codex-roles.py) with `python3 tools/test-codex-roles.py` to exercise stale guidance, missing profiles, changed settings and local roles on temporary copies. Upgrade notices require an explicit comparison with local decisions.
+For fresh stages, use the checker and generalized source from the same trusted revision as the stage. It compares role descriptions, instructions and the installed assignment guard with that source as data. A source compared to itself still needs independent inspection. Run [the regression checks](../../tools/test-codex-roles.py) with `python3 -I -B tools/test-codex-roles.py` to exercise stale guidance, missing profiles, changed settings and local roles on temporary copies. Upgrade notices require an explicit comparison with local decisions.
 
 The default covers the maintainer checkout and the generalized Foundry template. Supply one or more absolute root paths to check fresh stages. The checker reads TOML without launching agents or running code from a candidate. It checks the main chat defaults and six tiered profiles here. All other roots are Foundry packages and must also supply [architecture-designer](../decisions/2026-12-15-foundry-architecture-designer.md), [consulting-architect](../../templates/foundry/generalized/.codex/agents/consulting-architect.toml) and the [guard](../../templates/foundry/generalized/.codex/check-assignment.py). On disposable copies, try a missing reviewer, duplicate name, wrong effort, disabled agents, legacy registration, CLI launcher and an agent with `sandbox_mode` or a compaction threshold. Each should fail. Remove the designer from a Foundry copy, then try it at `high` instead of `xhigh`. Both fresh checks should fail. The maintainer checkout must continue to pass with only six profiles.
 
