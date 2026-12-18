@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B2 working tests passed. Committed verification and review Pending. No merge or push.
+**Status** — B2 correction ready for committed tests and independent review. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Exercise the committed Bash recipe, roles, navigation, note and regression checks in all layouts. Independently review this batch.
+**Next action** — Run the corrected suites at the new pin. Review against the five findings on a462169.
 
 ## Progress and evidence
 
@@ -32,6 +32,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B2 baseline** — Fail reproduced at `4bcdb3d` with mocked temporary directory failure, directory creation and extraction. The old recipe returned success targeting `/.`. The working-copy harness also allowed replacement and generated a different index.
 
 **B2 working checks** — Pass on disposable Git fixtures for failed initialization and extraction, redirects, file and directory collisions, stale or absent pins, a changed producer with identical output, corruption, archive attributes and an untracked repair. The generalized, system and module stages matched the previous published output at `5bd033d` byte for byte (76, 79 and 79 files). No installed defaults or paths changed. Working role checks passed 6/8 and 70 assignment cases. Both maintainer entries reached 62 pages and the index listed all 43 decisions. The installed-note, checkout, registration and boundary suites passed all three working layouts. Committed checks Pending.
+
+**B2 review of `a462169`** — The published setup calls, independent inventories and all pinned role and note suites passed. The reader found the system setup and verification route before reviewing the diff. The reviewer found gaps in scratch alias rejection, temporary fixture writes, setup source checks, Python package shadowing and the six-role reference pin. Disposable reproductions confirmed a double-slash alias, a redirected temporary write, a copied symlink and a shadow import. The missing maintainer reference comparison was confirmed in the diff. Both review snapshots matched. Corrections Pending.
+
+**B2 correction checks** — Working Pass. A write monitor observed no creates before invalid scratch paths were rejected by all three suites. A same-name package and redirected setup page could not substitute code. Both changed and extra maintainer references failed the pinned check. All working layouts and role regressions passed again.
 
 ## Scope and decisions
 
@@ -72,7 +76,7 @@ Record each case from B1 onward with its layout or environment, source and teste
 
   - [x] Implement one maintainer assembly path under `tools/` for the published recipe and acceptance tests. Preserve `stage_package`, `stage_package system`, `stage_package module` and the resulting `$stage` in the caller's shell.
   - [x] Validate revision, fresh scratch root, path components and selected tree before use. Reject empty or redirected destinations, unsafe entries and overlay collisions. Stop on initialization or extraction failure. Never consume a partial stage.
-  - [ ] Keep an explicit precommit working-input check. After committing, exercise the published recipe at the tested pin using inspected same-revision checks. Compare inventory and bytes independently against Git blobs, accounting for root setup exclusions, archive transformations, hidden files and the exact generated index. Reject unexpected differences before embedded code runs.
+  - [x] Keep an explicit precommit working-input check. After committing, exercise the published recipe at the tested pin using inspected same-revision checks. Compare inventory and bytes independently against Git blobs, accounting for root setup exclusions, archive transformations, hidden files and the exact generated index. Reject unexpected differences before embedded code runs.
   - [x] Verify installed navigation and applicable note and role checks in all three layouts. Exercise affected producers and consumers even with identical output. Test adoption on a populated copy when defaults or paths change.
   - [x] Simulate failed temporary directory creation safely. Test symlinks, duplicate overlays, stale HEAD, an untracked repair masking a missing committed file, changed working inputs and a changed producer with identical output. Confirm no writes escape the intended stage.
 

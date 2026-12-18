@@ -4,14 +4,21 @@ import argparse
 from contextlib import contextmanager
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
-import tempfile
+from types import SimpleNamespace
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stage_foundry import ROOT, assemble, require_pin, require_role_inputs
+# Use the inspected source directly. A package or cached import can shadow it.
+producer = Path(__file__).with_name("stage_foundry.py")
+if producer.parent.is_symlink() or producer.is_symlink() or not producer.is_file():
+    raise SystemExit("Expected a local regular assembler.")
+stage = SimpleNamespace(**runpy.run_path(str(producer)))
+
+
+ROOT = stage.ROOT
 
 
 def run(*args, rejected=None, notice=None):
@@ -286,11 +293,12 @@ if __name__ == "__main__":
     parser.add_argument("--commit", help="test the committed HEAD instead of trusted working inputs")
     args = parser.parse_args()
     if args.commit is not None:
-        require_pin(ROOT, args.commit, "tools/test-codex-roles.py")
-        require_role_inputs(ROOT, args.commit)
-    run(ROOT, notice="6 native agent profiles")
-    with tempfile.TemporaryDirectory() as directory:
+        stage.require_pin(ROOT, args.commit, "tools/stage_foundry.py", "tools/test-codex-roles.py")
+        stage.require_role_inputs(ROOT, args.commit)
+    stage.source_file(ROOT, "tools/check-codex-roles.py")
+    with stage.temporary_directory() as directory:
+        run(ROOT, notice="6 native agent profiles")
         temp = Path(directory)
-        foundry = assemble("generalized", args.commit, scratch=temp)
+        foundry = stage.assemble("generalized", args.commit, scratch=temp)
         exercise(temp, foundry)
         assignments(temp, foundry)

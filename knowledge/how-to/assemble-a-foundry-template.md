@@ -10,7 +10,7 @@ Choose the destination. Each setup page owns the recipe, installed entry point a
 
 ## Prepare a fresh stage
 
-Start in the physical maintainer checkout of the intended revision with Bash, Python 3.11+ and Git supporting `--no-lazy-fetch`. Use a stable tree and an absolute, trusted, writable scratch directory outside the inputs (`TMPDIR`, default `/tmp`). Check the checkout, policy and [tool](../../tools/stage_foundry.py) against the trusted source **before running it**. Never run an incoming tool merely because it matches a commit.
+Start in the physical maintainer checkout of the intended revision with Bash, Python 3.11+ and Git supporting `--no-lazy-fetch`. Use a stable tree and a physical, trusted, writable scratch directory outside the inputs (`TMPDIR`, default `/tmp`). Use an absolute path starting with one slash. The checks reject empty or redirected paths and missing directories. Check the checkout, policy and [tool](../../tools/stage_foundry.py) against the trusted source **before running it**. Never run an incoming tool merely because it matches a commit.
 
 Run this block, then the chosen setup page's `stage_package` call in the same shell. Compare `revision` with the intended commit. Stop on any failure. The call clears a previous result and sets `stage` only after success.
 

@@ -6,14 +6,18 @@ import inspect
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
-import tempfile
+from types import SimpleNamespace
 from urllib.parse import unquote, urlsplit
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stage_foundry import KINDS, ROOT, assemble, require_pin
+# Use the inspected source directly. A package or cached import can shadow it.
+producer = Path(__file__).with_name("stage_foundry.py")
+if producer.parent.is_symlink() or producer.is_symlink() or not producer.is_file():
+    raise SystemExit("Expected a local regular assembler.")
+stage = SimpleNamespace(**runpy.run_path(str(producer)))
 
 
 def procedure_field(key, raw):
@@ -318,7 +322,7 @@ def exercise_checkout_paths(package):
     if guide.count(marker) != 1:
         raise AssertionError(f"{package.name}: missing checkout path command")
     script = guide.split(marker)[1].split("\nCHECK_SLOT\n")[0]
-    with tempfile.TemporaryDirectory() as temp:
+    with stage.temporary_directory() as temp:
         scratch = Path(temp).resolve()
         target = scratch / "external"
         target.mkdir()
@@ -442,7 +446,7 @@ def reject_change(path, text, expected, check, *args):
 
 
 def exercise_navigation():
-    with tempfile.TemporaryDirectory() as temp:
+    with stage.temporary_directory() as temp:
         root = Path(temp) / "stage"
         vault = root / "knowledge base"
         vault.mkdir(parents=True)
@@ -977,7 +981,7 @@ def run_checker(root, script):
 
 def exercise_bug_statuses(package, script):
     """Distinguish a structural error from a state that needs a local decision."""
-    with tempfile.TemporaryDirectory() as temp:
+    with stage.temporary_directory() as temp:
         root = Path(temp) / "package"
         shutil.copytree(package, root)
         vault = root / "knowledge base"
@@ -1054,7 +1058,7 @@ def exercise_bug_statuses(package, script):
 
 def exercise_boundaries(package, script):
     """Use trusted checker text obtained before introducing any redirected inputs."""
-    with tempfile.TemporaryDirectory() as temp:
+    with stage.temporary_directory() as temp:
         scratch = Path(temp)
         root = shutil.copytree(package, scratch / "package")
         vault = root / "knowledge base"
@@ -1197,7 +1201,7 @@ def exercise_boundaries(package, script):
 
 def exercise_registrations(package, script):
     """Distinguish a registered route from an arbitrary incoming link."""
-    with tempfile.TemporaryDirectory() as temp:
+    with stage.temporary_directory() as temp:
         root = shutil.copytree(package, Path(temp) / "package")
         vault = root / "knowledge base"
         index = vault / "INDEX.md"
@@ -1636,9 +1640,9 @@ if __name__ == "__main__":
     parser.add_argument("--commit", help="test the committed HEAD instead of trusted working inputs")
     args = parser.parse_args()
     if args.commit is not None:
-        require_pin(ROOT, args.commit, "tools/check-note-templates.py")
+        stage.require_pin(stage.ROOT, args.commit, "tools/stage_foundry.py", "tools/check-note-templates.py")
     exercise_navigation()
-    with tempfile.TemporaryDirectory() as temp:
-        for variant in KINDS:
+    with stage.temporary_directory() as temp:
+        for variant in stage.KINDS:
             print(f"{variant}: source {args.commit or 'working tree'}", flush=True)
-            exercise(assemble(variant, args.commit, scratch=Path(temp)), variant)
+            exercise(stage.assemble(variant, args.commit, scratch=Path(temp)), variant)

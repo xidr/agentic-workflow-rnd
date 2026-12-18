@@ -3,14 +3,18 @@
 import argparse
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
-import tempfile
+from types import SimpleNamespace
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import stage_foundry as stage
+# Use the inspected source directly. A package or cached import can shadow it.
+producer = Path(__file__).with_name("stage_foundry.py")
+if producer.parent.is_symlink() or producer.is_symlink() or not producer.is_file():
+    raise SystemExit("Expected a local regular assembler.")
+stage = SimpleNamespace(**runpy.run_path(str(producer)))
 
 GUIDE = "knowledge/how-to/assemble-a-foundry-template.md"
 PRODUCER = "tools/stage_foundry.py"
@@ -28,8 +32,8 @@ def git(root, *args):
 
 
 def recipe(root, scratch, *, kind="generalized", fail=False, override=""):
-    define = (root / GUIDE).read_text().split("```bash\n")[1].split("\n```")[0]
-    call = (root / BASE / kind / "SETUP.md").read_text().split("```bash\n")[1].split("\n```")[0]
+    define = stage.source_file(root, GUIDE).read_text().split("```bash\n")[1].split("\n```")[0]
+    call = stage.source_file(root, f"{BASE}/{kind}/SETUP.md").read_text().split("```bash\n")[1].split("\n```")[0]
     script = f'{define}\n{override}\nstage=stale\n{call}\n' + """
 result=$?
 if (( result )); then
@@ -50,6 +54,50 @@ printf '%s' "$stage"
         return result
 
 
+def boundaries(root, scratch):
+    """Probe the real suite entry points without touching the maintainer checkout."""
+    shadow = root / "tools/stage_foundry"
+    shadow.mkdir()
+    (shadow / "__init__.py").write_text('raise SystemExit("shadowed assembler")\n')
+    suites = ("tools/test-assembly.py", "tools/test-codex-roles.py", "tools/check-note-templates.py")
+    (root / "tools/check-codex-roles.py").touch()
+    alias = scratch / "alias"
+    alias.symlink_to(scratch)
+    monitor = """
+import os, runpy, sys
+def stop(event, args):
+    if event == 'os.mkdir' or (event == 'open' and args[2] & os.O_CREAT):
+        raise SystemExit("unexpected write attempt")
+sys.addaudithook(stop)
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+    for suite in suites:
+        shutil.copyfile(stage.source_file(ROOT, suite), root / suite)
+        cmd = [sys.executable, "-I", "-B", "-c", monitor, suite]
+        for parent in ("", str(alias), "/" + str(root / BASE), str(scratch / "missing")):
+            result = subprocess.run(cmd, cwd=root, env=ENV | {"TMPDIR": parent},
+                                    text=True, capture_output=True, timeout=15)
+            if result.returncode == 0 or not any(reason in result.stderr for reason in (
+                    "absolute directory", "invalid directory", "No such file or directory")):
+                raise AssertionError((suite, parent, result.stderr))
+
+    # A working SETUP.md symlink must be rejected before the fixture copies and runs its Bash.
+    setup = root / BASE / "generalized/SETUP.md"
+    outside = scratch / "outside.md"
+    saved = setup.read_bytes()
+    setup.unlink()
+    outside.write_text("Harmless setup sentinel without a Bash block.\n")
+    setup.symlink_to(outside)
+    result = subprocess.run([sys.executable, "-I", "-B", suites[0]], cwd=root,
+                            env=ENV | {"TMPDIR": str(scratch)}, text=True, capture_output=True, timeout=15)
+    if not result.returncode or "expected a regular source file" not in result.stderr:
+        raise AssertionError(result)
+    setup.unlink()
+    setup.write_bytes(saved)
+    print("PASS exact source loading, redirected setup refusal and scratch validation before writes")
+
+
 def fixture(temp):
     root, scratch = temp / "input", temp / "scratch space"
     root.mkdir()
@@ -57,7 +105,7 @@ def fixture(temp):
     git(root, "init", "-q")
     for name in (PRODUCER, GUIDE, f"{BASE}/generalized/SETUP.md", f"{BASE}/system/SETUP.md"):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, root / name)
+        shutil.copyfile(stage.source_file(ROOT, name), root / name)
     base, overlay = root / BASE / "generalized", root / BASE / "system"
     for file in ("AGENTS.md", INDEX, ".codex/hidden", "sub/SETUP.md", "sub/text"):
         (base / file).parent.mkdir(parents=True, exist_ok=True)
@@ -132,6 +180,7 @@ def fixture(temp):
     recipe(root, "", fail=True)
     recipe(root, temp / "missing", fail=True)
     recipe(root, base, fail=True)
+    recipe(root, "/" + str(base), fail=True)
     with patch.object(stage.tempfile, "mkdtemp", side_effect=OSError("initializer failed")):
         try:
             stage.assemble("system", changed, root=root, scratch=scratch)
@@ -170,6 +219,24 @@ def fixture(temp):
     work = stage.assemble("generalized", None, root=root, scratch=scratch)
     if (work / "AGENTS.md").read_text() != "untracked repair":
         raise AssertionError("working inputs skipped")
+    # Exercise an edited maintainer reference and an extra profile against a committed inventory.
+    (root / ".codex").mkdir()
+    profile = root / ".codex/reviewer.toml"
+    profile.write_text("original")
+    (root / "tools/check-codex-roles.py").touch()
+    final = commit()
+    stage.require_role_inputs(root, final)
+    for path in (profile, profile.with_name("unexpected.toml")):
+        path.write_text("changed")
+        try:
+            stage.require_role_inputs(root, final)
+        except ValueError as error:
+            if "differs from" not in str(error):
+                raise
+        else:
+            raise AssertionError(f"uncommitted role reference accepted at {path}")
+        profile.write_text("original")
+    boundaries(root, scratch)
     print("PASS assembly failures, corruption, redirects, stale inputs, collisions, working repair and raw blobs")
 
 
@@ -181,7 +248,8 @@ if __name__ == "__main__":
         stage.require_pin(ROOT, pin, PRODUCER, GUIDE, "tools/test-assembly.py",
                           *(f"{BASE}/{kind}/SETUP.md" for kind in stage.KINDS))
         stage.require_role_inputs(ROOT, pin)
-    with tempfile.TemporaryDirectory() as temp:
+        stage.require_pin(ROOT, pin, "tools/test-codex-roles.py", "tools/check-note-templates.py")
+    with stage.temporary_directory() as temp:
         fixture(Path(temp))
         if pin is not None:
             for kind in stage.KINDS:

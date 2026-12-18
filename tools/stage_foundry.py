@@ -30,20 +30,40 @@ def require_pin(root, pin, *tools):
             or git(root, "rev-parse", "--show-toplevel") != os.fsencode(root) + b"\n"):
         raise ValueError("expected the physical checkout and its full HEAD commit")
     for tool in tools:
-        directory((root / tool).parent)
-        if not stat.S_ISREG((root / tool).lstat().st_mode):
-            raise ValueError(f"expected regular tool {tool}")
-        if (root / tool).read_bytes() != git(root, "cat-file", "blob", f"{pin}:{tool}"):
+        local = source_file(root, tool)
+        record = git(root, "ls-tree", "-z", pin, "--", tool)
+        if (not record.startswith((b"100644 blob ", b"100755 blob "))
+                or local.read_bytes() != git(root, "cat-file", "blob", f"{pin}:{tool}")):
             raise ValueError(f"{tool} differs from {pin}")
 
 
 def directory(path):
-    if not path.is_absolute() or ".." in path.parts or any(c in str(path) for c in "\r\n"):
+    if path.anchor != os.sep or ".." in path.parts or any(c in str(path) for c in "\r\n"):
         raise ValueError(f"expected absolute directory {path!r}")
     for parent in (*reversed(path.parents), path):
         if not stat.S_ISDIR(parent.lstat().st_mode):
             raise ValueError(f"redirected or invalid directory {parent}")
     return path
+
+
+def source_file(root, relative):
+    file = root / relative
+    directory(file.parent)
+    if not stat.S_ISREG(file.lstat().st_mode):
+        raise ValueError(f"expected a regular source file at {relative}")
+    return file
+
+
+def scratch_parent(root=ROOT, scratch=None):
+    """Check before asking tempfile to create anything, including a writable-directory probe."""
+    parent = directory(Path(os.environ.get("TMPDIR", "/tmp")) if scratch is None else scratch)
+    if parent.is_relative_to(root / BASE):
+        raise ValueError("keep temporary files outside the template inputs")
+    return parent
+
+
+def temporary_directory():
+    return tempfile.TemporaryDirectory(dir=scratch_parent())
 
 
 def regular_files(root):
@@ -141,32 +161,35 @@ def compare_commit(root, pin, kind, output):
                     raise ValueError(f"duplicate {name}")
                 expected[name] = git(root, "cat-file", "blob", f"{pin}:{path}")
     if kind != "generalized":
-        expected[str(INDEX)] += ("\n## Package guide\n\n[Set up and check this %s]"
-                            "(topics/%s/_overview.md)\n" % (kind, kind)).encode()
+        guide = "\n## Package guide\n\n[Set up and check this %s](topics/%s/_overview.md)\n"
+        expected[str(INDEX)] += (guide % (kind, kind)).encode()
     actual = {}
     for entry in regular_files(directory(output)):
         actual[str(entry.relative_to(output))] = entry.read_bytes()
     if actual != expected:
-        raise ValueError(f"{kind}: check inventory and bytes for "
-                             f"{sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))}")
+        wrong = sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))
+        raise ValueError(f"{kind}: check inventory and bytes for {wrong}")
     return actual
 
 
 def require_role_inputs(root, pin):
-    """The offline checker reads the working reference profiles and guard as data."""
-    names = git(root, "ls-tree", "-r", "--name-only", "-z", pin, "--",
-                str(BASE / "generalized/.codex")).split(b"\0")
-    require_pin(root, pin, "tools/check-codex-roles.py", *(os.fsdecode(n) for n in names if n))
+    """Bind the working references used by the offline checker to the tested commit."""
+    require_pin(root, pin, "tools/check-codex-roles.py")
+    for config in (Path(".codex"), BASE / "generalized/.codex"):
+        names = git(root, "ls-tree", "-r", "--name-only", "-z", pin, "--", str(config)).split(b"\0")
+        expected = {os.fsdecode(name) for name in names if name}
+        actual = {str(p.relative_to(root)) for p in regular_files(directory(root / config))}
+        if actual != expected:
+            raise ValueError(f"role inventory differs from {pin} in {config}")
+        require_pin(root, pin, *expected)
 
 
 def assemble(kind, pin, *, root=ROOT, scratch=None):
     """The caller owns the new stage. Publish its path only after full verification."""
     if pin is not None:
         require_pin(root, pin, "tools/stage_foundry.py")
+    parent = scratch_parent(root, scratch)
     files = package(root, kind, pin)
-    parent = directory(Path(os.environ.get("TMPDIR", "/tmp")) if scratch is None else scratch)
-    if parent.is_relative_to(root / BASE):
-        raise ValueError("keep temporary files outside the template inputs")
     stage = directory(Path(tempfile.mkdtemp(prefix="foundry-", dir=parent)))
     if stage.parent != parent or not stage.name.startswith("foundry-") or any(stage.iterdir()):
         raise ValueError("expected a fresh private stage")
