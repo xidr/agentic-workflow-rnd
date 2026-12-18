@@ -8,6 +8,7 @@ Start with the intended result, the checkout or source revision under test, and 
 | Distributed template, assembly or consumer | [Check working inputs and the committed stage](#verify-the-assembled-commit), including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
 | Foundry note templates and authoring | [Check new and populated records](#check-foundry-note-templates) in each layout. | New copies have the intended defaults. Existing approvals and evidence survive. |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
+| Maintainer worktree, delivery or release | [Rehearse lifecycle checks](#check-maintainer-worktrees) on a disposable repository. | Identity, local evidence and unrelated registrations survive interruptions and refusals. |
 | Foundry task checkout | [Rehearse setup and refusal](#check-foundry-task-checkouts) through both workflows and the direct IDE link. | Unsafe paths and uncertain exclusions stop setup before a write or host request. |
 | Delegation approval | [Trace permissions](#check-delegation-approval) for the affected workflow. | Native assignments respect task and project limits. Required reviews remain independent. |
 | Codex configuration or role | Run the [role checks](#check-codex-roles) and inspect the instructions and paths in the checkout that uses them. | Each changed role resolves its instructions and points to files present in that checkout. |
@@ -17,6 +18,12 @@ Start with the intended result, the checkout or source revision under test, and 
 Prefer automation for recurring checks with a clear pass or fail result. Pair each check with any judgment it leaves to a reader. For example, a link checker can confirm that a heading exists. Follow the link yourself to see whether it answers the reader’s question. Record any manual checks still pending.
 
 Report the revision or working copy, the check performed, the result, and any gap. If the branch changes before delivery, repeat checks whose inputs changed. When reusing a result, identify the revision it covered.
+
+## Check maintainer worktrees
+
+Follow [Desktop worktrees](../../CODEX.md#desktop-worktrees) and [delivery and release](merge-a-task-branch.md). Inspect the [regression script](../../tools/test-maintainer-checkout.py) and checker first. Run `python3 -I -B tools/test-maintainer-checkout.py` from the trusted checkout. It creates private fixtures in `/tmp`. Require unchanged files, links, refs and indexes around each check.
+
+Try both locations. Recheck a changed exclusion before attachment and linking. Refuse occupied or redirected paths, stale pins, a copied pointer and duplicate registrations. Simulate an interrupted host request and an incomplete removal. Preserve an unrelated checkout and a replaced link. Check staged and unstaged collisions, hidden untracked files, ignored evidence and both directions of file and directory overlap. Verify the host attachment and recovery of actual pending requests separately. Only authorized delivery can establish the received commit.
 
 ## Verify the assembled commit
 

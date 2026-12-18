@@ -8,13 +8,33 @@ Use the [General workflow](CODEX_GENERAL.md) for all maintainer tasks. If you re
 
 ## Desktop worktrees
 
-Reuse the worktree assigned to the chat. For new maintainer tasks, follow the [repository default](AGENTS.md#hard-rules). When Desktop [requires an external checkout](knowledge/decisions/2026-12-12-worktree-requirements.md), use `git worktree add` under `$HOME/.codex/worktrees/<name>/<repo>`. Attach the real checkout with `attach_worktree` and confirm the assignment.
+Reuse the assigned checkout at its current path. Check the chat attachment against the real Git registration. For new maintainer tasks, use the [local default](AGENTS.md#hard-rules) unless the host [requires an external checkout](knowledge/decisions/2026-12-12-worktree-requirements.md). The [IDE link](knowledge/decisions/2026-12-15-worktree-symlinks.md) is only a shortcut. Use the physical root for Git, attachment and delegation.
 
-For a new external checkout, the planner makes it [visible in the IDE](knowledge/decisions/2026-12-15-worktree-symlinks.md) before editing or delegating.
+### Check a task checkout
 
-1. Use `git worktree list` to identify the main checkout and the assigned worktree. Verify the assigned root and branch there. Set `root` to its absolute path and `name` to the single task directory name (Desktop’s `<name>`). In the main checkout, confirm `.worktree` is a real directory and `git check-ignore -- ".worktree/$name"` lists the intended path.
-2. Set `link=".worktree/$name"` in the main checkout. If the entry is absent, create it with `ln -sT -- "$root" "$link"` (GNU `ln`). Leave any existing entry in place, including a dangling link.
-3. Require `test -L "$link" && test "$link" -ef "$root"`. Reuse a matching symlink. Stop and report conflicts or failed checks without replacing anything. Keep the link local and [remove it when retiring the checkout](knowledge/how-to/merge-a-task-branch.md#release-a-worktree).
+Use a trusted Git with `--no-lazy-fetch`, Python 3.11+ and the inspected [worktree checker](tools/maintainer_checkout.py) from an approved checkout. See [why the checks are separate](knowledge/decisions/2026-12-18-maintainer-worktrees.md). Establish exclusive access to the relevant slots, refs and files. The check is read-only and cannot reserve them. Hold on any change, failure or uncertain result.
+
+From `git worktree list --porcelain` and the assignment, set `primary` to the physical main checkout, `base` to the full expected local `main` tip, `name` to one task directory name and `branch` to the exact task branch. Set `root` to the real assigned or intended absolute path. Set `checker` to the trusted script's absolute path. In Bash define this function.
+
+```bash
+check_task_checkout() {
+  python3 -I -B "$checker" "$@" --main "$primary" --base "$base" \
+    --name "$name" --root "$root" --branch "$branch"
+}
+```
+
+For an assigned checkout set `head` to its expected full commit ID. Run `check_task_checkout ready --head "$head"` before planner edits or delegation to that checkout. Include `--external "$host"` when using the Desktop layout below. Require one registered checkout and branch, an active private Git directory, its own index, correct backlink and shared repository. Account for local edits with `git -C "$root" --no-pager -c core.fsmonitor=false --no-lazy-fetch --no-replace-objects --no-optional-locks status --short --branch --untracked-files=all` after the [helper checks](#review-pause). Check the assignment separately for a [primary reader](#trusted-review).
+
+Keep older assignments in place. If a previously approved layout differs, verify the same identities, exclusions and existing links individually. Do not silently relocate, relink or backfill another task. Resolve any uncertainty before proceeding.
+
+### Prepare a new worktree
+
+Before **each** setup write or host request, recheck current authority, expected state, physical path components, the exact task slot, tracked conflicts, effective ignore result, registration and operation below. Preserve the tracked `.worktree/.gitignore`. A missing `.worktree` parent or unexpected rule needs diagnosis. Stop before creating anything there. Use a single task name and a free branch. Check that the selected base, Git configuration, hooks and checkout filters are trusted before asking Git or the host to create files.
+
+1. For a local checkout use `root="$primary/.worktree/$name"`. For Desktop use the approved `host="$HOME/.codex/worktrees"` and `root="$host/$name/${primary##*/}"`. Require the actual host directory. If only its task parent is missing, run `check_task_checkout parent --external "$host"` before `mkdir -- "$host/$name"`.
+2. Run `check_task_checkout add` for local or `check_task_checkout add --external "$host"` for Desktop. Only on success run `git -C "$primary" worktree add -b "$branch" "$root" "$base"` or the required host operation. Verify the resulting registration and initial commit. Set `head="$base"`.
+3. For Desktop, run `check_task_checkout attach --head "$head" --external "$host"` before `attach_worktree`. Confirm that the chat lists this exact physical root. Before linking, recheck the attachment and run `check_task_checkout link --head "$head" --external "$host"`. Set `link="$primary/.worktree/$name"`. Reuse a matching symlink. Only if the slot is absent, create it with `ln -sT -- "$root" "$link"` (GNU `ln`). Never replace an entry, including a dangling link.
+4. Run the [assigned checkout check](#check-a-task-checkout) again before use. After an interruption or ambiguous response, inspect Git, host requests, attachments, filesystem and links. Establish whether the original operation can still finish. Reconcile what actually happened before retrying only missing steps. Preserve conflicts and follow [release](knowledge/how-to/merge-a-task-branch.md#release-a-worktree) for cleanup.
 
 ## Roles and execution
 

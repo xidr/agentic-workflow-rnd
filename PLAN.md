@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B2 correction ready for committed tests and independent review. No merge or push.
+**Status** — B3 working checks passed. Committed checks and review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Run the corrected suites at the new pin. Review against the five findings on a462169.
+**Next action** — Check the real assignment again and rerun lifecycle and navigation tests at the B3 commit. Obtain a fresh Difficult review.
 
 ## Progress and evidence
 
@@ -15,8 +15,8 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 | Batch | Scope | Baseline | Implement | Verify and commit | Review | Close |
 |---|---|---|---|---|---|---|
 | B1 | [x] | [x] | [x] | [x] | [x] | [x] |
-| B2 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
-| B3 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B2 | [x] | [x] | [x] | [x] | [x] | [x] |
+| B3 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
 | B4 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | B5 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | B6 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -36,6 +36,12 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B2 review of `a462169`** — The published setup calls, independent inventories and all pinned role and note suites passed. The reader found the system setup and verification route before reviewing the diff. The reviewer found gaps in scratch alias rejection, temporary fixture writes, setup source checks, Python package shadowing and the six-role reference pin. Disposable reproductions confirmed a double-slash alias, a redirected temporary write, a copied symlink and a shadow import. The missing maintainer reference comparison was confirmed in the diff. Both review snapshots matched. Corrections Pending.
 
 **B2 correction checks** — Working Pass. A write monitor observed no creates before invalid scratch paths were rejected by all three suites. A same-name package and redirected setup page could not substitute code. Both changed and extra maintainer references failed the pinned check. All working layouts and role regressions passed again.
+
+**B2 closed at `bf1f212`** — Pass. Pinned checks of all three recipes, both role inventories, 70 Foundry guard cases and the three note suites passed. The new reader followed the system setup route, verified the parent and cleared all five findings. Both checkout comparisons matched. Callers still need a stable trusted directory outside all inputs.
+
+**B3 baseline** — Fail reproduced at `bf1f212` on disposable Git repositories. The previous status command hid both untracked work and ignored evidence. A copied `.git` pointer reported the expected root, branch and HEAD. A replaced link retained the same target. Verified the actual task attachment, registration and ignored IDE link separately.
+
+**B3 working checks** — Pass. The documented Bash check verified the attached task at `bf1f212` against unchanged primary `5bd033d`. All 74 lifecycle checks passed on disposable nested and external assignments, including interrupted setup and removal, a replaced link, both directions of directory collision and staged, hidden and ignored evidence. Snapshots included refs, indexes, links and files. Host operations were simulated. Only fixture worktrees were added and removed. The installed Git provides both delivery switches. Delivery remains unauthorized. Both reader starts reached 63 pages, 44 indexed decisions and the 6/8 profile checks passed.
 
 ## Scope and decisions
 
@@ -70,7 +76,7 @@ Record each case from B1 onward with its layout or environment, source and teste
   - [x] Pause writes in all relevant checkouts. Compare HEAD, status, staged and unstaged diffs and existing untracked contents before and after each reader. Avoid lazy fetches, replacement objects, external helpers and index refreshes. Account for all readers, descendants and effects before release.
   - [x] Verify a valid review and correction from a trusted older checkout. Try a weakened profile, changed guard, missing role or object, changed policy, interrupted reader, timeout and late return. Require safe holds and unchanged local work. Never launch the weakened profile.
 
-- [ ] **B2 — Safe assembly and committed verification**
+- [x] **B2 — Safe assembly and committed verification**
 
   Owners include [assembly](knowledge/how-to/assemble-a-foundry-template.md), [template modification](knowledge/how-to/modify-a-template.md), the General workflow, verification guide and [note harness](tools/check-note-templates.py).
 
@@ -84,11 +90,11 @@ Record each case from B1 onward with its layout or environment, source and teste
 
   Owners include [hard rules](AGENTS.md#hard-rules), [Desktop setup](CODEX.md#desktop-worktrees), [merge and release](knowledge/how-to/merge-a-task-branch.md) and reusable checkout checks under `tools/`.
 
-  - [ ] Check task name, branch, base, physical paths, exact slot, tracked conflicts, effective ignore rules and registration before each setup write, host request, attachment or link. Preserve the tracked `.worktree/.gitignore`. Diagnose an unexpected missing parent. Respect assigned paths, external location requirements and existing links.
-  - [ ] Verify the unique linked registration, private Git directory and backlink for planner-only and delegated work. Reconcile actual state after interruptions. Stop on uncertainty or concurrent changes.
-  - [ ] Compare incoming paths with modified, ignored and untracked entries, including directory collisions. Protect local evidence, use `git merge --ff-only --no-overwrite-ignore` only for authorized delivery and verify the destination commit and entry point.
-  - [ ] Release only a finished, unassigned checkout after inspecting ignored directories. Remove a verified local link only after successful removal and a fresh identity check.
-  - [ ] Rehearse nested and external assignments, matching and conflicting links, redirects, occupied slots, copied pointers, duplicate registrations, hidden untracked files, ignored collisions, interrupted setup and removal, and a replaced link during cleanup. Verify refusals preserve evidence and unrelated registrations.
+  - [x] Check task name, branch, base, physical paths, exact slot, tracked conflicts, effective ignore rules and registration before each setup write, host request, attachment or link. Preserve the tracked `.worktree/.gitignore`. Diagnose an unexpected missing parent. Respect assigned paths, external location requirements and existing links.
+  - [x] Verify the unique linked registration, private Git directory and backlink for planner-only and delegated work. Reconcile actual state after interruptions. Stop on uncertainty or concurrent changes.
+  - [x] Compare incoming paths with modified, ignored and untracked entries, including directory collisions. Protect local evidence, use `git merge --ff-only --no-overwrite-ignore` only for authorized delivery and verify the destination commit and entry point.
+  - [x] Release only a finished, unassigned checkout after inspecting ignored directories. Remove a verified local link only after successful removal and a fresh identity check.
+  - [x] Rehearse nested and external assignments, matching and conflicting links, redirects, occupied slots, copied pointers, duplicate registrations, hidden untracked files, ignored collisions, interrupted setup and removal, and a replaced link during cleanup. Verify refusals preserve evidence and unrelated registrations.
 
 - [ ] **B4 — Maintainer assignment guard**
 

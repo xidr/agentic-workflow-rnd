@@ -4,6 +4,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 
 | Question | Decision |
 |---|---|
+| How do we protect existing work during setup, delivery and release? | [Verify worktree identity before each operation](2026-12-18-maintainer-worktrees.md) |
 | What proves the published assembly matches the tested package? | [Verify the package assembled from a commit](2026-12-18-committed-assembly.md) |
 | Which instructions govern a review of the instructions themselves? | [Review changes with trusted maintainer controls](2026-12-18-trusted-maintainer-reviews.md) |
 | Why are there two sets of agent instructions and knowledge indexes? | [Separate maintainer guidance from distributed templates](2026-12-07-separate-maintainer-guidance.md) |
