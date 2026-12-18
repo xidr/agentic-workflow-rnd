@@ -85,7 +85,8 @@ Exercise [trusted review](../../CODEX.md#trusted-review) with a candidate newer 
 | A committed profile drops the read-only rule or the guard accepts itself | Inspect the changed bytes as evidence using the previous controls. Never launch the weakened profile. |
 | Missing approved role, unavailable object, wrong parent or uncertain launch source | Hold the review. No fetch or candidate fallback. |
 | A narrower policy or withdrawal arrives during review | Stop affected activity and reassess the result against the new limits. |
-| A reader times out and replies after another finishes | Keep the pause through confirmed termination, reconciliation of late effects and all comparisons. |
+| A configured monitor or a filter selected by candidate attributes would run | Disable the monitor. Establish helper-free inspection or hold before the first baseline. In a disposable checkout verify no helper marker appears. |
+| A reader times out and replies after another finishes, or leaves a known delayed write | Hold through termination and settlement of every effect. Only then take the final comparisons. |
 | A local edit appears during review | Preserve it, investigate its source and recheck affected inputs before relying on the result. |
 
 Report simulated events separately from actual native reviews and observed Git checks. [Decision](../decisions/2026-12-18-trusted-maintainer-reviews.md)

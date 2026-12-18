@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B1 implemented on the task branch, independent review due. No merge or push.
+**Status** — B1 correction in progress after independent review. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Check the B1 commit from trusted main, obtain independent review and reconcile both baselines before B2.
+**Next action** — Verify and independently review the correction to B1 before B2.
 
 ## Progress and evidence
 
@@ -24,6 +24,8 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B1 baseline** — Pass on the planning commit. Verified the assigned root, branch, registration, private backlink, ignored IDE link and unchanged policy, checker and Difficult profile at the starting tip. Role inventory passed 6/8. The previous review procedure did not separate the reviewer HEAD from the candidate or establish release after interruption.
 
 **B1 working checks** — Pass. Both maintainer starts reached all 61 pages and 42 decisions were indexed. Missing role and unavailable object failed locally as expected. Walkthroughs of weakened controls, changed policy, interrupted and late readers held launch, reliance or write release as appropriate. Actual review and correction results to follow.
+
+**B1 review of `f7b2062`** — Reader route and dual comparisons passed. Two findings. The earlier commands let a configured monitor run and a known delayed effect could outlast the pause. A disposable marker reproduced the monitor invocation, then stayed unchanged with the monitor disabled. Preflight identified a selected clean filter before status. Updated the release walkthrough to wait for settlement before final comparisons. Both findings await correction review.
 
 ## Scope and decisions
 
