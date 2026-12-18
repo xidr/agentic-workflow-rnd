@@ -26,6 +26,7 @@ def load_checkout(pin):
         raise ValueError("Expected the full local commit ID for trusted controls")
     # Ignore ambient Git overrides for this bootstrap read. The shared check then rejects redirection.
     clean = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    clean.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
     approved = subprocess.check_output(
         ["git", "--no-pager", "--no-optional-locks", "--no-replace-objects", "--no-lazy-fetch",
          "-c", "core.fsmonitor=false", "cat-file", "blob", f"{pin}:tools/{CHECKOUT.name}"],
@@ -56,6 +57,14 @@ def controls(main, rows, pin):
     for tool in (GUARD.name, CHECKOUT.name, "check-codex-roles.py"):
         pinned(TRUSTED, pin, f"tools/{tool}")
     return SimpleNamespace(**runpy.run_path(str(TRUSTED / "tools/check-codex-roles.py")))
+
+
+def pinned_profiles(root, pin, expected):
+    # A local deletion must not conceal a committed launch profile or retired CLI role.
+    entries = work.fields(work.git(root, "ls-tree", "-rz", "--name-only", pin, "--", ".codex/agents",
+                                   ".codex/roles", ".codex/run-role.py", ".codex/role-defaults.toml"))
+    profiles = {name for name in entries if name.endswith(".toml") or name == ".codex/run-role.py"}
+    work.require(profiles == expected, f"Unexpected committed profile inventory at {pin}")
 
 
 def evidence(main, pin):
@@ -92,7 +101,10 @@ def check(args):
         work.check(args)
 
     # Bind the actual checkout files to their own commit and to the approved launch source.
-    files = [".codex/config.toml", *(f".codex/agents/{name}.toml" for name in roles.TIERED)]
+    expected = {f".codex/agents/{name}.toml" for name in roles.TIERED}
+    pinned_profiles(TRUSTED, args.controls, expected)
+    pinned_profiles(root, args.head, expected)
+    files = [".codex/config.toml", *sorted(expected)]
     if not writer:
         files.extend(instructions)
     for relative in files:

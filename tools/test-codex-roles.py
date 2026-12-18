@@ -344,6 +344,34 @@ def maintainer_assignments(temp):
             raise AssertionError(result)
         count += 1
 
+    # A bootstrap must not reopen user configuration masked by the caller.
+    home = temp / "hidden-home"
+    home.mkdir()
+    trace = home / "marker"
+    (home / ".gitconfig").write_text(f"[trace2]\n\teventTarget = {trace}\n")
+    check(redirect={"HOME": str(home)})
+    if trace.exists():
+        raise AssertionError("guard reactivated an excluded Git trace target")
+
+    # Compare both working inventories and both commits. Do not rely on six known names alone.
+    extra = main / ".codex/agents/extra.toml"
+    extra.write_bytes((main / ".codex/agents/reviewer-difficult.toml").read_bytes())
+    check(cwd=task, error="unexpected native agent")
+    check(cwd=task, role="builder-routine", kind="build", error="unexpected native agent")
+    probe = subprocess.run([sys.executable, "-I", "-B", main / "tools/check-codex-roles.py",
+                            "--maintainer", task], env=fixture.ENV, cwd=main, text=True, capture_output=True)
+    if not probe.returncode or "unexpected native agent" not in probe.stderr:
+        raise AssertionError(probe)
+    extra.unlink()
+    more = main / ".worktree/inventory"
+    git(main, "worktree", "add", "-q", "-b", "codex/inventory", str(more), base)
+    hidden = more / ".codex/agents/extra.toml"
+    hidden.write_bytes((more / ".codex/agents/reviewer-difficult.toml").read_bytes())
+    seven = commit(more)
+    hidden.unlink()
+    check(cwd=more, head=seven, error="committed profile inventory")
+    check(cwd=trusted, source=more, controls=seven, error="committed profile inventory")
+
     for role in effort:
         if role.startswith("builder"):
             check("build", task, role=role)

@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B4 working tests passed. Committed checks and review Pending. No merge or push.
+**Status** — B4 correction checked locally. Committed checks and fresh review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Exercise the committed guard, published examples and all layouts, then get a fresh review under the pre-adoption controls.
+**Next action** — Recheck the correction at its commit and have a fresh Difficult reviewer assess it against the original findings.
 
 ## Progress and evidence
 
@@ -52,6 +52,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B4 baseline** — Fail reproduced at `43387c1`. The checker treated a different maintainer checkout as an eight-role installation and rejected the explicit maintainer option. Default source checks still passed 6/8. No guard bound maintainer assignments to trusted prior controls.
 
 **B4 working checks** — Pass on 57 maintainer assignments, 70 Foundry assignments, 83 worktree cases, the assembly fixtures and the three installed-note suites. The documented Bash function covered all five assignment types and refused a wrong correction parent. Separate trusted controls examined a changed guard, a weakened profile and a correction without using the candidate for launch. An inherited trace destination originally wrote in a disposable directory. Rechecks refused both trace formats with no mutation. Explicit cross-root checks passed against the actual primary, default profiles stayed 6/8 and upgrade notices passed. Both entries reached 64 pages and all 45 decisions were indexed. These guard tests were offline.
+
+**B4 review of `85d6c3a`** — The documented primary and linked assignment routes passed. The committed guard, examples, 6/8 roles, 57/70 assignment cases, 83 lifecycle checks and published packages passed. An interrupted note run was discarded. The repeat passed in all three layouts. The reviewer found a global configuration reopened by the initial Git read, an extra source role and a committed extra role hidden by local deletion. All reproduced in private fixtures. Both review snapshots matched. Corrections Pending.
+
+**B4 correction checks** — Working Pass. A masked global trace stayed inactive during the first Git read. An extra source profile stopped reader and writer checks. A local deletion could no longer hide a seventh committed profile on either side. All 62 maintainer and 70 Foundry cases, the published assignment examples, role and assembly checks and all three installed-note suites passed.
 
 ## Scope and decisions
 

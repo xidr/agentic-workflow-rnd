@@ -174,9 +174,12 @@ def check_guard(config, upgrade):
         print(f"Check local assignment guard {guard}")
 
 
-def check(root, upgrade=False, maintainer=False):
+def check(root, upgrade=False, maintainer=False, *, report=True):
     if (root == ROOT or maintainer) and upgrade:
         raise SystemExit("--upgrade requires a Foundry package checkout")
+    if maintainer and root != ROOT:
+        # Validate the reference inventory too, including additional or retired launch roles.
+        check(ROOT, report=False)
     roles = TIERED if root == ROOT or maintainer else FOUNDRY_ROLES
     config = root / ".codex"
     for folder in (config, config / "agents", config / "roles"):
@@ -202,7 +205,8 @@ def check(root, upgrade=False, maintainer=False):
                     or reference.is_symlink() or not reference.is_file()
                     or path.read_bytes() != reference.read_bytes()):
                 raise SystemExit(f"{path}: differs from the trusted maintainer checkout")
-    print(f"PASS {root}: {len(paths)} native agent profiles, no CLI roles")
+    if report:
+        print(f"PASS {root}: {len(paths)} native agent profiles, no CLI roles")
 
 
 if __name__ == "__main__":
