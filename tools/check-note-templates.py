@@ -362,7 +362,9 @@ def exercise_navigation():
         start = "# Start here\n[Self](#start-here)\n[Notes](knowledge%20base/INDEX.md#notes)\n"
         examples = ("    [Skip](missing.md)\n\n`\n[Skip](missing.md)\n`\n"
                     "`[Skip](missing.md)`\n<!-- [Skip](missing.md) -->\n"
-                    "~~~md\n[Skip](missing.md)\n~~~\n")
+                    "~~~md\n[Skip](missing.md)\n~~~\n"
+                    ">    - ~~~md\n>      [Skip](missing.md)\n>      ~~~\n"
+                    "10. ~~~md\n    [Skip](missing.md)\n    ~~~\n")
         entry.write_text(start + "\n" + examples)
         back = "# Notes\n[Start](../AGENTS.md)\n## Package `ID`\n[Jump](#package-id)\n"
         index.write_text(back + "[One](one/_overview.md)\n")

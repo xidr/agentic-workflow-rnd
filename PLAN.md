@@ -73,6 +73,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 
 **B5 quoted fence checks** — Working Pass. Both consumers kept ordinary quotes visible and hid examples. The maintainer suite passed 96 cases. An additional 200 combinations of depth, opener indentation, closer indentation and fence type hid only the example. All three working installations, role suites and prior snapshots passed again.
 
+**B5 review of `ae0c1a7`** — Reader Pass on both entry points. The reviewer found the example rules, staged and pinned checks and installed suites. The 96 committed cases and compatibility checks passed. The review cleared quoted indentation and noted an unsupported closing indentation in a quoted list. Reproduced that rejection and the same error on a two-digit numbered item without a quote. Both checkout comparisons matched. Correction Pending.
+
+**B5 list example checks** — Working Pass. All 104 navigation cases and both parser consumers handled ordinary and quoted list examples. In additional focused checks 1,920 list and 200 quote combinations hid the example while preserving the following real link. Navigation output on the 134 staged pages matched the earlier installed harness. Staged and historical inventories, role and assembly checks and all three working installations passed.
+
 ## Scope and decisions
 
 Improve this repository's [General workflow](CODEX_GENERAL.md), [Codex instructions](CODEX.md), [maintainer knowledge](knowledge/INDEX.md) and tools. Keep the [repository rules](AGENTS.md), [accepted principles](knowledge/principles.md), six native profiles, planner-only delegation, user control of design and delivery, and existing worktree conventions. Update the owning instructions where a batch requires it. Preserve the existing knowledge layout and historical decisions.

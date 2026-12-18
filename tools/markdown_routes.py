@@ -25,6 +25,8 @@ def without_blocks(name, body):
     # Consume the optional separator after each '>' before measuring fence indentation.
     # A possessive match keeps nested quotes unambiguous (Python 3.11+).
     quote = r"(?: {0,3}> ?+)"
+    # Keep the full list marker width, including any indentation before the marker.
+    item = r"( {0,3}(?:[-+*]|\d{1,9}[.)]) {1,4})"
     for line in body.splitlines():
         # A line-leading HTML comment hides the rest of its closing line as well.
         if block_comment or (not fence and re.match(r" {0,3}<!--", line)):
@@ -35,11 +37,12 @@ def without_blocks(name, body):
             if re.fullmatch(fence, line):
                 fence = None
             continue
-        marker = re.match(r"(" + quote + r"*) {0,3}(?:(?:[-+*]|\d{1,9}[.)]) {1,4})?(`{3,}|~{3,})", line)
+        marker = re.match(r"(" + quote + r"*)(?:" + item + r"| {0,3})(`{3,}|~{3,})", line)
         if marker:
             # A quoted example must close at its own depth, never inside another fence.
             depth = marker[1].count(">")
-            fence = rf"{quote}{{{depth}}} {{0,3}}" + marker[2] + r"+[ \t]*"
+            indent = len(marker[2] or "")
+            fence = rf"{quote}{{{depth}}} {{{indent},{indent + 3}}}" + marker[3] + r"+[ \t]*"
         else:
             lines.append(line)
     if fence:

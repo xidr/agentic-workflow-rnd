@@ -114,6 +114,11 @@ def exercise(temp):
             fence = f"\n{prefix}~~~md\n{quote} {guide}\n{prefix}~~~"
             case(INDEX, docs[INDEX].replace(guide, fence), "unreachable")
         case(INDEX, docs[INDEX].replace(guide, "\n" + quote + "     " + guide), "unreachable")
+    # A fence can open in a list inside a quote. Its closer inherits the item's indentation.
+    for prefix, continuation in (("10. ", "    "), ("  * ", "    "), (">    - ", ">      "), ("> 10. ", ">     ")):
+        example = f"\n{prefix}~~~md\n{continuation}{guide}\n{continuation}~~~\n"
+        case(INDEX, docs[INDEX].replace(guide, example), "unreachable")
+        case(INDEX, docs[INDEX].replace(guide, example + "\n" + guide), None)
     case(INDEX, docs[INDEX].replace(guide, "[`Guide`](guide%20with%20spaces.MD)"), None)
     case(INDEX, docs[INDEX] + "[x][ref]\n[ref]: missing.md\n", "use inline destinations")
     case(INDEX, docs[INDEX].replace(guide, "[]("), "unsupported inline link")
