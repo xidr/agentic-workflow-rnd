@@ -3,6 +3,7 @@
 import argparse
 from datetime import date
 from functools import cache
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
@@ -29,27 +30,38 @@ INDEX = DECISIONS + "INDEX.md"
 PLAN = "PLAN.md"
 
 
+def entries(root, pin):
+    """Yield the actual snapshot, including empty files but excluding intent-to-add entries."""
+    if pin is not None:
+        work.commit(root, pin)
+        for entry in work.fields(work.git(root, "ls-tree", "-rz", "--full-tree", pin)):
+            header, name = entry.split("\t", 1)
+            mode, _, oid = header.split()
+            yield name, mode, oid
+        return
+
+    # Against an empty tree every staged path is an addition. A stage-zero ls-files
+    # entry alone can also mean "git add -N", whose empty blob would not be committed.
+    empty = work.line(root, "hash-object", "-t", "tree", os.devnull)
+    raw = work.git(root, "diff", "--cached", "--ita-invisible-in-index", "--raw", "--no-abbrev",
+                   "--no-ext-diff", "--no-textconv", "--no-renames", "-z", empty, "--")
+    fields = iter(work.fields(raw))
+    for header, name in zip(fields, fields, strict=True):
+        _, mode, _, oid, change = header.split()
+        if change != "A":
+            raise ValueError(f"{name}: resolve the index conflict first")
+        yield name, mode, oid
+
+
 def inventory(root, pin):
     """Read tracked names and object IDs only. Never resolve a Markdown path on disk."""
     work.clean_environment()
     if work.line(root, "rev-parse", "--show-toplevel") != str(root):
         raise ValueError("Run from the physical repository root")
-    if pin is not None:
-        work.commit(root, pin)
-        raw = work.git(root, "ls-tree", "-rz", "--full-tree", pin)
-    else:
-        raw = work.git(root, "ls-files", "-z", "--stage")
     blobs = {}
-    for entry in work.fields(raw):
-        header, name = entry.split("\t", 1)
+    for name, mode, oid in entries(root, pin):
         if name.startswith(".worktree/"):
             continue
-        if pin is not None:
-            mode, _, oid = header.split()
-        else:
-            mode, oid, stage = header.split()
-            if stage != "0":
-                raise ValueError(f"{name}: resolve the index conflict first")
         if mode in {"100644", "100755"}:
             blobs[name] = oid
         elif name.lower().endswith(".md") and not name.startswith("templates/"):
@@ -108,7 +120,7 @@ def check(root, pin):
 
     @cache
     def headings(path):
-        return markup.heading_offsets(markup.navigation_text(path, source(path), headings=True))
+        return markup.fragments(path, source(path))
 
     @cache
     def verify_blob(path):

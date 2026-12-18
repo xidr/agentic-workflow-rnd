@@ -99,17 +99,20 @@ def exercise(temp):
     case(INDEX, docs[INDEX].replace("[Root](../AGENTS.md)", ""), "knowledge/INDEX.md: unreachable", also=AGENT)
     for example in ("", "![Image](guide%20with%20spaces.MD)", "[](guide%20with%20spaces.MD)",
                     "`" + guide + "`", "    " + guide, "<!-- " + guide + " -->",
+                    ">     " + guide, "-     " + guide, "1.     " + guide, "> -     " + guide,
                     "> ~~~md\n> " + guide + "\n> ~~~", "- ~~~\n  " + guide + "\n  ~~~",
                     "<pre>\n" + guide + "\n</pre>", "<code>" + guide + "</code>",
                     "[&nbsp;](guide%20with%20spaces.MD)", "here <!--\n" + guide + "\n-->", "```md\n" + guide + "\n```",
                     "~~~~\n" + guide + "\n~~~\n" + guide + "\n~~~~", "\\" + guide):
         # The task plan and an installed page also link to this guide. Neither may rescue it.
         case(INDEX, docs[INDEX].replace(guide, "\n" + example), "AGENTS.md: unreachable", also="knowledge/INDEX.md: unreachable")
+    case(INDEX, docs[INDEX].replace(guide, "\n> " + guide), None)
     case(INDEX, docs[INDEX].replace(guide, "[`Guide`](guide%20with%20spaces.MD)"), None)
     case(INDEX, docs[INDEX] + "[x][ref]\n[ref]: missing.md\n", "use inline destinations")
     case(INDEX, docs[INDEX].replace(guide, "[]("), "unsupported inline link")
     case(INDEX, docs[INDEX].replace("#one-more-1", "#one-more-2"), "missing heading")
     case(TEMPLATE, "# Wrong\n", "missing heading")
+    case(GUIDE, docs[GUIDE].replace("#package-id", "#package-code"), "missing heading")
     case(GUIDE, docs[GUIDE] + "\n[Unknown](#absent)\n```\n## Absent\n```\n", "missing heading")
     case(GUIDE, docs[GUIDE] + "\n[Unknown](#hidden)\n<!--\n## Hidden\n-->\n", "missing heading")
     case(GUIDE, docs[GUIDE] + "\n[Missing](gone.md)\n", "missing or excluded")
@@ -121,6 +124,8 @@ def exercise(temp):
     case(REGISTER, docs[REGISTER].replace(other, "`" + other + "`"), "missing direct decision", also=OTHER)
     case(OLD, record(OLD, "replaced", new), None)
     case(OLD, record(OLD, "proposed", "Pending"), None)
+    case(REGISTER, docs[REGISTER].replace(new, "\n>     " + new + "\n"), "missing direct decision", also=NEW)
+    case(OLD, record(OLD, "replaced", ">     " + new), "possible successor")
     case(OLD, record(OLD, "replaced", old), "possible successor")
     case(OLD, record(OLD, "replaced", "<!-- " + new + " -->\n## Other\n" + new), "possible successor")
     case(OLD, record(OLD, "replaced", "  ## Evidence\n" + new), "possible successor")
@@ -151,6 +156,20 @@ def exercise(temp):
     git("add", "alias.md")
     check("regular Markdown", monitor=True)
     git("update-index", "--force-remove", "--", "alias.md")
+
+    # A path reserved with add -N is missing from the next commit. An empty staged file is real.
+    reserved = repo / "reserved.md"
+    reserved.write_text("# Unstaged\n")
+    git("add", "-N", "--", reserved)
+    put(AGENT, docs[AGENT] + "[New](reserved.md)\n")
+    check("missing or excluded", also="reserved.md")
+    git("commit", "-qm", "Intent only")
+    check("missing or excluded", also="reserved.md", pin=git("rev-parse", "HEAD"))
+    put("reserved.md", "")
+    check()
+    git("commit", "-qm", "Stage an empty file")
+    check(pin=git("rev-parse", "HEAD"))
+    docs[AGENT] += "[New](reserved.md)\n"
 
     # A repair in the checkout cannot rescue bad staged or committed content.
     put(AGENT, "[Lost](missing.md)\n")

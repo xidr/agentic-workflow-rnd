@@ -135,11 +135,11 @@ def require_link(source, target, label=None):
 def check_navigation(root):
     """Check shipped destinations and walk the graph separately from each entry point."""
     root = root.resolve()
-    pages = {p: navigation_text(p) for p in sorted(root.rglob("*.md"))}
-    headings = {p: heading_offsets(text) for p, text in pages.items()}
+    pages = {p: p.read_text(encoding="utf-8") for p in sorted(root.rglob("*.md"))}
+    headings = {p: markup.fragments(p, text) for p, text in pages.items()}
     edges = {p: set() for p in pages}
     for path, text in pages.items():
-        for raw, label in links(path, text):
+        for raw, label in links(path, markup.navigation_text(path, text)):
             url = urlsplit(raw)
             if url.scheme or url.netloc:
                 continue
@@ -364,9 +364,10 @@ def exercise_navigation():
                     "`[Skip](missing.md)`\n<!-- [Skip](missing.md) -->\n"
                     "~~~md\n[Skip](missing.md)\n~~~\n")
         entry.write_text(start + "\n" + examples)
-        back = "# Notes\n[Start](../AGENTS.md)\n"
+        back = "# Notes\n[Start](../AGENTS.md)\n## Package `ID`\n[Jump](#package-id)\n"
         index.write_text(back + "[One](one/_overview.md)\n")
         check_navigation(root)
+        reject_change(index, back.replace("#package-id", "#package-code"), "missing heading", check_navigation, root)
         for link, diagnostic in (("../outside.md", "outside stage"), ("#missing", "missing heading"),
                                  ("knowledge%20base/Index.md", "missing target"),
                                  ("knowledge%2520base/INDEX.md", "missing target"),
@@ -387,9 +388,10 @@ def exercise_navigation():
         for opening, closing in (("---  ", "---"), ("---", "---\t"), ("--- ", "---  ")):
             metadata = f'{opening}\nsource: [One](one/_overview.md "Hidden")\n{closing}\n'
             reject_change(index, metadata + back, "unreachable pages", check_navigation, root)
-        for literal in ("`[One](one/_overview.md)`", r"\[One](one/_overview.md)", r"[One\](one/_overview.md)"):
+        for literal in (">     [One](one/_overview.md)", "-     [One](one/_overview.md)",
+                        "`[One](one/_overview.md)`", r"\[One](one/_overview.md)", r"[One\](one/_overview.md)"):
             reject_change(index, back + literal, "unreachable pages", check_navigation, root)
-        for link in (r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)",
+        for link in ("> [One](one/_overview.md)", r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)",
                      '[One [B7]](one/_overview.md "Title")', "[One](<one/_overview.md> 'Title')",
                      "[One](one/_overview.md (Title))"):
             index.write_text(back + link)

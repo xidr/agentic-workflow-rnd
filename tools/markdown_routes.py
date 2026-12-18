@@ -60,7 +60,9 @@ def page_body(path, text):
 def navigation_text(path, text, *, headings=False):
     # Shipped notes reserve four-space indentation for code. Keep code-formatted
     # link labels visible, but never follow a link demonstrated inside a code span.
-    indented = r"^ {4}[^\n]*"
+    # After the separator of a quote or list item, four more spaces also start code.
+    container = r"(?:>|(?:[-+*]|\d{1,9}[.)])(?= ))"
+    indented = rf"^(?: {{4}}| {{0,3}}(?:{container} {{0,4}})*{container} {{5}})[^\n]*"
     span = r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)"
 
     html_example = r"(?i:<(?P<tag>pre|code|script|style|textarea)(?:[ \t][^>]*)?>.*?(?:</(?P=tag)[ \t]*>|\Z))"
@@ -118,3 +120,8 @@ def heading_offsets(text):
             anchor = f"{base}-{suffix}"
         offsets[anchor] = heading.end()
     return offsets
+
+
+def fragments(path, source):
+    """Use rendered words, including inline code, for both consumers' heading targets."""
+    return heading_offsets(navigation_text(path, source, headings=True))

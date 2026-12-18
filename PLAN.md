@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B5 staged checks passed. Committed checks and independent review Pending. No merge or push.
+**Status** — B5 correction checked locally. Committed checks and fresh review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Run the B5 checks at the new commit. Give the reader the question before the diff and record both results.
+**Next action** — Recheck the correction at its commit and have a fresh Difficult reviewer assess it against the original findings.
 
 ## Progress and evidence
 
@@ -64,6 +64,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B5 working probes** — Fail reproduced in a disposable repository. A quoted fence, HTML example and blank entity label could register an unreachable note. The revised parser passed 63 cases on a disposable copy. Reading the replacement records revealed a missing backlink from the native maintainer decision to the retired CLI sharing procedure. Added the link around the original wording. The initial installed run used the earlier parser. Repeat its checks with the correction.
 
 **B5 working checks** — Pass. The staged checker matched the independent counts at `5bd033d` and `beea831`, then reached 65 pages from each start and all 46 direct decisions in the index. All 63 fixture cases passed. The Python monitor detected the positive controls and observed no lookups of the synthetic server or other checkout. Checked the 13 replaced records for scope and links, including same-day changes and multiple successors. No statuses changed. All existing headings remained. Both parser versions agreed on 134 tracked Markdown inputs. Repeated working assembly, 6/8 roles, 62/70 assignments and all three installed suites passed with the revised parser.
+
+**B5 review of `4562d79`** — All 63 committed navigation cases, the six and eight profiles, lifecycle and assignment suites and all three committed package runs passed. Reader Pass before the diff. The reviewer found how to verify both successors, the scope left to judgment and the A09–13 consultation checks. Batch review found two false passes and a compatibility gap. Reproduced on disposable repositories. Quoted and list-indented examples registered a guide. An intent-to-add guide passed in the index but was absent from the commit. The installed harness resolved a code-formatted ID as `code` instead of `id`. Both review snapshots matched. Corrections Pending.
+
+**B5 correction checks** — Working Pass. All 75 cases passed. Ordinary quoted navigation and a staged empty file worked. Quoted and nested list examples and an intent-only destination failed as expected. Both consumers accepted the actual heading fragment and rejected the old placeholder. An extra disposable conflict stopped the staged check. Both historical snapshots, the corrected index, role and assembly checks and all three working installations passed.
 
 ## Scope and decisions
 
