@@ -4,6 +4,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 
 | Question | Decision |
 |---|---|
+| Which instructions govern a review of the instructions themselves? | [Review changes with trusted maintainer controls](2026-12-18-trusted-maintainer-reviews.md) |
 | Why are there two sets of agent instructions and knowledge indexes? | [Separate maintainer guidance from distributed templates](2026-12-07-separate-maintainer-guidance.md) |
 | Why do new worktrees default to the main checkout? | [Keep new task worktrees under the main checkout](2026-12-07-project-local-worktrees.md) |
 | When can a new worktree live elsewhere? | [Honor required worktree locations and assignment procedures](2026-12-12-worktree-requirements.md) |

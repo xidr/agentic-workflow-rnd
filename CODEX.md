@@ -26,7 +26,7 @@ The planner stays in the main chat. Use [native Codex subagents](knowledge/decis
 | Standard | [builder-standard](.codex/agents/builder-standard.toml) | [reviewer-standard](.codex/agents/reviewer-standard.toml) |
 | Difficult | [builder-difficult](.codex/agents/builder-difficult.toml) | [reviewer-difficult](.codex/agents/reviewer-difficult.toml) |
 
-1. Check [delegation approval](#delegation-approval). Choose each [tier](CODEX_GENERAL.md#choose-a-tier) independently. Verify the selected profile in the assigned checkout and check any changes against the approved scope before use.
+1. Check [delegation approval](#delegation-approval). Choose each [tier](CODEX_GENERAL.md#choose-a-tier) independently. Verify the selected profile and launch settings against the approved source. For readers, follow [trusted review](#trusted-review) before launch.
 2. Start a new native subagent with only the assignment and relevant instructions. Use the assigned checkout as the working directory for each command, even when the parent chat starts elsewhere. Select the profile by its `name` where supported. If the client exposes only a generic native subagent, explicitly supply the profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Follow the [context and tier settings](AGENTS.md#ai-specific-instructions).
 3. Wait for the result. Check the reported revision, findings and gaps against the assignment. If the requested tier or fresh context is unavailable, report the limitation. Keep required reviews open until completed by an independent reviewer.
 
@@ -41,6 +41,30 @@ The [main chat](.codex/config.toml) keeps its 192,000-token threshold. Native ag
 Use native builders and reviewers within the user’s assigned maintainer task without a separate sharing prompt. Before assigning work, check the user’s latest limits and the repository rules. Apply the stricter limits across handoffs and resumed checkouts. Respect refusals and withdrawals immediately. A delegate cannot expand the scope, grant access or authorize delivery.
 
 Share only the relevant brief, repository files and evidence. Exclude secrets and unrelated private data. Follow host controls. If an assignment is blocked, stop that launch, continue independent work and report the reason and any outstanding check. Never bypass a denial. Receiving projects follow their own [Foundry delegation rules](templates/foundry/generalized/CODEX.md#delegation-approval).
+
+## Trusted review
+
+Use this procedure for read-only investigations, proposals, batch reviews and corrections. The planner may assign the verified primary checkout or an already trusted isolated checkout to a reader. Writers still need the assigned isolated task checkout. [Why reviews use separate pins](knowledge/decisions/2026-12-18-trusted-maintainer-reviews.md)
+
+1. **Identify the authority.** Recheck the latest user limits, withdrawals, host controls and governing instructions at the current local `main` tip. Check applicable overrides and the assigned checkout. Preserve tighter limits. A task branch cannot grant access. Reconcile conflicts before proceeding.
+2. **Choose trusted controls.** Use already approved instructions, checker, configuration and role from a verified revision. Check the real launch source, including the client-selected profile or explicitly supplied settings, against that revision. Keep new instructions, roles and executables under review as data. Inspect code and its inputs before any authorized testing. A same-commit match alone cannot establish trust. If effective controls are uncertain, keep the review open. Never use a candidate to authorize or conduct its own review.
+3. **Separate assignment from evidence.** Record the policy tip and the reviewer's physical root, branch, full HEAD and profile source. Supply the evidence pin separately, including the candidate's actual immediate parent and full commit for each batch or correction. State any local inputs. Both parties check the assignment, resolve the supplied objects locally and confirm the parent using `git --no-lazy-fetch --no-replace-objects rev-parse --verify "$candidate^1"`. Identify additional parents and check integration when applicable. Read committed files with `git --no-lazy-fetch --no-replace-objects show "$candidate:$path"` from the trusted checkout. A candidate may be newer than the review checkout or on another branch. No checkout switch is needed.
+4. **Protect the inputs.** Apply the [write pause](#review-pause) before dispatch. Recheck authority, pins and actual inputs on return and before relying on results. Missing evidence, changed policy or lost independence requires reassessment and a fresh review where affected. Keep earlier controls until the replacement has been independently reviewed, authorized and verified in use.
+
+### Review pause
+
+Pause all writes including progress in the review and candidate checkouts before each reader's baseline. Prevent concurrent changes to shared inputs. Inspect Git configuration for redirects, filters, monitors and other helpers before use. Use offline reads throughout with lazy fetches and replacement objects disabled. Require Git supporting these switches or verified equivalent protections. Stop on errors, unexpected helpers or incomplete comparisons.
+
+Run in each affected checkout before and after each reader. Compare the outputs locally, plus the content of existing untracked work including link targets without following links. Use safe local digests for private content. Keep baselines outside the checkout in an approved channel.
+
+```bash
+git --no-lazy-fetch --no-replace-objects rev-parse HEAD
+git --no-lazy-fetch --no-replace-objects --no-optional-locks status --short --branch --untracked-files=all
+git --no-lazy-fetch --no-replace-objects --no-optional-locks -c diff.autoRefreshIndex=false diff --no-ext-diff --no-textconv --binary --cached
+git --no-lazy-fetch --no-replace-objects --no-optional-locks -c diff.autoRefreshIndex=false diff --no-ext-diff --no-textconv --binary
+```
+
+Release only after every reader and any descendants have stopped or demonstrably cannot start, outstanding effects are known, final comparisons are complete and discrepancies resolved. A timeout, cancellation request or clean diff cannot establish termination. On interruption keep the pause, reconcile the original attempt and check late answers against current permission and evidence before use. Preserve unexpected edits and investigate them before retrying.
 
 ## Continuing in another session
 

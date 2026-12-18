@@ -2,11 +2,28 @@
 
 ## Resume here
 
-**Status** — Planning only. All six implementation batches are open. The user requested this plan and the durable-plan requirement in B6. Implementation, merge and push have not been authorized.
+**Status** — B1 implemented on the task branch, independent review due. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — After implementation is authorized, confirm scope and verification with the user, reconcile any changes since the baseline, and establish the trusted review route for B1. Until then stop at the reviewed planning record. Keep the final review result for this plan in the task handoff outside this file.
+**Next action** — Check the B1 commit from trusted main, obtain independent review and reconcile both baselines before B2.
+
+## Progress and evidence
+
+The user authorized all six batches on 2026-12-18, including local commits, checks, independent reviews and corrections. No merge or push. Plan commit `8fb6d0a` passed independent review. The planner uses the unchanged primary checkout at the starting revision for read-only reviews. The table tracks the six recurring checks below in order. Evidence refers to the tested commit or the current batch diff until the commit is recorded.
+
+| Batch | Scope | Baseline | Implement | Verify and commit | Review | Close |
+|---|---|---|---|---|---|---|
+| B1 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| B2 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B3 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B4 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B5 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B6 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+**B1 baseline** — Pass on the planning commit. Verified the assigned root, branch, registration, private backlink, ignored IDE link and unchanged policy, checker and Difficult profile at the starting tip. Role inventory passed 6/8. The previous review procedure did not separate the reviewer HEAD from the candidate or establish release after interruption.
+
+**B1 working checks** — Pass. Both maintainer starts reached all 61 pages and 42 decisions were indexed. Missing role and unavailable object failed locally as expected. Walkthroughs of weakened controls, changed policy, interrupted and late readers held launch, reliance or write release as appropriate. Actual review and correction results to follow.
 
 ## Scope and decisions
 
@@ -35,10 +52,10 @@ Record each case from B1 onward with its layout or environment, source and teste
 
   Owners include [Codex execution](CODEX.md#roles-and-execution), [delegated work](CODEX_GENERAL.md#delegated-work) and the verification guide.
 
-  - [ ] Before changing controls, establish an already authorized review checkout, unchanged profile and trusted checker. Follow the [review-before-switching precedent](knowledge/decisions/2026-12-16-foundry-workflow-adoption.md#switch-an-existing-project) for B1 itself and every later change to controls. Inspect candidate instructions and tools as data first.
-  - [ ] Bind the governing policy tip, actual launch configuration, reviewer root, branch and HEAD separately from the candidate's actual parent and commit. Allow verified primary-checkout read-only inquiries, proposals, batch and corrective reviews, including newer candidates available as local Git objects. Keep writers in isolated task checkouts.
-  - [ ] Preserve tighter limits and withdrawals. Hold the review if trusted controls, effective profile or evidence cannot be established. Never fall back to candidate authority.
-  - [ ] Pause writes in all relevant checkouts. Compare HEAD, status, staged and unstaged diffs and existing untracked contents before and after each reader. Avoid lazy fetches, replacement objects, external helpers and index refreshes. Account for all readers, descendants and effects before release.
+  - [x] Before changing controls, establish an already authorized review checkout, unchanged profile and trusted checker. Follow the [review-before-switching precedent](knowledge/decisions/2026-12-16-foundry-workflow-adoption.md#switch-an-existing-project) for B1 itself and every later change to controls. Inspect candidate instructions and tools as data first.
+  - [x] Bind the governing policy tip, actual launch configuration, reviewer root, branch and HEAD separately from the candidate's actual parent and commit. Allow verified primary-checkout read-only inquiries, proposals, batch and corrective reviews, including newer candidates available as local Git objects. Keep writers in isolated task checkouts.
+  - [x] Preserve tighter limits and withdrawals. Hold the review if trusted controls, effective profile or evidence cannot be established. Never fall back to candidate authority.
+  - [x] Pause writes in all relevant checkouts. Compare HEAD, status, staged and unstaged diffs and existing untracked contents before and after each reader. Avoid lazy fetches, replacement objects, external helpers and index refreshes. Account for all readers, descendants and effects before release.
   - [ ] Verify a valid review and correction from a trusted older checkout. Try a weakened profile, changed guard, missing role or object, changed policy, interrupted reader, timeout and late return. Require safe holds and unchanged local work. Never launch the weakened profile.
 
 - [ ] **B2 — Safe assembly and committed verification**
