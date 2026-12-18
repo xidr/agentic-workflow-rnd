@@ -20,50 +20,9 @@ if producer.parent.is_symlink() or producer.is_symlink() or not producer.is_file
 stage = SimpleNamespace(**runpy.run_path(str(producer)))
 
 
-def procedure_field(key, raw):
-    """Read the simple single-line fields used by shared guides."""
-    value = raw.strip()
-    if key != "tags":
-        quoted = re.fullmatch(r"""(?:"([^"]*)"|'([^']*)')(?:\s+#.*)?""", value)
-        if quoted:
-            # Whitespace inside quotes belongs to the field, including dates and status.
-            content = quoted[1] or quoted[2] or ""
-            return content if content.strip() else ""
-    plain = re.split(r"(?:^|\s)#", value, maxsplit=1)[0].strip()
-    return "" if plain.lower() in {"null", "~"} else plain
-
-
-def without_blocks(name, body):
-    """Exclude fenced examples and HTML comment blocks before scanning inline markup."""
-    lines = []
-    fence = None
-    block_comment = False
-    for line in body.splitlines():
-        # A line-leading HTML comment hides the rest of its closing line as well.
-        if block_comment or (not fence and re.match(r" {0,3}<!--", line)):
-            block_comment = "-->" not in line
-            lines.append("")
-            continue
-        if fence:
-            if re.fullmatch(r" {0,3}" + fence + r"+[ \t]*", line):
-                fence = None
-            continue
-        marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
-        if marker:
-            fence = marker[1]
-        else:
-            lines.append(line)
-    if fence:
-        raise AssertionError(f"{name}: unterminated code fence")
-    return "\n".join(lines)
-
-
-inline_comment = r"<!--.*?(?:-->|\Z)"
-
-
-def visible_prose(text):
-    # Tabs are blank for content checks but cannot supply a literal space in a heading or marker.
-    return re.sub(inline_comment, "\t", text, flags=re.S)
+markup = SimpleNamespace(**runpy.run_path(str(stage.source_file(stage.ROOT, "tools/markdown_routes.py"))))
+links = markup.links
+heading_offsets = markup.heading_offsets
 
 
 def check_shared_procedures(vault):
@@ -77,7 +36,7 @@ def check_shared_procedures(vault):
         if not header:
             raise AssertionError(f"{name}: expected frontmatter")
         pairs = re.findall(r"^([a-z_]+):[ \t]*(.*)$", header[1], re.M)
-        fields = {k: procedure_field(k, v) for k, v in pairs}
+        fields = {k: markup.field_value(k, v) for k, v in pairs}
         required = ("title", "updated", "tags", "status", "source")
         if len(pairs) != len(fields) or not all(fields.get(k) for k in required):
             raise AssertionError(f"{name}: missing or duplicate procedure fields")
@@ -99,7 +58,7 @@ def check_shared_procedures(vault):
                 except ValueError:
                     raise AssertionError(f"{name}: expected YYYY-MM-DD for {field}") from None
 
-        body = visible_prose(without_blocks(name, text[header.end():]))
+        body = markup.visible_prose(markup.without_blocks(name, text[header.end():]))
         if re.findall(r"^# (.+)$", body, re.M) != [fields["title"]]:
             raise AssertionError(f"{name}: title must match the one action heading")
         parts = re.split(r"^## (.+)$", body, flags=re.M)
@@ -160,50 +119,8 @@ Check the fixture.
     guide.unlink()
 
 
-def page_body(path):
-    text = path.read_text(encoding="utf-8")
-    text = re.sub(r"\A---[ \t]*\n.*?^---[ \t]*(?:\n|\Z)", "", text, count=1, flags=re.M | re.S)
-    return without_blocks(path, text.expandtabs(4))
-
-
 def navigation_text(path):
-    # Shipped notes reserve four-space indentation for code. Keep code-formatted
-    # link labels visible, but never follow a link demonstrated inside a code span.
-    indented = r"^ {4}[^\n]*"
-    span = r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)"
-
-    def visible(match):
-        if match[1] is None:
-            return "\t" if match[0].startswith("<!--") else ""
-        width = len(match[1])
-        return "CODE" if match[0][width:-width].strip() else " "
-
-    # Read in order. A comment can end on an indented line, and a code example
-    # can contain a literal comment opener.
-    return re.sub("|".join((indented, span, inline_comment)), visible, page_body(path), flags=re.M | re.S)
-
-
-# Match the standalone authoring check. The stage also checks headings and non-note files.
-inline_link = re.compile(
-    r'(\\*)(!?)\[((?:[^\[\]\\]|\\.|\[[^\[\]]*\])*)\]\([ \t]*'
-    r'(<[^<>]+>|(?:[^<>()\s\\]|\\.|\([^()]*\))+)'
-    r"""(?:[ \t]+(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\((?:[^()\\]|\\.)*\)))?[ \t]*\)"""
-)
-
-def links(path, text):
-    """Read single-line links with plain or angle-bracketed paths and optional titles."""
-    for line in text.splitlines():
-        if "](" not in line:
-            continue
-        # A literal escaped closing bracket cannot end a link label.
-        if re.search(r"(?<!\\)(?:\\\\)*\]\(", inline_link.sub("", line)):
-            raise AssertionError(f"{path}: unsupported inline link, check syntax and URL encoding")
-        for escapes, image, label, target in inline_link.findall(line):
-            if len(escapes) % 2:
-                if not image:
-                    continue  # An escaped opening bracket is literal text.
-                image = ""  # An escaped exclamation mark leaves an ordinary link.
-            yield target.strip("<>"), "" if image else label.strip()
+    return markup.navigation_text(path, path.read_text(encoding="utf-8"))
 
 
 def require_link(source, target, label=None):
@@ -213,20 +130,6 @@ def require_link(source, target, label=None):
         raise AssertionError(f"{source}: expected direct link to {target} for {label or 'navigation'}")
     if not (source.parent / unquote(urlsplit(target).path)).is_file():
         raise AssertionError(f"{source}: expected direct link to {target}, missing file")
-
-
-def heading_offsets(text):
-    """Map each supplied ATX fragment to the end of its heading, including duplicate titles."""
-    offsets = {}
-    for heading in re.finditer(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$", text, re.M):
-        base = re.sub(r"[^\w -]", "", heading[1].strip().lower()).replace(" ", "-")
-        anchor = base
-        suffix = 0
-        while anchor in offsets:
-            suffix += 1
-            anchor = f"{base}-{suffix}"
-        offsets[anchor] = heading.end()
-    return offsets
 
 
 def check_navigation(root):
@@ -422,7 +325,7 @@ def check_starters(vault):
         fields = header[1] if header else ""
         statuses = re.findall(r"^status:(.*)$", fields, re.M)
         if (len(statuses) != 1 or not statuses[0].startswith((" ", "\t"))
-                or procedure_field("status", statuses[0]) != default
+                or markup.field_value("status", statuses[0]) != default
                 or re.search(r"^verified:", fields, re.M)):
             raise AssertionError(f"{path}: expected status {default} without verified")
 
@@ -641,7 +544,7 @@ def check_gotchas(vault, kind):
     """Check only the supplied pages, before any project-specific notes are added."""
     def entries(path):
         count = 0
-        for line in visible_prose(page_body(path)).splitlines():
+        for line in markup.visible_prose(markup.page_body(path, path.read_text(encoding="utf-8"))).splitlines():
             if not line.strip():
                 continue
             if not count and not re.match(r"\s*(?:[-+*]|\d+[.)])", line):
@@ -1640,7 +1543,8 @@ if __name__ == "__main__":
     parser.add_argument("--commit", help="test the committed HEAD instead of trusted working inputs")
     args = parser.parse_args()
     if args.commit is not None:
-        stage.require_pin(stage.ROOT, args.commit, "tools/stage_foundry.py", "tools/check-note-templates.py")
+        stage.require_pin(stage.ROOT, args.commit, "tools/stage_foundry.py", "tools/check-note-templates.py",
+                          "tools/markdown_routes.py")
     exercise_navigation()
     with stage.temporary_directory() as temp:
         for variant in stage.KINDS:

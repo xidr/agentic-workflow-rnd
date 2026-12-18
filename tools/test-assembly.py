@@ -60,6 +60,7 @@ def boundaries(root, scratch):
     shadow.mkdir()
     (shadow / "__init__.py").write_text('raise SystemExit("shadowed assembler")\n')
     suites = ("tools/test-assembly.py", "tools/test-codex-roles.py", "tools/check-note-templates.py")
+    shutil.copyfile(stage.source_file(ROOT, "tools/markdown_routes.py"), root / "tools/markdown_routes.py")
     (root / "tools/check-codex-roles.py").touch()
     alias = scratch / "alias"
     alias.symlink_to(scratch)
@@ -248,7 +249,8 @@ if __name__ == "__main__":
         stage.require_pin(ROOT, pin, PRODUCER, GUIDE, "tools/test-assembly.py",
                           *(f"{BASE}/{kind}/SETUP.md" for kind in stage.KINDS))
         stage.require_role_inputs(ROOT, pin)
-        stage.require_pin(ROOT, pin, "tools/test-codex-roles.py", "tools/check-note-templates.py")
+        stage.require_pin(ROOT, pin, "tools/test-codex-roles.py", "tools/check-note-templates.py",
+                          "tools/markdown_routes.py")
     with stage.temporary_directory() as temp:
         fixture(Path(temp))
         if pin is not None:

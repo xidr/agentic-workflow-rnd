@@ -4,10 +4,13 @@ Start with the intended result, the checkout or source revision under test, and 
 
 | Change | Check | Passing result |
 |---|---|---|
-| Maintainer note or index | Start at the maintainer’s entry point and follow the affected links, including heading fragments. For a move, search for the old path. | The reader can reach the answer or complete the procedure. |
+| Maintainer guidance, decision or index | [Check both maintainer entry points](#check-maintainer-knowledge) and try the changed procedure. Search for old paths and fragments after moves. | Each route leads to the answer, current decision and evidence. |
 | Distributed template, assembly or consumer | [Check working inputs and the committed stage](#verify-the-assembled-commit), including hidden files. Follow the changed route from the package’s `AGENTS.md`. | Links and commands resolve from the receiving project’s layout. [Modify a template](modify-a-template.md) |
 | Foundry note templates and authoring | [Check new and populated records](#check-foundry-note-templates) in each layout. | New copies have the intended defaults. Existing approvals and evidence survive. |
 | Foundry architecture guidance | [Exercise the architecture workflow](#check-foundry-architecture) from the installed entry points. | The reader can trace a contract, challenge a design and distinguish approval from evidence. |
+| Foundry coordination, supervision or handoff | [Trace authority, interruptions and recovery](#check-persistent-coordination). Include [reliance on another owner](#reliance-on-another-owner) when applicable. | The eligible action happens once. Pending effects and withdrawals survive recovery. |
+| Supervised Planner consultation | Use the [consultation cases](verify-planner-architect-coordination.md#acceptance-cases) and [worked example](../topics/planner-architect-c1.md). | The Planner retains ownership and uses only the permitted route. Record client observations separately. |
+| Foundry contract or data change across batches | [Replan both callers](#replan-a-change-to-two-callers) and [check them on the candidate](#check-both-callers-on-the-candidate). | Both readers preserve the input, meet the contract and respect the same release conditions. |
 | Maintainer worktree, delivery or release | [Rehearse lifecycle checks](#check-maintainer-worktrees) on a disposable repository. | Identity, local evidence and unrelated registrations survive interruptions and refusals. |
 | Foundry task checkout | [Rehearse setup and refusal](#check-foundry-task-checkouts) through both workflows and the direct IDE link. | Unsafe paths and uncertain exclusions stop setup before a write or host request. |
 | Delegation approval | [Trace permissions](#check-delegation-approval) for the affected workflow. | Native assignments respect task and project limits. Required reviews remain independent. |
@@ -15,9 +18,35 @@ Start with the intended result, the checkout or source revision under test, and 
 | Snapshot | Restore the recorded files and empty directories into a fresh scratch directory. Compare the restored inventory and file contents with the named source. | Paths and contents match the stated scope, and a link between two captured notes still works. [Render a snapshot](render-a-knowledge-base-snapshot.md) |
 | Upgrade to an existing project | Inspect the target diff, follow the changed route from its own entry point, and check affected local rules and decisions against the pre-upgrade revision. | The requested change is reachable and every material change to local guidance is accounted for. [Upgrade a project](upgrade-a-project-knowledge-base.md) |
 
-Prefer automation for recurring checks with a clear pass or fail result. Pair each check with any judgment it leaves to a reader. For example, a link checker can confirm that a heading exists. Follow the link yourself to see whether it answers the reader’s question. Record any manual checks still pending.
+## Record the result
 
-Report the revision or working copy, the check performed, the result, and any gap. If the branch changes before delivery, repeat checks whose inputs changed. When reusing a result, identify the revision it covered.
+Automate recurring checks with clear outcomes. Pair each with the judgment it leaves to a reader. For example, follow a checked heading link and see whether the answer is useful.
+
+For each case record the environment or layout, source and tested revisions, working differences, entry point, input or question, expected and observed behavior, evidence, remaining gap and next action. Use **Pass** for a demonstrated result, **Fail** for a mismatch and **Pending** for missing evidence. Distinguish a source check, a simulation, a live observation and [destination verification](merge-a-task-branch.md). Keep private details in an approved channel.
+
+For a regression, preserve a minimal failing case and the affected callers. Show the failure at the earlier revision, then repeat the same input after the fix. Check adjacent valid cases, refusal paths and preservation of existing work. Record reproduction and the fix separately. If a baseline is unsafe or unavailable, explain the gap and what alternative evidence covers.
+
+A failed or pending requirement keeps the affected step open. Preserve the inputs, account for outstanding agents and effects and [reconcile the checkout](../../CODEX.md#continuing-in-another-session) before retrying. Repeat checks whose inputs changed, including callers of changed tools. For reused results identify the original revision and establish why the evidence still applies. [Verify and review each correction](../../CODEX_GENERAL.md#plan-and-implement-a-change).
+
+## Check maintainer knowledge
+
+Use the physical repository root, Python 3.11+ and Git with `--no-lazy-fetch`. Apply the [Git environment checks](../../CODEX.md#review-pause). Inspect the [checker](../../tools/check-maintainer-knowledge.py), [Markdown parser](../../tools/markdown_routes.py), [Git helper](../../tools/maintainer_checkout.py) and [fixtures](../../tools/test-maintainer-knowledge.py) first. Use trusted copies of these tools. Treat the revision being read as data.
+
+1. Try the task from [AGENTS.md](../../AGENTS.md) and the [knowledge index](../INDEX.md). Inspect working changes, stage only the intended batch and compare the staged diff with the working inputs. Run the first command below. For changes to the checker or parser run the fixture command as well. A parser change also needs [installed checks](#verify-the-assembled-commit).
+2. After committing, set `revision` to the independently recorded full commit ID. Run the last command and repeat affected fixtures with verified sources. You can compare an earlier local commit without switching branches. Check the counts against that revision's inventory and investigate unexpected changes.
+3. For substantial navigation changes give a fresh [independent reviewer](../../CODEX_GENERAL.md#delegated-work) the reader’s question and entry points first. Have them follow the committed route and report the answer or dead end **before opening the diff**. Record this result separately from their subsequent batch review.
+
+```bash
+python3 -I -B tools/check-maintainer-knowledge.py --index
+python3 -I -B tools/test-maintainer-knowledge.py
+python3 -I -B tools/check-maintainer-knowledge.py --commit "$revision"
+```
+
+The checker reads the index or commit through local Git objects. An unstaged repair cannot rescue either snapshot. It checks relative inline destinations, including images, directories with a trailing slash and Markdown heading fragments. Use single-line links, encode spaces or enclose the path in angle brackets, and use plain `#` headings. Review other markup and rendered anchors manually. It skips external and absolute addresses. It never follows filesystem links or enters `.worktree/`. Links into `templates/` must resolve, but installed pages cannot register maintainer guidance. A root task plan gets its own links checked and stays outside the permanent routes.
+
+Require every maintainer page to be reachable independently from both starts. Check [decision history](write-knowledge-notes.md#record-a-maintainer-decision) from the [decision index](../decisions/INDEX.md). Each record needs a direct visible link, a dated filename matching its date, a title and a recognized status. For `replaced` and `replaced in part`, the Decision section must visibly link to another record whose status is `accepted`, `replaced` or `replaced in part`. A related decision can pass that test without being the successor. Verify the scope, acceptance and links in both directions yourself.
+
+The fixtures in `/tmp` cover broken links and headings, cycles, hidden examples, missing registrations, invalid metadata, same-day and multiple successors, redirected files and missing objects. On failure check the named source, actual Git path, label and heading at the selected revision. Repair the owning route or record and repeat both starts. Preserve historical choices and [review the evidence](../decisions/2026-12-18-maintainer-knowledge-checks.md).
 
 ## Check maintainer worktrees
 
@@ -30,7 +59,7 @@ Try both locations. Recheck a changed exclusion before attachment and linking. R
 Use a stable, trusted checkout with the [assembly prerequisites](assemble-a-foundry-template.md#prepare-a-fresh-stage). Inspect the recipe, setup commands, tooling, reference profiles and embedded code before execution. Use trusted interpreters and a clean Git environment without redirections. The checks run code from these inputs on disposable copies. Inspect incoming work as data first. If trust is unresolved, record the affected exercise as Pending.
 
 1. Before committing, run the three commands below **without** `--commit "$revision"`. The [recipe tests](../../tools/test-assembly.py) use disposable Git fixtures. The [role suite](../../tools/test-codex-roles.py) and [note suite](../../tools/check-note-templates.py) exercise the local template inputs, including untracked files. Account for all differences from the intended commit. Follow the [installed route](modify-a-template.md) and test changed defaults or paths on a populated copy.
-2. After committing, set `revision` to the independently recorded full commit ID. Confirm it is still HEAD. Compare each tool, recipe and setup page with that revision before use. From the physical checkout root run these commands in order. Stop on any failure.
+2. After committing, set `revision` to the independently recorded full commit ID. Confirm it is still HEAD. Compare each tool, including the [shared Markdown parser](../../tools/markdown_routes.py), recipe and setup page with that revision before use. From the physical checkout root run these commands in order. Stop on any failure.
 
 ```bash
 python3 -I -B tools/test-assembly.py --commit "$revision"

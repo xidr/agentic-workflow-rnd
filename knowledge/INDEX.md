@@ -13,6 +13,8 @@ Use this index when maintaining the template repository or working with a receiv
 | Render a concrete knowledge base into one Markdown file | [Render a knowledge-base snapshot](how-to/render-a-knowledge-base-snapshot.md) · [Snapshot template](templates/knowledge-base-snapshot.md) |
 | Apply a template revision or snapshot to another project | [Upgrade a project knowledge base](how-to/upgrade-a-project-knowledge-base.md) |
 | Write, move, or register a maintainer note | [Write knowledge notes](how-to/write-knowledge-notes.md) |
+| Check maintainer links, decisions and navigation | [Check maintainer knowledge](how-to/verify-a-knowledge-base-change.md#check-maintainer-knowledge) |
 | Choose checks for a knowledge-base change | [Verify a knowledge-base change](how-to/verify-a-knowledge-base-change.md) |
+| Verify recovery, supervision or a change to both Foundry callers | [Persistent coordination](how-to/verify-a-knowledge-base-change.md#check-persistent-coordination) |
 | Verify a supervised Planner consultation | [Acceptance cases](how-to/verify-planner-architect-coordination.md) · [Rogue Trader worked example](topics/planner-architect-c1.md) |
 | Deliver a verified task branch to main | [Merge a task branch](how-to/merge-a-task-branch.md) |

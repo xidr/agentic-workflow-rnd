@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B4 correction checked locally. Committed checks and fresh review Pending. No merge or push.
+**Status** — B5 staged checks passed. Committed checks and independent review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Recheck the correction at its commit and have a fresh Difficult reviewer assess it against the original findings.
+**Next action** — Run the B5 checks at the new commit. Give the reader the question before the diff and record both results.
 
 ## Progress and evidence
 
@@ -17,8 +17,8 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 | B1 | [x] | [x] | [x] | [x] | [x] | [x] |
 | B2 | [x] | [x] | [x] | [x] | [x] | [x] |
 | B3 | [x] | [x] | [x] | [x] | [x] | [x] |
-| B4 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
-| B5 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B4 | [x] | [x] | [x] | [x] | [x] | [x] |
+| B5 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
 | B6 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 **B1 baseline** — Pass on the planning commit. Verified the assigned root, branch, registration, private backlink, ignored IDE link and unchanged policy, checker and Difficult profile at the starting tip. Role inventory passed 6/8. The previous review procedure did not separate the reviewer HEAD from the candidate or establish release after interruption.
@@ -56,6 +56,14 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B4 review of `85d6c3a`** — The documented primary and linked assignment routes passed. The committed guard, examples, 6/8 roles, 57/70 assignment cases, 83 lifecycle checks and published packages passed. An interrupted note run was discarded. The repeat passed in all three layouts. The reviewer found a global configuration reopened by the initial Git read, an extra source role and a committed extra role hidden by local deletion. All reproduced in private fixtures. Both review snapshots matched. Corrections Pending.
 
 **B4 correction checks** — Working Pass. A masked global trace stayed inactive during the first Git read. An extra source profile stopped reader and writer checks. A local deletion could no longer hide a seventh committed profile on either side. All 62 maintainer and 70 Foundry cases, the published assignment examples, role and assembly checks and all three installed-note suites passed.
+
+**B4 closed at `beea831`** — Pass. The fresh Difficult reviewer reached the guard and builder checks from both entry points before reviewing the correction. The review cleared both findings. Both checkout comparisons matched. All pinned assignment, profile, lifecycle, assembly and note suites passed, including upgrade notices. This tests file inputs and observed reviewer conduct. It cannot certify runtime profile loading or issue authority.
+
+**B5 baseline** — Pass for current navigation. A separate inventory found 60 maintainer pages and 41 decisions at `5bd033d`, then 64 pages and 45 decisions at `beea831`. Each start reached every page and the decision index linked each record. The existing note harness checks the installed packages only. The maintainer verification table lacks direct routes for persistent coordination and consultation.
+
+**B5 working probes** — Fail reproduced in a disposable repository. A quoted fence, HTML example and blank entity label could register an unreachable note. The revised parser passed 63 cases on a disposable copy. Reading the replacement records revealed a missing backlink from the native maintainer decision to the retired CLI sharing procedure. Added the link around the original wording. The initial installed run used the earlier parser. Repeat its checks with the correction.
+
+**B5 working checks** — Pass. The staged checker matched the independent counts at `5bd033d` and `beea831`, then reached 65 pages from each start and all 46 direct decisions in the index. All 63 fixture cases passed. The Python monitor detected the positive controls and observed no lookups of the synthetic server or other checkout. Checked the 13 replaced records for scope and links, including same-day changes and multiple successors. No statuses changed. All existing headings remained. Both parser versions agreed on 134 tracked Markdown inputs. Repeated working assembly, 6/8 roles, 62/70 assignments and all three installed suites passed with the revised parser.
 
 ## Scope and decisions
 
@@ -110,7 +118,7 @@ Record each case from B1 onward with its layout or environment, source and teste
   - [x] Release only a finished, unassigned checkout after inspecting ignored directories. Remove a verified local link only after successful removal and a fresh identity check.
   - [x] Rehearse nested and external assignments, matching and conflicting links, redirects, occupied slots, copied pointers, duplicate registrations, hidden untracked files, ignored collisions, interrupted setup and removal, and a replaced link during cleanup. Verify refusals preserve evidence and unrelated registrations.
 
-- [ ] **B4 — Maintainer assignment guard**
+- [x] **B4 — Maintainer assignment guard**
 
   Owners include [delegation](CODEX.md#delegation-approval), the General workflow, [role checker](tools/check-codex-roles.py), [role regression suite](tools/test-codex-roles.py) and a maintainer guard under `tools/`.
 
@@ -123,10 +131,10 @@ Record each case from B1 onward with its layout or environment, source and teste
 
   Owners include [authoring](knowledge/how-to/write-knowledge-notes.md), the verification guide, both indexes and a bounded maintainer checker and tests under `tools/`.
 
-  - [ ] Validate tracked Markdown at a pinned revision. Check relative destinations, fragments, visible navigation independently from `AGENTS.md` and `knowledge/INDEX.md`, decision dates, filenames, statuses and direct registration.
-  - [ ] Validate links into templates without traversing them as maintainer routes. Exclude other worktrees and never dereference server or external paths. Check structural replacement links only. Review scope, reciprocal intent and approval manually without imposing a metadata migration.
+  - [x] Validate tracked Markdown at a pinned revision. Check relative destinations, fragments, visible navigation independently from `AGENTS.md` and `knowledge/INDEX.md`, decision dates, filenames, statuses and direct registration.
+  - [x] Validate links into templates without traversing them as maintainer routes. Exclude other worktrees and never dereference server or external paths. Check structural replacement links only. Review scope, reciprocal intent and approval manually without imposing a metadata migration.
   - [ ] Extend the existing verification matrix with missing coordination routes, the result format above, regression evidence and recovery advice. Preserve existing heading links. For substantial navigation changes give a fresh reader the question before the diff and record navigation and batch review separately.
-  - [ ] Run valid and broken fixtures for links, headings, disconnected cycles, example or comment links, registrations and metadata. Preserve legitimate multi-successor histories. Compare the baseline of 60 pages and 41 decisions at the starting revision without hard-coding counts.
+  - [x] Run valid and broken fixtures for links, headings, disconnected cycles, example or comment links, registrations and metadata. Preserve legitimate multi-successor histories. Compare the baseline of 60 pages and 41 decisions at the starting revision without hard-coding counts.
 
 - [ ] **B6 — Durable plans, recovery and session handoffs**
 
