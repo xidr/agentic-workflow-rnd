@@ -174,10 +174,10 @@ def check_guard(config, upgrade):
         print(f"Check local assignment guard {guard}")
 
 
-def check(root, upgrade=False):
-    if root == ROOT and upgrade:
+def check(root, upgrade=False, maintainer=False):
+    if (root == ROOT or maintainer) and upgrade:
         raise SystemExit("--upgrade requires a Foundry package checkout")
-    roles = TIERED if root == ROOT else FOUNDRY_ROLES
+    roles = TIERED if root == ROOT or maintainer else FOUNDRY_ROLES
     config = root / ".codex"
     for folder in (config, config / "agents", config / "roles"):
         if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
@@ -194,16 +194,35 @@ def check(root, upgrade=False):
     seen = {key: {} for key in ("name", *GUIDANCE)}
     for path in paths:
         check_agent(path, seen, roles, upgrade)
+    if maintainer and root != ROOT:
+        # The trusted maintainer checkout supplies the reference. Never run target code.
+        for path in [config / "config.toml", *paths]:
+            reference = ROOT / path.relative_to(root)
+            if (reference.parent.is_symlink() or (ROOT / ".codex").is_symlink()
+                    or reference.is_symlink() or not reference.is_file()
+                    or path.read_bytes() != reference.read_bytes()):
+                raise SystemExit(f"{path}: differs from the trusted maintainer checkout")
     print(f"PASS {root}: {len(paths)} native agent profiles, no CLI roles")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roots", nargs="*", type=Path, help="This maintainer checkout or Foundry installation roots")
-    parser.add_argument("--upgrade", action="store_true",
-                        help="Check an upgraded Foundry package and report local agents, settings and guidance")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--maintainer", action="store_true",
+                      help="Check explicit maintainer roots against this trusted six-role checkout")
+    mode.add_argument("--upgrade", action="store_true",
+                      help="Check an upgraded Foundry package and report local agents, settings and guidance")
     args = parser.parse_args()
     if args.upgrade and not args.roots:
         parser.error("--upgrade requires a Foundry package path")
+    if args.maintainer and not args.roots:
+        parser.error("--maintainer requires a physical maintainer checkout path")
     for project in args.roots or [ROOT, FOUNDRY]:
-        check(project.resolve(), args.upgrade)
+        if args.maintainer and (not project.is_absolute() or ".." in project.parts
+                                or any(p.is_symlink() for p in (*reversed(project.parents), project))):
+            parser.error("--maintainer requires an absolute physical path")
+        try:
+            check(project.resolve(), args.upgrade, args.maintainer)
+        except OSError as error:
+            parser.error(str(error))

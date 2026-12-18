@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B3 correction ready for committed tests and review. No merge or push.
+**Status** — B4 working tests passed. Committed checks and review Pending. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Rerun all lifecycle tests at the correction pin and independently review against the three findings.
+**Next action** — Exercise the committed guard, published examples and all layouts, then get a fresh review under the pre-adoption controls.
 
 ## Progress and evidence
 
@@ -16,8 +16,8 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 |---|---|---|---|---|---|---|
 | B1 | [x] | [x] | [x] | [x] | [x] | [x] |
 | B2 | [x] | [x] | [x] | [x] | [x] | [x] |
-| B3 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
-| B4 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| B3 | [x] | [x] | [x] | [x] | [x] | [x] |
+| B4 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
 | B5 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | B6 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
@@ -46,6 +46,12 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B3 review of `282fc81`** — The initial 74 committed cases and reader route passed. The reviewer found unguarded registration overlaps at the IDE slot, a redirected Git worktrees directory and a false refusal for a clean tracked directory becoming a file. Disposable reproductions confirmed all three. No actual host or delivery operation was attempted. Both review snapshots matched. Corrections Pending.
 
 **B3 correction checks** — Working Pass. All 83 cases passed. Redirected Git storage and conflicting registrations at or below an absent IDE slot stopped before setup. A clean tracked directory could become a file. An extra local file or empty folder stopped that transition. The real assignment and both reader routes passed.
+
+**B3 closed at `43387c1`** — Pass. All 83 committed cases passed again. The new reader traced setup and delivery and cleared all three findings. An additional disposable run exercised the unavailable descendant at the add step as well (84 cases). Both checkout snapshots matched. No pending reviewer, host action or removal remains.
+
+**B4 baseline** — Fail reproduced at `43387c1`. The checker treated a different maintainer checkout as an eight-role installation and rejected the explicit maintainer option. Default source checks still passed 6/8. No guard bound maintainer assignments to trusted prior controls.
+
+**B4 working checks** — Pass on 57 maintainer assignments, 70 Foundry assignments, 83 worktree cases, the assembly fixtures and the three installed-note suites. The documented Bash function covered all five assignment types and refused a wrong correction parent. Separate trusted controls examined a changed guard, a weakened profile and a correction without using the candidate for launch. An inherited trace destination originally wrote in a disposable directory. Rechecks refused both trace formats with no mutation. Explicit cross-root checks passed against the actual primary, default profiles stayed 6/8 and upgrade notices passed. Both entries reached 64 pages and all 45 decisions were indexed. These guard tests were offline.
 
 ## Scope and decisions
 
@@ -90,7 +96,7 @@ Record each case from B1 onward with its layout or environment, source and teste
   - [x] Verify installed navigation and applicable note and role checks in all three layouts. Exercise affected producers and consumers even with identical output. Test adoption on a populated copy when defaults or paths change.
   - [x] Simulate failed temporary directory creation safely. Test symlinks, duplicate overlays, stale HEAD, an untracked repair masking a missing committed file, changed working inputs and a changed producer with identical output. Confirm no writes escape the intended stage.
 
-- [ ] **B3 — Worktree lifecycle protection**
+- [x] **B3 — Worktree lifecycle protection**
 
   Owners include [hard rules](AGENTS.md#hard-rules), [Desktop setup](CODEX.md#desktop-worktrees), [merge and release](knowledge/how-to/merge-a-task-branch.md) and reusable checkout checks under `tools/`.
 
@@ -104,10 +110,10 @@ Record each case from B1 onward with its layout or environment, source and teste
 
   Owners include [delegation](CODEX.md#delegation-approval), the General workflow, [role checker](tools/check-codex-roles.py), [role regression suite](tools/test-codex-roles.py) and a maintainer guard under `tools/`.
 
-  - [ ] Reuse B3 checks and B1 trust boundaries. Validate the real root, branch, full HEAD, role, model, effort, trusted profile bytes and Git environment before delegation. Recheck changes. A pass cannot grant permission or prove runtime profile loading.
-  - [ ] Support trusted primary read-only investigations and reviews, including corrections against separate evidence pins. Require isolated assignments for writers. Keep only the six maintainer roles and planner-only delegation.
-  - [ ] Add explicit maintainer target selection for another root. Preserve existing Foundry defaults, eight profiles and upgrade notices. Inspect guard and test inputs before execution.
-  - [ ] Test all valid roles, cross-root checks and existing Foundry regressions. Reject wrong targets, roots, branches, revisions, roles, redirected Git state, missing objects, ambiguous registration and unapproved profile changes. Prove a guard-changing candidate can be reviewed using trusted prior controls.
+  - [x] Reuse B3 checks and B1 trust boundaries. Validate the real root, branch, full HEAD, role, model, effort, trusted profile bytes and Git environment before delegation. Recheck changes. A pass cannot grant permission or prove runtime profile loading.
+  - [x] Support trusted primary read-only investigations and reviews, including corrections against separate evidence pins. Require isolated assignments for writers. Keep only the six maintainer roles and planner-only delegation.
+  - [x] Add explicit maintainer target selection for another root. Preserve existing Foundry defaults, eight profiles and upgrade notices. Inspect guard and test inputs before execution.
+  - [x] Test all valid roles, cross-root checks and existing Foundry regressions. Reject wrong targets, roots, branches, revisions, roles, redirected Git state, missing objects, ambiguous registration and unapproved profile changes. Prove a guard-changing candidate can be reviewed using trusted prior controls.
 
 - [ ] **B5 — Knowledge validation and verification standards**
 

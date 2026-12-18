@@ -18,7 +18,7 @@ Plans can stay in chat. When using `PLAN.md`, give each batch and each actionabl
 
 ## Delegated work
 
-The planner [chooses a tier](#choose-a-tier) and starts a [fresh native subagent](CODEX.md#roles-and-execution). Supply the delegate's actual absolute checkout path, branch, expected HEAD, request, scope, result and checks. For readers, [verify the trusted review checkout and evidence separately](CODEX.md#trusted-review). Each delegate verifies and reports the root, branch and revision. Stop on a mismatch. Only the planner may assign further work, commit or deliver.
+The planner [chooses a tier](#choose-a-tier), [checks the assignment](CODEX.md#check-a-native-assignment) and starts a [fresh native subagent](CODEX.md#roles-and-execution). Supply the delegate's actual absolute checkout path, branch, expected HEAD, request, scope, result and checks. For readers, [verify the trusted review checkout and evidence separately](CODEX.md#trusted-review). Each delegate verifies and reports the root, branch and revision. Stop on a mismatch. Only the planner may assign further work, commit or deliver.
 
 - **Builder** — Work only on the assigned paths. Raise unresolved questions before editing. Return the changed paths, verification results and remaining gaps. The planner inspects the changes and commits the verified batch.
 - **Reviewer** — Use a new reader who did not prepare the work. For a batch, supply the revision immediately before it, the tested commit, risks, affected readers and check results. For a proposal, supply the question, proposal and evidence instead of a commit range. Review read-only against the request and [accepted principles](knowledge/principles.md). Report actionable findings with paths and anything left unchecked.

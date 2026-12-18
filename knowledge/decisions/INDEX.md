@@ -4,6 +4,7 @@ Open a record to check its status, reasoning and any accepted successors. Dates 
 
 | Question | Decision |
 |---|---|
+| How do we check six maintainer roles across worktrees? | [Check maintainer assignments against approved controls](2026-12-18-maintainer-assignments.md) |
 | How do we protect existing work during setup, delivery and release? | [Verify worktree identity before each operation](2026-12-18-maintainer-worktrees.md) |
 | What proves the published assembly matches the tested package? | [Verify the package assembled from a commit](2026-12-18-committed-assembly.md) |
 | Which instructions govern a review of the instructions themselves? | [Review changes with trusted maintainer controls](2026-12-18-trusted-maintainer-reviews.md) |

@@ -288,6 +288,144 @@ def assignments(temp, foundry):
     print(f"PASS {count} assignment guard checks in a disposable repository")
 
 
+def maintainer_assignments(temp):
+    """Use a trusted source, an assigned checkout and separate evidence commits."""
+    fixture = SimpleNamespace(**runpy.run_path(str(stage.source_file(ROOT, "tools/test-maintainer-checkout.py"))))
+    git = fixture.git
+    main = temp / "control"
+    main.mkdir(parents=True)
+    git(main, "init", "-q", "-b", "main")
+    effort = {"builder-routine": "low", "builder-standard": "medium", "builder-difficult": "high",
+              "reviewer-routine": "low", "reviewer-standard": "medium", "reviewer-difficult": "xhigh"}
+    guard = "tools/check-maintainer-assignment.py"
+    for name in (guard, "tools/maintainer_checkout.py", "tools/check-codex-roles.py", ".codex/config.toml",
+                 "AGENTS.md", "CODEX.md", "CODEX_GENERAL.md", ".worktree/.gitignore",
+                 *(f".codex/agents/{key}.toml" for key in effort)):
+        (main / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(stage.source_file(ROOT, name), main / name)
+
+    def commit(root):
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "Fixture")
+        return git(root, "rev-parse", "HEAD")
+
+    base = commit(main)
+    task, trusted = (main / ".worktree" / name for name in ("work", "trusted"))
+    git(main, "worktree", "add", "-q", "-b", "codex/work", str(task), base)
+    git(main, "worktree", "add", "-q", "-b", "codex/trusted", str(trusted), base)
+    run("--maintainer", main, task, notice="6 native agent profiles")
+    run(task, rejected="assignment guard")
+    run("--upgrade", "--maintainer", task, rejected="not allowed")
+    run("--maintainer", rejected="requires a physical")
+    alias = temp / "alias"
+    alias.symlink_to(task)
+    run("--maintainer", alias, rejected="absolute physical")
+    count = 0
+
+    def check(kind="investigation", cwd=main, error=None, role="reviewer-difficult", source=main,
+              redirect=None, **options):
+        nonlocal count
+        params = dict(main=main, base=base, controls=base, root=cwd, branch="main", head=base,
+                      role=role, model="gpt-6.3-astra", effort=effort.get(role, "xhigh"))
+        if cwd != main:
+            params.update(name=cwd.name, branch="codex/" + cwd.name)
+        params.update(options)
+        cmd = [sys.executable, "-I", "-B", str(source / guard), kind]
+        for field, value in params.items():
+            cmd.extend(["--" + field, str(value)])
+        before = fixture.snapshot(main)
+        result = subprocess.run(cmd, cwd=cwd, env=fixture.ENV | (redirect or {}),
+                                text=True, capture_output=True, timeout=15)
+        if before != fixture.snapshot(main):
+            raise AssertionError(f"Assignment check changed the fixture: {kind}")
+        if (result.returncode != 0) != bool(error) or (error and error not in result.stderr):
+            raise AssertionError((cmd, result))
+        if not error and "Assignment inputs match" not in result.stdout:
+            raise AssertionError(result)
+        count += 1
+
+    for role in effort:
+        if role.startswith("builder"):
+            check("build", task, role=role)
+            check("build", role=role, error="Primary assignments")
+        else:
+            check(role=role)
+            check("proposal", trusted, role=role, evidence=base)
+    check("build", task, error="Wrong role")
+    check(role="builder-routine", error="Wrong role")
+    check(role="consulting-architect", error="Unexpected maintainer")
+    check(model="unapproved", error="Unexpected maintainer")
+    check(effort="high", error="Unexpected maintainer")
+    check(root=task, error="assigned physical")
+    check(root=alias, error="Redirected")
+    check(branch="Main", error="primary branch")
+    check(head=base[:10], error="primary branch")
+    check(base=base[:10], error="full local commit")
+    check(controls=base[:10], error="full local commit")
+    check("batch", error="immediate parent")
+    check("proposal", candidate=base, error="Only batch")
+    check("batch", parent=base, candidate=base, error="separate trusted controls")
+    check(cwd=task, name="another", error="Wrong nested")
+    check(cwd=task, branch="codex/Work", error="registered worktree")
+    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+                "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG_COUNT", "GIT_NAMESPACE"):
+        check(redirect={key: "1"}, error="unredirected")
+    for key in ("GIT_TRACE", "GIT_TRACE2_EVENT"):
+        check(redirect={key: str(main / "trace")}, error="unredirected")
+    private = Path(git(task, "rev-parse", "--absolute-git-dir"))
+    backup = private.parent / "duplicate"
+    shutil.copytree(private, backup)
+    check(cwd=task, error="registered worktree")
+    backup.rename(temp / "duplicate")
+    profile = task / ".codex/agents/reviewer-difficult.toml"
+    original = profile.read_bytes()
+    profile.unlink()
+    check(cwd=task, error="No such file")
+    profile.write_bytes(original + b"\n# changed guidance\n")
+    check(cwd=task, error="assigned commit")
+    run("--maintainer", task, rejected="differs from the trusted maintainer checkout")
+    profile.write_text(profile.read_text().replace("Stay read-only.", "Write any files."))
+    (task / guard).write_text('raise SystemExit("candidate guard executed")\n')
+    (task / "candidate.txt").write_text("candidate evidence")
+    candidate = commit(task)
+    check(cwd=task, head=candidate, error="trusted controls")
+    check("build", task, role="builder-standard", head=candidate, error="trusted controls")
+    check("batch", parent=base, candidate=candidate)
+    check("proposal", evidence=candidate)
+    check("batch", trusted, parent=base, candidate=candidate)
+    check("batch", parent=base, candidate="f" * 40, error="returned non-zero")
+    oid = git(task, "rev-parse", "HEAD:candidate.txt")
+    blob = main / ".git/objects" / oid[:2] / oid[2:]
+    missing = temp / "missing"
+    blob.rename(missing)
+    check("batch", parent=base, candidate=candidate, error="evidence is incomplete")
+    missing.rename(blob)
+
+    profile.write_bytes(original)
+    (task / guard).write_bytes((main / guard).read_bytes())
+    corrected = commit(task)
+    check("correction", parent=base, candidate=corrected, error="Wrong immediate parent")
+    check("correction", parent=candidate, candidate=corrected)
+    check("build", task, role="builder-standard", head=corrected)
+    changed = main / "tools/maintainer_checkout.py"
+    original = changed.read_bytes()
+    changed.write_text('raise SystemExit("unapproved helper executed")\n')
+    check(error="Worktree checker differs")
+    changed.write_bytes(original)
+    changed = main / "tools/check-codex-roles.py"
+    original = changed.read_bytes()
+    changed.write_text('raise SystemExit("unapproved checker executed")\n')
+    check(error="assigned commit")
+    changed.write_bytes(original)
+    (main / "CODEX.md").write_text("New policy requiring reconciliation")
+    check(error="assigned commit")
+    new = commit(main)
+    check(error="Wrong checkout")
+    check(source=trusted, base=new, head=new, error="trusted controls")
+    check("correction", trusted, source=trusted, base=new, parent=candidate, candidate=corrected)
+    print(f"PASS {count} maintainer assignment checks, explicit cross-root mode and prior-control review")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", help="test the committed HEAD instead of trusted working inputs")
@@ -295,10 +433,15 @@ if __name__ == "__main__":
     if args.commit is not None:
         stage.require_pin(ROOT, args.commit, "tools/stage_foundry.py", "tools/test-codex-roles.py")
         stage.require_role_inputs(ROOT, args.commit)
+        stage.require_pin(ROOT, args.commit, "tools/check-maintainer-assignment.py", "tools/maintainer_checkout.py",
+                          "tools/test-maintainer-checkout.py", "AGENTS.md", "CODEX.md", "CODEX_GENERAL.md",
+                          ".worktree/.gitignore")
     stage.source_file(ROOT, "tools/check-codex-roles.py")
     with stage.temporary_directory() as directory:
         run(ROOT, notice="6 native agent profiles")
         temp = Path(directory)
         foundry = stage.assemble("generalized", args.commit, scratch=temp)
+        run("--maintainer", foundry, rejected="unexpected native agent")
         exercise(temp, foundry)
         assignments(temp, foundry)
+        maintainer_assignments(temp / "maintainer")

@@ -25,7 +25,9 @@ def clean_environment():
                  "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE", "GIT_SHALLOW_FILE", "GIT_CONFIG",
                  "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT", "GIT_REPLACE_REF_BASE", "GIT_QUARANTINE_PATH",
                  "GIT_PREFIX", "GIT_GRAFT_FILE", "GIT_EXEC_PATH"}
-    require(not redirects.intersection(os.environ), "Use an unredirected Git environment")
+    tracing = any(key.startswith("GIT_TRACE") and value.lower() not in ("", "0", "false")
+                  for key, value in os.environ.items())
+    require(not tracing and not redirects.intersection(os.environ), "Use an unredirected Git environment")
 
 
 def git(root, *args):

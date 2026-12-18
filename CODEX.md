@@ -46,7 +46,7 @@ The planner stays in the main chat. Use [native Codex subagents](knowledge/decis
 | Standard | [builder-standard](.codex/agents/builder-standard.toml) | [reviewer-standard](.codex/agents/reviewer-standard.toml) |
 | Difficult | [builder-difficult](.codex/agents/builder-difficult.toml) | [reviewer-difficult](.codex/agents/reviewer-difficult.toml) |
 
-1. Check [delegation approval](#delegation-approval). Choose each [tier](CODEX_GENERAL.md#choose-a-tier) independently. Verify the selected profile and launch settings against the approved source. For readers, follow [trusted review](#trusted-review) before launch.
+1. Check [delegation approval](#delegation-approval). Choose each [tier](CODEX_GENERAL.md#choose-a-tier) independently. Verify the [native assignment](#check-a-native-assignment), selected profile and launch settings against the approved source. For readers, follow [trusted review](#trusted-review) before launch.
 2. Start a new native subagent with only the assignment and relevant instructions. Use the assigned checkout as the working directory for each command, even when the parent chat starts elsewhere. Select the profile by its `name` where supported. If the client exposes only a generic native subagent, explicitly supply the profile’s `model`, `model_reasoning_effort` and `developer_instructions` with the brief. A task label alone does not load a profile. Follow the [context and tier settings](AGENTS.md#ai-specific-instructions).
 3. Wait for the result. Check the reported revision, findings and gaps against the assignment. If the requested tier or fresh context is unavailable, report the limitation. Keep required reviews open until completed by an independent reviewer.
 
@@ -62,6 +62,32 @@ Use native builders and reviewers within the user’s assigned maintainer task w
 
 Share only the relevant brief, repository files and evidence. Exclude secrets and unrelated private data. Follow host controls. If an assignment is blocked, stop that launch, continue independent work and report the reason and any outstanding check. Never bypass a denial. Receiving projects follow their own [Foundry delegation rules](templates/foundry/generalized/CODEX.md#delegation-approval).
 
+## Check a native assignment
+
+The planner checks [approval](#delegation-approval), the latest policy and the actual client settings before **each** native assignment. Use the [offline guard](tools/check-maintainer-assignment.py) from a previously approved physical checkout. Inspect the guard, its [checkout helper](tools/maintainer_checkout.py), [role checker](tools/check-codex-roles.py), instructions, configuration, profiles and applicable overrides as data before execution. Verify the source independently. [Why the guard needs prior controls](knowledge/decisions/2026-12-18-maintainer-assignments.md)
+
+Use Bash, Python 3.11+ and the [checkout prerequisites](#check-a-task-checkout). Set `primary` and `base` to the current local main checkout and its full policy tip. Set `trusted` and `controls` to the approved checkout and its full HEAD. Use `root`, `branch` and `head` for the delegate's real checkout, exact branch and full HEAD. The approved checkout can be the primary or an existing trusted linked checkout. Select `role`, `model` and `effort` from the approved profile. Choose `kind` and the arguments below.
+
+```bash
+check_native_assignment() (
+  cd -- "$root" || exit 1
+  python3 -I -B "$trusted/tools/check-maintainer-assignment.py" "$kind" \
+    --main "$primary" --base "$base" --controls "$controls" \
+    --root "$root" --branch "$branch" --head "$head" \
+    --role "$role" --model "$model" --effort "$effort" "$@"
+)
+```
+
+| Assignment | Call |
+|---|---|
+| Builder in a linked checkout | Set `kind=build`. Run `check_native_assignment --name "$name"`. |
+| Read-only investigation or proposal from the primary | Set `kind=investigation` or `kind=proposal`. Run `check_native_assignment`. Supply `--evidence "$pin"` for each additional source commit. |
+| Independent batch or corrective review from the primary | Set `kind=batch` or `kind=correction`. Run `check_native_assignment --parent "$parent" --candidate "$candidate"` with the actual first parent and tested commit. Check any other parents and integration separately. |
+
+For a reader in a trusted linked checkout add `--name "$name"`. Add `--external "$host"` for any Desktop assignment. Follow [trusted review](#trusted-review) for every reader. Keep the approved reader instructions and all six profile files intact. Inspect a changed instruction, guard or profile from earlier controls as evidence. A checkout predating adoption uses its existing approved review procedure to assess the change. Never rely on the candidate guard to establish its own authority.
+
+Require a successful exit, the final assignment result and a separate check of effective runtime settings and permissions. Recheck on changes, on return and before relying on the result. A match cannot show what the host loaded or decide whether a changed policy narrows permission. Enforce tighter rules and withdrawals immediately. On missing inputs, disagreement or an unverified launch, hold the affected assignment, reconcile the source and repeat the checks. Never switch to a candidate or CLI fallback.
+
 ## Trusted review
 
 Use this procedure for read-only investigations, proposals, batch reviews and corrections. The planner may assign the verified primary checkout or an already trusted isolated checkout to a reader. Writers still need the assigned isolated task checkout. [Why reviews use separate pins](knowledge/decisions/2026-12-18-trusted-maintainer-reviews.md)
@@ -73,7 +99,7 @@ Use this procedure for read-only investigations, proposals, batch reviews and co
 
 ### Review pause
 
-Pause all writes including progress in the review and candidate checkouts before each reader's baseline. Prevent concurrent changes to shared inputs. Before the first baseline and on any change, rule out helper execution in **each** checkout. Use a trusted Git and environment. Reject Git redirections. Disable the pager, filesystem monitor, lazy fetching and replacement objects throughout. Require Git supporting these switches or verified equivalent protections. Inspect effective configuration including includes with `git --no-pager --no-lazy-fetch --no-replace-objects -c core.fsmonitor=false config --includes --name-only --list`. Check for clean and process filters, external diffs, hooks, nested repositories and other helpers. A known helper can still run. If a filter is configured, account for the effective attributes including candidate changes, local and global rules before status or diff. Use comparable, helper-free inspection or hold the review if any helper could run, the inputs change, a command fails or the comparison would be incomplete.
+Pause all writes including progress in the review and candidate checkouts before each reader's baseline. Prevent concurrent changes to shared inputs. Before the first baseline and on any change, rule out helper execution in **each** checkout. Use a trusted Git and environment. Reject Git redirections. Rule out trace destinations in the environment and Git configuration before any read-only command. Disable the pager, filesystem monitor, lazy fetching and replacement objects throughout. Require Git supporting these switches or verified equivalent protections. Inspect effective configuration including includes with `git --no-pager --no-lazy-fetch --no-replace-objects -c core.fsmonitor=false config --includes --name-only --list`. Check for clean and process filters, external diffs, hooks, nested repositories and other helpers. A known helper can still run. If a filter is configured, account for the effective attributes including candidate changes, local and global rules before status or diff. Use comparable, helper-free inspection or hold the review if any helper could run, the inputs change, a command fails or the comparison would be incomplete.
 
 Run in each affected checkout before and after each reader. Compare the outputs locally, plus the content of existing untracked work including link targets without following links. Use safe local digests for private content. Keep baselines outside the checkout in an approved channel.
 
