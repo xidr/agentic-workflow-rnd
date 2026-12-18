@@ -106,7 +106,14 @@ def exercise(temp):
                     "~~~~\n" + guide + "\n~~~\n" + guide + "\n~~~~", "\\" + guide):
         # The task plan and an installed page also link to this guide. Neither may rescue it.
         case(INDEX, docs[INDEX].replace(guide, "\n" + example), "AGENTS.md: unreachable", also="knowledge/INDEX.md: unreachable")
-    case(INDEX, docs[INDEX].replace(guide, "\n> " + guide), None)
+    # Each quote consumes one optional separator before up to three spaces of indentation.
+    for quote in (">", ">    >"):
+        for indent in range(5):
+            prefix = quote + " " * indent
+            case(INDEX, docs[INDEX].replace(guide, "\n" + prefix + guide), None)
+            fence = f"\n{prefix}~~~md\n{quote} {guide}\n{prefix}~~~"
+            case(INDEX, docs[INDEX].replace(guide, fence), "unreachable")
+        case(INDEX, docs[INDEX].replace(guide, "\n" + quote + "     " + guide), "unreachable")
     case(INDEX, docs[INDEX].replace(guide, "[`Guide`](guide%20with%20spaces.MD)"), None)
     case(INDEX, docs[INDEX] + "[x][ref]\n[ref]: missing.md\n", "use inline destinations")
     case(INDEX, docs[INDEX].replace(guide, "[]("), "unsupported inline link")

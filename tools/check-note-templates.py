@@ -388,10 +388,12 @@ def exercise_navigation():
         for opening, closing in (("---  ", "---"), ("---", "---\t"), ("--- ", "---  ")):
             metadata = f'{opening}\nsource: [One](one/_overview.md "Hidden")\n{closing}\n'
             reject_change(index, metadata + back, "unreachable pages", check_navigation, root)
-        for literal in (">     [One](one/_overview.md)", "-     [One](one/_overview.md)",
+        for literal in (">    ~~~md\n> [One](one/_overview.md)\n>    ~~~",
+                        ">     [One](one/_overview.md)", "-     [One](one/_overview.md)",
                         "`[One](one/_overview.md)`", r"\[One](one/_overview.md)", r"[One\](one/_overview.md)"):
             reject_change(index, back + literal, "unreachable pages", check_navigation, root)
-        for link in ("> [One](one/_overview.md)", r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)",
+        for link in (">    [One](one/_overview.md)", "> [One](one/_overview.md)",
+                     r"\\[One](one/_overview.md)", r"[One\\](one/_overview.md)",
                      '[One [B7]](one/_overview.md "Title")', "[One](<one/_overview.md> 'Title')",
                      "[One](one/_overview.md (Title))"):
             index.write_text(back + link)

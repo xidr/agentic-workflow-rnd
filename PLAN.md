@@ -69,6 +69,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 
 **B5 correction checks** — Working Pass. All 75 cases passed. Ordinary quoted navigation and a staged empty file worked. Quoted and nested list examples and an intent-only destination failed as expected. Both consumers accepted the actual heading fragment and rejected the old placeholder. An extra disposable conflict stopped the staged check. Both historical snapshots, the corrected index, role and assembly checks and all three working installations passed.
 
+**B5 review of `87ebb57`** — Reader Pass before the diff. The reviewer found staged and committed checks and the manual review of related successors. All 75 pinned knowledge cases and all compatibility suites passed. Review confirmed the original corrections but found one more hidden route inside a quoted tilde fence. Reproduced with four spaces after the quote marker at one and two levels. Both checkout comparisons matched. Correction Pending.
+
+**B5 quoted fence checks** — Working Pass. Both consumers kept ordinary quotes visible and hid examples. The maintainer suite passed 96 cases. An additional 200 combinations of depth, opener indentation, closer indentation and fence type hid only the example. All three working installations, role suites and prior snapshots passed again.
+
 ## Scope and decisions
 
 Improve this repository's [General workflow](CODEX_GENERAL.md), [Codex instructions](CODEX.md), [maintainer knowledge](knowledge/INDEX.md) and tools. Keep the [repository rules](AGENTS.md), [accepted principles](knowledge/principles.md), six native profiles, planner-only delegation, user control of design and delivery, and existing worktree conventions. Update the owning instructions where a batch requires it. Preserve the existing knowledge layout and historical decisions.
