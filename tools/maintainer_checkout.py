@@ -104,6 +104,9 @@ def primary(raw, base):
     clean_environment()
     main = directory(raw)
     common = directory(main / ".git")
+    # Git may create this parent for the first registration. An existing redirect is unsafe.
+    if exists(common / "worktrees"):
+        directory(common / "worktrees")
     regular(common / "HEAD")
     regular(common / "index")
     check_head(main, "main", base)
@@ -189,24 +192,30 @@ def delivery(main, root, base, head):
                     f"Local work overlaps an incoming path in {checkout}: {local}")
     # Status does not list empty local directories. Do not follow a redirect to check for them.
     leaves = {Path(p) for p in fields(git(main, "ls-tree", "-rz", "--name-only", head))}
+    tracked = {Path(p) for p in fields(git(main, "ls-tree", "-rz", "--name-only", base))}
     for p in incoming & leaves:
         for component in (*reversed(p.parents), p):
             entry = main / component
             if not exists(entry) or not stat.S_ISDIR(entry.lstat().st_mode):
                 break
         else:
-            raise ValueError(f"Check directory replacement at {p}")
+            # A new leaf replaces every old tracked descendant. Preserve anything else.
+            only_tracked(main, p, tracked)
 
 
-def check_release(root):
-    require(not local_paths(root), "Inspect and preserve all local changes, untracked and ignored entries")
-    tracked = {Path(p) for p in fields(git(root, "ls-files", "-z"))}
-    parents = {parent for p in tracked for parent in p.parents}
+def only_tracked(root, start, tracked):
+    parents = {parent for p in tracked for parent in p.parents if parent.is_relative_to(start)}
+    require(start in parents, f"Check directory replacement at {start}")
     # Refuse even a local directory that Git considers empty. Do not descend into unknown entries.
     for folder in parents:
         for item in directory(root / folder).iterdir():
             rel = item.relative_to(root)
             require(rel == Path(".git") or rel in tracked or rel in parents, f"Inspect local entry {rel}")
+
+
+def check_release(root):
+    require(not local_paths(root), "Inspect and preserve all local changes, untracked and ignored entries")
+    only_tracked(root, Path("."), {Path(p) for p in fields(git(root, "ls-files", "-z"))})
 
 
 def check(args):
@@ -220,10 +229,15 @@ def check(args):
     require(external or root == slot, "Wrong nested worktree slot")
     require(not main.is_relative_to(root), "Task checkout cannot contain the primary checkout")
     creating = action in ("parent", "add")
-    for place, _ in rows:
-        if place not in (main, root):
-            require(not root.is_relative_to(place) and not place.is_relative_to(root),
-                    "Task path overlaps another worktree")
+    # The slot can belong to a locked or unavailable nested checkout. Check even when it
+    # does not exist on disk, and keep the registered spelling as well as the resolved path.
+    for place, row in rows:
+        listed = path(row[0][9:])
+        if listed == place and place in (main, root):
+            continue
+        for destination in (root, slot):
+            require(not any(destination.is_relative_to(other) or other.is_relative_to(destination)
+                            for other in (listed, place)), "Task path or IDE slot overlaps another worktree")
     if args.external or (external and (creating or action in ("attach", "link"))):
         require(external and args.external and directory(args.external) / args.name / main.name == root,
                 "Expected the exact host worktree path")

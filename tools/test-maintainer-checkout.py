@@ -43,6 +43,9 @@ def exercise(temp):
     ignore.write_text(original)
     (main / ".gitignore").write_text("cache/\n*.bin\n")
     (main / "tracked").write_text("keep")
+    page = Path("convert/topic/page.md")
+    (main / page).parent.mkdir(parents=True)
+    (main / page).write_text("tracked content")
     git(main, "add", "-A")
     git(main, "commit", "-qm", "Base")
     base = git(main, "rev-parse", "HEAD")
@@ -64,6 +67,12 @@ def exercise(temp):
 
     nested = storage / "nested"
     settings = dict(main=main, base=base, name="nested", root=nested, branch="codex/nested", head=base)
+    admin = main / ".git/worktrees"
+    outside = temp / "outside"
+    outside.mkdir()
+    admin.symlink_to(outside)
+    check("add", "Redirected or invalid directory")
+    admin.unlink()
     check("add")
     check("add", "single task name", name="..")
     check("add", "single task name", name="a/b")
@@ -108,6 +117,21 @@ def exercise(temp):
     name = "external"
     root, slot = host / name / main.name, storage / name
     settings.update(name=name, branch="codex/task", root=root, external=host)
+    def parked(subpath, *actions):
+        # A locked checkout can keep a registration while its storage is unavailable.
+        parked_root = slot / subpath
+        git(main, "worktree", "add", "-q", "--detach", str(parked_root), base)
+        git(main, "worktree", "lock", str(parked_root))
+        slot.rename(saved)
+        for action in actions:
+            check(action, "IDE slot overlaps")
+        saved.rename(slot)
+        git(main, "worktree", "unlock", str(parked_root))
+        git(main, "worktree", "remove", str(parked_root))
+        if slot.exists():
+            slot.rmdir()
+
+    parked("nested", "parent")
     check("parent")
     check("parent", "host worktree", external=temp)
     check("add", "No such file")
@@ -125,6 +149,8 @@ def exercise(temp):
     check("add")
     git(main, "worktree", "add", "-q", "-b", settings["branch"], str(root), base)
     check("add", "Occupied")
+    parked(".", "attach", "link")
+    parked("nested", "attach", "link")
     check("attach")
     check("link")
     check("ready", "Missing IDE")
@@ -178,9 +204,20 @@ def exercise(temp):
         entry = root / name
         entry.parent.mkdir(exist_ok=True)
         entry.write_text("incoming")
-    git(root, "add", "-f", "--", "tracked", "new", "cache/file", "ignored.bin", "dir/item", "folder")
+    (root / page).unlink()
+    (root / page).parent.rmdir()
+    (root / "convert").rmdir()
+    (root / "convert").write_text("replace a clean tracked directory")
+    git(root, "add", "-f", "--", "convert", "tracked", "new", "cache/file", "ignored.bin", "dir/item", "folder")
     git(root, "commit", "-qm", "Incoming paths")
     settings["head"] = git(root, "rev-parse", "HEAD")
+    check("deliver")
+    (main / "convert/topic/extra").mkdir()
+    check("deliver", "local entry")
+    (main / "convert/topic/extra").rmdir()
+    (main / "convert/topic/local").write_text("local evidence")
+    check("deliver", "overlaps")
+    (main / "convert/topic/local").unlink()
     check("deliver")
     (root / "tracked").write_text("extra task edit")
     check("deliver", "overlaps")

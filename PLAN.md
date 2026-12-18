@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Status** — B3 working checks passed. Committed checks and review Pending. No merge or push.
+**Status** — B3 correction ready for committed tests and review. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Check the real assignment again and rerun lifecycle and navigation tests at the B3 commit. Obtain a fresh Difficult review.
+**Next action** — Rerun all lifecycle tests at the correction pin and independently review against the three findings.
 
 ## Progress and evidence
 
@@ -42,6 +42,10 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 **B3 baseline** — Fail reproduced at `bf1f212` on disposable Git repositories. The previous status command hid both untracked work and ignored evidence. A copied `.git` pointer reported the expected root, branch and HEAD. A replaced link retained the same target. Verified the actual task attachment, registration and ignored IDE link separately.
 
 **B3 working checks** — Pass. The documented Bash check verified the attached task at `bf1f212` against unchanged primary `5bd033d`. All 74 lifecycle checks passed on disposable nested and external assignments, including interrupted setup and removal, a replaced link, both directions of directory collision and staged, hidden and ignored evidence. Snapshots included refs, indexes, links and files. Host operations were simulated. Only fixture worktrees were added and removed. The installed Git provides both delivery switches. Delivery remains unauthorized. Both reader starts reached 63 pages, 44 indexed decisions and the 6/8 profile checks passed.
+
+**B3 review of `282fc81`** — The initial 74 committed cases and reader route passed. The reviewer found unguarded registration overlaps at the IDE slot, a redirected Git worktrees directory and a false refusal for a clean tracked directory becoming a file. Disposable reproductions confirmed all three. No actual host or delivery operation was attempted. Both review snapshots matched. Corrections Pending.
+
+**B3 correction checks** — Working Pass. All 83 cases passed. Redirected Git storage and conflicting registrations at or below an absent IDE slot stopped before setup. A clean tracked directory could become a file. An extra local file or empty folder stopped that transition. The real assignment and both reader routes passed.
 
 ## Scope and decisions
 
