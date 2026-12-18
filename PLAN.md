@@ -1,0 +1,98 @@
+# Maintainer workflow improvements
+
+## Resume here
+
+**Status** — Planning only. All six implementation batches are open. The user requested this plan and the durable-plan requirement in B6. Implementation, merge and push have not been authorized.
+
+**Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
+
+**Next action** — After implementation is authorized, confirm scope and verification with the user, reconcile any changes since the baseline, and establish the trusted review route for B1. Until then stop at the reviewed planning record. Keep the final review result for this plan in the task handoff outside this file.
+
+## Scope and decisions
+
+Improve this repository's [General workflow](CODEX_GENERAL.md), [Codex instructions](CODEX.md), [maintainer knowledge](knowledge/INDEX.md) and tools. Keep the [repository rules](AGENTS.md), [accepted principles](knowledge/principles.md), six native profiles, planner-only delegation, user control of design and delivery, and existing worktree conventions. Update the owning instructions where a batch requires it. Preserve the existing knowledge layout and historical decisions.
+
+The distributed Foundry templates and receiving projects are verification inputs only. Preserve all three installation routes and eight Foundry profiles. No new Architect role, automatic grants, mandatory roadmap, separate bug register or unattended execution infrastructure.
+
+The independent Difficult proposal review identified five constraints incorporated below. Preserve trusted primary-checkout reviews (B1/B4), both working and committed verification (B2), checks before each worktree operation (B3), human judgment about decision history (B5), and a finite plan retirement process (B6). The new B6 requirement supersedes the earlier proposal to leave all task plans optional. It takes effect in the workflow only after implementation and adoption.
+
+## How to run each batch
+
+Proceed in order. The planner maintains this checklist, including delegated steps. Copy the following checks into the active batch's progress record when implementation starts. Use [the current verification guide](knowledge/how-to/verify-a-knowledge-base-change.md) and applicable trusted instructions throughout.
+
+- [ ] Confirm scope, affected readers, inputs, current permissions and expected outcomes. Apply B3's location and preservation checks manually until tooling is available. Preserve existing work.
+- [ ] Establish a baseline, reproduce defects where applicable and keep the failing examples. Use disposable fixtures for failure cases. Never risk actual local work or run untrusted candidate code.
+- [ ] Implement the scoped changes. Update owning notes and incoming links. [Record significant decisions](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) with evidence of approval and register them in the [decision index](knowledge/decisions/INDEX.md).
+- [ ] Check the working inputs, inspect the diff and commit only the verified changes. Verify the actual committed candidate before independent review. Repeat affected checks after reconciliation or a change to the inputs.
+- [ ] Obtain a fresh independent Difficult review of the actual parent and tested commit. Resolve findings with evidence. Verify, commit and independently review each corrective batch with another fresh reviewer. Preserve unresolved findings across sessions.
+- [ ] Mark the batch complete only after implementation, verification, commit, independent review and resolution of all findings. Update the checkpoint after the review pause ends. Hold dependent work on failed or pending prerequisites.
+
+Record each case from B1 onward with its layout or environment, source and tested revisions, inputs, expected and observed behavior, **Pass**, **Fail** or **Pending**, evidence, remaining gap and next action. Separate reproduction from correctness, offline checks from simulations and actual operations, and verification from delivery. Keep private operational details outside Git.
+
+## Implementation checklist
+
+- [ ] **B1 — Trusted independent reviews**
+
+  Owners include [Codex execution](CODEX.md#roles-and-execution), [delegated work](CODEX_GENERAL.md#delegated-work) and the verification guide.
+
+  - [ ] Before changing controls, establish an already authorized review checkout, unchanged profile and trusted checker. Follow the [review-before-switching precedent](knowledge/decisions/2026-12-16-foundry-workflow-adoption.md#switch-an-existing-project) for B1 itself and every later change to controls. Inspect candidate instructions and tools as data first.
+  - [ ] Bind the governing policy tip, actual launch configuration, reviewer root, branch and HEAD separately from the candidate's actual parent and commit. Allow verified primary-checkout read-only inquiries, proposals, batch and corrective reviews, including newer candidates available as local Git objects. Keep writers in isolated task checkouts.
+  - [ ] Preserve tighter limits and withdrawals. Hold the review if trusted controls, effective profile or evidence cannot be established. Never fall back to candidate authority.
+  - [ ] Pause writes in all relevant checkouts. Compare HEAD, status, staged and unstaged diffs and existing untracked contents before and after each reader. Avoid lazy fetches, replacement objects, external helpers and index refreshes. Account for all readers, descendants and effects before release.
+  - [ ] Verify a valid review and correction from a trusted older checkout. Try a weakened profile, changed guard, missing role or object, changed policy, interrupted reader, timeout and late return. Require safe holds and unchanged local work. Never launch the weakened profile.
+
+- [ ] **B2 — Safe assembly and committed verification**
+
+  Owners include [assembly](knowledge/how-to/assemble-a-foundry-template.md), [template modification](knowledge/how-to/modify-a-template.md), the General workflow, verification guide and [note harness](tools/check-note-templates.py).
+
+  - [ ] Implement one maintainer assembly path under `tools/` for the published recipe and acceptance tests. Preserve `stage_package`, `stage_package system`, `stage_package module` and the resulting `$stage` in the caller's shell.
+  - [ ] Validate revision, fresh scratch root, path components and selected tree before use. Reject empty or redirected destinations, unsafe entries and overlay collisions. Stop on initialization or extraction failure. Never consume a partial stage.
+  - [ ] Keep an explicit precommit working-input check. After committing, exercise the published recipe at the tested pin using inspected same-revision checks. Compare inventory and bytes independently against Git blobs, accounting for root setup exclusions, archive transformations, hidden files and the exact generated index. Reject unexpected differences before embedded code runs.
+  - [ ] Verify installed navigation and applicable note and role checks in all three layouts. Exercise affected producers and consumers even with identical output. Test adoption on a populated copy when defaults or paths change.
+  - [ ] Simulate failed temporary directory creation safely. Test symlinks, duplicate overlays, stale HEAD, an untracked repair masking a missing committed file, changed working inputs and a changed producer with identical output. Confirm no writes escape the intended stage.
+
+- [ ] **B3 — Worktree lifecycle protection**
+
+  Owners include [hard rules](AGENTS.md#hard-rules), [Desktop setup](CODEX.md#desktop-worktrees), [merge and release](knowledge/how-to/merge-a-task-branch.md) and reusable checkout checks under `tools/`.
+
+  - [ ] Check task name, branch, base, physical paths, exact slot, tracked conflicts, effective ignore rules and registration before each setup write, host request, attachment or link. Preserve the tracked `.worktree/.gitignore`. Diagnose an unexpected missing parent. Respect assigned paths, external location requirements and existing links.
+  - [ ] Verify the unique linked registration, private Git directory and backlink for planner-only and delegated work. Reconcile actual state after interruptions. Stop on uncertainty or concurrent changes.
+  - [ ] Compare incoming paths with modified, ignored and untracked entries, including directory collisions. Protect local evidence, use `git merge --ff-only --no-overwrite-ignore` only for authorized delivery and verify the destination commit and entry point.
+  - [ ] Release only a finished, unassigned checkout after inspecting ignored directories. Remove a verified local link only after successful removal and a fresh identity check.
+  - [ ] Rehearse nested and external assignments, matching and conflicting links, redirects, occupied slots, copied pointers, duplicate registrations, hidden untracked files, ignored collisions, interrupted setup and removal, and a replaced link during cleanup. Verify refusals preserve evidence and unrelated registrations.
+
+- [ ] **B4 — Maintainer assignment guard**
+
+  Owners include [delegation](CODEX.md#delegation-approval), the General workflow, [role checker](tools/check-codex-roles.py), [role regression suite](tools/test-codex-roles.py) and a maintainer guard under `tools/`.
+
+  - [ ] Reuse B3 checks and B1 trust boundaries. Validate the real root, branch, full HEAD, role, model, effort, trusted profile bytes and Git environment before delegation. Recheck changes. A pass cannot grant permission or prove runtime profile loading.
+  - [ ] Support trusted primary read-only investigations and reviews, including corrections against separate evidence pins. Require isolated assignments for writers. Keep only the six maintainer roles and planner-only delegation.
+  - [ ] Add explicit maintainer target selection for another root. Preserve existing Foundry defaults, eight profiles and upgrade notices. Inspect guard and test inputs before execution.
+  - [ ] Test all valid roles, cross-root checks and existing Foundry regressions. Reject wrong targets, roots, branches, revisions, roles, redirected Git state, missing objects, ambiguous registration and unapproved profile changes. Prove a guard-changing candidate can be reviewed using trusted prior controls.
+
+- [ ] **B5 — Knowledge validation and verification standards**
+
+  Owners include [authoring](knowledge/how-to/write-knowledge-notes.md), the verification guide, both indexes and a bounded maintainer checker and tests under `tools/`.
+
+  - [ ] Validate tracked Markdown at a pinned revision. Check relative destinations, fragments, visible navigation independently from `AGENTS.md` and `knowledge/INDEX.md`, decision dates, filenames, statuses and direct registration.
+  - [ ] Validate links into templates without traversing them as maintainer routes. Exclude other worktrees and never dereference server or external paths. Check structural replacement links only. Review scope, reciprocal intent and approval manually without imposing a metadata migration.
+  - [ ] Extend the existing verification matrix with missing coordination routes, the result format above, regression evidence and recovery advice. Preserve existing heading links. For substantial navigation changes give a fresh reader the question before the diff and record navigation and batch review separately.
+  - [ ] Run valid and broken fixtures for links, headings, disconnected cycles, example or comment links, registrations and metadata. Preserve legitimate multi-successor histories. Compare the baseline of 60 pages and 41 decisions at the starting revision without hard-coding counts.
+
+- [ ] **B6 — Durable plans, recovery and session handoffs**
+
+  Owners include [planning](CODEX_GENERAL.md#plan-and-implement-a-change), [session handoffs](CODEX.md#continuing-in-another-session), the verification guide and [plan exclusion at delivery](knowledge/how-to/merge-a-task-branch.md).
+
+  - [ ] Replace the blanket optional-plan wording. **For substantial, multi-batch maintainer implementation, the planner must write and commit a root `PLAN.md` in the assigned isolated worktree at the start of authorized work, before implementation edits or builder dispatch.** Reuse and reconcile an existing plan. Verify the committed plan and independently review it under the normal batch rules before proceeding.
+  - [ ] Keep chat-only plans available for small, single-batch tasks. If one grows into multiple batches, pause expansion, preserve partial work, resolve any scope change and commit the plan before continuing. Read-only inquiries and planning alone create no file unless requested.
+  - [ ] Include the outcome, boundaries, decisions, dependencies, batch and actionable step checkboxes, acceptance tests, review findings and a single **Resume here** section. Maintain it as work progresses. Save material checkpoints durably at safe transitions, outside review pauses.
+  - [ ] On start, compaction, interruption or handoff, reopen the plan and governing instructions. Reconcile current authority, restrictions, withdrawals, ownership, branch, tested revisions, local edits, outstanding agents, uncertain effects, evidence and next authorized action. Hold affected work until conflicts are resolved.
+  - [ ] Before retiring a plan, transfer outstanding obligations and evidence to an authorized surviving handoff and verify access without the plan. Independently review any committed removal. Keep the final review receipt outside the retiring plan to avoid an endless progress-commit cycle. Check the delivered tree and newly exposed history separately for private material.
+  - [ ] Rehearse initial plan creation before implementation, a small task staying in chat and one growing in scope. Recover after compaction, an interrupted correction, unresolved finding, late reply and narrowed permission. Resume after removal without losing obligations or duplicating work. Distinguish simulations from demonstrated client recovery.
+
+## Final acceptance
+
+- [ ] All six batches and every correction have passed applicable checks and fresh independent review. Resolve findings and account for any remaining verification limits.
+- [ ] Verify the combined candidate from both maintainer entry points. Run maintainer navigation and regression checks, six-role checks, all three committed assembly routes and eight-role Foundry compatibility checks.
+- [ ] Confirm recovery and retirement outcomes. Preserve preexisting work. Exclude task-generated plans, private evidence and unintended template changes from the delivered tree. Inspect newly reachable history before sharing.
+- [ ] Report the verified branch and candidate commit, evidence and remaining gaps. Stop before delivery unless separately authorized. For authorized delivery, follow the destination procedure and record destination checks separately.
