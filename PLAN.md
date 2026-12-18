@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**Status** — B6 second correction checked locally. Committed checks and fresh review Pending. No merge or push.
+**Status** — B1–B6 complete through `bad05ac`. No unresolved implementation findings. No merge or push.
 
 **Starting point** — Branch `codex/maintainer-improvements` from local `main` at `5bd033dcfaa80695b682d4c2bb4f407d7a5af057`. Use the real assigned worktree. Locate the latest saved plan with `git log -1 -- PLAN.md`. Check the current branch, HEAD, local changes, active assignments, applicable instructions and latest user limits before resuming. Recover any open attempts and findings before retrying an action. An old checkbox alone cannot establish completion or permission.
 
-**Next action** — Confirm the ordering and permission checks at the correction commit. Resolve any findings with a fresh Difficult reviewer and verify final acceptance.
+**Next action** — Check the task conversation for the verification and independent review receipt for this final plan-only checkpoint. Reconcile any missing result or interrupted review before relying on it. With that receipt, stop here. Delivery requires separate user authorization.
 
 ## Progress and evidence
 
-The user authorized all six batches on 2026-12-18, including local commits, checks, independent reviews and corrections. No merge or push. Plan commit `8fb6d0a` passed independent review. The planner uses the unchanged primary checkout at the starting revision for read-only reviews. The table tracks the six recurring checks below in order. Evidence refers to the tested commit or the current batch diff until the commit is recorded.
+The user authorized all six batches on 2026-12-18, including local commits, checks, independent reviews and corrections. No merge or push. Plan commit `8fb6d0a` passed independent review. The planner uses the unchanged primary checkout at the starting revision for read-only reviews. The table tracks the six recurring checks below in order. Entries are chronological. Each closure records the results after earlier findings and pending checks.
 
 | Batch | Scope | Baseline | Implement | Verify and commit | Review | Close |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 | B3 | [x] | [x] | [x] | [x] | [x] | [x] |
 | B4 | [x] | [x] | [x] | [x] | [x] | [x] |
 | B5 | [x] | [x] | [x] | [x] | [x] | [x] |
-| B6 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| B6 | [x] | [x] | [x] | [x] | [x] | [x] |
 
 **B1 baseline** — Pass on the planning commit. Verified the assigned root, branch, registration, private backlink, ignored IDE link and unchanged policy, checker and Difficult profile at the starting tip. Role inventory passed 6/8. The previous review procedure did not separate the reviewer HEAD from the candidate or establish release after interruption.
 
@@ -95,6 +95,12 @@ The user authorized all six batches on 2026-12-18, including local commits, chec
 
 **B6 second correction checks** — Working Pass. The access monitor detected the status and diff controls. With checkout identification and the no-follow check first, all six walkthroughs stopped at the hard link without reading it, including both review comparisons. The mode field exposed a permission change and the original local mode passed on restoration. Prior plan, navigation, lifecycle, assignment and role checks passed again.
 
+**B6 closed at `bad05ac`** — Pass. Before opening the diff the fresh reader followed both starting points to the ownership, comparison, retirement and release checks. The Difficult review confirmed the order, permission field and earlier plan-only fix. Both checkout comparisons matched. The committed recovery and refusal cases passed again, including checks before both comparisons. No implementation finding or reader remains open.
+
+**Combined acceptance** — Pass on `codex/maintainer-improvements` at `bad05ac9b5fe47497a1a6fa348a9d22721d59a0f`. All six batches and nine corrective commits received independent Difficult review. Both maintainer starts reached all 66 pages. The index linked all 47 decisions. The 104 navigation tests, 2,120 additional Markdown cases, 83 worktree cases, 62 maintainer and 70 Foundry assignment cases and all three committed assembly and installed-note suites passed. Profile checks confirmed six maintainer roles and eight Foundry roles. The published stages matched the original archive paths, bytes and executable flags for 76 generalized, 79 system and 79 module files.
+
+**Local handoff** — The planner reported the verified revision and limits in the task conversation. The attached checkout and IDE link remain in place. The 16 commits through the implementation changed only the intended 29 files, including this local plan. The history review included intermediate plan versions and found only fixture addresses in the test files. The tracked worktree settings, roles and distributed templates stayed unchanged. Verification covers the local branch and disposable copies. It does not establish client enforcement, a full session transfer or destination state. No delivery or cleanup was requested. Keep this plan until [authorized retirement](knowledge/how-to/merge-a-task-branch.md#retire-a-task-plan) and check the resulting tree and history again before sharing.
+
 ## Scope and decisions
 
 Improve this repository's [General workflow](CODEX_GENERAL.md), [Codex instructions](CODEX.md), [maintainer knowledge](knowledge/INDEX.md) and tools. Keep the [repository rules](AGENTS.md), [accepted principles](knowledge/principles.md), six native profiles, planner-only delegation, user control of design and delivery, and existing worktree conventions. Update the owning instructions where a batch requires it. Preserve the existing knowledge layout and historical decisions.
@@ -105,14 +111,14 @@ The independent Difficult proposal review identified five constraints incorporat
 
 ## How to run each batch
 
-Proceed in order. The planner maintains this checklist, including delegated steps. Copy the following checks into the active batch's progress record when implementation starts. Use [the current verification guide](knowledge/how-to/verify-a-knowledge-base-change.md) and applicable trusted instructions throughout.
+The [progress table](#progress-and-evidence) records these checks separately for each batch, in order. The planner used [the verification guide](knowledge/how-to/verify-a-knowledge-base-change.md) and applicable trusted instructions throughout.
 
-- [ ] Confirm scope, affected readers, inputs, current permissions and expected outcomes. Apply B3's location and preservation checks manually until tooling is available. Preserve existing work.
-- [ ] Establish a baseline, reproduce defects where applicable and keep the failing examples. Use disposable fixtures for failure cases. Never risk actual local work or run untrusted candidate code.
-- [ ] Implement the scoped changes. Update owning notes and incoming links. [Record significant decisions](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) with evidence of approval and register them in the [decision index](knowledge/decisions/INDEX.md).
-- [ ] Check the working inputs, inspect the diff and commit only the verified changes. Verify the actual committed candidate before independent review. Repeat affected checks after reconciliation or a change to the inputs.
-- [ ] Obtain a fresh independent Difficult review of the actual parent and tested commit. Resolve findings with evidence. Verify, commit and independently review each corrective batch with another fresh reviewer. Preserve unresolved findings across sessions.
-- [ ] Mark the batch complete only after implementation, verification, commit, independent review and resolution of all findings. Update the checkpoint after the review pause ends. Hold dependent work on failed or pending prerequisites.
+- [x] Confirm scope, affected readers, inputs, current permissions and expected outcomes. Apply B3's location and preservation checks manually until tooling is available. Preserve existing work.
+- [x] Establish a baseline, reproduce defects where applicable and keep the failing examples. Use disposable fixtures for failure cases. Never risk actual local work or run untrusted candidate code.
+- [x] Implement the scoped changes. Update owning notes and incoming links. [Record significant decisions](knowledge/how-to/write-knowledge-notes.md#record-a-maintainer-decision) with evidence of approval and register them in the [decision index](knowledge/decisions/INDEX.md).
+- [x] Check the working inputs, inspect the diff and commit only the verified changes. Verify the actual committed candidate before independent review. Repeat affected checks after reconciliation or a change to the inputs.
+- [x] Obtain a fresh independent Difficult review of the actual parent and tested commit. Resolve findings with evidence. Verify, commit and independently review each corrective batch with another fresh reviewer. Preserve unresolved findings across sessions.
+- [x] Mark the batch complete only after implementation, verification, commit, independent review and resolution of all findings. Update the checkpoint after the review pause ends. Hold dependent work on failed or pending prerequisites.
 
 Record each case from B1 onward with its layout or environment, source and tested revisions, inputs, expected and observed behavior, **Pass**, **Fail** or **Pending**, evidence, remaining gap and next action. Separate reproduction from correctness, offline checks from simulations and actual operations, and verification from delivery. Keep private operational details outside Git.
 
@@ -166,7 +172,7 @@ Record each case from B1 onward with its layout or environment, source and teste
   - [x] Extend the existing verification matrix with missing coordination routes, the result format above, regression evidence and recovery advice. Preserve existing heading links. For substantial navigation changes give a fresh reader the question before the diff and record navigation and batch review separately.
   - [x] Run valid and broken fixtures for links, headings, disconnected cycles, example or comment links, registrations and metadata. Preserve legitimate multi-successor histories. Compare the baseline of 60 pages and 41 decisions at the starting revision without hard-coding counts.
 
-- [ ] **B6 — Durable plans, recovery and session handoffs**
+- [x] **B6 — Durable plans, recovery and session handoffs**
 
   Owners include [planning](CODEX_GENERAL.md#plan-and-implement-a-change), [session handoffs](CODEX.md#continuing-in-another-session), the verification guide and [plan exclusion at delivery](knowledge/how-to/merge-a-task-branch.md).
 
@@ -179,7 +185,9 @@ Record each case from B1 onward with its layout or environment, source and teste
 
 ## Final acceptance
 
-- [ ] All six batches and every correction have passed applicable checks and fresh independent review. Resolve findings and account for any remaining verification limits.
-- [ ] Verify the combined candidate from both maintainer entry points. Run maintainer navigation and regression checks, six-role checks, all three committed assembly routes and eight-role Foundry compatibility checks.
-- [ ] Confirm recovery and retirement outcomes. Preserve preexisting work. Exclude task-generated plans, private evidence and unintended template changes from the delivered tree. Inspect newly reachable history before sharing.
-- [ ] Report the verified branch and candidate commit, evidence and remaining gaps. Stop before delivery unless separately authorized. For authorized delivery, follow the destination procedure and record destination checks separately.
+These checks cover the authorized local implementation. Delivery checks remain conditional on a separate request. Plan exclusion was rehearsed on a disposable copy.
+
+- [x] All six batches and every correction have passed applicable checks and fresh independent review. Resolve findings and account for any remaining verification limits.
+- [x] Verify the combined candidate from both maintainer entry points. Run maintainer navigation and regression checks, six-role checks, all three committed assembly routes and eight-role Foundry compatibility checks.
+- [x] Confirm recovery and retirement outcomes. Preserve preexisting work. Exclude task-generated plans, private evidence and unintended template changes from the delivered tree. Inspect newly reachable history before sharing.
+- [x] Report the verified branch and candidate commit, evidence and remaining gaps. Stop before delivery unless separately authorized. For authorized delivery, follow the destination procedure and record destination checks separately.
