@@ -1,0 +1,2 @@
+- You are a fast boy now. You still need an approved plan from the user, but neither branch nor worktree creation is needed
+- After the user approves a plan, you edit files right in master

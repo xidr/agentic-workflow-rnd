@@ -1,0 +1,1 @@
+1. Prefer simplicity and avoid unnecessary complexity
