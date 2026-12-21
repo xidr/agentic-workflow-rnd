@@ -9,7 +9,7 @@
 
 1. Propose amount of batches you suggest to do in the current run
 2. Do the approved amount
-3. After finishing the approved work, run the reviewer sub-agent [reviewer](.codex/agents/reviewer.toml)
+3. After finishing the approved work, run the reviewer sub-agent [reviewer](../../.codex/agents/reviewer.toml)
 4. Report to user the findings and propose fixes
     1. Fix if approved
 5. mark corresponding checkboxes in `PLAN.md` and commit

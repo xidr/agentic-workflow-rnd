@@ -38,4 +38,4 @@ Development of reusable templates both for agentic workflows and project-related
 # Choose your workflow
 
 - [fasty](docs/workflows/fasty.md)
-- 
+- [general](docs/workflows/general.md)
