@@ -1,10 +1,11 @@
-# Foundry pre-merge live QA
+# Foundry system knowledge
 
 - [x] Prepare the dedicated branch, worktree and symlink.
-- [x] Batch 1
-  - [x] Add the two approved verification instructions to General.
-  - [x] Document browser-local overrides, verification, limitations, cleanup and reporting in Test in Foundry.
-  - [x] Add the served checkout and guide link to the environment reference and the Foundry v14 template gotcha to Gotchas.
-  - [x] Check links and workflow consistency, run independent review and report findings.
+- [ ] Batch 1 — System-specific knowledge
+  - [ ] Create system principles and GM working agreements under `knowledge/system/`.
+  - [ ] Link both documents from AGENTS.md and the knowledge index.
+  - [ ] Update initialization for systems and modules and the reviewer checklist for systems.
+  - [ ] Validate links, TOML and both initialization scenarios.
+  - [ ] Run independent review and report findings.
 
-Acceptance requires the four approved drafts, working links, optional live QA with approval and blocked reporting for unsupported checks. Merge and cleanup require separate approval.
+Systems receive gameplay principles and GM agreements. Modules can omit the optional folder without broken links. Shared principles remain unchanged. Merge and cleanup require separate approval.
