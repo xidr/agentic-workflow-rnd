@@ -24,7 +24,7 @@ Repeat until all batches are complete:
 1. Propose which batches to execute and wait for approval
 2. Implement the approved batches
 3. Verify the changes
-4. Run the reviewer sub-agent
+4. Run the reviewer sub-agent with the absolute checkout path, branch, HEAD commit, approved plan and review scope (batches and changes to inspect).
 5. Report findings and propose fixes
 6. Apply approved fixes and verify again
 7. Update `PLAN.md` and commit the changes
