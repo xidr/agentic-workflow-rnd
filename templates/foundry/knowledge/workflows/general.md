@@ -14,8 +14,8 @@ The Lead coordinates these steps. Sub-agents perform only their assigned tasks.
 - Define scope and acceptance criteria
 - Split the work into batches with actionable steps
 - Identify dependencies and opportunities for parallel execution
-- Assess whether live QA in Foundry is relevant to the task
-- If relevant, recommend whether to include live QA and ask the user to decide alongside the plan
+- Select [verification methods](../how-to/verify-changes.md) for each acceptance criterion
+- When live QA would add coverage, explain what it would verify and ask for approval alongside the plan
 - Ask once per task unless the scope changes significantly
 - Propose the plan and wait for approval
 
@@ -24,7 +24,7 @@ The Lead coordinates these steps. Sub-agents perform only their assigned tasks.
 - Create a dedicated branch and worktree unless they already exist
 - Create `.plans/` at the worktree root if needed. Save the approved plan as `.plans/<task-slug>.md` using a unique, descriptive name such as `.plans/combat-migration.md`
 - Reuse an existing plan only when resuming the same task
-- Record the user's live QA choice or mark it as not applicable, then commit the task plan
+- Record the checks, planned simulations and live QA decision (or mark live QA as inapplicable), then commit the task plan
 
 ## 4. Execution
 
@@ -47,8 +47,8 @@ Repeat until all batches are complete:
 
 - Verify the implementation against acceptance criteria
 - Run the Reviewer with the task plan path, review scope and base commit. Include relevant commits, staged and unstaged changes, and untracked files in the review
-- Run live QA only with explicit user approval
-- When approved, run QA in parallel with the Reviewer when practical
+- Assign independent QA only for planned gameplay simulations or approved live checks. Otherwise skip the QA agent
+- When assigned, run QA in parallel with the Reviewer when practical
 - Evaluate findings and report them to the user
 
 ### 4.4. Resolution
@@ -66,7 +66,7 @@ Repeat until all batches are complete:
 
 - Verify all acceptance criteria
 - Summarize changes, verification results and remaining concerns
-- If live QA was skipped, state why and what remains unverified
+- Identify unverified criteria and explain skipped or blocked checks
 - Propose a fast-forward merge to the default branch
 - After merging, ask for approval to clean up the branch and worktree
 

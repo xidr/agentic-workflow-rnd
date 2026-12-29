@@ -12,7 +12,8 @@
 | How do I plan milestones? | [Manage a roadmap](how-to/manage-a-roadmap.md) |
 | How do I change pack contents? | [Edit compendium packs](how-to/edit-compendium-packs.md) |
 | Which checks should I run? | [Verify changes](how-to/verify-changes.md) |
-| How do I test gameplay and UI changes? | [Test in Foundry](how-to/test-in-foundry.md) |
+| How do I simulate gameplay without opening a world? | [Simulate gameplay](how-to/simulate-gameplay.md) |
+| How do I test gameplay and UI changes in Foundry? | [Test in Foundry](how-to/test-in-foundry.md) |
 | How do I check a migration? | [Verify a data migration](how-to/verify-a-data-migration.md) |
 | How do I integrate completed work? | [Merge a task branch](how-to/merge-a-task-branch.md) |
 | How do I release an approved change? | [Deploy to live](how-to/deploy-to-live.md) |

@@ -13,6 +13,7 @@
 - Follow the [principles](knowledge/principles.md) throughout every task
 - Ask for clarification when uncertain
 - Prefer simplicity over unnecessary complexity
+- Follow [Verify changes](knowledge/how-to/verify-changes.md) for all verification requirements
 
 # Permissions
 
@@ -56,7 +57,7 @@ Delegated agents follow their assigned role and brief. They inherit the selected
 | Architect | Technical investigation, Foundry API research and design recommendations |
 | Developer | Implementation and automated testing |
 | Reviewer | Independent code review and regression assessment |
-| QA | Browser testing and gameplay validation |
+| QA | Independent gameplay simulations and approved live Foundry testing |
 
 ## Orchestration rules
 

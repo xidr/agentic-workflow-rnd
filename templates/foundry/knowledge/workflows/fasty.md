@@ -12,7 +12,7 @@
 ## 3. Execution
 
 - Implement the approved changes directly on the default branch
-- Verify the changes
+- As Lead, verify changes directly using [Verify changes](../how-to/verify-changes.md)
 - Update relevant project knowledge within the approved scope
 - Summarize changes, verification results and remaining concerns
 
