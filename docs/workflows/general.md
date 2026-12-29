@@ -1,22 +1,44 @@
-# When just starting with no worktree and plan
+# General workflow
 
-1. Create a new worktree is the task doesn't have one yet
-2. Write down the settled plan in `PLAN.md` and commit the worktree
+## 1. Discovery
 
-# Overall workflow
+- Understand the task and its purpose
+- Inspect relevant code and documentation
+- Clarify uncertainties with the user
 
-## There are still batches in the plan
+## 2. Planning
 
-1. Propose amount of batches you suggest to do in the current run
-2. Do the approved amount
-3. After finishing the approved work, run the reviewer sub-agent [reviewer](../../.codex/agents/reviewer.toml)
-4. Report to user the findings and propose fixes
-    1. Fix if approved
-5. mark corresponding checkboxes in `PLAN.md` and commit
-6. Repeat until there are batches left
+- Define scope and acceptance criteria
+- Split the work into batches with actionable steps
+- Propose the plan and wait for approval
 
-## All the batches are don
+## 3. Preparation
 
-1. When no batches are left, report to the user
-2. Propose fast-forward and merge to `master`
+- Create a dedicated branch and worktree unless they already exist
+- Save the approved plan in `PLAN.md` and commit it
 
+## 4. Execution
+
+Repeat until all batches are complete:
+
+1. Propose which batches to execute and wait for approval
+2. Implement the approved batches
+3. Verify the changes
+4. Run the reviewer sub-agent
+5. Report findings and propose fixes
+6. Apply approved fixes and verify again
+7. Update `PLAN.md` and commit the changes
+
+## 5. Completion
+
+- Verify all acceptance criteria
+- Summarize changes and remaining concerns
+- Propose a fast-forward merge to `master`
+- After merging, ask for approval to clean up the branch and worktree
+
+## General rules
+
+- Use checkboxes for batches and steps in `PLAN.md`
+- If the plan needs to change, propose adjustments and wait for approval
+- If blocked, explain the blocker and propose possible solutions
+- When resuming work, inspect `PLAN.md` and the current Git state first
