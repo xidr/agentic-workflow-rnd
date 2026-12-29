@@ -80,6 +80,6 @@ Follow the selected workflow throughout the task.
 - Start with the [knowledge index](knowledge/INDEX.md)
 - Read only the documentation relevant to the task
 - Check [gotchas](knowledge/gotchas.md) before implementation
-- Use existing note templates when creating knowledge records
+- Follow the [note-writing guide](knowledge/how-to/write-notes.md) when creating or updating records
 - Keep the index updated when adding, moving or removing records
 - Avoid duplicating knowledge across files
