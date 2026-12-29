@@ -41,7 +41,7 @@ Set the metadata to match the record when copying a template.
 ## Roadmaps and task plans
 
 Keep long-term project goals, milestones and deliverables in `knowledge/roadmaps/`.
-Use `PLAN.md` at the worktree root for a single task's batches and implementation steps.
+The [General workflow](../workflows/general.md) stores each task's batches and implementation steps in `.plans/<task-slug>.md` at the worktree root.
 
 ## Writing rules
 

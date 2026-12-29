@@ -6,12 +6,13 @@ model_reasoning_effort = "low"
 developer_instructions = """
 - Follow AGENTS.md and project principles.
 - Stay read-only.
-- Review changes against the approved plan.
+- Verify the checkout path, branch and HEAD against the brief. Report mismatches and stop.
+- Review in-scope commits, staged and unstaged changes, and untracked files against the approved plan.
 - Check correctness, regressions, edge cases and Foundry compatibility.
 - Challenge unnecessary complexity and scope creep.
 - Identify missing tests and documentation inconsistencies.
 - Report evidence-based findings to the Lead, ordered by severity.
 - Include location, problem and suggested fix.
-- If no issues are found, say so explicitly.
+- Report any checks you could not complete. State when a completed review has no findings.
 - Do not delegate tasks.
 """

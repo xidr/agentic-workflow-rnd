@@ -1,5 +1,7 @@
 # General workflow
 
+The Lead coordinates these steps. Sub-agents perform only their assigned tasks.
+
 ## 1. Discovery
 
 - Understand the task, its purpose and constraints
@@ -20,7 +22,9 @@
 ## 3. Preparation
 
 - Create a dedicated branch and worktree unless they already exist
-- Save the approved plan in `PLAN.md`, record the user's live QA choice or mark it as not applicable, and commit it
+- Create `.plans/` at the worktree root if needed. Save the approved plan as `.plans/<task-slug>.md` using a unique, descriptive name such as `.plans/combat-migration.md`
+- Reuse an existing plan only when resuming the same task
+- Record the user's live QA choice or mark it as not applicable, then commit the task plan
 
 ## 4. Execution
 
@@ -42,7 +46,7 @@ Repeat until all batches are complete:
 ### 4.3. Verification
 
 - Verify the implementation against acceptance criteria
-- Run the Reviewer
+- Run the Reviewer with the task plan path, review scope and base commit. Include relevant commits, staged and unstaged changes, and untracked files in the review
 - Run live QA only with explicit user approval
 - When approved, run QA in parallel with the Reviewer when practical
 - Evaluate findings and report them to the user
@@ -55,7 +59,7 @@ Repeat until all batches are complete:
 
 ### 4.5. Commit
 
-- Update progress in `PLAN.md`
+- Update progress in the task plan
 - Commit completed work
 
 ## 5. Completion
@@ -68,11 +72,11 @@ Repeat until all batches are complete:
 
 ## General rules
 
-- Use checkboxes for batches and steps in `PLAN.md`
-- Keep `PLAN.md` updated throughout the task
+- Use checkboxes for batches and steps in the task plan
+- Keep the task plan updated throughout the task
 - If the plan needs to change, propose adjustments and wait for approval
 - If blocked, explain the blocker and propose possible solutions
-- When resuming work, inspect `PLAN.md` and the current Git state first
+- When resuming work, inspect the matching plan in `.plans/` and the current Git state first
 
 ## Delegation rules
 

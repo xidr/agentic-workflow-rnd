@@ -20,7 +20,7 @@
 
 - The Lead performs all work directly without invoking sub-agents
 - No dedicated branch or worktree
-- No `PLAN.md` required
+- No task plan file required
 - Commit only when explicitly requested
 - If the scope grows significantly, propose switching to the General workflow
 - If the plan needs to change, propose adjustments and wait for approval

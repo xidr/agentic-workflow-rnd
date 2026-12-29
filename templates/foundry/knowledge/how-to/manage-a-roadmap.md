@@ -23,6 +23,6 @@
 
 ## Rules
 
-- Keep implementation steps in `PLAN.md` when using the General workflow
+- Keep implementation steps in `.plans/<task-slug>.md` when using the General workflow
 - Keep long-term goals and deliverables in the roadmap
 - Obtain approval before changing the agreed scope or priorities

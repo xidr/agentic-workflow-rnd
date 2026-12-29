@@ -7,14 +7,21 @@
 - Identify existing development and testing procedures
 - Ask the user about missing information
 
-## 2. Configuration
+## 2. Installation
+
+- Compare the template with the target project's `AGENTS.md`, `.codex/agents/` and `knowledge/`
+- Agree with the user on how to resolve conflicts before copying files
+- Copy missing files and merge approved changes into existing files at the project root, including the hidden `.codex/agents/` directory
+- Review the diff and untracked files to confirm existing project instructions and knowledge are preserved
+
+## 3. Configuration
 
 - Fill in the project overview in [AGENTS.md](../../AGENTS.md)
 - Complete the [environment reference](../reference/environment.md)
 - Adapt the [principles](../principles.md) to the project
 - Review workflows and agent configurations
 
-## 3. Knowledge
+## 4. Knowledge
 
 - Create the [architecture overview](../architecture/overview.md)
 - Document important subsystems
@@ -22,7 +29,7 @@
 - Record known gotchas and significant decisions
 - Update the [knowledge index](../INDEX.md)
 
-## 4. Verification
+## 5. Verification
 
 - Verify paths, commands and internal links
 - Check documentation against the implementation

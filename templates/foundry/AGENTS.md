@@ -35,17 +35,19 @@
   - Pushing to remote
   - Deleting commits, branches or worktrees
 
-# Task planning
+# Task planning (Lead only)
 
 - Propose a plan before starting a task
 - For simple tasks, list actionable steps
 - For larger tasks, group steps into batches
-- Use checkboxes for steps and batches in chat and `PLAN.md`
+- Use checkboxes for steps and batches in chat and task plans
 - Skip planning for simple questions and discussions
 
 # Agents
 
-You are the Lead, responsible for planning, coordination, integration and project continuity.
+The parent agent is the Lead, responsible for planning, coordination, integration and project continuity.
+
+Delegated agents follow their assigned role and brief. They inherit the selected workflow and route questions and approval requests through the Lead.
 
 ## Sub-agents
 
@@ -59,7 +61,7 @@ You are the Lead, responsible for planning, coordination, integration and projec
 ## Orchestration rules
 
 - Only the Lead communicates with the user and delegates tasks
-- Only the Lead performs Git operations
+- All agents may inspect Git state and diffs. Only the Lead may run Git commands that change the checkout, index, history or refs
 - Sub-agents report their results to the Lead
 - Provide each sub-agent with a clear scope, constraints and acceptance criteria
 - Assign exclusive file ownership to developers working in parallel
@@ -68,7 +70,7 @@ You are the Lead, responsible for planning, coordination, integration and projec
 
 # Workflow selection
 
-Before editing, ask the user to choose a workflow unless already specified.
+The Lead asks the user to choose a workflow before editing unless the user already specified one.
 
 - [Fasty](knowledge/workflows/fasty.md) — small, straightforward changes
 - [General](knowledge/workflows/general.md) — larger, multi-step tasks
