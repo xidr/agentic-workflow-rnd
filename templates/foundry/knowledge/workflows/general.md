@@ -12,12 +12,15 @@
 - Define scope and acceptance criteria
 - Split the work into batches with actionable steps
 - Identify dependencies and opportunities for parallel execution
+- Assess whether live QA in Foundry is relevant to the task
+- If relevant, recommend whether to include live QA and ask the user to decide alongside the plan
+- Ask once per task unless the scope changes significantly
 - Propose the plan and wait for approval
 
 ## 3. Preparation
 
 - Create a dedicated branch and worktree unless they already exist
-- Save the approved plan in `PLAN.md` and commit it
+- Save the approved plan in `PLAN.md`, record the user's live QA choice or mark it as not applicable, and commit it
 
 ## 4. Execution
 
@@ -40,8 +43,8 @@ Repeat until all batches are complete:
 
 - Verify the implementation against acceptance criteria
 - Run the Reviewer
-- Run QA when runtime or gameplay behavior is affected
-- Run Reviewer and QA in parallel when practical
+- Run live QA only with explicit user approval
+- When approved, run QA in parallel with the Reviewer when practical
 - Evaluate findings and report them to the user
 
 ### 4.4. Resolution
@@ -59,6 +62,7 @@ Repeat until all batches are complete:
 
 - Verify all acceptance criteria
 - Summarize changes, verification results and remaining concerns
+- If live QA was skipped, state why and what remains unverified
 - Propose a fast-forward merge to the default branch
 - After merging, ask for approval to clean up the branch and worktree
 

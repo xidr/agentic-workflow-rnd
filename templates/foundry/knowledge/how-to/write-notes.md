@@ -23,6 +23,26 @@ Create or update a note when information has lasting value for future work.
 4. Link new notes from the relevant index or overview.
 5. Verify the contents and links.
 
+## Metadata
+
+Set the metadata to match the record when copying a template.
+
+| Template | Allowed statuses |
+|---|---|
+| [Bug](../templates/bug.md) | `open`, `investigating`, `resolved`, `closed` |
+| [Decision](../templates/decision.md) | `proposed`, `accepted`, `rejected`, `superseded` |
+| [Feature](../templates/feature.md) | `planned`, `in-progress`, `implemented`, `deprecated` |
+| [Roadmap](../templates/roadmap.md) | `planned`, `active`, `paused`, `completed`, `cancelled` |
+
+- **Bug severity** — `critical`, `major`, `minor`
+- **Decision author** — `human`, `ai`
+- **Decision date** — `YYYY-MM-DD`
+
+## Roadmaps and task plans
+
+Keep long-term project goals, milestones and deliverables in `knowledge/roadmaps/`.
+Use `PLAN.md` at the worktree root for a single task's batches and implementation steps.
+
 ## Writing rules
 
 - Use lowercase, hyphen-separated filenames for new notes.
