@@ -12,6 +12,7 @@
 - Compare the template with the target project's `AGENTS.md`, `.codex/agents/` and `knowledge/`
 - Agree with the user on how to resolve conflicts before copying files
 - Copy missing files and merge approved changes into existing files at the project root, including the hidden `.codex/agents/` directory
+- Ensure `.worktrees/` is excluded in the project's `.gitignore`, preserving existing rules
 - Review the diff and untracked files to confirm existing project instructions and knowledge are preserved
 
 ## 3. Configuration
