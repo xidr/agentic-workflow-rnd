@@ -2,29 +2,72 @@
 
 ## Preparation
 
-- Confirm live testing is approved
-- Consult the [environment reference](../reference/environment.md)
-- Identify acceptance criteria and relevant regression scenarios
-- Confirm the designated test world and package version
+- Confirm live testing is approved.
+- Consult the [environment reference](../reference/environment.md).
+- Identify acceptance criteria and relevant regression scenarios.
+- Confirm the designated disposable world and intended revision.
 
 ## Execution
 
-1. Prefer Playwright MCP to open and test Foundry. If unavailable, use another browser testing tool.
-2. Enter the test world.
-3. Verify that the intended changes are loaded.
-4. Perform the relevant user interactions.
-5. Check expected behavior and console errors.
-6. Test relevant permissions and edge cases.
+1. Prefer Playwright MCP. Use another browser testing tool if unavailable.
+2. Apply browser-local overrides when testing an unserved worktree.
+3. Enter the test world and verify the intended changes are loaded.
+4. Perform relevant user interactions.
+5. Check expected behavior, permissions, edge cases and console errors.
+
+## Testing a worktree before merging
+
+Foundry may serve a different checkout from the assigned worktree.
+Use browser-local overrides for supported client-side changes.
+
+Never merge solely to enable QA.
+
+### Browser-local overrides
+
+1. Start an isolated browser session.
+2. Identify changed runtime files, including uncommitted and untracked files.
+3. Register request interception before entering the game.
+4. Override only the required assets.
+
+| Asset | Method |
+|---|---|
+| JavaScript, CSS, localization | Playwright request interception |
+| Handlebars templates | Client-side template registration |
+
+Use `page.route()` and `route.fulfill()` for HTTP resources.
+Preserve content types and allow unrelated requests to proceed normally.
+
+For socket-loaded Handlebars templates, compile and register the
+worktree templates under their expected paths or partial IDs before use.
+
+### Revision verification
+
+- Compare SHA-256 hashes of overridden responses with worktree files.
+- Confirm changed modules and stylesheets are loaded.
+- Verify templates and translations through rendered output.
+- Account for every changed dependency relevant to the scenario.
+- Apply and verify overrides separately for each participating client.
+
+### Limitations
+
+Browser-local overrides cannot independently verify server-side behavior,
+package registration, schema initialization, compendiums or world migrations.
+
+World data remains shared.
+
+Report unsupported checks as blocked.
 
 ## Cleanup
 
-- Remove disposable test data
-- Restore modified test settings
+- Remove disposable test data and restore modified settings.
+- Remove overrides and close isolated browser sessions.
 
 ## Reporting
 
-- List passed, failed and blocked checks
-- Include reproduction steps and evidence for failures
-- Identify anything that remains unverified
+- Record the tested revision and overridden assets.
+- Distinguish browser-local testing from normally served testing.
+- List passed, failed and blocked checks.
+- Include reproduction steps and evidence for failures.
+- Identify remaining coverage gaps.
 
 Never perform tests against production data.

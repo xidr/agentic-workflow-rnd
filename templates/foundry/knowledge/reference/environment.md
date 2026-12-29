@@ -16,6 +16,7 @@
 | Foundry installation | |
 | Foundry user data | |
 | Development package | |
+| Served checkout | |
 | Production package | |
 
 ## Testing
@@ -24,6 +25,9 @@
 - **Test world:**
 - **Test user:**
 - **Browser testing tool:**
+
+See [Test in Foundry](../how-to/test-in-foundry.md) for live QA
+and pre-merge worktree testing.
 
 ## Commands
 

@@ -48,6 +48,8 @@ Repeat until all batches are complete:
 - Verify the implementation against acceptance criteria
 - Run the Reviewer with the task plan path, review scope and base commit. Include relevant commits, staged and unstaged changes, and untracked files in the review
 - Assign independent QA only for planned gameplay simulations or approved live checks. Otherwise skip the QA agent
+- Perform approved live QA before merging whenever possible.
+- Follow [Test in Foundry](../how-to/test-in-foundry.md) and report unsupported checks as blocked.
 - When assigned, run QA in parallel with the Reviewer when practical
 - Evaluate findings and report them to the user
 
