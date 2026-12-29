@@ -1,1 +1,80 @@
 # General workflow
+
+## 1. Discovery
+
+- Understand the task, its purpose and constraints
+- Inspect relevant code and project knowledge
+- Delegate technical investigation to the Architect when needed
+- Clarify uncertainties with the user
+
+## 2. Planning
+
+- Define scope and acceptance criteria
+- Split the work into batches with actionable steps
+- Identify dependencies and opportunities for parallel execution
+- Propose the plan and wait for approval
+
+## 3. Preparation
+
+- Create a dedicated branch and worktree unless they already exist
+- Save the approved plan in `PLAN.md` and commit it
+
+## 4. Execution
+
+Repeat until all batches are complete:
+
+### 4.1. Assignment
+
+- Propose which batches to execute and wait for approval
+- Decide whether to implement directly or delegate to Developers
+- Assign independent tasks in parallel when appropriate
+
+### 4.2. Implementation
+
+- Implement the approved changes
+- Write and run relevant automated tests
+- Integrate delegated work and resolve conflicts
+- Update relevant project knowledge within the approved scope
+
+### 4.3. Verification
+
+- Verify the implementation against acceptance criteria
+- Run the Reviewer
+- Run QA when runtime or gameplay behavior is affected
+- Run Reviewer and QA in parallel when practical
+- Evaluate findings and report them to the user
+
+### 4.4. Resolution
+
+- Propose fixes and wait for approval
+- Implement approved fixes
+- Repeat affected verification steps until findings are resolved or accepted
+
+### 4.5. Commit
+
+- Update progress in `PLAN.md`
+- Commit completed work
+
+## 5. Completion
+
+- Verify all acceptance criteria
+- Summarize changes, verification results and remaining concerns
+- Propose a fast-forward merge to the default branch
+- After merging, ask for approval to clean up the branch and worktree
+
+## General rules
+
+- Use checkboxes for batches and steps in `PLAN.md`
+- Keep `PLAN.md` updated throughout the task
+- If the plan needs to change, propose adjustments and wait for approval
+- If blocked, explain the blocker and propose possible solutions
+- When resuming work, inspect `PLAN.md` and the current Git state first
+
+## Delegation rules
+
+- Provide the checkout path, branch, HEAD, task scope and acceptance criteria
+- Specify permitted files and expected results
+- Ensure all sub-agents work in the assigned checkout
+- Wait for dependent tasks to finish before proceeding
+- Review delegated results before integration
+- Release sub-agents when their assignments are complete

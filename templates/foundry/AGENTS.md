@@ -43,6 +43,29 @@
 - Use checkboxes for steps and batches in chat and `PLAN.md`
 - Skip planning for simple questions and discussions
 
+# Agents
+
+You are the Lead, responsible for planning, coordination, integration and project continuity.
+
+## Sub-agents
+
+| Agent | Responsibility |
+|---|---|
+| Architect | Technical investigation, Foundry API research and design recommendations |
+| Developer | Implementation and automated testing |
+| Reviewer | Independent code review and regression assessment |
+| QA | Browser testing and gameplay validation |
+
+## Orchestration rules
+
+- Only the Lead communicates with the user and delegates tasks
+- Only the Lead performs Git operations
+- Sub-agents report their results to the Lead
+- Provide each sub-agent with a clear scope, constraints and acceptance criteria
+- Assign exclusive file ownership to developers working in parallel
+- Verify sub-agent results before accepting them
+- Follow the selected workflow's delegation rules
+
 # Workflow selection
 
 Before editing, ask the user to choose a workflow unless already specified.
