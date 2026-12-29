@@ -9,7 +9,7 @@
 
 ## Execution
 
-1. Open Foundry using the available browser testing tool.
+1. Prefer Playwright MCP to open and test Foundry. If unavailable, use another browser testing tool.
 2. Enter the test world.
 3. Verify that the intended changes are loaded.
 4. Perform the relevant user interactions.
