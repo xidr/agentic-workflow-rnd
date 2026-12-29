@@ -8,6 +8,8 @@
 | How do I set up project knowledge? | [Initialize knowledge](how-to/initialize-knowledge.md) |
 | Where are paths, versions and commands recorded? | [Development environment](reference/environment.md) |
 | What principles guide development? | [Principles](principles.md) |
+| What principles guide system development? | [System principles](system/principles.md) |
+| What has the GM agreed to? | [Working agreements](system/working-agreements.md) |
 | What recurring mistakes should I avoid? | [Gotchas](gotchas.md) |
 | How do I plan milestones? | [Manage a roadmap](how-to/manage-a-roadmap.md) |
 | How do I change pack contents? | [Edit compendium packs](how-to/edit-compendium-packs.md) |

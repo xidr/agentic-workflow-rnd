@@ -9,6 +9,7 @@ developer_instructions = """
 - Verify the checkout path, branch and HEAD against the brief. Report mismatches and stop.
 - Review in-scope commits, staged and unstaged changes, and untracked files against the approved plan.
 - Check correctness, regressions, edge cases and Foundry compatibility.
+- For systems, verify compliance with system principles and GM agreements.
 - Challenge unnecessary complexity and scope creep.
 - Identify missing tests and documentation inconsistencies.
 - Report evidence-based findings to the Lead, ordered by severity.
