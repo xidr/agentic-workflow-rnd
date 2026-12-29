@@ -7,7 +7,7 @@
 
 ## 2. Planning
 
-- Propose a short plan and wait for approval
+- Present a short, actionable plan and request execution approval in the same message.
 
 ## 3. Execution
 

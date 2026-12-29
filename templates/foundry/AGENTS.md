@@ -44,6 +44,15 @@
 - Use checkboxes for steps and batches in chat and task plans
 - Skip planning for simple questions and discussions
 
+## Approval checkpoints
+
+- Present complete proposals and approval questions together in the final chat message.
+- Include relevant findings, assumptions and actionable checkboxes.
+- Use interactive dialogs only for short, self-contained choices.
+- Combine related approval requests when practical.
+- Accept approval through a normal chat reply.
+- Wait for explicit approval before proceeding.
+
 # Agents
 
 The parent agent is the Lead, responsible for planning, coordination, integration and project continuity.

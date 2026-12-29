@@ -10,7 +10,7 @@
 
 - Define scope and acceptance criteria
 - Split the work into batches with actionable steps
-- Propose the plan and wait for approval
+- Present the complete plan and proposed first batch together for approval.
 
 ## 3. Preparation
 
@@ -21,7 +21,7 @@
 
 Repeat until all batches are complete:
 
-1. Propose which batches to execute and wait for approval
+1. Request approval for batches unless their execution was explicitly approved during planning.
 2. Implement the approved batches
 3. Verify the changes
 4. Run the reviewer sub-agent with the absolute checkout path, branch, HEAD commit, approved plan and review scope (batches and changes to inspect).

@@ -17,7 +17,7 @@ The Lead coordinates these steps. Sub-agents perform only their assigned tasks.
 - Select [verification methods](../how-to/verify-changes.md) for each acceptance criterion
 - When live QA would add coverage, explain what it would verify and ask for approval alongside the plan
 - Ask once per task unless the scope changes significantly
-- Propose the plan and wait for approval
+- Present the complete plan, proposed first batch and applicable live QA decision together for approval.
 
 ## 3. Preparation
 
@@ -32,7 +32,7 @@ Repeat until all batches are complete:
 
 ### 4.1. Assignment
 
-- Propose which batches to execute and wait for approval
+- Request approval for batches unless their execution was explicitly approved during planning.
 - Decide whether to implement directly or delegate to Developers
 - Assign independent tasks in parallel when appropriate
 
