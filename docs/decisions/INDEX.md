@@ -1,5 +1,5 @@
-Open a record to check its status, reasoning and any accepted successors. 
+# Maintainer decisions
 
-Question | Decision | Author (AI/Human) |
-|---|---|---|
-| Shall I build a new workflow from scatch? | [2026-12-21-build-a-new-workflow.md](2026-12-21-build-a-new-workflow.md) | Human
+| Question | Decision | Status | Author |
+|---|---|---|---|
+| Should we build a new workflow from scratch? | [Build a new workflow](2026-12-21-build-a-new-workflow.md) | proposed | human |

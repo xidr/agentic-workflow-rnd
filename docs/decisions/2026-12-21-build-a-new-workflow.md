@@ -1,11 +1,8 @@
----
-title: "build-a-new-workflow"
-date: 2026-12-21
-status: proposed
-author: human
----
+# Build a new workflow
 
-# Decision title
+- **Date:** 2026-12-21
+- **Status:** proposed
+- **Author:** human
 
 ## Context
 
@@ -23,8 +20,6 @@ None. GPT likes overengineering and making things complex too much
 
 I have lots of work
 
-## Related knowledge
+---
 
-
-
-[Maintainer decisions](../decisions/INDEX.md) · [template](../templates/decision.md
+[All decisions](../decisions/INDEX.md)

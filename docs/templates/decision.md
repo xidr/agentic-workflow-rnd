@@ -1,30 +1,30 @@
----
-title: "Decision title"
-date: YYYY-MM-DD
-status: proposed
-author: ai/human
----
-
 # Decision title
+
+- **Date:** YYYY-MM-DD
+- **Status:** proposed
+- **Author:** human
+<!-- If superseded, add a fourth bullet linking to the accepted replacement. -->
 
 ## Context
 
-What problem prompted the choice? Describe the constraints, evidence and uncertainties.
+What problem are we solving?
 
 ## Decision
 
-State the choice, where it applies and the evidence of acceptance if available.
+What did we decide and why?
 
 ## Alternatives considered
 
-Which other options were considered? What trade-offs led to this choice?
+What other options did we consider and why did we reject them?
 
 ## Consequences
 
-Describe the benefits, costs, risks and follow-up work.
+What benefits, costs and risks does this decision introduce?
 
-## Related knowledge
+## Related links
 
-Link to relevant principles, procedures and earlier decisions.
+Link to relevant documents or earlier decisions.
 
-[Maintainer decisions](../decisions/INDEX.md) · [template](../templates/decision.md)
+---
+
+[All decisions](../decisions/INDEX.md)
