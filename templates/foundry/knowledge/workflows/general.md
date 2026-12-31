@@ -16,6 +16,7 @@ The Lead coordinates these steps. Sub-agents perform only their assigned tasks.
 - Split the work into batches with actionable steps
 - Identify dependencies and opportunities for parallel execution
 - Select [verification methods](../how-to/verify-changes.md) for each acceptance criterion
+- Identify checks that require server-side changes and agree when the intended revision will be available in a disposable test world
 - When live QA would add coverage, explain what it would verify and ask for approval alongside the plan
 - Ask once per task unless the scope changes significantly
 - Present the complete plan, proposed first batch and applicable live QA decision together for approval.
@@ -44,11 +45,13 @@ Repeat until all batches are complete:
 
 - Implement the approved changes
 - Write and run relevant automated tests
+- During parallel edits, run focused checks that are independent of ongoing changes
 - Integrate delegated work and resolve conflicts
 - Update relevant project knowledge within the approved scope
 
 ### 4.3. Verification
 
+- Run the final test suite after all contributors finish editing and their changes are integrated
 - Verify the implementation against acceptance criteria
 - Run the Reviewer with the task plan path, review scope and base commit. Include relevant commits, staged and unstaged changes, and untracked files in the review
 - Assign independent QA only for planned gameplay simulations or approved live checks. Otherwise skip the QA agent
@@ -70,6 +73,7 @@ Repeat until all batches are complete:
 
 ## 5. Completion
 
+- For long-running tasks, check the default branch for workflow changes and resolve any differences before proposing a merge
 - Verify all acceptance criteria
 - Summarize changes, verification results and remaining concerns
 - Identify unverified criteria and explain skipped or blocked checks
@@ -84,6 +88,7 @@ Repeat until all batches are complete:
 - Keep the task plan updated throughout the task
 - If the plan needs to change, propose adjustments and wait for approval
 - If blocked, explain the blocker and propose possible solutions
+- If recovery would be difficult, keep a temporary “Current state” section in the task plan. At useful checkpoints, record only what Git and existing notes cannot show, such as confirmed decisions, pending findings, completed checks and remaining work.
 - When resuming work, inspect the matching plan in `.plans/` and the current Git state first
 
 ## Delegation rules

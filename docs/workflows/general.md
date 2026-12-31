@@ -35,6 +35,7 @@ Repeat until all batches are complete:
 
 ## 5. Completion
 
+- For long-running tasks, check the default branch for workflow changes and resolve any differences before proposing a merge
 - Verify all acceptance criteria
 - Summarize changes and remaining concerns
 - Move lasting findings into the appropriate documentation and update any links to the task plan
@@ -47,4 +48,5 @@ Repeat until all batches are complete:
 - Use checkboxes for batches and steps in the task plan
 - If the plan needs to change, propose adjustments and wait for approval
 - If blocked, explain the blocker and propose possible solutions
+- If recovery would be difficult, keep a temporary “Current state” section in the task plan. At useful checkpoints, record only what Git and existing notes cannot show, such as confirmed decisions, pending findings, completed checks and remaining work.
 - When resuming work, inspect the matching plan in `.plans/` and the current Git state first
