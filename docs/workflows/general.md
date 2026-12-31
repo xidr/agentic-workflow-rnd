@@ -17,6 +17,9 @@
 - Create a dedicated branch and worktree unless they already exist
 - Create `.plans/` at the worktree root if needed. Save and commit the approved plan as `.plans/<task-slug>.md` using a unique, descriptive name
 - Reuse an existing plan only when resuming the same task
+- Link the task plan in a progress update when you create it
+- Include the plan link and its commit hash in the first execution summary
+- Repeat the link in later summaries only when the plan changes. Routine checkbox updates don’t count
 
 ## 4. Execution
 

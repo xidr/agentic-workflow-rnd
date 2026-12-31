@@ -26,6 +26,9 @@ The Lead coordinates these steps. Sub-agents perform only their assigned tasks.
 - Create `.plans/` at the worktree root if needed. Save the approved plan as `.plans/<task-slug>.md` using a unique, descriptive name such as `.plans/combat-migration.md`
 - Reuse an existing plan only when resuming the same task
 - Record the checks, planned simulations and live QA decision (or mark live QA as inapplicable), then commit the task plan
+- Link the task plan in a progress update when you create it
+- Include the plan link and its commit hash in the first execution summary
+- Repeat the link in later summaries only when the plan changes. Routine checkbox updates don’t count
 
 ## 4. Execution
 
