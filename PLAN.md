@@ -1,11 +1,12 @@
-# Foundry system knowledge
+# Foundry architecture documentation
 
 - [x] Prepare the dedicated branch, worktree and symlink.
-- [x] Batch 1 — System-specific knowledge
-  - [x] Create system principles and GM working agreements under `knowledge/system/`.
-  - [x] Link both documents from AGENTS.md and the knowledge index.
-  - [x] Update initialization for systems and modules and the reviewer checklist for systems.
-  - [x] Validate links, TOML and both initialization scenarios.
-  - [x] Run independent review and report findings.
+- [ ] Batch 1 — Architecture documentation improvements
+  - [ ] Organize the overview by responsibility.
+  - [ ] Add state ownership, task-oriented entry points and regression coverage to the subsystem template.
+  - [ ] Explain when to document a subsystem and how to maintain its note.
+  - [ ] Add Purposeful documentation to the shared principles.
+  - [ ] Verify links, consistency and applicability to systems and modules.
+  - [ ] Run independent review and report findings.
 
-Systems receive gameplay principles and GM agreements. Modules can omit the optional folder without broken links. Shared principles remain unchanged. Merge and cleanup require separate approval.
+Apply all four approved drafts without adding documentation levels or mandatory sections. Merge and cleanup require separate approval.
