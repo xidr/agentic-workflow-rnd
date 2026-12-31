@@ -57,6 +57,14 @@ World data remains shared.
 
 Report unsupported checks as blocked.
 
+## Interrupted testing
+
+- Record the initial state and counts before testing. Keep fixture identifiers and progress notes outside the browser.
+- After reconnecting, confirm the world, account and existing fixtures.
+- Reapply any browser-local overrides and verify the loaded revision.
+- Check whether the last action took effect before retrying. Resume from the last confirmed state.
+- Verify cleanup against the recorded initial state.
+
 ## Cleanup
 
 - Remove disposable test data and restore modified settings.
