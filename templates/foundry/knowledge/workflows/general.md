@@ -12,6 +12,7 @@ The Lead coordinates these steps. Sub-agents perform only their assigned tasks.
 ## 2. Planning
 
 - Define scope and acceptance criteria
+- Reference existing principles and decisions instead of repeating them
 - Split the work into batches with actionable steps
 - Identify dependencies and opportunities for parallel execution
 - Select [verification methods](../how-to/verify-changes.md) for each acceptance criterion

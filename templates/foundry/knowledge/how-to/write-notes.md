@@ -52,6 +52,7 @@ The [General workflow](../workflows/general.md) stores each task's batches and i
 - Link to existing knowledge instead of duplicating it.
 - Omit optional sections that do not apply.
 - Avoid restating details easily discovered in the code.
+- Include counts and measurements only when they help explain a decision or verify a change.
 
 ## Maintenance
 
