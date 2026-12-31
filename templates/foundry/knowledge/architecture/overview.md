@@ -2,21 +2,17 @@
 
 ## Project
 
-Describe the project, its purpose and technical foundations.
-
-## Subsystems
-
-| Subsystem | Responsibility | Read when |
-|---|---|---|
-| Name and link to note | What it owns | When to consult it |
+Describe the project's purpose and technical foundations.
 
 ## Lifecycle
 
 Describe initialization, registration and major execution stages.
 
-## Data flow
+## Subsystem map
 
-Describe how data moves between subsystems.
+| Responsibility | Read when changing | Dependencies and results |
+|---|---|---|
+| Name and link to note | Relevant tasks | What it consumes and produces |
 
 ## Key constraints
 

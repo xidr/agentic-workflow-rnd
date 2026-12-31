@@ -10,3 +10,6 @@
 8. **Transparency** — Communicate uncertainty, trade-offs and limitations honestly.
 9. **Compatibility** — Respect supported Foundry versions and public APIs.
 10. **Data integrity** — Preserve existing user data and document references.
+11. **Purposeful documentation** — Document what helps readers locate,
+    understand and safely change the implementation. Avoid duplicating
+    information that is easily discovered in code.

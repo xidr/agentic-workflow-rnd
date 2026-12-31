@@ -1,17 +1,35 @@
 # Document architecture
 
-Use this guide during project discovery and when adding or changing a subsystem.
 Follow the [note-writing guide](write-notes.md) for shared conventions.
 
-## Map the system
+## Map the project
 
-1. Inspect the source code and existing project knowledge.
-2. Identify subsystems by responsibility. Trace their entry points, dependencies and data flow.
-3. Create or update the [architecture overview](../architecture/overview.md) with the project-wide lifecycle and subsystem map.
-4. Use the [architecture template](../templates/architecture.md) for subsystem notes. Always include **Responsibilities** and **Entry points**. Other sections are optional.
-5. Link each subsystem from the overview and explain when to read its note.
-6. Verify execution paths and source links against the implementation.
+1. Inspect source code and existing knowledge.
+2. Identify subsystems by responsibility.
+3. Document the lifecycle and subsystem map in the [overview](../architecture/overview.md).
+4. Link existing knowledge wherever sufficient.
 
-## Organize subsystem notes
+## Document a subsystem
 
-Start with one file per subsystem. When a note becomes difficult to navigate, split it into related notes under a directory with its own `overview.md`. Link that overview from the parent map.
+Create a subsystem note when understanding it requires tracing multiple
+responsibilities or existing knowledge makes navigation difficult.
+
+- Use the [architecture template](../templates/architecture.md).
+- Always include responsibilities and entry points. Other sections are optional.
+- Organize entry points by task or symptom.
+- Identify state ownership and important dependencies.
+- Keep execution flows inline.
+- Link relevant regression tests when useful. Describe what they actually verify.
+- Link the note from the overview and common tasks from the knowledge index.
+
+## Maintenance
+
+- Verify execution paths and links against the implementation.
+- Update affected notes when responsibilities or behavior change.
+- Avoid duplicating code, feature descriptions and decisions.
+- Split notes only when navigation becomes difficult.
+
+## Success criterion
+
+A fresh reader can locate the relevant implementation, understand
+the consequences of a change and identify appropriate verification.
