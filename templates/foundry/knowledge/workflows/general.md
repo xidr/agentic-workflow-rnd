@@ -69,6 +69,8 @@ Repeat until all batches are complete:
 - Verify all acceptance criteria
 - Summarize changes, verification results and remaining concerns
 - Identify unverified criteria and explain skipped or blocked checks
+- Move lasting findings into the appropriate documentation and update any links to the task plan
+- Delete only the current task’s `.plans/<task-slug>.md` and commit its removal on the task branch
 - Propose a fast-forward merge to the default branch
 - After merging, ask for approval to clean up the branch and worktree
 

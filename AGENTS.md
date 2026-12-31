@@ -40,7 +40,7 @@ Reusable templates for agentic workflows and project documentation.
 - Propose a plan before starting a task
 - For simple tasks, list actionable steps
 - For larger tasks, group steps into batches
-- Use checkboxes for steps and batches in chat and `PLAN.md`
+- Use checkboxes for steps and batches in chat and task plans
 - Skip planning for simple questions and discussions
 
 ## Approval checkpoints

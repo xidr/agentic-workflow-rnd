@@ -18,7 +18,7 @@
 ## General rules
 
 - No dedicated branch or worktree
-- No `PLAN.md` required
+- No task plan file required
 - No mandatory reviewer sub-agent
 - If the scope grows significantly, propose switching to the general workflow
 - If the plan needs to change, propose adjustments and wait for approval

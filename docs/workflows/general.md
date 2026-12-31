@@ -15,7 +15,8 @@
 ## 3. Preparation
 
 - Create a dedicated branch and worktree unless they already exist
-- Save the approved plan in `PLAN.md` and commit it
+- Create `.plans/` at the worktree root if needed. Save and commit the approved plan as `.plans/<task-slug>.md` using a unique, descriptive name
+- Reuse an existing plan only when resuming the same task
 
 ## 4. Execution
 
@@ -27,18 +28,20 @@ Repeat until all batches are complete:
 4. Run the reviewer sub-agent with the absolute checkout path, branch, HEAD commit, approved plan and review scope (batches and changes to inspect).
 5. Report findings and propose fixes
 6. Apply approved fixes and verify again
-7. Update `PLAN.md` and commit the changes
+7. Update the task plan and commit the changes
 
 ## 5. Completion
 
 - Verify all acceptance criteria
 - Summarize changes and remaining concerns
+- Move lasting findings into the appropriate documentation and update any links to the task plan
+- Delete only the current task’s `.plans/<task-slug>.md` and commit its removal on the task branch
 - Propose a fast-forward merge to `master`
 - After merging, ask for approval to clean up the branch and worktree
 
 ## General rules
 
-- Use checkboxes for batches and steps in `PLAN.md`
+- Use checkboxes for batches and steps in the task plan
 - If the plan needs to change, propose adjustments and wait for approval
 - If blocked, explain the blocker and propose possible solutions
-- When resuming work, inspect `PLAN.md` and the current Git state first
+- When resuming work, inspect the matching plan in `.plans/` and the current Git state first
