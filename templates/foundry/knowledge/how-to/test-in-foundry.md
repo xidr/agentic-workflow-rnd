@@ -7,6 +7,8 @@
 - Identify acceptance criteria and relevant regression scenarios.
 - Confirm the designated disposable world and intended revision.
 
+Before assigning live QA, the Lead confirms browser availability and prepares the approved test environment within existing permissions. Record the initial state and counts before making changes and confirm access to the designated test world before handoff.
+
 ## Execution
 
 1. Prefer Playwright MCP. Use another browser testing tool if unavailable.
@@ -65,17 +67,19 @@ Report unsupported checks as blocked.
 - Test data preservation across disabling, editing, reloading and re-enabling when applicable.
 - Report tested revision combinations and remaining coverage gaps.
 
+Give disposable fixtures unique names. Track their IDs, any documents they create (including chat cards) and progress outside the browser.
+
 ## Interrupted testing
 
-- Record the initial state and counts before testing. Keep fixture identifiers and progress notes outside the browser.
 - After reconnecting, confirm the world, account and existing fixtures.
 - Reapply any browser-local overrides and verify the loaded revision.
 - Check whether the last action took effect before retrying. Resume from the last confirmed state.
-- Verify cleanup against the recorded initial state.
 
 ## Cleanup
 
-- Remove disposable test data and restore modified settings.
+- Remove only confirmed test data, including secondary documents.
+- Restore modified settings. The Lead restores the original environment within existing permissions.
+- Compare the final state and counts with the recorded baseline. Report any discrepancies.
 - Remove overrides and close isolated browser sessions.
 
 ## Reporting

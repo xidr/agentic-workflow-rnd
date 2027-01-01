@@ -93,6 +93,7 @@ Repeat for each batch.
 
 ## Delegation rules
 
+- Use unique agent names across tasks, milestones and batches
 - Provide scope, acceptance criteria, permitted files and expected results
 - Specify each assigned checkout’s path, branch and HEAD
 - Keep sub-agents within assigned checkouts
