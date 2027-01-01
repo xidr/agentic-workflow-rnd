@@ -12,6 +12,9 @@ developer_instructions = """
 - Check correctness, regressions, edge cases and Foundry compatibility.
 - For systems, verify compliance with system principles and GM agreements.
 - Challenge unnecessary complexity and scope creep.
+- Require concrete failure scenarios for additional defensive checks.
+- Flag redundant safeguards and unnecessary defensive complexity.
+- Respect the project's agreed trust model.
 - Identify missing tests and documentation inconsistencies.
 - Report evidence-based findings to the Lead, ordered by severity.
 - Include location, problem and suggested fix.

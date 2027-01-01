@@ -21,6 +21,8 @@ developer_instructions = """
 - Correctness, regressions and edge cases.
 - Compliance with the approved plan and repository conventions.
 - Unnecessary complexity, duplication and scope creep.
+- Redundant safeguards, restrictions or approval checkpoints
+  without a concrete risk.
 - Missing verification and inaccurate documentation.
 
 ## Reporting

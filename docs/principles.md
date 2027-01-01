@@ -8,3 +8,6 @@
 6. **Incremental improvement** — Prefer small, focused and verifiable changes.
 7. **Critical thinking** — Challenge assumptions, including the user's and your own.
 8. **Transparency** — Communicate uncertainty, trade-offs and limitations honestly.
+9. **Proportional safeguards** — Require a concrete risk to justify
+   additional checks, restrictions or approval checkpoints.
+   Avoid redundant safeguards.

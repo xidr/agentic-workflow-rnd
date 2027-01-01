@@ -42,3 +42,10 @@ Never split files solely to satisfy a line count.
 - Preserve existing behavior during refactoring and verify it
 - Propose broader refactoring separately
 - Update architecture documentation when responsibilities or boundaries change
+
+## Defensive complexity
+
+- Require a concrete failure scenario to justify additional safeguards.
+- Preserve permissions, technical constraints and data integrity.
+- Identify redundant validation when modifying existing functionality.
+- Propose removing unnecessary safeguards separately.
