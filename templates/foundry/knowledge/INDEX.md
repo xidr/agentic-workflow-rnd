@@ -10,6 +10,8 @@
 | What principles guide development? | [Principles](principles.md) |
 | What principles guide system development? | [System principles](system/principles.md) |
 | What has the GM agreed to? | [Working agreements](system/working-agreements.md) |
+| What principles guide module development? | [Module principles](module/principles.md) |
+| How do I verify a module? | [Module verification](module/verify-module.md) |
 | What recurring mistakes should I avoid? | [Gotchas](gotchas.md) |
 | How do I plan milestones? | [Manage a roadmap](how-to/manage-a-roadmap.md) |
 | How do I change pack contents? | [Edit compendium packs](how-to/edit-compendium-packs.md) |

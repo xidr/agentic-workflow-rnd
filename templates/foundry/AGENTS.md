@@ -18,7 +18,8 @@
 # General principles
 
 - Follow the [principles](knowledge/principles.md) throughout every task
-- For Foundry systems, also follow the [system principles](knowledge/system/principles.md) and [GM agreements](knowledge/system/working-agreements.md).
+- For systems, follow the [system principles](knowledge/system/principles.md) and [GM agreements](knowledge/system/working-agreements.md)
+- For modules, follow the [module principles](knowledge/module/principles.md) and [module verification guide](knowledge/module/verify-module.md)
 - Ask for clarification when uncertain
 - Prefer simplicity over unnecessary complexity
 - Follow [Verify changes](knowledge/how-to/verify-changes.md) for all verification requirements

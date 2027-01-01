@@ -20,8 +20,10 @@
 - Fill in the project overview in [AGENTS.md](../../AGENTS.md)
 - Complete the [environment reference](../reference/environment.md)
 - Adapt the [principles](../principles.md) to the project
-- For systems, retain `knowledge/system/` and complete the GM agreements.
-- For modules, remove the template’s `knowledge/system/` folder and its references from AGENTS.md and the knowledge index.
+- For systems, retain `knowledge/system/` and complete the GM agreements
+- For modules, retain `knowledge/module/`
+- For systems coordinating module development, retain both folders
+- Remove unused template folders and their references from AGENTS.md and the knowledge index
 - Review workflows and agent configurations
 
 ## 4. Knowledge
