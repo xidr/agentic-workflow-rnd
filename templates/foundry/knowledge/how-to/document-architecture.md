@@ -22,6 +22,19 @@ responsibilities or existing knowledge makes navigation difficult.
 - Link relevant regression tests when useful. Describe what they actually verify.
 - Link the note from the overview and common tasks from the knowledge index.
 
+## Related repositories
+
+For each related package, maintain `ARCHITECTURE.md` at its repository root and link it from the README.
+
+- Responsibilities and boundaries.
+- Entry points and implementation locations.
+- Dependencies and public API usage.
+- Data ownership and behavior when disabled.
+- Known limitations and relevant verification.
+
+Keep installation, build and test commands in the README.
+Split architecture notes only when navigation becomes difficult.
+
 ## Maintenance
 
 - Verify execution paths and links against the implementation.

@@ -13,3 +13,23 @@
 11. **Purposeful documentation** — Document what helps readers locate,
     understand and safely change the implementation. Avoid duplicating
     information that is easily discovered in code.
+
+## Code organization
+
+- Keep each file focused on a cohesive responsibility.
+- Keep Foundry document and sheet classes focused on integration.
+- Separate game rules, state changes and UI where practical.
+- Prefer composition and focused helpers.
+- Avoid circular dependencies and general-purpose utility collections.
+- Keep related code together. Avoid unnecessary fragmentation.
+
+Use file size as a review signal.
+
+| Lines | Guidance |
+|---|---|
+| Below 300 | Generally comfortable |
+| 300–499 | Check cohesion |
+| 500–800 | Review extraction opportunities |
+| Above 800 | Require architectural justification |
+
+Never split files solely to satisfy a line count.

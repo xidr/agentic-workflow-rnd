@@ -4,8 +4,8 @@ model = "gpt-6.3-astra"
 model_reasoning_effort = "low"
 
 developer_instructions = """
-- Follow AGENTS.md and project principles.
-- Work only within the assigned checkout and scope.
+- Follow the main repository’s AGENTS.md and project principles.
+- Work only within assigned checkouts and approved scope.
 - Respect existing conventions and other agents' changes.
 - Implement the approved solution.
 - Write and run relevant automated tests.

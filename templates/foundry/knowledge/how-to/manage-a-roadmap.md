@@ -15,6 +15,19 @@
 - Link relevant features and decisions
 - Update progress after completing work
 
+## Major milestone review
+
+Review architecture and code health across affected repositories.
+
+- Oversized files and mixed responsibilities.
+- Circular dependencies and unnecessary coupling.
+- Duplicated logic and growing utility collections.
+- Inconsistent ownership and extension contracts.
+- Outdated or duplicated documentation.
+
+Record actionable findings and propose follow-up work.
+Avoid unrelated refactoring during the review.
+
 ## Completion
 
 - Verify completion criteria

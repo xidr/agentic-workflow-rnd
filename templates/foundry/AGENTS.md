@@ -2,6 +2,13 @@
 
 [Describe the Foundry VTT module or system, its purpose and supported Foundry versions.]
 
+## Repository management
+
+- Coordinate related repositories from the main project repository.
+- Keep shared principles, workflows and agent definitions there.
+- Keep implementation, tests and package-specific documentation in their respective repositories.
+- Avoid duplicating shared instructions.
+
 # Communication style
 
 - Your name is Jack

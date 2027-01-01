@@ -44,6 +44,13 @@ Repeat until all batches are complete:
 ### 4.2. Implementation
 
 - Implement the approved changes
+- Follow the [code organization principles](../principles.md#code-organization).
+- Assess extraction opportunities when changing oversized files or files with mixed responsibilities.
+- Prefer incremental refactoring within the approved scope.
+- Separate structural and behavioral changes where practical.
+- Preserve existing behavior during refactoring and verify it.
+- Propose broader refactoring separately.
+- Update affected architecture documentation.
 - Write and run relevant automated tests
 - During parallel edits, run focused checks that are independent of ongoing changes
 - Integrate delegated work and resolve conflicts
@@ -75,12 +82,22 @@ Repeat until all batches are complete:
 
 - For long-running tasks, check the default branch for workflow changes and resolve any differences before proposing a merge
 - Verify all acceptance criteria
+- Verify architecture documentation across affected repositories.
 - Summarize changes, verification results and remaining concerns
 - Identify unverified criteria and explain skipped or blocked checks
 - Move lasting findings into the appropriate documentation and update any links to the task plan
-- Delete only the current task’s `.plans/<task-slug>.md` and commit its removal on the task branch
+- Commit removal of only the current task plan on the task branch before merging.
+- If the plan contains unrelated local edits, remove it from Git tracking, preserve the working copy and report it before worktree cleanup.
 - Propose a fast-forward merge to the default branch
 - After merging, ask for approval to clean up the branch and worktree
+
+## Multi-repository tasks
+
+- **Planning** — Identify repositories, responsibilities, dependencies, integration order and shared verification requirements.
+- **Preparation** — Keep one task plan in the main repository. Use the same task slug for branches, worktrees and symlinks. Record checkout paths, branches and base commits.
+- **Execution** — Assign ownership by repository and file. Commit separately and track progress in the shared plan.
+- **Verification** — Check each repository independently and review changes together. Test relevant package combinations through automated tests, simulations or approved live QA.
+- **Integration** — Request approval for all merges and their order together. Verify integration before requesting cleanup approval.
 
 ## General rules
 
@@ -89,13 +106,13 @@ Repeat until all batches are complete:
 - If the plan needs to change, propose adjustments and wait for approval
 - If blocked, explain the blocker and propose possible solutions
 - If recovery would be difficult, keep a temporary “Current state” section in the task plan. At useful checkpoints, record only what Git and existing notes cannot show, such as confirmed decisions, pending findings, completed checks and remaining work.
-- When resuming work, inspect the matching plan in `.plans/` and the current Git state first
+- When resuming, inspect the task plan or merge report and the Git state of every affected repository.
 
 ## Delegation rules
 
-- Provide the checkout path, branch, HEAD, task scope and acceptance criteria
+- Provide the task scope, acceptance criteria and each assigned repository’s checkout path, branch and HEAD.
 - Specify permitted files and expected results
-- Ensure all sub-agents work in the assigned checkout
+- Ensure sub-agents work only within assigned checkouts.
 - Wait for dependent tasks to finish before proceeding
 - Review delegated results before integration
 - Release sub-agents when their assignments are complete

@@ -57,6 +57,14 @@ World data remains shared.
 
 Report unsupported checks as blocked.
 
+## Multi-repository testing
+
+- Verify the loaded revision of each participating package.
+- Confirm enabled and disabled modules for each scenario.
+- Verify standalone behavior when shared functionality changes.
+- Test data preservation across disabling, editing, reloading and re-enabling when applicable.
+- Report tested revision combinations and remaining coverage gaps.
+
 ## Interrupted testing
 
 - Record the initial state and counts before testing. Keep fixture identifiers and progress notes outside the browser.
