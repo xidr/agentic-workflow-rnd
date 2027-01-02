@@ -6,12 +6,12 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
 
 ## Batches
 
-- [ ] 1. Foundation (6 documents)
-  - [ ] Create the agreed directory structure with .gitkeep in empty directories.
-  - [ ] Write AGENTS.md and the question-based knowledge index.
-  - [ ] Reuse general principles and write the eight educational principles.
-  - [ ] Adapt Fasty and General and define the general reviewer's responsibilities.
-  - [ ] Verify and independently review the batch.
+- [x] 1. Foundation (6 documents)
+  - [x] Create the agreed directory structure with .gitkeep in empty directories.
+  - [x] Write AGENTS.md and the question-based knowledge index.
+  - [x] Reuse general principles and write the eight educational principles.
+  - [x] Adapt Fasty and General and define the general reviewer's responsibilities.
+  - [x] Verify and independently review the batch.
 - [ ] 2. Course definition (7 documents)
   - [ ] Write overview, learner profile, learning objectives, teaching approach, curriculum and delivery with prompts and placeholders.
   - [ ] Document new course initialization, existing course adoption, assumptions and uncertainties.
