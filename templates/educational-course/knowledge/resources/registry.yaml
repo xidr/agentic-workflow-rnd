@@ -1,0 +1,43 @@
+# See ../how-to/manage-resources.md for field definitions and checks.
+resources: []
+
+# Fictional examples. Replace the empty list above with the uncommented block.
+# resources:
+#   - id: "video-totals"
+#     title: "Adding a column"
+#     type: "video"
+#     author: "Example Learning Studio"
+#     language: "en"
+#     source: "https://example.org/adding-a-column"
+#     local_path: "assets/video/totals.mp4"
+#     description: "A spreadsheet demonstration using three expenses."
+#     purpose: "Show how a formula responds to changed inputs."
+#     rights: "Example agreement permits offline classroom playback with credit."
+#     status: "selected"
+#     verification:
+#       checked_on: null
+#       findings: "Online and offline playback pending."
+#     segments:
+#       - id: "clip-enter-sum"
+#         start_seconds: 12
+#         end_seconds: 35
+#         description: "The instructor enters a SUM formula."
+#         limitations: "The interface uses English function names."
+#       - id: "clip-change-input"
+#         start_seconds: 35
+#         end_seconds: 48
+#         description: "Changing a value updates the total."
+#   - id: "sheet-expenses"
+#     title: "Practice expenses"
+#     type: "worksheet"
+#     author: "Example course team"
+#     language: "en"
+#     source: "Course team original, first edition"
+#     local_path: "assets/documents/expenses.pdf"
+#     description: "A table of sample expenses."
+#     purpose: "Provide inputs for independent practice."
+#     rights: "Course team permits printing and sharing with learners."
+#     status: "selected"
+#     verification:
+#       checked_on: null
+#       findings: "Print check pending."

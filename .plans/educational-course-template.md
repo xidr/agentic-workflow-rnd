@@ -2,7 +2,7 @@
 
 Use the General workflow on `feature/educational-course-template`. Build a standalone template under `templates/educational-course/`. Keep the guitar project read-only. Leave Foundry and repository-wide guidance unchanged. Exclude generation software, technology selection and specialist agents.
 
-Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 3. Obtain approval for subsequent batches.
+Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 4. Obtain approval for subsequent batches.
 
 ## Batches
 
@@ -22,10 +22,10 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
   - [x] Cover six lesson components and activity design in create-lesson.md.
   - [x] Create lesson, research and decision templates.
   - [x] Verify and review the batch.
-- [ ] 4. Resource management (2 documents)
-  - [ ] Design registry.yaml with stable resource and segment IDs and commented examples.
-  - [ ] Document discovery, evaluation, selection, integration, verification, attribution, rights and availability in manage-resources.md.
-  - [ ] Check YAML and example references and review the batch.
+- [x] 4. Resource management (2 documents)
+  - [x] Design registry.yaml with stable resource and segment IDs and commented examples.
+  - [x] Document discovery, evaluation, selection, integration, verification, attribution, rights and availability in manage-resources.md.
+  - [x] Check YAML and example references and review the batch.
 - [ ] 5. Delivery and production (2 documents)
   - [ ] Write deliver-course.md covering selection, integration, six mechanisms, roles, dependencies, accessibility and fallbacks.
   - [ ] Write build-course.md covering authoritative sources, generated files, reproducibility and distribution.

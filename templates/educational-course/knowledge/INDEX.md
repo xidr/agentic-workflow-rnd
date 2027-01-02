@@ -17,7 +17,8 @@
 | How will learners access and navigate the materials? | [Delivery](course/delivery.md) |
 | How do I design, assess and maintain a course? | [Develop a course](how-to/develop-course.md) |
 | How do I write a lesson and its activities? | [Create a lesson](how-to/create-lesson.md) and [lesson template](templates/lesson.md) |
-| Where are shared resource descriptions maintained? | [Resource registry directory](resources/) |
+| Where are shared resource descriptions maintained? | [Resource registry](resources/registry.yaml) |
+| How do I evaluate, integrate and verify resources? | [Manage course resources](how-to/manage-resources.md) |
 | Where do I find procedures and reusable document structures? | [How-to guides](how-to/) and [templates](templates/) |
 | Why was a choice made? | [Decisions](decisions/) and [decision template](templates/decision.md) |
 | What evidence informed the course? | [Research](research/) and [research template](templates/research.md) |
