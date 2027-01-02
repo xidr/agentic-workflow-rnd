@@ -2,7 +2,7 @@
 
 Use the General workflow on `feature/educational-course-template`. Build a standalone template under `templates/educational-course/`. Keep the guitar project read-only. Leave Foundry and repository-wide guidance unchanged. Exclude generation software, technology selection and specialist agents.
 
-Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 5, the revised review architecture and Batches 6A and 6B. Obtain approval for subsequent batches.
+Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 5, the revised review architecture and Batches 6A through 6C. Obtain approval for subsequent batches.
 
 ## Batches
 
@@ -39,10 +39,10 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
   - [x] Write subject-matter.md, educational.md, learner-experience.md, editorial.md and technical.md in knowledge/review/.
   - [x] Define independent learner simulation procedures.
   - [x] Verify and independently review the batch.
-- [ ] 6C. Findings and verification (2 documents)
-  - [ ] Cover severity, resolution and actual learner feedback.
-  - [ ] Write verify-course.md and the review template. Complete cross-references and index updates.
-  - [ ] Verify and independently review the batch.
+- [x] 6C. Findings and verification (2 documents)
+  - [x] Cover severity, resolution and actual learner feedback.
+  - [x] Write verify-course.md and the review template. Complete cross-references and index updates.
+  - [x] Verify and independently review the batch.
 - [ ] 7. Integration and validation
   - [ ] Check inventory, links, terminology, document boundaries, duplication, conflicts and Foundry remnants.
   - [ ] Walk through new course setup and read-only adoption of the guitar course.

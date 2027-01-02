@@ -7,7 +7,7 @@
 | What guides teaching decisions? | [Educational principles](educational-principles.md) |
 | How do I make a small correction? | [Fasty workflow](workflows/fasty.md) |
 | How do I plan and review a larger change? | [General workflow](workflows/general.md) |
-| How do I brief a reviewer? | [Independent review](workflows/general.md#independent-review) |
+| How do I brief a reviewer? | [Review modes and assignments](how-to/review-course.md) and [General workflow](workflows/general.md#independent-review) |
 | How do I start a course or adopt existing materials? | [Initialize a course](how-to/initialize-course.md) |
 | What is in scope and what will we deliver? | [Course overview](course/overview.md) |
 | Who are the learners and what do they need? | [Learner profile](course/learner-profile.md) |
@@ -24,6 +24,9 @@
 | Where do I find procedures and reusable document structures? | [How-to guides](how-to/) and [templates](templates/) |
 | Why was a choice made? | [Decisions](decisions/) and [decision template](templates/decision.md) |
 | What evidence informed the course? | [Research](research/) and [research template](templates/research.md) |
+| Which instructions apply to each reviewer? | [Subject matter](review/subject-matter.md), [educational](review/educational.md), [learner experience](review/learner-experience.md), [editorial](review/editorial.md), [technical](review/technical.md) |
+| How do I check acceptance criteria and report evidence? | [Verify a course](how-to/verify-course.md) |
+| How do I document findings and learner feedback? | [Review template](templates/review.md) and [learner feedback procedure](how-to/review-course.md#collect-learner-feedback) |
 | What did reviewers or learners observe? | [Reviews](reviews/) |
 | Where do I edit learner materials? | [Course sources](../course/) |
 | Where do media files and generated deliverables belong? | [Assets](../assets/) and [output](../output/) |
