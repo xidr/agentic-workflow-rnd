@@ -34,4 +34,8 @@ Use actionable checkboxes for steps and batches. Present the complete proposal, 
 
 ## Review
 
-The coordinating agent owns the plan, implementation, Git changes and user communication. Use one general reviewer with instructions tailored to the changes. Follow the [General review procedure](knowledge/workflows/general.md#independent-review) when assigning a review.
+The coordinating agent owns planning, implementation, Git changes and user communication. Assign a fresh instance of the [read-only reviewer](.codex/agents/reviewer.toml) to each selected perspective using the [review guide](knowledge/how-to/review-course.md).
+
+The [mandatory checkpoints](knowledge/how-to/review-course.md#mandatory-checkpoints) apply to both workflows. Fasty's optional review rule covers routine changes outside these checkpoints.
+
+For initial learner walkthroughs, the restricted brief takes precedence over routine instructions to consult the knowledge index, project documentation and plan. The coordinator handles those checks.

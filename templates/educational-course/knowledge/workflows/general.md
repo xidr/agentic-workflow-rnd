@@ -28,7 +28,7 @@ Repeat until all batches are complete:
 1. Request approval for batches unless their execution was explicitly approved during planning.
 2. Implement the approved batches
 3. Verify the changes against their intended outcome. Check affected learner materials and delivery paths where applicable.
-4. Run the [independent review](#independent-review) with a general reviewer sub-agent. Provide the absolute checkout path, branch, HEAD commit, approved plan and review scope (batches and changes to inspect).
+4. Run the [independent review](#independent-review) for each batch.
 5. Report findings and propose fixes
 6. Apply approved fixes and verify again
 7. Update the task plan and commit the changes
@@ -53,16 +53,6 @@ Repeat until all batches are complete:
 
 ## Independent review
 
-Give the reviewer the acceptance criteria, relevant learner context, verification results and the changes to inspect, including uncommitted files. Select the perspectives relevant to the batch.
+Follow the [course review guide](../how-to/review-course.md) to select and justify the mode, brief independent reviewers and consolidate findings. Apply the [mandatory checkpoints](../how-to/review-course.md#mandatory-checkpoints) at prototype completion and before release. A batch review can also satisfy a checkpoint when it covers the full checkpoint scope with all five perspectives.
 
-| Perspective | Review question |
-|---|---|
-| Subject matter | Are the claims, examples and demonstrations accurate? |
-| Educational | Do the sequence, practice and assessments support the stated outcomes? |
-| Learner experience | Can the intended learner follow the instructions and recover from mistakes? |
-| Editorial | Are terminology, explanations, layout and navigation consistent and clear? |
-| Technical | Do the affected references, files and delivery mechanisms work together? |
-
-For a learner walkthrough, provide the learner profile and learner-facing materials first. Ask the reviewer to record the first obstacle before consulting internal explanations.
-
-The reviewer works read-only and reports locations, evidence, learner impact, proposed corrections and unverified areas to the coordinating agent. Distinguish simulated difficulties from observations of actual learners.
+Keep the approved plan and internal evidence out of the [initial learner walkthrough](../how-to/review-course.md#learner-walkthrough-exception). Record the reviewed version, perspectives, findings and remaining limitations in the execution summary.

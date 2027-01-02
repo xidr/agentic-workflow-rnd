@@ -30,11 +30,11 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
   - [x] Write deliver-course.md covering selection, integration, six mechanisms, roles, dependencies, accessibility and fallbacks.
   - [x] Write build-course.md covering authoritative sources, generated files, reproducibility and distribution.
   - [x] Verify and review the batch.
-- [ ] 6A. Reviewer infrastructure (2 documents)
-  - [ ] Create .codex/agents/reviewer.toml and update AGENTS.md and the General workflow.
-  - [ ] Define assignments, restricted learner context, parallel execution and three modes in review-course.md.
-  - [ ] Require comprehensive reviews at prototype completion and before release.
-  - [ ] Verify and independently review the batch.
+- [x] 6A. Reviewer infrastructure (2 documents)
+  - [x] Create .codex/agents/reviewer.toml and update AGENTS.md and the General workflow.
+  - [x] Define assignments, restricted learner context, parallel execution and three modes in review-course.md.
+  - [x] Require comprehensive reviews at prototype completion and before release.
+  - [x] Verify and independently review the batch.
 - [ ] 6B. Review perspectives (5 documents)
   - [ ] Write subject-matter.md, educational.md, learner-experience.md, editorial.md and technical.md in knowledge/review/.
   - [ ] Define independent learner simulation procedures.
