@@ -28,7 +28,8 @@ Use actionable checkboxes for steps and batches. Present the complete proposal, 
 
 ## Course materials
 
-- Keep design decisions in `knowledge/`, editable learner materials in `course/`, media in `assets/` and generated deliverables in `output/`.
+- For new courses, default to keeping design decisions in `knowledge/`, editable learner materials in `course/`, media in `assets/` and generated deliverables in `output/`.
+- When [adopting an existing course](knowledge/how-to/initialize-course.md#establish-the-starting-point), preserve its layout unless the user approves migration.
 - Change the authoritative source and regenerate affected outputs when applicable.
 - Keep shared guidance independent of individual courses. Update the index when adding, moving or removing documentation.
 

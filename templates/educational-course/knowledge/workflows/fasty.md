@@ -19,6 +19,6 @@
 
 - No dedicated branch or worktree
 - No task plan file required
-- No mandatory reviewer sub-agent
+- Review is optional for routine changes. At prototype completion and before release, follow the [mandatory comprehensive review checkpoints](../how-to/review-course.md#mandatory-checkpoints).
 - If the scope grows significantly, propose switching to the [General workflow](general.md)
 - If the plan needs to change, propose adjustments and wait for approval

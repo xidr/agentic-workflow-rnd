@@ -2,7 +2,7 @@
 
 Use the General workflow on `feature/educational-course-template`. Build a standalone template under `templates/educational-course/`. Keep the guitar project read-only. Leave Foundry and repository-wide guidance unchanged. Exclude generation software, technology selection and specialist agents.
 
-Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 5, the revised review architecture and Batches 6A through 6C. Obtain approval for subsequent batches.
+Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 5, the revised review architecture and Batches 6A through 7 including both review corrections.
 
 ## Batches
 
@@ -43,24 +43,24 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
   - [x] Cover severity, resolution and actual learner feedback.
   - [x] Write verify-course.md and the review template. Complete cross-references and index updates.
   - [x] Verify and independently review the batch.
-- [ ] 7. Integration and validation
-  - [ ] Check inventory, links, terminology, document boundaries, duplication, conflicts and Foundry remnants.
-  - [ ] Walk through new course setup and read-only adoption of the guitar course.
-  - [ ] Obtain fresh independent review of the entire template, report findings and propose corrections.
-  - [ ] Verify acceptance criteria and summarize results.
+- [x] 7. Integration and validation
+  - [x] Check inventory, links, terminology, document boundaries, duplication, conflicts and Foundry remnants.
+  - [x] Walk through new course setup and read-only adoption of the guitar course.
+  - [x] Obtain fresh independent review of the entire template, report findings and propose corrections.
+  - [x] Verify acceptance criteria and summarize results.
 
 ## Acceptance criteria
 
-- [ ] All 31 documents and tracked empty directories are present. Optional files are described and created on demand.
-- [ ] The template stands alone and all internal links resolve.
-- [ ] Eight educational principles and six distinct course documents guide design.
-- [ ] Course, module, lesson and activity structure is independent of scheduling. Assessment, feedback and recovery are covered.
-- [ ] Valid YAML centralizes metadata. Resources, segments and lesson usage are distinct. Evaluation and verification are documented.
-- [ ] Initialization supports new and existing courses. Guidance covers eight development stages and six delivery mechanisms.
-- [ ] Build, review and verification have separate responsibilities. Both workflows preserve repository conventions.
-- [ ] Instructions are concise, actionable and consistent without redundant or Foundry-specific content.
-- [ ] One reviewer definition supports independent instances per perspective, with all five mandatory at prototype completion and before release.
-- [ ] The guitar walkthrough leaves no major template gaps unresolved.
+- [x] All 31 documents and tracked empty directories are present. Optional files are described and created on demand.
+- [x] The template stands alone and all internal links resolve.
+- [x] Eight educational principles and six distinct course documents guide design.
+- [x] Course, module, lesson and activity structure is independent of scheduling. Assessment, feedback and recovery are covered.
+- [x] Valid YAML centralizes metadata. Resources, segments and lesson usage are distinct. Evaluation and verification are documented.
+- [x] Initialization supports new and existing courses. Guidance covers eight development stages and six delivery mechanisms.
+- [x] Build, review and verification have separate responsibilities. Both workflows preserve repository conventions.
+- [x] Instructions are concise, actionable and consistent without redundant or Foundry-specific content.
+- [x] One reviewer definition supports independent instances per perspective, with all five mandatory at prototype completion and before release.
+- [x] The guitar walkthrough leaves no major template gaps unresolved.
 
 ## Execution and completion
 
