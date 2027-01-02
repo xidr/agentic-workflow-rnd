@@ -1,0 +1,61 @@
+# Educational Course template
+
+Use the General workflow on `feature/educational-course-template`. Build a standalone template under `templates/educational-course/`. Keep the guitar project read-only. Leave Foundry and repository-wide guidance unchanged. Exclude generation software, technology selection and specialist agents.
+
+Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batch 1. Obtain approval for subsequent batches.
+
+## Batches
+
+- [ ] 1. Foundation (6 documents)
+  - [ ] Create the agreed directory structure with .gitkeep in empty directories.
+  - [ ] Write AGENTS.md and the question-based knowledge index.
+  - [ ] Reuse general principles and write the eight educational principles.
+  - [ ] Adapt Fasty and General and define the general reviewer's responsibilities.
+  - [ ] Verify and independently review the batch.
+- [ ] 2. Course definition (7 documents)
+  - [ ] Write overview, learner profile, learning objectives, teaching approach, curriculum and delivery with prompts and placeholders.
+  - [ ] Document new course initialization, existing course adoption, assumptions and uncertainties.
+  - [ ] Explain when to add build, glossary and verification documents.
+  - [ ] Check boundaries and review the batch.
+- [ ] 3. Educational content development (5 documents)
+  - [ ] Cover the eight lifecycle stages, research, curriculum, assessment, hierarchy, scheduling and prototyping in develop-course.md.
+  - [ ] Cover six lesson components and activity design in create-lesson.md.
+  - [ ] Create lesson, research and decision templates.
+  - [ ] Verify and review the batch.
+- [ ] 4. Resource management (2 documents)
+  - [ ] Design registry.yaml with stable resource and segment IDs and commented examples.
+  - [ ] Document discovery, evaluation, selection, integration, verification, attribution, rights and availability in manage-resources.md.
+  - [ ] Check YAML and example references and review the batch.
+- [ ] 5. Delivery and production (2 documents)
+  - [ ] Write deliver-course.md covering selection, integration, six mechanisms, roles, dependencies, accessibility and fallbacks.
+  - [ ] Write build-course.md covering authoritative sources, generated files, reproducibility and distribution.
+  - [ ] Verify and review the batch.
+- [ ] 6. Review and verification (3 documents)
+  - [ ] Write review-course.md covering five perspectives, general reviewer instructions, learner simulation, severity, resolution and learner feedback.
+  - [ ] Write verify-course.md covering proportional checks and evidence limitations.
+  - [ ] Create the review template.
+  - [ ] Verify and review the batch.
+- [ ] 7. Integration and validation
+  - [ ] Check inventory, links, terminology, document boundaries, duplication, conflicts and Foundry remnants.
+  - [ ] Walk through new course setup and read-only adoption of the guitar course.
+  - [ ] Obtain fresh independent review of the entire template, report findings and propose corrections.
+  - [ ] Verify acceptance criteria and summarize results.
+
+## Acceptance criteria
+
+- [ ] All 25 documents and tracked empty directories are present. Optional files are described and created on demand.
+- [ ] The template stands alone and all internal links resolve.
+- [ ] Eight educational principles and six distinct course documents guide design.
+- [ ] Course, module, lesson and activity structure is independent of scheduling. Assessment, feedback and recovery are covered.
+- [ ] Valid YAML centralizes metadata. Resources, segments and lesson usage are distinct. Evaluation and verification are documented.
+- [ ] Initialization supports new and existing courses. Guidance covers eight development stages and six delivery mechanisms.
+- [ ] Build, review and verification have separate responsibilities. Both workflows preserve repository conventions.
+- [ ] Instructions are concise, actionable and consistent without redundant or Foundry-specific content.
+- [ ] One general reviewer supports all five perspectives.
+- [ ] The guitar walkthrough leaves no major template gaps unresolved.
+
+## Execution and completion
+
+For each approved batch, implement and verify, then brief an independent reviewer with absolute checkout, branch, HEAD, plan and scope. Report findings, propose fixes, apply approved fixes and recheck. Update this plan and commit each batch. Seek approval before changing the plan.
+
+At completion check for workflow changes on master, verify criteria and preserve lasting findings. Remove only this task plan and commit its removal on the branch. Propose a fast-forward merge. Obtain explicit approval for merging, pushing and post-merge cleanup.
