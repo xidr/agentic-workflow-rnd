@@ -15,6 +15,8 @@
 | How will we teach and support practice? | [Teaching approach](course/teaching-approach.md) |
 | How do lessons fit together and when should learners practise? | [Curriculum](course/curriculum.md) |
 | How will learners access and navigate the materials? | [Delivery](course/delivery.md) |
+| How do I choose and combine delivery mechanisms? | [Design the delivery experience](how-to/deliver-course.md) |
+| How do I regenerate and package deliverables? | [Build and package a course](how-to/build-course.md) |
 | How do I design, assess and maintain a course? | [Develop a course](how-to/develop-course.md) |
 | How do I write a lesson and its activities? | [Create a lesson](how-to/create-lesson.md) and [lesson template](templates/lesson.md) |
 | Where are shared resource descriptions maintained? | [Resource registry](resources/registry.yaml) |

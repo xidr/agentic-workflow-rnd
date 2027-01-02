@@ -2,7 +2,7 @@
 
 Use the General workflow on `feature/educational-course-template`. Build a standalone template under `templates/educational-course/`. Keep the guitar project read-only. Leave Foundry and repository-wide guidance unchanged. Exclude generation software, technology selection and specialist agents.
 
-Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 4. Obtain approval for subsequent batches.
+Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 5. Obtain approval for subsequent batches.
 
 ## Batches
 
@@ -26,10 +26,10 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
   - [x] Design registry.yaml with stable resource and segment IDs and commented examples.
   - [x] Document discovery, evaluation, selection, integration, verification, attribution, rights and availability in manage-resources.md.
   - [x] Check YAML and example references and review the batch.
-- [ ] 5. Delivery and production (2 documents)
-  - [ ] Write deliver-course.md covering selection, integration, six mechanisms, roles, dependencies, accessibility and fallbacks.
-  - [ ] Write build-course.md covering authoritative sources, generated files, reproducibility and distribution.
-  - [ ] Verify and review the batch.
+- [x] 5. Delivery and production (2 documents)
+  - [x] Write deliver-course.md covering selection, integration, six mechanisms, roles, dependencies, accessibility and fallbacks.
+  - [x] Write build-course.md covering authoritative sources, generated files, reproducibility and distribution.
+  - [x] Verify and review the batch.
 - [ ] 6. Review and verification (3 documents)
   - [ ] Write review-course.md covering five perspectives, general reviewer instructions, learner simulation, severity, resolution and learner feedback.
   - [ ] Write verify-course.md covering proportional checks and evidence limitations.
