@@ -8,7 +8,13 @@
 | How do I make a small correction? | [Fasty workflow](workflows/fasty.md) |
 | How do I plan and review a larger change? | [General workflow](workflows/general.md) |
 | How do I brief a reviewer? | [Independent review](workflows/general.md#independent-review) |
-| Who is the course for and how is it designed? | [Course knowledge](course/) |
+| How do I start a course or adopt existing materials? | [Initialize a course](how-to/initialize-course.md) |
+| What is in scope and what will we deliver? | [Course overview](course/overview.md) |
+| Who are the learners and what do they need? | [Learner profile](course/learner-profile.md) |
+| What should learners achieve and how will we know? | [Learning objectives](course/learning-objectives.md) |
+| How will we teach and support practice? | [Teaching approach](course/teaching-approach.md) |
+| How do lessons fit together and when should learners practise? | [Curriculum](course/curriculum.md) |
+| How will learners access and navigate the materials? | [Delivery](course/delivery.md) |
 | Where are shared resource descriptions maintained? | [Resource registry directory](resources/) |
 | Where do I find procedures and reusable document structures? | [How-to guides](how-to/) and [templates](templates/) |
 | Why was a choice made? | [Decisions](decisions/) |

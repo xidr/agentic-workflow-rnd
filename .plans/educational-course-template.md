@@ -2,7 +2,7 @@
 
 Use the General workflow on `feature/educational-course-template`. Build a standalone template under `templates/educational-course/`. Keep the guitar project read-only. Leave Foundry and repository-wide guidance unchanged. Exclude generation software, technology selection and specialist agents.
 
-Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batch 1. Obtain approval for subsequent batches.
+Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 and 2. Obtain approval for subsequent batches.
 
 ## Batches
 
@@ -12,11 +12,11 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
   - [x] Reuse general principles and write the eight educational principles.
   - [x] Adapt Fasty and General and define the general reviewer's responsibilities.
   - [x] Verify and independently review the batch.
-- [ ] 2. Course definition (7 documents)
-  - [ ] Write overview, learner profile, learning objectives, teaching approach, curriculum and delivery with prompts and placeholders.
-  - [ ] Document new course initialization, existing course adoption, assumptions and uncertainties.
-  - [ ] Explain when to add build, glossary and verification documents.
-  - [ ] Check boundaries and review the batch.
+- [x] 2. Course definition (7 documents)
+  - [x] Write overview, learner profile, learning objectives, teaching approach, curriculum and delivery with prompts and placeholders.
+  - [x] Document new course initialization, existing course adoption, assumptions and uncertainties.
+  - [x] Explain when to add build, glossary and verification documents.
+  - [x] Check boundaries and review the batch.
 - [ ] 3. Educational content development (5 documents)
   - [ ] Cover the eight lifecycle stages, research, curriculum, assessment, hierarchy, scheduling and prototyping in develop-course.md.
   - [ ] Cover six lesson components and activity design in create-lesson.md.
