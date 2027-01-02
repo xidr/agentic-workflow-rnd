@@ -2,7 +2,7 @@
 
 Use the General workflow on `feature/educational-course-template`. Build a standalone template under `templates/educational-course/`. Keep the guitar project read-only. Leave Foundry and repository-wide guidance unchanged. Exclude generation software, technology selection and specialist agents.
 
-Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 5. Obtain approval for subsequent batches.
+Discovery confirmed the agreed architecture and reusable repository conventions. The user approved the plan, preparation and Batches 1 through 5, the revised review architecture and Batch 6A. Obtain approval for subsequent batches.
 
 ## Batches
 
@@ -30,11 +30,19 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
   - [x] Write deliver-course.md covering selection, integration, six mechanisms, roles, dependencies, accessibility and fallbacks.
   - [x] Write build-course.md covering authoritative sources, generated files, reproducibility and distribution.
   - [x] Verify and review the batch.
-- [ ] 6. Review and verification (3 documents)
-  - [ ] Write review-course.md covering five perspectives, general reviewer instructions, learner simulation, severity, resolution and learner feedback.
-  - [ ] Write verify-course.md covering proportional checks and evidence limitations.
-  - [ ] Create the review template.
-  - [ ] Verify and review the batch.
+- [ ] 6A. Reviewer infrastructure (2 documents)
+  - [ ] Create .codex/agents/reviewer.toml and update AGENTS.md and the General workflow.
+  - [ ] Define assignments, restricted learner context, parallel execution and three modes in review-course.md.
+  - [ ] Require comprehensive reviews at prototype completion and before release.
+  - [ ] Verify and independently review the batch.
+- [ ] 6B. Review perspectives (5 documents)
+  - [ ] Write subject-matter.md, educational.md, learner-experience.md, editorial.md and technical.md in knowledge/review/.
+  - [ ] Define independent learner simulation procedures.
+  - [ ] Verify and independently review the batch.
+- [ ] 6C. Findings and verification (2 documents)
+  - [ ] Cover severity, resolution and actual learner feedback.
+  - [ ] Write verify-course.md and the review template. Complete cross-references and index updates.
+  - [ ] Verify and independently review the batch.
 - [ ] 7. Integration and validation
   - [ ] Check inventory, links, terminology, document boundaries, duplication, conflicts and Foundry remnants.
   - [ ] Walk through new course setup and read-only adoption of the guitar course.
@@ -43,7 +51,7 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
 
 ## Acceptance criteria
 
-- [ ] All 25 documents and tracked empty directories are present. Optional files are described and created on demand.
+- [ ] All 31 documents and tracked empty directories are present. Optional files are described and created on demand.
 - [ ] The template stands alone and all internal links resolve.
 - [ ] Eight educational principles and six distinct course documents guide design.
 - [ ] Course, module, lesson and activity structure is independent of scheduling. Assessment, feedback and recovery are covered.
@@ -51,7 +59,7 @@ Discovery confirmed the agreed architecture and reusable repository conventions.
 - [ ] Initialization supports new and existing courses. Guidance covers eight development stages and six delivery mechanisms.
 - [ ] Build, review and verification have separate responsibilities. Both workflows preserve repository conventions.
 - [ ] Instructions are concise, actionable and consistent without redundant or Foundry-specific content.
-- [ ] One general reviewer supports all five perspectives.
+- [ ] One reviewer definition supports independent instances per perspective, with all five mandatory at prototype completion and before release.
 - [ ] The guitar walkthrough leaves no major template gaps unresolved.
 
 ## Execution and completion
